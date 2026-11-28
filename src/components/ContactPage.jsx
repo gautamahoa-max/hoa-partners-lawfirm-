@@ -395,26 +395,6 @@ export default function ContactPage({ onBack }) {
                     ></textarea>
                   </div>
 
-                  {/* Lưu ý bảo mật Điều 25 & Miễn trừ trách nhiệm tiếp nhận sơ bộ */}
-                  <div className="rounded-xl bg-amber-50/70 border border-amber-200/90 p-3.5 sm:p-4 text-left space-y-1.5">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-amber-950">
-                      {formT.disclaimerTitle}
-                    </p>
-                    <p className="text-xs text-slate-700 leading-relaxed">
-                      {formT.confidentialityText}
-                    </p>
-                    <p className="text-xs text-slate-700 leading-relaxed">
-                      {formT.disclaimerText}{' '}
-                      <a href="#/dieu-khoan-su-dung" className="font-semibold text-[#0F2144] underline underline-offset-2 hover:text-amber-800">
-                        {lang === 'en' ? 'Terms & Disclaimer' : 'Điều khoản & Miễn trừ'}
-                      </a>
-                      {' • '}
-                      <a href="#/chinh-sach-bao-mat" className="font-semibold text-[#0F2144] underline underline-offset-2 hover:text-amber-800">
-                        {lang === 'en' ? 'Privacy Policy' : 'Chính sách bảo mật'}
-                      </a>
-                    </p>
-                  </div>
-
                   {/* 4. Ô đồng ý xử lý dữ liệu cá nhân (mặc định không tick sẵn) */}
                   <div className="rounded-xl bg-white border border-slate-200/90 p-3.5 sm:p-4">
                     <div className="flex items-start gap-3">
