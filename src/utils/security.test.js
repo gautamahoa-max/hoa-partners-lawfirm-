@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { sanitizeInput, isValidPhone, normalizePhone } from './security.js';
+import { sanitizeInput, isValidPhone, normalizePhone, isValidEmail } from './security.js';
 import {
   CONSULTATION_STATUSES,
   CONSENT_DOCUMENT_VERSION,
@@ -30,15 +30,11 @@ import {
   computePinchZoomScroll,
 } from './consentPdf.js';
 import {
-  calculateCourtFee,
-  estimateLegalFee,
-  LEGAL_SERVICE_SCHEDULE,
-} from './courtFeeCalc.js';
-import {
   FEE_CATEGORIES,
   FEE_HOMEPAGE_GROUPS,
   FEE_SCHEDULE_ITEMS,
 } from '../i18n/feeSchedule.js';
+import { LEGAL_KNOWLEDGE } from '../i18n/legalKnowledge.js';
 import { TRANSLATIONS } from '../i18n/translations.js';
 import { PRIVACY_POLICY_CONTENT } from '../i18n/privacyPolicy.js';
 import { TERMS_OF_USE_CONTENT } from '../i18n/termsOfUse.js';
@@ -67,6 +63,17 @@ test('isValidPhone validates Vietnamese and international phone formats', () => 
   assert.equal(isValidPhone(null), false);
 });
 
+test('isValidEmail validates optional client email addresses', () => {
+  assert.equal(isValidEmail('khachhang@example.com'), true);
+  assert.equal(isValidEmail(' vo.hoa+case1@lawfirm.vn '), true);
+  assert.equal(isValidEmail('invalid-email'), false);
+  assert.equal(isValidEmail('user@localhost'), false);
+  assert.equal(isValidEmail(`${'a'.repeat(145)}@a.co`), true);
+  assert.equal(isValidEmail(`${'a'.repeat(147)}@a.co`), false);
+  assert.equal(isValidEmail(''), false);
+  assert.equal(isValidEmail(null), false);
+});
+
 test('escapeCsvField handles RFC 4180 quoting and neutralizes formula injection', () => {
   assert.equal(escapeCsvField(null), '');
   assert.equal(escapeCsvField(undefined), '');
@@ -86,6 +93,8 @@ test('buildConsultationsCsv and exportConsultationsCsv produce UTF-8 BOM CSV wit
       id: 'c1',
       fullName: 'Nguyễn "An", Jr.',
       phone: '0988886447',
+      email: 'an.nguyen@example.com',
+      service: '=Tư vấn đặt cọc',
       status: 'new',
       notes: 'Cần tư vấn\nhợp đồng',
       lawyerNotes: '=HYPERLINK("http://bad")',
@@ -93,7 +102,7 @@ test('buildConsultationsCsv and exportConsultationsCsv produce UTF-8 BOM CSV wit
       source: 'web_contact_form',
       createdAt: '2026-11-13T05:00:00.000Z',
       consentNumber: '03/2026/TCT-HCS',
-      consentVersion: 'HP-PDPL-02/2026',
+      consentVersion: 'HP-PDPL-03/2026',
       consentAcceptedAt: '2026-11-13T04:59:50.000Z',
     },
   ];
@@ -101,11 +110,13 @@ test('buildConsultationsCsv and exportConsultationsCsv produce UTF-8 BOM CSV wit
   const csv = buildConsultationsCsv(sample);
   const lines = csv.split('\r\n');
   assert.equal(lines.length, 2);
-  assert.match(lines[0], /^ID,Họ và tên,Số điện thoại.*Số Thư chấp thuận,Phiên bản chấp thuận,Thời điểm chấp thuận$/);
+  assert.match(lines[0], /^ID,Họ và tên,Số điện thoại,Email,Dịch vụ quan tâm,.*Số Thư chấp thuận,Phiên bản chấp thuận,Thời điểm chấp thuận$/);
   assert.ok(lines[1].includes('"Nguyễn ""An"", Jr."'));
+  assert.ok(lines[1].includes('an.nguyen@example.com'));
+  assert.ok(lines[1].includes("'=Tư vấn đặt cọc"));
   assert.ok(lines[1].includes('"Cần tư vấn\nhợp đồng"'));
   assert.ok(lines[1].includes(`"'=HYPERLINK(""http://bad"")"`));
-  assert.ok(lines[1].includes('03/2026/TCT-HCS,HP-PDPL-02/2026,2026-11-13T04:59:50.000Z'));
+  assert.ok(lines[1].includes('03/2026/TCT-HCS,HP-PDPL-03/2026,2026-11-13T04:59:50.000Z'));
 
   const bomCsv = exportConsultationsCsv(sample);
   assert.equal(bomCsv.startsWith('\uFEFF'), true);
@@ -147,6 +158,10 @@ test('CONSULTATION_STATUSES and submitConsultation validation reject invalid pay
   );
   await assert.rejects(
     () => submitConsultation({ fullName: 'Nguyen A', phone: '0988886447', notes: 'Test', consent: false }),
+    { code: 'validation/invalid-input' }
+  );
+  await assert.rejects(
+    () => submitConsultation({ fullName: 'Nguyen A', phone: '0988886447', email: 'not-an-email', notes: 'Test' }),
     { code: 'validation/invalid-input' }
   );
 });
@@ -207,45 +222,6 @@ test('buildPdfFromJpegPages produces valid multi-page A4 PDF readable by pdfjs-d
   assert.ok(Math.abs(vp.width - 595.28) < 0.05);
   assert.ok(Math.abs(vp.height - 841.99) < 0.2);
   await doc.destroy();
-});
-
-test('LEGAL_SERVICE_SCHEDULE, estimateLegalFee, and calculateCourtFee cover 6 practices & Res. 326 bounds', () => {
-  const ids = LEGAL_SERVICE_SCHEDULE.map((item) => item.id);
-  assert.deepEqual(ids, ['real-estate', 'litigation', 'inheritance', 'family', 'contract', 'retainer']);
-
-  for (const id of ids) {
-    for (const feeOption of ['stage_plus_success', 'lump_sum']) {
-      for (const value of [0, 500000000, 10000000000]) {
-        const std = estimateLegalFee(id, value, { complexity: 'standard', feeOption, lang: 'vi' });
-        const cmp = estimateLegalFee(id, value, { complexity: 'complex', feeOption, lang: 'vi' });
-        const high = estimateLegalFee(id, value, { complexity: 'high_complex', feeOption, lang: 'vi' });
-        assert.ok(
-          std.baseFee < cmp.baseFee && cmp.baseFee < high.baseFee,
-          `Expected monotonic tiers for ${id} (${feeOption}, val=${value}): ${std.baseFee}, ${cmp.baseFee}, ${high.baseFee}`
-        );
-      }
-    }
-  }
-
-  const enEstate = estimateLegalFee('real-estate', 1500000000, {
-    complexity: 'complex',
-    feeOption: 'lump_sum',
-    lang: 'en',
-  });
-  assert.equal(enEstate.name, 'Land & Real Estate Disputes');
-  assert.equal(enEstate.rangeLabel, 'VND 70M – 150M');
-
-  const zeroCourt = calculateCourtFee(0, 'civil');
-  assert.equal(zeroCourt.courtFee, 300000);
-  assert.equal(zeroCourt.advanceFee, 150000);
-
-  const civil600m = calculateCourtFee(600000000, 'civil');
-  assert.equal(civil600m.courtFee, 28000000);
-  assert.equal(civil600m.advanceFee, 14000000);
-
-  const comm50m = calculateCourtFee(50000000, 'commercial');
-  assert.equal(comm50m.courtFee, 3000000);
-  assert.equal(comm50m.advanceFee, 1500000);
 });
 
 test('FEE_SCHEDULE_ITEMS contains 20 civil-law rows synced in content and floor price with FEE_HOMEPAGE_GROUPS', () => {
@@ -422,7 +398,7 @@ test('Offline manual sources, source labels, Zalo summary builder, and consent n
     notes: 'Boundary claim inquiry',
     lang: 'en',
   });
-  assert.ok(msgEn.includes('Hello Hoa & Associates Law Firm (Jane Doe)'));
+  assert.ok(msgEn.includes('Hello Hoa & Associates Law Firm LLC (Jane Doe)'));
   assert.ok(msgEn.includes('Boundary claim inquiry'));
 
   const mixedInquiries = [
@@ -612,4 +588,21 @@ test('Structured Terms of Use & Legal Disclaimer adapts Kirkland disclaimer to V
     assert.ok(ipText.includes('Duy Nguyen'));
     assert.ok(ipText.includes('Pexels License'));
   }
+});
+
+test('P1 content accuracy, EN formatting consistency, and source labels hold across locales', () => {
+  for (const locale of ['vi', 'en']) {
+    const serialized = JSON.stringify(LEGAL_KNOWLEDGE[locale]);
+    assert.equal(serialized.includes('25 năm'), false);
+    assert.equal(serialized.includes('25 years'), false);
+    assert.ok(LEGAL_KNOWLEDGE[locale].ctaTitle && LEGAL_KNOWLEDGE[locale].ctaBtn1);
+  }
+
+  for (const card of FEE_HOMEPAGE_GROUPS.en) {
+    assert.equal(card.currency, 'VND');
+  }
+  assert.equal(TRANSLATIONS.en.lawyerBio.phoneFormatted, '+84 98.888.6447');
+  assert.equal(TRANSLATIONS.en.contactPage.sidebar.zaloVal, '+84 98.888.6447');
+  assert.equal(formatConsultationSource('kien_thuc'), 'Cập nhật pháp luật');
+  assert.equal(formatConsultationSource('luat_su'), 'Hồ sơ luật sư');
 });

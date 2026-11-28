@@ -36,7 +36,7 @@ export default function Footer() {
                   <source srcSet="./logo-emblem-gold.webp" type="image/webp" />
                   <img
                     src="./logo-emblem-gold.png"
-                    alt={lang === 'en' ? 'Hoa & Associates Law Firm Emblem' : 'Biểu trưng Công ty Luật TNHH Hoà & Cộng sự'}
+                    alt={lang === 'en' ? 'Hoa & Associates Law Firm LLC Emblem' : 'Biểu trưng Công ty Luật TNHH Hoà & Cộng sự'}
                     width="44"
                     height="44"
                     loading="lazy"

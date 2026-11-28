@@ -63,6 +63,16 @@ export function normalizePhone(phone) {
 }
 
 /**
+ * Validate optional email addresses (<= 150 chars per firestore.rules)
+ */
+export function isValidEmail(email) {
+  if (typeof email !== 'string') return false;
+  const trimmed = email.trim();
+  if (!trimmed || trimmed.length > 150) return false;
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmed);
+}
+
+/**
  * Check if form submission is allowed under session rate limiting
  */
 export function checkRateLimit() {

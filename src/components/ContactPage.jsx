@@ -12,6 +12,7 @@ import {
   purgeLegacySensitiveStorage,
   sanitizeInput,
   isValidPhone,
+  isValidEmail,
   checkRateLimit,
   recordSubmissionTimestamp,
 } from '../utils/security';
@@ -28,12 +29,14 @@ export default function ContactPage({ onBack }) {
   const [formData, setFormData] = useState({
     fullName: '',
     phone: '',
+    email: '',
     notes: '',
     consent: false,
     consentAcceptedAt: '',
     botField: '', // Honeypot anti-bot trap
   });
 
+  const [selectedService, setSelectedService] = useState(null);
   const [leadSource, setLeadSource] = useState('web_contact_form');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -48,6 +51,23 @@ export default function ContactPage({ onBack }) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     purgeLegacySensitiveStorage();
     try {
+      const prefillService = sessionStorage.getItem('hp_prefill_service');
+      if (prefillService) {
+        sessionStorage.removeItem('hp_prefill_service');
+        try {
+          const parsed = JSON.parse(prefillService);
+          const cleanLabel = sanitizeInput(parsed?.label || '', 100).trim();
+          const cleanFee = sanitizeInput(parsed?.fee || '', 60).trim();
+          if (cleanLabel) {
+            setSelectedService({ label: cleanLabel, fee: cleanFee });
+          }
+        } catch {
+          const cleanLabel = sanitizeInput(prefillService, 100).trim();
+          if (cleanLabel) {
+            setSelectedService({ label: cleanLabel, fee: '' });
+          }
+        }
+      }
       const prefillNotes = sessionStorage.getItem('hp_prefill_notes');
       if (prefillNotes) {
         sessionStorage.removeItem('hp_prefill_notes');
@@ -87,7 +107,16 @@ export default function ContactPage({ onBack }) {
           : {}),
       }));
     } else {
-      const maxLen = name === 'fullName' ? 120 : name === 'phone' ? 20 : name === 'botField' ? 100 : 2000;
+      const maxLen =
+        name === 'fullName'
+          ? 120
+          : name === 'phone'
+            ? 20
+            : name === 'email'
+              ? 150
+              : name === 'botField'
+                ? 100
+                : 2000;
       setFormData((prev) => ({ ...prev, [name]: value.slice(0, maxLen) }));
     }
     if (errorMessage) setErrorMessage('');
@@ -105,6 +134,7 @@ export default function ContactPage({ onBack }) {
 
     const cleanName = sanitizeInput(formData.fullName, 120).trim();
     const cleanPhone = sanitizeInput(formData.phone, 20).trim();
+    const cleanEmail = sanitizeInput(formData.email, 150).trim();
     const cleanNotes = sanitizeInput(formData.notes, 2000).trim();
 
     if (!cleanName || !cleanPhone || !cleanNotes) {
@@ -117,6 +147,15 @@ export default function ContactPage({ onBack }) {
         lang === 'vi'
           ? 'Vui lòng nhập số điện thoại hợp lệ (từ 9 đến 15 chữ số).'
           : 'Please enter a valid phone number (9 to 15 digits).'
+      );
+      return;
+    }
+
+    if (cleanEmail && !isValidEmail(cleanEmail)) {
+      setErrorMessage(
+        lang === 'vi'
+          ? 'Vui lòng nhập địa chỉ Email hợp lệ hoặc để trống.'
+          : 'Please enter a valid email address or leave it blank.'
       );
       return;
     }
@@ -149,6 +188,8 @@ export default function ContactPage({ onBack }) {
       const submissionResult = await submitConsultation({
         fullName: cleanName,
         phone: cleanPhone,
+        email: cleanEmail,
+        service: selectedService ? selectedService.label : '',
         notes: cleanNotes,
         lang,
         source: leadSource,
@@ -167,7 +208,7 @@ export default function ContactPage({ onBack }) {
       setErrorMessage(
         lang === 'vi'
           ? 'Không thể gửi yêu cầu tư vấn lúc này do lỗi kết nối. Quý khách vui lòng thử lại hoặc gọi ngay Hotline 24/7: 098.888.6447.'
-          : 'Unable to submit your consultation request due to a connection error. Please try again or call our 24/7 Hotline: 098.888.6447.'
+          : 'Unable to submit your consultation request due to a connection error. Please try again or call our 24/7 Hotline: +84 98.888.6447.'
       );
     } finally {
       setIsSubmitting(false);
@@ -196,11 +237,13 @@ export default function ContactPage({ onBack }) {
     setFormData({
       fullName: '',
       phone: '',
+      email: '',
       notes: '',
       consent: false,
       consentAcceptedAt: '',
       botField: '',
     });
+    setSelectedService(null);
     setLeadSource('web_contact_form');
     setIsSubmitted(false);
     setSubmittedConsentNumber('');
@@ -276,7 +319,9 @@ export default function ContactPage({ onBack }) {
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#0F2144] text-white text-xs sm:text-sm font-semibold hover:bg-[#162A56] transition-all shadow-sm"
                   >
                     <PhoneIcon className="w-4 h-4 text-amber-400" />
-                    <span>{formT.successHotlineNote} 098.888.6447</span>
+                    <span>
+                      {formT.successHotlineNote} {lang === 'en' ? '+84 98.888.6447' : '098.888.6447'}
+                    </span>
                   </a>
 
                   <button
@@ -313,7 +358,7 @@ export default function ContactPage({ onBack }) {
                           href="tel:0988886447"
                           className="font-bold underline text-red-900 hover:text-red-700"
                         >
-                          098.888.6447
+                          {lang === 'en' ? '+84 98.888.6447' : '098.888.6447'}
                         </a>
                       </p>
                     )}
@@ -321,6 +366,36 @@ export default function ContactPage({ onBack }) {
                 )}
 
                 <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+                  {selectedService && (
+                    <div
+                      data-testid="selected-service-badge"
+                      className="flex items-start justify-between gap-3 rounded-xl bg-[#EEF3FA] border border-[#0F2144]/20 px-4 py-3 text-left"
+                    >
+                      <div className="min-w-0 space-y-0.5">
+                        <span className="block text-xs font-bold uppercase tracking-wider text-[#0F2144]/75">
+                          {lang === 'en' ? 'Selected Service' : 'Dịch vụ đang quan tâm'}
+                        </span>
+                        <p className="text-sm font-bold text-[#0F2144] break-words">
+                          {selectedService.label}
+                        </p>
+                        {selectedService.fee && (
+                          <p className="text-xs text-slate-600">{selectedService.fee}</p>
+                        )}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedService(null);
+                          setLeadSource('web_contact_form');
+                        }}
+                        aria-label={lang === 'en' ? 'Remove selected service' : 'Bỏ chọn dịch vụ'}
+                        className="shrink-0 w-7 h-7 rounded-lg text-slate-600 hover:text-[#0F2144] hover:bg-white/80 flex items-center justify-center text-sm font-bold transition-colors cursor-pointer"
+                      >
+                        ×
+                      </button>
+                    </div>
+                  )}
+
                   {/* Honeypot field ẩn để chống bot tự động spam */}
                   <div className="hidden" aria-hidden="true">
                     <label htmlFor="botField">Do not fill this out if you are human</label>
@@ -372,6 +447,25 @@ export default function ContactPage({ onBack }) {
                       inputMode="tel"
                       aria-required="true"
                       required
+                      className="w-full px-4 py-3 text-xs sm:text-sm rounded-lg bg-white border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0F2144] focus:border-transparent transition-all placeholder:text-slate-600"
+                    />
+                  </div>
+
+                  {/* 2b. Email (tùy chọn) */}
+                  <div>
+                    <label htmlFor="contact-email" className="block text-xs font-bold text-[#0F2144] uppercase tracking-wider mb-1.5">
+                      {formT.emailLabel}
+                    </label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      placeholder={formT.emailPlaceholder}
+                      maxLength={150}
+                      autoComplete="email"
+                      inputMode="email"
                       className="w-full px-4 py-3 text-xs sm:text-sm rounded-lg bg-white border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0F2144] focus:border-transparent transition-all placeholder:text-slate-600"
                     />
                   </div>

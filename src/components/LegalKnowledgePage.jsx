@@ -39,6 +39,34 @@ export default function LegalKnowledgePage({ articleId, onBack }) {
     return knowledge.articles.find((a) => a.id === articleId) || null;
   }, [articleId, knowledge.articles]);
 
+  // Override document title & meta description when viewing a specific article
+  useEffect(() => {
+    if (!articleId) return;
+    const firmName =
+      lang === 'en' ? 'Hoa & Associates Law Firm LLC' : 'Công ty Luật TNHH Hoà và Cộng sự';
+    if (activeArticle) {
+      document.title = `${activeArticle.displayTitle || activeArticle.title} | ${firmName}`;
+      const descEl = document.querySelector('meta[name="description"]');
+      if (descEl && activeArticle.summary) {
+        descEl.setAttribute('content', activeArticle.summary);
+      }
+      return;
+    }
+    document.title = `${knowledge.pageTitle} | ${firmName}`;
+  }, [articleId, activeArticle, lang, knowledge.pageTitle]);
+
+  const handleConsultArticle = () => {
+    if (!activeArticle) return;
+    const label = (activeArticle.displayTitle || activeArticle.title || '').slice(0, 100);
+    try {
+      sessionStorage.setItem('hp_prefill_source', 'kien_thuc');
+      sessionStorage.setItem('hp_prefill_service', JSON.stringify({ label }));
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+    window.location.hash = '#/lien-he';
+  };
+
   // Reset all filters
   const handleReset = (e) => {
     if (e) e.preventDefault();
@@ -100,14 +128,14 @@ export default function LegalKnowledgePage({ articleId, onBack }) {
 
       // 5. Date filter
       if (selectedDate !== 'all' && article.rawDate) {
-        const articleDate = new Date(article.rawDate);
-        const now = new Date('2026-11-10T00:00:00');
+        const articleDate = new Date(`${article.rawDate}T00:00:00`);
+        const now = new Date();
         const diffDays = (now - articleDate) / (1000 * 60 * 60 * 24);
 
-        if (selectedDate === '1w' && diffDays > 7) return false;
-        if (selectedDate === '1m' && diffDays > 30) return false;
-        if (selectedDate === '3m' && diffDays > 90) return false;
-        if (selectedDate === '6m' && diffDays > 180) return false;
+        if (selectedDate === '1w' && (diffDays < -1 || diffDays > 7)) return false;
+        if (selectedDate === '1m' && (diffDays < -1 || diffDays > 30)) return false;
+        if (selectedDate === '3m' && (diffDays < -1 || diffDays > 90)) return false;
+        if (selectedDate === '6m' && (diffDays < -1 || diffDays > 180)) return false;
         if (selectedDate === '2026' && !article.rawDate.startsWith('2026')) return false;
         if (selectedDate === '2025' && !article.rawDate.startsWith('2025')) return false;
       }
@@ -210,14 +238,36 @@ export default function LegalKnowledgePage({ articleId, onBack }) {
               </div>
             </div>
 
-            {/* Article Heading (Title Case, Bold Navy #1E345B) */}
-            <h1 className="text-2xl sm:text-[28px] lg:text-[32px] font-bold text-[#1E345B] tracking-tight leading-snug mb-5">
+            {/* Editorial Metadata: Badge & Read Time */}
+            {(activeArticle.badge || activeArticle.readTime) && (
+              <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1E345B] mb-3">
+                {activeArticle.badge && (
+                  <span className="px-2.5 py-1 rounded bg-[#EEF3FA] border border-[#0F2144]/15">
+                    {activeArticle.badge}
+                  </span>
+                )}
+                {activeArticle.readTime && (
+                  <span className="text-slate-600 font-semibold normal-case tracking-normal">
+                    • {activeArticle.readTime}
+                  </span>
+                )}
+              </div>
+            )}
+
+            {/* Article Heading (Title Case, Editorial Serif, Bold Navy #1E345B) */}
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#1E345B] font-serif tracking-tight leading-snug mb-4">
               {activeArticle.displayTitle || activeArticle.title}
             </h1>
 
-            {/* Publication Date */}
-            <p className="text-[13px] sm:text-[14px] text-slate-600 mb-8">
-              {activeArticle.date}
+            {/* Publication Date & Author */}
+            <p className="text-xs sm:text-sm text-slate-600 mb-8 flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span>{activeArticle.date}</span>
+              {activeArticle.author && (
+                <>
+                  <span aria-hidden="true">•</span>
+                  <span className="font-medium text-slate-700">{activeArticle.author}</span>
+                </>
+              )}
             </p>
 
             {/* Opening Editorial Paragraphs */}
@@ -320,6 +370,44 @@ export default function LegalKnowledgePage({ articleId, onBack }) {
               </div>
             </div>
 
+            {/* Bottom Article Consultation CTA */}
+            {knowledge.ctaTitle && (
+              <section
+                aria-label={knowledge.ctaTitle}
+                className="mt-10 rounded-xl bg-[#0F2144] text-white p-6 sm:p-8 text-left space-y-4"
+              >
+                <div className="space-y-2">
+                  <h2 className="text-lg sm:text-xl font-bold font-serif tracking-tight text-white">
+                    {knowledge.ctaTitle}
+                  </h2>
+                  {knowledge.ctaDesc && (
+                    <p className="text-sm text-slate-200 leading-relaxed max-w-2xl">
+                      {knowledge.ctaDesc}
+                    </p>
+                  )}
+                </div>
+                <div className="flex flex-col sm:flex-row flex-wrap gap-3 pt-1">
+                  {knowledge.ctaBtn1 && (
+                    <button
+                      type="button"
+                      onClick={handleConsultArticle}
+                      className="min-h-[44px] px-5 py-2.5 rounded-lg bg-white text-[#0F2144] hover:bg-slate-100 text-sm font-semibold transition-colors cursor-pointer"
+                    >
+                      {knowledge.ctaBtn1} →
+                    </button>
+                  )}
+                  {knowledge.ctaBtn2 && (
+                    <a
+                      href="tel:0988886447"
+                      className="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-lg border border-white/30 text-white hover:bg-white/10 text-sm font-medium transition-colors"
+                    >
+                      {knowledge.ctaBtn2}
+                    </a>
+                  )}
+                </div>
+              </section>
+            )}
+
             {t.articleDisclaimer && (
               <aside
                 aria-label={t.articleDisclaimer.title}
@@ -379,7 +467,7 @@ export default function LegalKnowledgePage({ articleId, onBack }) {
           
           {/* Tiêu đề trang Cập Nhật Pháp Luật */}
           <div className="mb-6 sm:mb-8">
-            <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-extrabold text-[#0F2144] tracking-tight">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0F2144] font-serif tracking-tight">
               {knowledge.pageTitle}
             </h1>
           </div>
@@ -410,9 +498,23 @@ export default function LegalKnowledgePage({ articleId, onBack }) {
                       className="group flex flex-col justify-between cursor-pointer"
                     >
                       <div>
+                        {/* Badge & thời gian đọc */}
+                        {(article.badge || article.readTime) && (
+                          <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+                            {article.badge && (
+                              <span className="text-[#0F2144]">{article.badge}</span>
+                            )}
+                            {article.readTime && (
+                              <span className="font-medium normal-case tracking-normal">
+                                • {article.readTime}
+                              </span>
+                            )}
+                          </div>
+                        )}
+
                         {/* Tiêu đề bài viết: in hoa, đậm, màu navy #0F2144 */}
                         <h2
-                          className="text-sm sm:text-[15px] font-extrabold text-[#0F2144] uppercase tracking-wide leading-snug group-hover:text-blue-900 group-hover:underline transition-colors mb-2"
+                          className="text-sm sm:text-base font-extrabold text-[#0F2144] uppercase tracking-wide leading-snug group-hover:text-blue-900 group-hover:underline transition-colors mb-2"
                         >
                           <a
                             href={`#/kien-thuc-phap-luat/${article.id}`}
@@ -426,13 +528,19 @@ export default function LegalKnowledgePage({ articleId, onBack }) {
                           </a>
                         </h2>
 
-                        {/* Ngày đăng: in nghiêng, font serif/italic nhẹ */}
-                        <time className="text-xs italic text-slate-600 font-serif block mb-3">
-                          {article.date}
-                        </time>
+                        {/* Ngày đăng & Tác giả */}
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-600 mb-3">
+                          <time className="italic font-serif">{article.date}</time>
+                          {article.author && (
+                            <>
+                              <span aria-hidden="true">•</span>
+                              <span className="font-medium text-slate-700">{article.author}</span>
+                            </>
+                          )}
+                        </div>
 
                         {/* Trích dẫn nội dung */}
-                        <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed font-normal">
+                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
                           {article.summary}
                         </p>
                       </div>

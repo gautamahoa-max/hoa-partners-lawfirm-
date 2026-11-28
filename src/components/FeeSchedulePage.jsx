@@ -47,29 +47,14 @@ export default function FeeSchedulePage() {
   }, [activeCategory, searchQuery, locale]);
 
   const handleRequestQuote = (item) => {
-    const prefill =
-      locale === 'vi'
-        ? [
-            '[Yêu cầu tư vấn theo Biểu phí dịch vụ]',
-            `- Hạng mục #${item.stt}: ${item.service.vi}`,
-            `- Mức phí niêm yết: ${formatDisplayFee(item.fee.vi, 'vi')}`,
-            item.note.vi ? `- Ghi chú áp dụng: ${item.note.vi}` : null,
-            '- Mô tả thêm tình tiết hồ sơ của Quý khách: ',
-          ]
-            .filter(Boolean)
-            .join('\n')
-        : [
-            '[Fee Schedule Consultation Request]',
-            `- Item #${item.stt}: ${item.service.en}`,
-            `- Listed Fee: ${formatDisplayFee(item.fee.en, 'en')}`,
-            item.note.en ? `- Applicable Note: ${item.note.en}` : null,
-            '- Brief summary of your matter: ',
-          ]
-            .filter(Boolean)
-            .join('\n');
-
     try {
-      sessionStorage.setItem('hp_prefill_notes', prefill.slice(0, 2000));
+      sessionStorage.setItem(
+        'hp_prefill_service',
+        JSON.stringify({
+          label: `#${item.stt} ${item.service[locale]}`,
+          fee: formatDisplayFee(item.fee[locale], locale),
+        })
+      );
       sessionStorage.setItem('hp_prefill_source', `bang_gia:#${String(item.stt).padStart(2, '0')}`);
     } catch {
       // Ignore storage failures in restricted contexts
@@ -89,7 +74,7 @@ export default function FeeSchedulePage() {
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-600 mb-3 ykvn-accent-block">
                 {locale === 'vi' ? 'BIỂU PHÍ DỊCH VỤ PHÁP LÝ' : 'ATTORNEY FEE SCHEDULE'}
               </p>
-              <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-[#0F2144] tracking-tight leading-[1.2]">
+              <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-[#0F2144] font-serif tracking-tight leading-[1.2]">
                 {locale === 'vi' ? 'Bảng giá dịch vụ luật sư' : 'Legal Service Fee Schedule'}
               </h1>
             </div>

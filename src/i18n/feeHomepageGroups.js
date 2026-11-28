@@ -52,7 +52,7 @@ export const FEE_HOMEPAGE_GROUPS = {
       title: 'Advisory & Legal Drafting',
       fromLabel: 'From',
       priceText: '1.000.000',
-      currency: 'VNĐ',
+      currency: 'VND',
       popularLabel: 'Popular Services',
       items: [
         'Direct Partner Consultation (100% credited upon engagement)',
@@ -67,7 +67,7 @@ export const FEE_HOMEPAGE_GROUPS = {
       title: 'Pre-Litigation & Representation',
       fromLabel: 'From',
       priceText: '8.000.000',
-      currency: 'VNĐ',
+      currency: 'VND',
       popularLabel: 'Popular Services',
       items: [
         'Uncontested Divorce, Child Custody & Property Settlement',
@@ -82,7 +82,7 @@ export const FEE_HOMEPAGE_GROUPS = {
       title: 'Courtroom Litigation',
       fromLabel: 'From',
       priceText: '20.000.000',
-      currency: 'VNĐ',
+      currency: 'VND',
       popularLabel: 'Popular Services',
       items: [
         'Land Disputes, Boundary Claims & Property Restitution',

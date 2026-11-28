@@ -86,6 +86,8 @@ const SOURCE_LABELS = {
   zalo: 'Zalo',
   hotline: 'Hotline',
   office: 'Trực tiếp VP',
+  kien_thuc: 'Cập nhật pháp luật',
+  luat_su: 'Hồ sơ luật sư',
   'trang_chu:advisory': 'Trang chủ • Tư vấn',
   'trang_chu:representation': 'Trang chủ • Ngoài tố tụng',
   'trang_chu:litigation': 'Trang chủ • Tranh tụng',
@@ -130,7 +132,7 @@ export const buildZaloContextMessage = ({ fullName = '', consentNumber = '', not
 
   const headerParts = [
     isEn
-      ? `Hello Hoa & Associates Law Firm${cleanName ? ` (${cleanName})` : ''}.`
+      ? `Hello Hoa & Associates Law Firm LLC${cleanName ? ` (${cleanName})` : ''}.`
       : `Xin chào Luật Hoà & Cộng sự${cleanName ? ` (${cleanName})` : ''}.`,
   ];
   if (cleanConsent) {

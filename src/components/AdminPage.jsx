@@ -253,6 +253,8 @@ export default function AdminPage({ onBack }) {
     const matchesSearch =
       (item.fullName || '').toLowerCase().includes(normalizedSearch) ||
       (item.phone || '').includes(searchTerm) ||
+      (item.email || '').toLowerCase().includes(normalizedSearch) ||
+      (item.service || '').toLowerCase().includes(normalizedSearch) ||
       (normalizedPhoneQuery && normItemPhone.includes(normalizedPhoneQuery)) ||
       sourceLabel.includes(normalizedSearch) ||
       (item.notes || '').toLowerCase().includes(normalizedSearch) ||
@@ -278,7 +280,7 @@ export default function AdminPage({ onBack }) {
               <source srcSet="./logo-emblem-gold.webp" type="image/webp" />
               <img
                 src="./logo-emblem-gold.png"
-                alt="Logo"
+                alt="Công ty Luật TNHH Hoà và Cộng sự"
                 width="36"
                 height="36"
                 decoding="async"
@@ -324,7 +326,7 @@ export default function AdminPage({ onBack }) {
                 <source srcSet="./logo-emblem-gold.webp" type="image/webp" />
                 <img
                   src="./logo-emblem-gold.png"
-                  alt="Emblem"
+                  alt="Biểu trưng Công ty Luật TNHH Hoà và Cộng sự"
                   width="48"
                   height="48"
                   decoding="async"
@@ -390,7 +392,7 @@ export default function AdminPage({ onBack }) {
               <div className="flex items-center gap-3.5">
                 <img
                   src={currentUser.photoURL || './logo-emblem-gold.png'}
-                  alt={currentUser.displayName || 'Luật sư'}
+                  alt={currentUser.displayName || 'Quản trị viên Luật Hoà & Cộng sự'}
                   className="w-12 h-12 rounded-full object-cover border-2 border-amber-400"
                 />
                 <div>
@@ -647,6 +649,11 @@ export default function AdminPage({ onBack }) {
                               <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
                                 {formatConsultationSource(item.source)}
                               </span>
+                              {item.service && (
+                                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-[#0F2144] border border-blue-200">
+                                  {item.service}
+                                </span>
+                              )}
                               <span className="text-[11px] text-slate-600">{formattedDate}</span>
                               {resolvedConsentNumber && (
                                 <span
@@ -689,6 +696,14 @@ export default function AdminPage({ onBack }) {
                                 <PhoneIcon className="w-3.5 h-3.5" />
                                 <span>{item.phone}</span>
                               </a>
+                              {item.email && (
+                                <a
+                                  href={`mailto:${item.email}`}
+                                  className="inline-flex items-center font-medium text-[#0F2144] hover:underline bg-slate-100 px-2.5 py-1 rounded border border-slate-200"
+                                >
+                                  {item.email}
+                                </a>
+                              )}
                               {duplicateCount > 1 && (
                                 <button
                                   type="button"

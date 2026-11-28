@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { VCardIcon } from './Icons';
 import Navbar from './Navbar';
 import Footer from './Footer';
@@ -8,10 +8,27 @@ import { useLanguage } from '../context/LanguageContext';
 export default function LawyerBioPage({ onBack }) {
   const { lang, t } = useLanguage();
   const bio = t.lawyerBio;
+  const [imgError, setImgError] = useState(false);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
+
+  const handleBookConsultation = () => {
+    const label =
+      lang === 'en'
+        ? 'Direct Consultation — Attorney Vo Van Hoa'
+        : 'Tư vấn trực tiếp cùng Luật sư Võ Văn Hoà';
+    try {
+      sessionStorage.setItem('hp_prefill_source', 'luat_su');
+      sessionStorage.setItem('hp_prefill_service', JSON.stringify({ label }));
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+    window.location.hash = '#/lien-he';
+  };
+
+  const phoneDisplay = lang === 'en' ? '+84 98.888.6447' : '098.888.6447';
 
   return (
     <div className="min-h-screen bg-white text-slate-900 flex flex-col font-sans selection:bg-slate-200 selection:text-slate-900">
@@ -21,7 +38,7 @@ export default function LawyerBioPage({ onBack }) {
       {/* Main Container */}
       <main id="main-content" className="flex-grow py-8 sm:py-12 lg:py-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           {/* Breadcrumb tối giản */}
           <nav aria-label="Breadcrumb" className="text-xs text-slate-600 mb-6 flex items-center gap-2">
             <a
@@ -47,41 +64,49 @@ export default function LawyerBioPage({ onBack }) {
             className="border border-slate-200/90 shadow-sm bg-white overflow-hidden"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12">
-              
+
               {/* Nửa trái (Nền trắng ~68% width): Ảnh chân dung + Tên + Thông tin chức danh & Liên hệ */}
               <div className="lg:col-span-8 p-6 sm:p-8 lg:p-10 flex flex-col sm:flex-row items-start gap-6 sm:gap-8 bg-white">
-                
-                {/* Ảnh chân dung luật sư */}
-                <picture className="shrink-0">
-                  {(!bio.avatar || bio.avatar.includes('lawyer-vo-van-hoa')) && (
-                    <source srcSet="./lawyer-vo-van-hoa.webp" type="image/webp" />
-                  )}
-                  <img
-                    src={bio.avatar || './lawyer-vo-van-hoa.jpg'}
-                    alt={bio.fullNameWithTitle || bio.name}
-                    width="512"
-                    height="512"
-                    fetchPriority="high"
-                    decoding="async"
-                    className="w-40 h-48 sm:w-48 sm:h-56 lg:w-52 lg:h-60 object-cover object-top shrink-0 border border-slate-200/60 shadow-sm bg-slate-100"
-                    onError={(e) => {
-                      e.target.src = './client-1.jpg';
-                    }}
-                  />
-                </picture>
+
+                {/* Ảnh chân dung luật sư (fallback monogram chữ lồng nếu lỗi tải ảnh) */}
+                {imgError ? (
+                  <div
+                    role="img"
+                    aria-label={bio.fullNameWithTitle || bio.name}
+                    className="w-40 h-48 sm:w-48 sm:h-56 lg:w-52 lg:h-60 shrink-0 border border-slate-200/60 shadow-sm bg-[#0F2144] text-white flex items-center justify-center font-serif text-4xl font-bold tracking-wider select-none"
+                  >
+                    VH
+                  </div>
+                ) : (
+                  <picture className="shrink-0">
+                    {(!bio.avatar || bio.avatar.includes('lawyer-vo-van-hoa')) && (
+                      <source srcSet="./lawyer-vo-van-hoa.webp" type="image/webp" />
+                    )}
+                    <img
+                      src={bio.avatar || './lawyer-vo-van-hoa.jpg'}
+                      alt={bio.fullNameWithTitle || bio.name}
+                      width="512"
+                      height="512"
+                      fetchPriority="high"
+                      decoding="async"
+                      className="w-40 h-48 sm:w-48 sm:h-56 lg:w-52 lg:h-60 object-cover object-top shrink-0 border border-slate-200/60 shadow-sm bg-slate-100"
+                      onError={() => setImgError(true)}
+                    />
+                  </picture>
+                )}
 
                 {/* Thông tin chức danh & Liên hệ */}
                 <div className="flex-1 min-w-0 flex flex-col justify-between self-stretch text-left">
                   <div>
-                    <h1 className="text-2xl sm:text-3xl lg:text-[2.25rem] font-bold text-[#0F2144] tracking-tight leading-tight">
+                    <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F2144] font-serif tracking-tight leading-tight">
                       {bio.name}
                     </h1>
                   </div>
 
                   {/* Khối chức danh và liên hệ chuẩn YKVN */}
                   <div className="mt-6 sm:mt-12 pt-4 border-t border-slate-100 sm:border-0 sm:pt-0">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-[13px] leading-relaxed">
-                      
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm leading-relaxed">
+
                       {/* Cột 1: Chức vụ & Địa bàn hoạt động */}
                       <div>
                         <p className="font-bold text-[#0F2144]">{bio.role}</p>
@@ -107,7 +132,7 @@ export default function LawyerBioPage({ onBack }) {
                           >
                             {bio.email}
                           </a>
-                          
+
                           {/* Nút liên hệ Zalo trực tiếp với icon dạng thẻ vCard chuẩn YKVN */}
                           <a
                             href="https://zalo.me/0988886447"
@@ -120,7 +145,6 @@ export default function LawyerBioPage({ onBack }) {
                             <VCardIcon className="w-3.5 h-3.5 text-white" />
                           </a>
                         </div>
-
                       </div>
 
                     </div>
@@ -135,8 +159,8 @@ export default function LawyerBioPage({ onBack }) {
                 <h2 className="text-base sm:text-lg font-bold text-[#0F2144] mb-3 sm:mb-4 tracking-tight">
                   {bio.practiceTitle || (lang === 'vi' ? 'Lĩnh Vực Tư Vấn' : 'Practice Areas')}
                 </h2>
-                
-                <ul className="space-y-2 text-xs sm:text-[13px] text-slate-700 leading-snug">
+
+                <ul className="space-y-2 text-xs sm:text-sm text-slate-700 leading-snug">
                   {(bio.practiceAreas || []).map((area, idx) => (
                     <li
                       key={idx}
@@ -151,15 +175,15 @@ export default function LawyerBioPage({ onBack }) {
             </div>
           </section>
 
-          {/* 3. Lower Section: Nội dung tiểu sử & Học vấn, Đoàn luật sư */}
+          {/* 3. Lower Section: Nội dung tiểu sử & Học vấn, Đoàn luật sư + CTA đặt lịch */}
           <section
             aria-label={lang === 'en' ? 'Biography & Credentials' : 'Tiểu sử và Quá trình công tác'}
             className="mt-12 sm:mt-16 text-left"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-              
+
               {/* Cột trái (~68% width): 4 Đoạn văn bản tiểu sử trang trọng chuẩn YKVN */}
-              <div className="lg:col-span-8 space-y-5 text-xs sm:text-[14px] text-slate-700 leading-[1.8] sm:leading-[1.85]">
+              <div className="lg:col-span-8 space-y-5 text-sm sm:text-base text-slate-700 leading-relaxed">
                 {(bio.paragraphs || []).map((paragraph, idx) => (
                   <p key={idx} className="text-justify sm:text-left">
                     {paragraph}
@@ -167,9 +191,9 @@ export default function LawyerBioPage({ onBack }) {
                 ))}
               </div>
 
-              {/* Cột phải (~32% width): Học Vấn & Đoàn Luật Sư */}
-              <div className="lg:col-span-4 space-y-8 text-xs sm:text-[13px]">
-                
+              {/* Cột phải (~32% width): Học Vấn, Đoàn Luật Sư & CTA tư vấn */}
+              <div className="lg:col-span-4 space-y-8 text-xs sm:text-sm">
+
                 {/* Học vấn */}
                 <div>
                   <h3 className="text-sm sm:text-base font-bold text-[#0F2144] mb-2.5 tracking-tight">
@@ -207,6 +231,23 @@ export default function LawyerBioPage({ onBack }) {
                     </div>
                   </div>
                 )}
+
+                {/* Direct Consultation CTA */}
+                <div className="pt-6 border-t border-slate-200 space-y-3">
+                  <button
+                    type="button"
+                    onClick={handleBookConsultation}
+                    className="w-full min-h-[44px] px-5 py-3 bg-[#0F2144] hover:bg-[#162A56] text-white text-sm font-semibold transition-colors cursor-pointer text-center"
+                  >
+                    {bio.contactBtn || (lang === 'en' ? 'Contact Attorney Hoa Directly' : 'Liên hệ trực tiếp với Luật sư Hoà')} →
+                  </button>
+                  <a
+                    href="tel:0988886447"
+                    className="block w-full min-h-[44px] px-5 py-2.5 border border-[#0F2144]/30 hover:border-[#0F2144] text-[#0F2144] text-sm font-medium text-center transition-colors"
+                  >
+                    {lang === 'en' ? `Hotline 24/7: ${phoneDisplay}` : `Hotline 24/7: ${phoneDisplay}`}
+                  </a>
+                </div>
 
               </div>
 

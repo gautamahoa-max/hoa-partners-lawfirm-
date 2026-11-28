@@ -13,7 +13,7 @@ import {
   serverTimestamp,
 } from 'firebase/firestore';
 import { db } from './firebase.js';
-import { sanitizeInput, isValidPhone, normalizePhone } from '../utils/security.js';
+import { sanitizeInput, isValidPhone, normalizePhone, isValidEmail } from '../utils/security.js';
 import {
   getConsentYear,
   formatConsentDocumentNumber,
@@ -135,6 +135,8 @@ export async function syncConsentCounterFloor(inquiries = []) {
 export async function submitConsultation({
   fullName,
   phone,
+  email,
+  service,
   notes,
   lang,
   source,
@@ -148,6 +150,8 @@ export async function submitConsultation({
 
   const cleanName = sanitizeInput(fullName, 120).trim();
   const cleanPhone = sanitizeInput(phone, 25).trim();
+  const cleanEmail = sanitizeInput(email || '', 150).trim();
+  const cleanService = sanitizeInput(service || '', 100).trim();
   const cleanNotes = sanitizeInput(notes, 2000).trim();
   const cleanLang = sanitizeInput(lang || 'vi', 10).trim() || 'vi';
   const cleanSource = sanitizeInput(source || 'web_contact_form', 100).trim() || 'web_contact_form';
@@ -157,6 +161,9 @@ export async function submitConsultation({
   }
   if (!isValidPhone(cleanPhone)) {
     throw createValidationError('Invalid phone number.');
+  }
+  if (cleanEmail && !isValidEmail(cleanEmail)) {
+    throw createValidationError('Invalid email address.');
   }
   if (cleanNotes.length < 1 || cleanNotes.length > 2000) {
     throw createValidationError('Case notes must be between 1 and 2000 characters.');
@@ -169,6 +176,8 @@ export async function submitConsultation({
   const basePayload = {
     fullName: cleanName,
     phone: normalizedPhone,
+    ...(cleanEmail ? { email: cleanEmail } : {}),
+    ...(cleanService ? { service: cleanService } : {}),
     notes: cleanNotes,
     status: 'new',
     source: cleanSource,
@@ -365,6 +374,8 @@ export function buildConsultationsCsv(inquiries = []) {
     'ID',
     'Họ và tên',
     'Số điện thoại',
+    'Email',
+    'Dịch vụ quan tâm',
     'Trạng thái',
     'Nội dung vụ việc',
     'Ghi chú luật sư',
@@ -382,6 +393,8 @@ export function buildConsultationsCsv(inquiries = []) {
     item.id || '',
     item.fullName || '',
     item.phone || '',
+    item.email || '',
+    item.service || '',
     item.status || 'new',
     item.notes || '',
     item.lawyerNotes || '',

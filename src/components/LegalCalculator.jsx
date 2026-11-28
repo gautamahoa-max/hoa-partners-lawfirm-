@@ -59,23 +59,14 @@ export default function LegalCalculator() {
   const cards = FEE_HOMEPAGE_GROUPS[locale];
 
   const handleSelectPackage = (card) => {
-    const summaryText =
-      locale === 'vi'
-        ? [
-            '[Đăng ký từ Bảng giá dịch vụ]',
-            `- Nhóm dịch vụ: ${card.title} (${card.fromLabel} ${card.priceText} ${card.currency})`,
-            `- Các hạng mục quan tâm: ${card.items.join('; ')}`,
-            '- Ghi chú thêm của Quý khách: ',
-          ].join('\n')
-        : [
-            '[Fee Schedule Inquiry]',
-            `- Package: ${card.title} (${card.fromLabel} ${card.priceText} ${card.currency})`,
-            `- Scope of Interest: ${card.items.join('; ')}`,
-            '- Additional Details: ',
-          ].join('\n');
-
     try {
-      sessionStorage.setItem('hp_prefill_notes', summaryText.slice(0, 2000));
+      sessionStorage.setItem(
+        'hp_prefill_service',
+        JSON.stringify({
+          label: card.title,
+          fee: `${card.fromLabel} ${card.priceText} ${card.currency}`,
+        })
+      );
       sessionStorage.setItem('hp_prefill_source', `trang_chu:${card.id}`);
     } catch {
       // Ignore storage failures in restricted contexts
@@ -132,14 +123,14 @@ export default function LegalCalculator() {
                   {card.title}
                 </h3>
 
-                <div className="-ml-7 sm:-ml-8 pl-7 sm:pl-8 pr-6 py-3 rounded-r-full bg-white/65 backdrop-blur-md border-y border-r border-white/90 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_4px_14px_rgba(15,33,68,0.05)] w-[92%] mb-7 text-left flex items-baseline gap-1.5">
-                  <span className="text-xs font-bold uppercase tracking-wide text-slate-600">
+                <div className="-ml-7 sm:-ml-8 pl-7 sm:pl-8 pr-5 py-3 rounded-r-full bg-white/65 backdrop-blur-md border-y border-r border-white/90 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_4px_14px_rgba(15,33,68,0.05)] w-[94%] mb-7 text-left flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
+                  <span className="text-xs font-bold uppercase tracking-wide text-slate-600 shrink-0">
                     {card.fromLabel}
                   </span>
-                  <span className="text-2xl sm:text-[26px] font-extrabold text-[#0F2144] tracking-tight tabular-nums">
+                  <span className="text-xl lg:text-2xl font-extrabold text-[#0F2144] tracking-tight tabular-nums whitespace-nowrap">
                     {card.priceText}
                   </span>
-                  <span className="text-xs font-bold text-slate-600">{card.currency}</span>
+                  <span className="text-xs font-bold text-slate-600 shrink-0">{card.currency}</span>
                 </div>
 
                 <p className="text-sm font-bold text-[#0F2144]/85 mb-4 text-left">
@@ -167,6 +158,20 @@ export default function LegalCalculator() {
               </button>
             </article>
           ))}
+        </div>
+
+        <div className="mt-10 text-center">
+          <a
+            href="#/bang-gia"
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 rounded-full bg-white/80 hover:bg-white border border-[#0F2144]/20 hover:border-[#0F2144] text-sm font-semibold text-[#0F2144] shadow-sm transition-all"
+          >
+            <span>
+              {locale === 'vi'
+                ? 'Xem toàn bộ Biểu phí chi tiết (20 hạng mục)'
+                : 'View Full Fee Schedule (20 Services)'}
+            </span>
+            <span aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
     </section>

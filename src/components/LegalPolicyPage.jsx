@@ -279,7 +279,7 @@ export default function LegalPolicyPage({ mode = 'privacy' }) {
             <line x1="340" y1="0" x2="1080" y2="360" stroke="#CBD5E1" strokeWidth="1" />
           </svg>
           <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 py-16 sm:py-24 lg:py-28">
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-white leading-tight">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-normal font-serif tracking-tight text-white leading-tight">
               {activeDoc.title}
             </h1>
           </div>
