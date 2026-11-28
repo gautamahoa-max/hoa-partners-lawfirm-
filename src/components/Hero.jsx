@@ -80,10 +80,6 @@ export default function Hero() {
             <span className="block mt-1.5 text-[#1E3A6D]">{hero.headlineLine2}</span>
           </h1>
 
-          <p className="mt-5 sm:mt-6 text-sm sm:text-base lg:text-lg text-slate-700 leading-relaxed max-w-xl">
-            {hero.subtitle}
-          </p>
-
           <div className="mt-7 sm:mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4">
             <a
               href="#/lien-he"
