@@ -96,6 +96,19 @@ export default function ContactPage({ onBack }) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [showPrivacyModal]);
 
+  const toggleConsent = () => {
+    setFormData((prev) => {
+      const next = !prev.consent;
+      return {
+        ...prev,
+        consent: next,
+        consentAcceptedAt: next ? new Date().toISOString() : '',
+      };
+    });
+    if (errorMessage) setErrorMessage('');
+    if (submitFailed) setSubmitFailed(false);
+  };
+
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
     if (type === 'checkbox') {
@@ -354,26 +367,6 @@ export default function ContactPage({ onBack }) {
                   </h2>
                 </div>
 
-                {errorMessage && (
-                  <div
-                    role="alert"
-                    className="mb-6 p-3.5 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700 font-medium space-y-1.5"
-                  >
-                    <p>{errorMessage}</p>
-                    {submitFailed && (
-                      <p>
-                        {lang === 'vi' ? 'Hỗ trợ khẩn cấp 24/7: ' : '24/7 Urgent Hotline: '}
-                        <a
-                          href="tel:0988886447"
-                          className="font-bold underline text-red-900 hover:text-red-700"
-                        >
-                          {lang === 'en' ? '+84 98.888.6447' : '098.888.6447'}
-                        </a>
-                      </p>
-                    )}
-                  </div>
-                )}
-
                 <form onSubmit={handleSubmit} className="space-y-5" noValidate>
                   {selectedService && (
                     <div
@@ -501,50 +494,46 @@ export default function ContactPage({ onBack }) {
                   {/* 4. Ô đồng ý xử lý dữ liệu cá nhân (mặc định không tick sẵn) */}
                   <div className="rounded-xl bg-white border border-slate-200/90 p-3.5 sm:p-4 hover:border-slate-300 transition-colors">
                     <div className="flex items-start gap-3">
-                      <div className="relative mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center">
-                        <input
-                          id="privacyConsent"
-                          type="checkbox"
-                          name="consent"
-                          checked={formData.consent}
-                          onChange={handleChange}
-                          required
-                          className="peer appearance-none m-0 absolute -inset-2 z-10 h-9 w-9 cursor-pointer opacity-0"
-                        />
-                        <span
-                          aria-hidden="true"
-                          style={{
-                            width: '20px',
-                            height: '20px',
-                            borderWidth: '2px',
-                            borderStyle: 'solid',
-                            borderColor: '#0F2144',
-                            borderRadius: '5px',
-                            backgroundColor: formData.consent ? '#0F2144' : '#FFFFFF',
-                          }}
-                          className="pointer-events-none flex items-center justify-center transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-[#0F2144]/35 peer-focus-visible:ring-offset-1"
-                        >
-                          {formData.consent && (
-                            <svg
-                              viewBox="0 0 16 16"
-                              fill="none"
-                              className="h-3.5 w-3.5 text-white"
-                            >
-                              <path
-                                d="M3.5 8.5L6.5 11.5L12.5 4.5"
-                                stroke="#FFFFFF"
-                                strokeWidth="2.4"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                              />
-                            </svg>
-                          )}
-                        </span>
-                      </div>
-                      <div className="text-xs text-slate-700 leading-relaxed text-left">
-                        <label htmlFor="privacyConsent" className="cursor-pointer">
+                      <button
+                        id="privacyConsent"
+                        type="button"
+                        role="checkbox"
+                        aria-checked={formData.consent}
+                        aria-labelledby="privacyConsentLabel"
+                        onClick={toggleConsent}
+                        style={{
+                          width: '22px',
+                          height: '22px',
+                          minWidth: '22px',
+                          borderWidth: '2px',
+                          borderStyle: 'solid',
+                          borderColor: '#0F2144',
+                          borderRadius: '5px',
+                          backgroundColor: formData.consent ? '#0F2144' : '#FFFFFF',
+                        }}
+                        className="mt-0.5 flex shrink-0 items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-[#0F2144]/35 focus:ring-offset-1 cursor-pointer"
+                      >
+                        {formData.consent && (
+                          <svg
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            aria-hidden="true"
+                            className="h-3.5 w-3.5"
+                          >
+                            <path
+                              d="M3.5 8.5L6.5 11.5L12.5 4.5"
+                              stroke="#FFFFFF"
+                              strokeWidth="2.5"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                        )}
+                      </button>
+                      <div id="privacyConsentLabel" className="text-xs text-slate-700 leading-relaxed text-left">
+                        <span onClick={toggleConsent} className="cursor-pointer">
                           {formT.consentPrefix}
-                        </label>
+                        </span>
                         <button
                           type="button"
                           onClick={() => setShowPrivacyModal(true)}
@@ -552,12 +541,32 @@ export default function ContactPage({ onBack }) {
                         >
                           {formT.consentLinkText}
                         </button>
-                        <label htmlFor="privacyConsent" className="cursor-pointer">
+                        <span onClick={toggleConsent} className="cursor-pointer">
                           {formT.consentSuffix}
-                        </label>
+                        </span>
                       </div>
                     </div>
                   </div>
+
+                  {errorMessage && (
+                    <div
+                      role="alert"
+                      className="p-3.5 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700 font-medium space-y-1.5"
+                    >
+                      <p>{errorMessage}</p>
+                      {submitFailed && (
+                        <p>
+                          {lang === 'vi' ? 'Hỗ trợ khẩn cấp 24/7: ' : '24/7 Urgent Hotline: '}
+                          <a
+                            href="tel:0988886447"
+                            className="font-bold underline text-red-900 hover:text-red-700"
+                          >
+                            {lang === 'en' ? '+84 98.888.6447' : '098.888.6447'}
+                          </a>
+                        </p>
+                      )}
+                    </div>
+                  )}
 
                   {/* Nút gửi yêu cầu tư vấn hiện đại */}
                   <div className="pt-3">

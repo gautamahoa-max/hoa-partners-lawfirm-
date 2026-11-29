@@ -831,9 +831,11 @@ test('ContactPage renders explicit cross-browser visible consent checkbox (#priv
   const fs = await import('node:fs');
   const contactSrc = fs.readFileSync(new URL('../components/ContactPage.jsx', import.meta.url), 'utf8');
   assert.ok(contactSrc.includes('id="privacyConsent"'));
+  assert.ok(contactSrc.includes('role="checkbox"'));
+  assert.ok(contactSrc.includes('onClick={toggleConsent}'));
   assert.ok(contactSrc.includes("borderWidth: '2px'"));
   assert.ok(contactSrc.includes("borderColor: '#0F2144'"));
-  assert.ok(contactSrc.includes('formData.consent ? \'#0F2144\' : \'#FFFFFF\''));
+  assert.ok(contactSrc.includes("formData.consent ? '#0F2144' : '#FFFFFF'"));
 });
 
 test('FeeSchedulePage aligns body/price typography with site Be Vietnam Pro + Lora system (no monospace)', async () => {
