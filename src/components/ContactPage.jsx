@@ -17,7 +17,7 @@ import {
   recordSubmissionTimestamp,
 } from '../utils/security';
 import { buildZaloContextMessage } from '../utils/formatters';
-import { submitConsultation, CONSENT_DOCUMENT_VERSION } from '../services/consultations';
+import { submitConsultation, notifyTelegramConsultation, CONSENT_DOCUMENT_VERSION } from '../services/consultations';
 
 const PdfConsentModal = React.lazy(() => import('./PdfConsentModal'));
 
@@ -202,6 +202,15 @@ export default function ContactPage({ onBack }) {
       setZaloCopied(false);
       recordSubmissionTimestamp();
       setIsSubmitted(true);
+      void notifyTelegramConsultation({
+        fullName: cleanName,
+        phone: cleanPhone,
+        email: cleanEmail,
+        service: selectedService ? selectedService.label : '',
+        source: leadSource,
+        lang,
+        consentNumber: submissionResult?.consentNumber || '',
+      });
     } catch (err) {
       console.error('Lỗi gửi yêu cầu tư vấn:', err);
       setSubmitFailed(true);

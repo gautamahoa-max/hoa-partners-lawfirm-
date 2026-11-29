@@ -39,6 +39,13 @@ import { TRANSLATIONS } from '../i18n/translations.js';
 import { PRIVACY_POLICY_CONTENT } from '../i18n/privacyPolicy.js';
 import { TERMS_OF_USE_CONTENT } from '../i18n/termsOfUse.js';
 import { normalizePathname, resolveRoute, parseLegacyHashPath } from './router.js';
+import {
+  isAllowedOrigin,
+  validateNotificationPayload,
+  formatTelegramAlert,
+  verifyAppCheckJwt,
+  onRequest as notifyTelegramHandler,
+} from '../../functions/api/notify-telegram.js';
 
 test('sanitizeInput strips HTML, control characters, dangerous protocols, and enforces maxLength', () => {
   assert.equal(sanitizeInput('<script>alert(1)</script>Hello'), 'alert(1)Hello');
@@ -650,4 +657,172 @@ test('Clean URL router resolves canonical paths, legacy hash redirects, and Clou
   const redirects = fs.readFileSync(new URL('../../public/_redirects', import.meta.url), 'utf8');
   assert.ok(redirects.includes('/contact /lien-he 301'));
   assert.ok(redirects.includes('/admin /quan-tri 301'));
+});
+
+test('Telegram Pages Function origin allowlist, payload validation, and PDPL minimal formatting', () => {
+  assert.equal(isAllowedOrigin('https://hoabestrong.com'), true);
+  assert.equal(isAllowedOrigin('https://www.hoabestrong.com'), true);
+  assert.equal(isAllowedOrigin('https://hoa-partners-lawfirm.pages.dev'), true);
+  assert.equal(isAllowedOrigin('https://evil.com'), false);
+  assert.equal(isAllowedOrigin('http://hoabestrong.com'), false);
+  assert.equal(isAllowedOrigin(''), false);
+
+  assert.equal(validateNotificationPayload({ fullName: '  ', phone: '0988886447' }).ok, false);
+  assert.equal(validateNotificationPayload({ fullName: 'Nguyễn Văn A', phone: '123' }).ok, false);
+  assert.equal(
+    validateNotificationPayload({ fullName: 'Nguyễn Văn A', phone: '0988886447', email: 'bad-email' }).ok,
+    false
+  );
+
+  const malformedConsent = validateNotificationPayload({
+    fullName: 'Nguyễn Văn A',
+    phone: '0988886447',
+    consentNumber: '<script>09/2026</script>',
+  });
+  assert.equal(malformedConsent.ok, true);
+  assert.equal(malformedConsent.data.consentNumber, '');
+
+  const valid = validateNotificationPayload({
+    fullName: 'Trần <script>An</script> & Con',
+    phone: '0988886447',
+    email: 'an@example.com',
+    service: 'Tư vấn > Đất đai',
+    source: 'bang_gia:#01',
+    lang: 'vi',
+    consentNumber: '09/2026/TCT-HCS',
+    notes: 'BÍ MẬT VỤ ÁN TUYỆT ĐỐI KHÔNG GỬI TELEGRAM',
+  });
+  assert.equal(valid.ok, true);
+  assert.equal('notes' in valid.data, false);
+  assert.equal(valid.data.consentNumber, '09/2026/TCT-HCS');
+
+  const alertText = formatTelegramAlert(
+    { ...valid.data, notes: 'BÍ MẬT VỤ ÁN TUYỆT ĐỐI KHÔNG GỬI TELEGRAM' },
+    new Date('2026-11-29T03:45:00.000Z')
+  );
+  assert.ok(alertText.includes('09/2026/TCT-HCS'));
+  assert.ok(alertText.includes('Trần &lt;script&gt;An&lt;/script&gt; &amp; Con'));
+  assert.ok(alertText.includes('Tư vấn &gt; Đất đai'));
+  assert.ok(alertText.includes('Bảng giá #01 (VI)'));
+  assert.ok(alertText.includes('10:45 29/11/2026 (GMT+7)'));
+  assert.ok(alertText.includes('https://hoabestrong.com/quan-tri'));
+  assert.equal(alertText.includes('BÍ MẬT VỤ ÁN'), false);
+  assert.equal(alertText.includes('<script>'), false);
+});
+
+test('Telegram Pages Function verifies Firebase App Check RS256 JWTs and rejects forged/expired tokens', async () => {
+  const { publicKey, privateKey } = await crypto.subtle.generateKey(
+    {
+      name: 'RSASSA-PKCS1-v1_5',
+      modulusLength: 2048,
+      publicExponent: new Uint8Array([1, 0, 1]),
+      hash: 'SHA-256',
+    },
+    true,
+    ['sign', 'verify']
+  );
+
+  const publicJwk = await crypto.subtle.exportKey('jwk', publicKey);
+  const kid = 'test-kid-1';
+  const jwks = { keys: [{ ...publicJwk, kid, use: 'sig', alg: 'RS256' }] };
+  const now = 1_800_000_000;
+
+  const toB64Url = (objOrBytes) => {
+    const bytes =
+      objOrBytes instanceof Uint8Array
+        ? objOrBytes
+        : new TextEncoder().encode(JSON.stringify(objOrBytes));
+    return Buffer.from(bytes).toString('base64url');
+  };
+
+  const signJwt = async (header, payload) => {
+    const signingInput = `${toB64Url(header)}.${toB64Url(payload)}`;
+    const sig = await crypto.subtle.sign(
+      'RSASSA-PKCS1-v1_5',
+      privateKey,
+      new TextEncoder().encode(signingInput)
+    );
+    return `${signingInput}.${toB64Url(new Uint8Array(sig))}`;
+  };
+
+  const baseHeader = { alg: 'RS256', typ: 'JWT', kid };
+  const basePayload = {
+    iss: 'https://firebaseappcheck.googleapis.com/1017268024729',
+    aud: ['projects/1017268024729', 'projects/hoa-partners'],
+    sub: '1:1017268024729:web:6158e79e04cbd6af5dcf08',
+    iat: now - 30,
+    exp: now + 300,
+  };
+
+  const validToken = await signJwt(baseHeader, basePayload);
+  assert.deepEqual(
+    (await verifyAppCheckJwt(validToken, { jwks, nowSeconds: now })).valid,
+    true
+  );
+
+  const expiredToken = await signJwt(baseHeader, { ...basePayload, exp: now - 1 });
+  assert.deepEqual(await verifyAppCheckJwt(expiredToken, { jwks, nowSeconds: now }), {
+    valid: false,
+    reason: 'token-expired',
+  });
+
+  const wrongSubToken = await signJwt(baseHeader, { ...basePayload, sub: 'wrong-app-id' });
+  assert.deepEqual(await verifyAppCheckJwt(wrongSubToken, { jwks, nowSeconds: now }), {
+    valid: false,
+    reason: 'invalid-sub',
+  });
+
+  const wrongAudToken = await signJwt(baseHeader, { ...basePayload, aud: ['projects/999'] });
+  assert.deepEqual(await verifyAppCheckJwt(wrongAudToken, { jwks, nowSeconds: now }), {
+    valid: false,
+    reason: 'invalid-aud',
+  });
+
+  const wrongIssToken = await signJwt(baseHeader, { ...basePayload, iss: 'https://evil.example' });
+  assert.deepEqual(await verifyAppCheckJwt(wrongIssToken, { jwks, nowSeconds: now }), {
+    valid: false,
+    reason: 'invalid-iss',
+  });
+
+  const tamperedParts = validToken.split('.');
+  const tamperedPayload = toB64Url({ ...basePayload, exp: now + 9999 });
+  const tamperedToken = `${tamperedParts[0]}.${tamperedPayload}.${tamperedParts[2]}`;
+  assert.deepEqual(await verifyAppCheckJwt(tamperedToken, { jwks, nowSeconds: now }), {
+    valid: false,
+    reason: 'invalid-signature',
+  });
+
+  const unknownKidToken = await signJwt({ ...baseHeader, kid: 'rotated-kid' }, basePayload);
+  assert.deepEqual(await verifyAppCheckJwt(unknownKidToken, { jwks, nowSeconds: now }), {
+    valid: false,
+    reason: 'unknown-kid',
+  });
+});
+
+test('Telegram Pages Function enforces POST method, Origin allowlist, and App Check token before running', async () => {
+  const getRes = await notifyTelegramHandler({
+    request: new Request('https://hoabestrong.com/api/notify-telegram', { method: 'GET' }),
+    env: {},
+  });
+  assert.equal(getRes.status, 405);
+  assert.equal(getRes.headers.get('Allow'), 'POST');
+  assert.equal(getRes.headers.get('Cache-Control'), 'no-store');
+
+  const badOriginRes = await notifyTelegramHandler({
+    request: new Request('https://hoabestrong.com/api/notify-telegram', {
+      method: 'POST',
+      headers: { Origin: 'https://evil.example' },
+    }),
+    env: {},
+  });
+  assert.equal(badOriginRes.status, 403);
+
+  const missingTokenRes = await notifyTelegramHandler({
+    request: new Request('https://hoabestrong.com/api/notify-telegram', {
+      method: 'POST',
+      headers: { Origin: 'https://hoabestrong.com' },
+    }),
+    env: {},
+  });
+  assert.equal(missingTokenRes.status, 401);
 });

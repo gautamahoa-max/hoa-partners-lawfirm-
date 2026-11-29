@@ -12,7 +12,7 @@ import {
   onSnapshot,
   serverTimestamp,
 } from 'firebase/firestore';
-import { db } from './firebase.js';
+import { db, getAppCheckToken } from './firebase.js';
 import { sanitizeInput, isValidPhone, normalizePhone, isValidEmail } from '../utils/security.js';
 import {
   getConsentYear,
@@ -275,6 +275,57 @@ export async function createManualConsultation({
     phone: normalizedPhone,
     source: cleanSource,
   };
+}
+
+/**
+ * Send a non-blocking minimal consultation alert to /api/notify-telegram (never transmits case notes).
+ */
+export async function notifyTelegramConsultation({
+  fullName,
+  phone,
+  email,
+  service,
+  source,
+  lang,
+  consentNumber,
+} = {}) {
+  // shortcut: client triggers /api/notify-telegram after Firestore commit (0 VND Spark plan); upgrade to Firestore onDocumentCreated trigger if moving to Firebase Blaze.
+  if (typeof window === 'undefined' || typeof fetch !== 'function') {
+    return { ok: false, skipped: 'non-browser' };
+  }
+  try {
+    const token = await getAppCheckToken();
+    if (!token) return { ok: false, skipped: 'no-appcheck-token' };
+
+    const controller = typeof AbortController === 'function' ? new AbortController() : null;
+    const timerId = controller ? setTimeout(() => controller.abort(), 5000) : null;
+    try {
+      const response = await fetch('/api/notify-telegram', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Firebase-AppCheck': token,
+        },
+        keepalive: true,
+        ...(controller ? { signal: controller.signal } : {}),
+        body: JSON.stringify({
+          fullName: sanitizeInput(fullName || '', 120).trim(),
+          phone: normalizePhone(sanitizeInput(phone || '', 25).trim()),
+          email: sanitizeInput(email || '', 150).trim(),
+          service: sanitizeInput(service || '', 100).trim(),
+          source: sanitizeInput(source || 'web_contact_form', 100).trim() || 'web_contact_form',
+          lang: lang === 'en' ? 'en' : 'vi',
+          consentNumber: sanitizeInput(consentNumber || '', 30).trim(),
+        }),
+      });
+      if (!response.ok) return { ok: false, status: response.status };
+      return await response.json().catch(() => ({ ok: true }));
+    } finally {
+      if (timerId) clearTimeout(timerId);
+    }
+  } catch {
+    return { ok: false, skipped: 'network-error' };
+  }
 }
 
 /**

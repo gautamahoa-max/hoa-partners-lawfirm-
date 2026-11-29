@@ -1,5 +1,5 @@
 import { initializeApp } from 'firebase/app';
-import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'firebase/app-check';
+import { initializeAppCheck, ReCaptchaEnterpriseProvider, getToken } from 'firebase/app-check';
 import { getAuth, GoogleAuthProvider } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 
@@ -21,11 +21,25 @@ const appCheckSiteKey =
   typeof import.meta !== 'undefined' && import.meta.env
     ? String(import.meta.env.VITE_FIREBASE_APPCHECK_SITE_KEY || '').trim()
     : '';
-if (typeof window !== 'undefined' && appCheckSiteKey) {
-  initializeAppCheck(app, {
-    provider: new ReCaptchaEnterpriseProvider(appCheckSiteKey),
-    isTokenAutoRefreshEnabled: true,
-  });
+export const appCheck =
+  typeof window !== 'undefined' && appCheckSiteKey
+    ? initializeAppCheck(app, {
+        provider: new ReCaptchaEnterpriseProvider(appCheckSiteKey),
+        isTokenAutoRefreshEnabled: true,
+      })
+    : null;
+
+/**
+ * Retrieve the active Firebase App Check token for verifying first-party API calls.
+ */
+export async function getAppCheckToken() {
+  if (!appCheck) return '';
+  try {
+    const { token } = await getToken(appCheck, false);
+    return token || '';
+  } catch {
+    return '';
+  }
 }
 
 export const auth = getAuth(app);
