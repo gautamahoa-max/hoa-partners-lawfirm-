@@ -509,7 +509,7 @@ export default function ContactPage({ onBack }) {
                           checked={formData.consent}
                           onChange={handleChange}
                           required
-                          className="peer absolute inset-0 z-10 h-full w-full cursor-pointer opacity-0"
+                          className="peer appearance-none m-0 absolute -inset-2 z-10 h-9 w-9 cursor-pointer opacity-0"
                         />
                         <span
                           aria-hidden="true"
@@ -541,20 +541,21 @@ export default function ContactPage({ onBack }) {
                           )}
                         </span>
                       </div>
-                      <label htmlFor="privacyConsent" className="text-xs text-slate-700 leading-relaxed text-left cursor-pointer">
-                        {formT.consentPrefix}
+                      <div className="text-xs text-slate-700 leading-relaxed text-left">
+                        <label htmlFor="privacyConsent" className="cursor-pointer">
+                          {formT.consentPrefix}
+                        </label>
                         <button
                           type="button"
-                          onClick={(e) => {
-                            e.preventDefault();
-                            setShowPrivacyModal(true);
-                          }}
+                          onClick={() => setShowPrivacyModal(true)}
                           className="inline text-left font-semibold text-[#0F2144] underline underline-offset-2 hover:text-amber-700 cursor-pointer"
                         >
                           {formT.consentLinkText}
                         </button>
-                        {formT.consentSuffix}
-                      </label>
+                        <label htmlFor="privacyConsent" className="cursor-pointer">
+                          {formT.consentSuffix}
+                        </label>
+                      </div>
                     </div>
                   </div>
 
