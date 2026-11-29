@@ -529,6 +529,8 @@ test('P0 security hardening: admin email allowlist removed from firebase.js and 
   assert.equal('isAuthorizedAdmin' in firebaseModule, false);
   assert.equal(firebaseSrc.includes('vovanhoa.bank@gmail.com'), false);
   assert.equal(firebaseSrc.includes('AUTHORIZED_EMAILS'), false);
+  assert.ok(firebaseSrc.includes('ReCaptchaEnterpriseProvider'));
+  assert.ok(firebaseSrc.includes('VITE_FIREBASE_APPCHECK_SITE_KEY'));
 
   const rules = fs.readFileSync(new URL('../../firestore.rules', import.meta.url), 'utf8');
   assert.ok(rules.includes('request.auth.token.admin == true'));
