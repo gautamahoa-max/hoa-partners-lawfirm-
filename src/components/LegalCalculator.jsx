@@ -167,8 +167,8 @@ export default function LegalCalculator() {
           >
             <span>
               {locale === 'vi'
-                ? 'Xem toàn bộ Biểu phí chi tiết (20 hạng mục)'
-                : 'View Full Fee Schedule (20 Services)'}
+                ? 'Xem toàn bộ Biểu phí chi tiết'
+                : 'View Full Fee Schedule'}
             </span>
             <span aria-hidden="true">→</span>
           </a>
