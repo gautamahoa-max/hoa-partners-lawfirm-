@@ -835,3 +835,12 @@ test('ContactPage renders explicit cross-browser visible consent checkbox (#priv
   assert.ok(contactSrc.includes('border-2 border-[#0F2144]/70'));
   assert.ok(contactSrc.includes('peer-checked:opacity-100'));
 });
+
+test('FeeSchedulePage aligns body/price typography with site Be Vietnam Pro + Lora system (no monospace)', async () => {
+  const fs = await import('node:fs');
+  const feeSrc = fs.readFileSync(new URL('../components/FeeSchedulePage.jsx', import.meta.url), 'utf8');
+  assert.equal(feeSrc.includes('font-mono'), false);
+  assert.ok(feeSrc.includes('font-sans'));
+  assert.ok(feeSrc.includes('font-serif'));
+  assert.ok(feeSrc.includes('font-extrabold text-[#0F2144] tracking-tight tabular-nums'));
+});

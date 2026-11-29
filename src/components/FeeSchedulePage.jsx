@@ -123,7 +123,7 @@ export default function FeeSchedulePage() {
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 px-2 py-1 text-[11px] font-semibold text-slate-600 hover:text-[#0F2144] cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 px-2 py-1 text-xs font-semibold text-slate-600 hover:text-[#0F2144] cursor-pointer"
                 >
                   {locale === 'vi' ? 'Xóa' : 'Clear'}
                 </button>
@@ -141,7 +141,7 @@ export default function FeeSchedulePage() {
                   ? `Hiển thị ${filteredItems.length} / ${FEE_SCHEDULE_ITEMS.length} hạng mục dịch vụ`
                   : `Showing ${filteredItems.length} of ${FEE_SCHEDULE_ITEMS.length} service items`}
               </span>
-              <span className="font-mono">
+              <span className="font-medium tabular-nums">
                 {locale === 'vi' ? 'Đơn vị: VNĐ' : 'Currency: VND'}
               </span>
             </div>
@@ -175,10 +175,10 @@ export default function FeeSchedulePage() {
                     >
                       <div>
                         <div className="flex items-center justify-between gap-3">
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700">
+                          <span className="text-xs font-bold uppercase tracking-wider text-amber-700">
                             {categoryLabel}
                           </span>
-                          <span className="font-mono tabular-nums text-xs font-semibold text-slate-600">
+                          <span className="tabular-nums text-xs font-bold text-slate-600">
                             {String(item.stt).padStart(2, '0')}
                           </span>
                         </div>
@@ -188,7 +188,7 @@ export default function FeeSchedulePage() {
                         </h2>
 
                         {item.note[locale] && (
-                          <p className="mt-3 text-xs sm:text-[13.5px] text-slate-600 leading-relaxed">
+                          <p className="mt-3 text-sm text-slate-600 leading-relaxed">
                             {item.note[locale]}
                           </p>
                         )}
@@ -196,10 +196,10 @@ export default function FeeSchedulePage() {
 
                       <div className="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
                         <div>
-                          <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-600">
+                          <span className="block text-xs font-semibold uppercase tracking-wider text-slate-600">
                             {locale === 'vi' ? 'Mức phí tham khảo' : 'Reference Fee'}
                           </span>
-                          <span className="mt-0.5 block font-mono tabular-nums text-lg sm:text-xl font-bold text-[#0F2144]">
+                          <span className="mt-0.5 block text-lg sm:text-xl font-extrabold text-[#0F2144] tracking-tight tabular-nums">
                             {formatDisplayFee(item.fee[locale], locale)}
                           </span>
                         </div>
