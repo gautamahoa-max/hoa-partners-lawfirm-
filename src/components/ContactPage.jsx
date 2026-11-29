@@ -509,22 +509,37 @@ export default function ContactPage({ onBack }) {
                           checked={formData.consent}
                           onChange={handleChange}
                           required
-                          className="peer h-5 w-5 appearance-none rounded border-2 border-[#0F2144]/70 bg-white checked:border-[#0F2144] checked:bg-[#0F2144] hover:border-[#0F2144] focus:outline-none focus:ring-2 focus:ring-[#0F2144]/30 focus:ring-offset-1 transition-colors cursor-pointer"
+                          className="peer absolute inset-0 z-10 h-full w-full cursor-pointer opacity-0"
                         />
-                        <svg
-                          viewBox="0 0 16 16"
-                          fill="none"
+                        <span
                           aria-hidden="true"
-                          className="pointer-events-none absolute h-3.5 w-3.5 text-white opacity-0 peer-checked:opacity-100 transition-opacity"
+                          style={{
+                            width: '20px',
+                            height: '20px',
+                            borderWidth: '2px',
+                            borderStyle: 'solid',
+                            borderColor: '#0F2144',
+                            borderRadius: '5px',
+                            backgroundColor: formData.consent ? '#0F2144' : '#FFFFFF',
+                          }}
+                          className="pointer-events-none flex items-center justify-center transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-[#0F2144]/35 peer-focus-visible:ring-offset-1"
                         >
-                          <path
-                            d="M3.5 8.5L6.5 11.5L12.5 4.5"
-                            stroke="currentColor"
-                            strokeWidth="2.4"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
+                          {formData.consent && (
+                            <svg
+                              viewBox="0 0 16 16"
+                              fill="none"
+                              className="h-3.5 w-3.5 text-white"
+                            >
+                              <path
+                                d="M3.5 8.5L6.5 11.5L12.5 4.5"
+                                stroke="#FFFFFF"
+                                strokeWidth="2.4"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              />
+                            </svg>
+                          )}
+                        </span>
                       </div>
                       <label htmlFor="privacyConsent" className="text-xs text-slate-700 leading-relaxed text-left cursor-pointer">
                         {formT.consentPrefix}
