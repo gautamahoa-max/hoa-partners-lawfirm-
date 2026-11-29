@@ -826,3 +826,12 @@ test('Telegram Pages Function enforces POST method, Origin allowlist, and App Ch
   });
   assert.equal(missingTokenRes.status, 401);
 });
+
+test('ContactPage renders explicit cross-browser visible consent checkbox (#privacyConsent)', async () => {
+  const fs = await import('node:fs');
+  const contactSrc = fs.readFileSync(new URL('../components/ContactPage.jsx', import.meta.url), 'utf8');
+  assert.ok(contactSrc.includes('id="privacyConsent"'));
+  assert.ok(contactSrc.includes('appearance-none'));
+  assert.ok(contactSrc.includes('border-2 border-[#0F2144]/70'));
+  assert.ok(contactSrc.includes('peer-checked:opacity-100'));
+});

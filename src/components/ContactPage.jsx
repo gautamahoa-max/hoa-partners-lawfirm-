@@ -499,17 +499,33 @@ export default function ContactPage({ onBack }) {
                   </div>
 
                   {/* 4. Ô đồng ý xử lý dữ liệu cá nhân (mặc định không tick sẵn) */}
-                  <div className="rounded-xl bg-white border border-slate-200/90 p-3.5 sm:p-4">
+                  <div className="rounded-xl bg-white border border-slate-200/90 p-3.5 sm:p-4 hover:border-slate-300 transition-colors">
                     <div className="flex items-start gap-3">
-                      <input
-                        id="privacyConsent"
-                        type="checkbox"
-                        name="consent"
-                        checked={formData.consent}
-                        onChange={handleChange}
-                        required
-                        className="mt-1 h-4 w-4 rounded border-slate-300 text-[#0F2144] focus:ring-[#0F2144] cursor-pointer shrink-0"
-                      />
+                      <div className="relative mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center">
+                        <input
+                          id="privacyConsent"
+                          type="checkbox"
+                          name="consent"
+                          checked={formData.consent}
+                          onChange={handleChange}
+                          required
+                          className="peer h-5 w-5 appearance-none rounded border-2 border-[#0F2144]/70 bg-white checked:border-[#0F2144] checked:bg-[#0F2144] hover:border-[#0F2144] focus:outline-none focus:ring-2 focus:ring-[#0F2144]/30 focus:ring-offset-1 transition-colors cursor-pointer"
+                        />
+                        <svg
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          aria-hidden="true"
+                          className="pointer-events-none absolute h-3.5 w-3.5 text-white opacity-0 peer-checked:opacity-100 transition-opacity"
+                        >
+                          <path
+                            d="M3.5 8.5L6.5 11.5L12.5 4.5"
+                            stroke="currentColor"
+                            strokeWidth="2.4"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </div>
                       <label htmlFor="privacyConsent" className="text-xs text-slate-700 leading-relaxed text-left cursor-pointer">
                         {formT.consentPrefix}
                         <button
