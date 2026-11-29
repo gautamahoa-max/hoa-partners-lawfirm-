@@ -40,7 +40,7 @@ export const PRIVACY_POLICY_CONTENT = {
         heading: 'Điều 2. Phân loại Dữ liệu Thu thập & Nguyên tắc Tối thiểu hóa',
         callout: {
           title: 'Nguyên tắc tối thiểu hóa dữ liệu & Không theo dõi quảng cáo',
-          text: 'Khi Quý khách gửi yêu cầu tư vấn sơ bộ tại #/lien-he, hệ thống chỉ yêu cầu Họ và tên, Số điện thoại, Tóm tắt nội dung vụ việc cùng bằng chứng đồng thuận điện tử (số Thư chấp thuận XX/2026/TCT-HCS, phiên bản HP-PDPL-03/2026, dấu thời gian GMT+7). Website không cài đặt cookie theo dõi quảng cáo của bên thứ ba và không lưu dữ liệu vụ việc nhạy cảm vào bộ nhớ trình duyệt dài hạn.',
+          text: 'Khi Quý khách gửi yêu cầu tư vấn sơ bộ tại /lien-he, hệ thống chỉ yêu cầu Họ và tên, Số điện thoại, Tóm tắt nội dung vụ việc cùng bằng chứng đồng thuận điện tử (số Thư chấp thuận XX/2026/TCT-HCS, phiên bản HP-PDPL-03/2026, dấu thời gian GMT+7). Website không cài đặt cookie theo dõi quảng cáo của bên thứ ba và không lưu dữ liệu vụ việc nhạy cảm vào bộ nhớ trình duyệt dài hạn.',
         },
         twoColCards: [
           {
@@ -283,7 +283,7 @@ export const PRIVACY_POLICY_CONTENT = {
         heading: 'Article 2. Categories of Data Processed & Minimization Principle',
         callout: {
           title: 'Data Minimization & Zero Advertising Tracking',
-          text: 'When you submit an inquiry at #/lien-he, our intake form requests strictly your Full Name, Phone Number, Brief Matter Description, and verifiable electronic consent metadata (Ref. XX/2026/TCT-HCS, version HP-PDPL-03/2026, GMT+7 timestamp). This website uses zero third-party advertising cookies and never stores sensitive case records in persistent browser storage.',
+          text: 'When you submit an inquiry at /lien-he, our intake form requests strictly your Full Name, Phone Number, Brief Matter Description, and verifiable electronic consent metadata (Ref. XX/2026/TCT-HCS, version HP-PDPL-03/2026, GMT+7 timestamp). This website uses zero third-party advertising cookies and never stores sensitive case records in persistent browser storage.',
         },
         twoColCards: [
           {

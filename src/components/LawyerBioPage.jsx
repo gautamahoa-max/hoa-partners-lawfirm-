@@ -4,6 +4,7 @@ import Navbar from './Navbar';
 import Footer from './Footer';
 import FloatingContact from './FloatingContact';
 import { useLanguage } from '../context/LanguageContext';
+import { handleSpaLink, navigate } from '../utils/router';
 
 export default function LawyerBioPage({ onBack }) {
   const { lang, t } = useLanguage();
@@ -25,7 +26,7 @@ export default function LawyerBioPage({ onBack }) {
     } catch {
       // Ignore storage errors in restricted contexts
     }
-    window.location.hash = '#/lien-he';
+    navigate('/lien-he');
   };
 
   const phoneDisplay = lang === 'en' ? '+84 98.888.6447' : '098.888.6447';
@@ -42,11 +43,14 @@ export default function LawyerBioPage({ onBack }) {
           {/* Breadcrumb tối giản */}
           <nav aria-label="Breadcrumb" className="text-xs text-slate-600 mb-6 flex items-center gap-2">
             <a
-              href="#"
+              href="/"
               onClick={(e) => {
-                e.preventDefault();
-                if (onBack) onBack();
-                else window.location.hash = '';
+                if (onBack) {
+                  e.preventDefault();
+                  onBack();
+                } else {
+                  handleSpaLink(e, '/');
+                }
               }}
               className="hover:text-[#0F2144] transition-colors"
             >
@@ -80,10 +84,10 @@ export default function LawyerBioPage({ onBack }) {
                 ) : (
                   <picture className="shrink-0">
                     {(!bio.avatar || bio.avatar.includes('lawyer-vo-van-hoa')) && (
-                      <source srcSet="./lawyer-vo-van-hoa.webp" type="image/webp" />
+                      <source srcSet="/lawyer-vo-van-hoa.webp" type="image/webp" />
                     )}
                     <img
-                      src={bio.avatar || './lawyer-vo-van-hoa.jpg'}
+                      src={bio.avatar || '/lawyer-vo-van-hoa.jpg'}
                       alt={bio.fullNameWithTitle || bio.name}
                       width="512"
                       height="512"

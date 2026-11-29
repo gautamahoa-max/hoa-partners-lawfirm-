@@ -15,11 +15,11 @@ export const TRANSLATIONS = {
       firmName: 'HÒA & CỘNG SỰ',
       firmSub: 'CÔNG TY LUẬT TNHH HOÀ VÀ CỘNG SỰ',
       nav: [
-        { name: 'Giới thiệu', href: '#/luat-su' },
-        { name: 'Lĩnh vực hành nghề', href: '#linh-vuc' },
-        { name: 'Bảng giá dịch vụ', href: '#/bang-gia' },
-        { name: 'Kiến thức pháp luật', href: '#/kien-thuc-phap-luat' },
-        { name: 'Liên hệ', href: '#/lien-he' },
+        { name: 'Giới thiệu', href: '/luat-su' },
+        { name: 'Lĩnh vực hành nghề', href: '/#linh-vuc' },
+        { name: 'Bảng giá dịch vụ', href: '/bang-gia' },
+        { name: 'Kiến thức pháp luật', href: '/kien-thuc-phap-luat' },
+        { name: 'Liên hệ', href: '/lien-he' },
       ],
       cta: 'Liên hệ tư vấn',
       mobileCta: 'Liên hệ tư vấn với luật sư',
@@ -240,7 +240,7 @@ export const TRANSLATIONS = {
       phone: '098.888.6447',
       phoneFormatted: '098.888.6447',
       email: 'gautamahoa@gmail.com',
-      avatar: './lawyer-vo-van-hoa.jpg',
+      avatar: '/lawyer-vo-van-hoa.jpg',
       degree: 'Cử nhân Luật Kinh tế (LL.B)',
       quote: '“Một người hành nghề Luật giỏi không chỉ nắm vững điều luật, mà phải thấu hiểu bản chất quan hệ dân sự, bảo vệ quyền lợi thiết thân của thân chủ và đồng hành bằng sự liêm chính.”',
       practiceTitle: 'Lĩnh Vực Tư Vấn',
@@ -330,7 +330,7 @@ export const TRANSLATIONS = {
           {
             heading: '2. Dữ liệu thu thập và nguyên tắc không theo dõi quảng cáo',
             bullets: [
-              'Khi Quý khách gửi yêu cầu tư vấn tại mục Liên hệ (#/lien-he), hệ thống chỉ thu thập Họ và tên, Số điện thoại, Tóm tắt nội dung vụ việc và bằng chứng đồng thuận điện tử (mã số Thư chấp thuận XX/2026/TCT-HCS, phiên bản HP-PDPL-03/2026, dấu thời gian GMT+7).',
+              'Khi Quý khách gửi yêu cầu tư vấn tại mục Liên hệ (/lien-he), hệ thống chỉ thu thập Họ và tên, Số điện thoại, Tóm tắt nội dung vụ việc và bằng chứng đồng thuận điện tử (mã số Thư chấp thuận XX/2026/TCT-HCS, phiên bản HP-PDPL-03/2026, dấu thời gian GMT+7).',
               'Website không cài đặt cookie theo dõi quảng cáo của bên thứ ba và không lưu thông tin vụ việc nhạy cảm vào bộ nhớ trình duyệt dài hạn.',
             ],
           },
@@ -364,7 +364,7 @@ export const TRANSLATIONS = {
           {
             heading: '2. Không tự động thiết lập quan hệ Luật sư – Thân chủ',
             paragraphs: [
-              'Việc truy cập website, tra cứu biểu phí hay gửi biểu mẫu tiếp nhận sơ bộ tại #/lien-he không tự động tạo lập quan hệ Luật sư – Thân chủ. Quan hệ dịch vụ pháp lý chỉ phát sinh sau khi Công ty Luật hoàn tất kiểm tra xung đột lợi ích và hai bên ký kết Hợp đồng dịch vụ pháp lý bằng văn bản.',
+              'Việc truy cập website, tra cứu biểu phí hay gửi biểu mẫu tiếp nhận sơ bộ tại /lien-he không tự động tạo lập quan hệ Luật sư – Thân chủ. Quan hệ dịch vụ pháp lý chỉ phát sinh sau khi Công ty Luật hoàn tất kiểm tra xung đột lợi ích và hai bên ký kết Hợp đồng dịch vụ pháp lý bằng văn bản.',
             ],
           },
           {
@@ -376,7 +376,7 @@ export const TRANSLATIONS = {
           {
             heading: '4. Nguyên tắc tham chiếu Biểu phí dịch vụ',
             paragraphs: [
-              'Mức phí công khai tại #/bang-gia là mức tham chiếu minh bạch đối với 20 nhóm công việc dân sự phổ biến theo Điều 55 Luật Luật sư. Thù lao chính thức được xác định bằng văn bản sau khi thẩm định hồ sơ thực tế và chưa bao gồm án phí Tòa án (Nghị quyết 326/2016/UBTVQH14), lệ phí công chứng, đo đạc, định giá tài sản hay chi phí đi lại ngoài địa bàn (nếu có).',
+              'Mức phí công khai tại /bang-gia là mức tham chiếu minh bạch đối với 20 nhóm công việc dân sự phổ biến theo Điều 55 Luật Luật sư. Thù lao chính thức được xác định bằng văn bản sau khi thẩm định hồ sơ thực tế và chưa bao gồm án phí Tòa án (Nghị quyết 326/2016/UBTVQH14), lệ phí công chứng, đo đạc, định giá tài sản hay chi phí đi lại ngoài địa bàn (nếu có).',
             ],
           },
           {
@@ -482,11 +482,11 @@ export const TRANSLATIONS = {
       firmName: 'HOA & ASSOCIATES',
       firmSub: 'LAW FIRM LLC',
       nav: [
-        { name: 'About', href: '#/luat-su' },
-        { name: 'Practice Areas', href: '#linh-vuc' },
-        { name: 'Fee Schedule', href: '#/bang-gia' },
-        { name: 'Legal Knowledge', href: '#/kien-thuc-phap-luat' },
-        { name: 'Contact', href: '#/lien-he' },
+        { name: 'About', href: '/luat-su' },
+        { name: 'Practice Areas', href: '/#linh-vuc' },
+        { name: 'Fee Schedule', href: '/bang-gia' },
+        { name: 'Legal Knowledge', href: '/kien-thuc-phap-luat' },
+        { name: 'Contact', href: '/lien-he' },
       ],
       cta: 'Consultation',
       mobileCta: 'Consult with Managing Partner',
@@ -707,7 +707,7 @@ export const TRANSLATIONS = {
       phone: '+84 98.888.6447',
       phoneFormatted: '+84 98.888.6447',
       email: 'gautamahoa@gmail.com',
-      avatar: './lawyer-vo-van-hoa.jpg',
+      avatar: '/lawyer-vo-van-hoa.jpg',
       degree: 'Bachelor of Economic Laws (LL.B)',
       quote: '“A truly dedicated attorney does not merely master statutory rules, but deeply understands the nuances of civil relations, protects clients’ legitimate personal and property rights, and stands beside them with absolute integrity.”',
       practiceTitle: 'Practice Areas',
@@ -797,7 +797,7 @@ export const TRANSLATIONS = {
           {
             heading: '2. Data Collected & No Advertising Tracking',
             bullets: [
-              'When submitting an inquiry on Contact (#/lien-he), only your Full Name, Phone Number, Case Summary, and electronic consent proof (Consent Letter Ref. XX/2026/TCT-HCS, version HP-PDPL-03/2026, GMT+7 timestamp) are collected.',
+              'When submitting an inquiry on Contact (/lien-he), only your Full Name, Phone Number, Case Summary, and electronic consent proof (Consent Letter Ref. XX/2026/TCT-HCS, version HP-PDPL-03/2026, GMT+7 timestamp) are collected.',
               'We do not place third-party advertising tracking cookies and do not retain sensitive inquiry payloads in persistent browser storage.',
             ],
           },
@@ -831,7 +831,7 @@ export const TRANSLATIONS = {
           {
             heading: '2. No Attorney-Client Relationship',
             paragraphs: [
-              'Accessing this website, reviewing fee schedules, or submitting a preliminary intake form via #/lien-he does not create an attorney-client relationship. Representation begins only after conflict-of-interest screening and execution of a written Legal Service Contract.',
+              'Accessing this website, reviewing fee schedules, or submitting a preliminary intake form via /lien-he does not create an attorney-client relationship. Representation begins only after conflict-of-interest screening and execution of a written Legal Service Contract.',
             ],
           },
           {
@@ -843,7 +843,7 @@ export const TRANSLATIONS = {
           {
             heading: '4. Reference Fee Schedule Principles',
             paragraphs: [
-              'Fees published at #/bang-gia serve as transparent reference ranges for 20 common civil matters under Article 55 of the Law on Lawyers. Binding honoraria are quoted in writing following dossier review and exclude statutory court fees (Resolution 326/2016/UBTVQH14), notarization, surveying, valuation, and out-of-province travel.',
+              'Fees published at /bang-gia serve as transparent reference ranges for 20 common civil matters under Article 55 of the Law on Lawyers. Binding honoraria are quoted in writing following dossier review and exclude statutory court fees (Resolution 326/2016/UBTVQH14), notarization, surveying, valuation, and out-of-province travel.',
             ],
           },
           {

@@ -61,7 +61,7 @@ export const TERMS_OF_USE_CONTENT = {
         shortTitle: 'Nguyên tắc biểu phí',
         heading: 'Điều 5. Nguyên tắc Tham chiếu Biểu phí Dịch vụ',
         paragraphs: [
-          'Mức phí công khai tại mục Biểu phí dịch vụ (#/bang-gia) là mức tham chiếu minh bạch đối với 20 nhóm công việc dân sự phổ biến theo quy định của Luật Luật sư.',
+          'Mức phí công khai tại mục Biểu phí dịch vụ (/bang-gia) là mức tham chiếu minh bạch đối với 20 nhóm công việc dân sự phổ biến theo quy định của Luật Luật sư.',
           'Thù lao luật sư chính thức được xác định bằng văn bản sau khi luật sư thẩm định hồ sơ thực tế và chưa bao gồm án phí, lệ phí Tòa án theo Nghị quyết 326/2016/UBTVQH14, lệ phí công chứng, chi phí đo đạc, thẩm định giá tài sản hay chi phí đi lại ngoài địa bàn (nếu có).',
         ],
       },
@@ -146,7 +146,7 @@ export const TERMS_OF_USE_CONTENT = {
         shortTitle: 'Fee Schedule Principles',
         heading: 'Article 5. Reference Fee Schedule Principles',
         paragraphs: [
-          'Fees published in the Legal Service Fee Schedule (#/bang-gia) serve as transparent reference ranges for 20 common civil-law matters under the Law on Lawyers.',
+          'Fees published in the Legal Service Fee Schedule (/bang-gia) serve as transparent reference ranges for 20 common civil-law matters under the Law on Lawyers.',
           'Binding attorney honoraria are confirmed in writing following dossier assessment and exclude statutory court fees under Resolution 326/2016/UBTVQH14, notarization, surveying, property valuation, and out-of-province travel costs (if applicable).',
         ],
       },

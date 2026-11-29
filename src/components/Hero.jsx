@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import { handleSpaLink } from '../utils/router';
 
 export default function Hero() {
   const { lang, t } = useLanguage();
@@ -47,11 +48,11 @@ export default function Hero() {
         loop
         playsInline
         preload="metadata"
-        poster="./hero-saigon-poster.webp"
+        poster="/hero-saigon-poster.webp"
         aria-hidden="true"
         className="absolute inset-0 w-full h-full object-cover object-center block"
       >
-        <source src="./hero-saigon-life.mp4" type="video/mp4" />
+        <source src="/hero-saigon-life.mp4" type="video/mp4" />
       </video>
 
       {/* Atmospheric light veils integrating video cleanly with typography & light palette */}
@@ -82,7 +83,8 @@ export default function Hero() {
 
           <div className="mt-7 sm:mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4">
             <a
-              href="#/lien-he"
+              href="/lien-he"
+              onClick={(e) => handleSpaLink(e, '/lien-he')}
               className="min-h-[48px] px-7 py-3 rounded-full bg-[#0F2144] hover:bg-[#162A56] text-white font-semibold text-sm sm:text-base shadow-[0_8px_24px_rgba(15,33,68,0.16)] active:scale-[0.98] transition-all inline-flex items-center justify-center gap-2 text-center"
             >
               <span>{hero.primaryCta}</span>
@@ -90,7 +92,8 @@ export default function Hero() {
             </a>
 
             <a
-              href="#/bang-gia"
+              href="/bang-gia"
+              onClick={(e) => handleSpaLink(e, '/bang-gia')}
               className="min-h-[48px] px-7 py-3 rounded-full bg-white/90 hover:bg-white backdrop-blur-md border border-slate-300 hover:border-[#0F2144]/40 text-[#0F2144] font-semibold text-sm sm:text-base shadow-[0_2px_10px_rgba(15,33,68,0.04)] active:scale-[0.98] transition-all inline-flex items-center justify-center text-center"
             >
               {hero.secondaryCta}

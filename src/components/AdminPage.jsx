@@ -277,9 +277,9 @@ export default function AdminPage({ onBack }) {
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded bg-white/10 p-1 flex items-center justify-center shrink-0">
             <picture className="w-full h-full block">
-              <source srcSet="./logo-emblem-gold.webp" type="image/webp" />
+              <source srcSet="/logo-emblem-gold.webp" type="image/webp" />
               <img
-                src="./logo-emblem-gold.png"
+                src="/logo-emblem-gold.png"
                 alt="Công ty Luật TNHH Hoà và Cộng sự"
                 width="36"
                 height="36"
@@ -323,9 +323,9 @@ export default function AdminPage({ onBack }) {
           <div className="max-w-md mx-auto my-12 bg-white rounded-2xl border border-slate-200 p-8 shadow-sm text-center space-y-6">
             <div className="w-14 h-14 bg-[#0F2144] rounded-2xl p-2.5 mx-auto flex items-center justify-center">
               <picture className="w-full h-full block">
-                <source srcSet="./logo-emblem-gold.webp" type="image/webp" />
+                <source srcSet="/logo-emblem-gold.webp" type="image/webp" />
                 <img
-                  src="./logo-emblem-gold.png"
+                  src="/logo-emblem-gold.png"
                   alt="Biểu trưng Công ty Luật TNHH Hoà và Cộng sự"
                   width="48"
                   height="48"
@@ -391,7 +391,7 @@ export default function AdminPage({ onBack }) {
             <div className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-3.5">
                 <img
-                  src={currentUser.photoURL || './logo-emblem-gold.png'}
+                  src={currentUser.photoURL || '/logo-emblem-gold.png'}
                   alt={currentUser.displayName || 'Quản trị viên Luật Hoà & Cộng sự'}
                   className="w-12 h-12 rounded-full object-cover border-2 border-amber-400"
                 />

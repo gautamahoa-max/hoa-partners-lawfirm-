@@ -5,6 +5,7 @@ import FloatingContact from './FloatingContact';
 import FaqSection from './FaqSection';
 import { useLanguage } from '../context/LanguageContext';
 import { FEE_CATEGORIES, FEE_SCHEDULE_ITEMS } from '../i18n/feeSchedule';
+import { navigate } from '../utils/router';
 
 const CATEGORY_BADGES = {
   advisory: { vi: 'Tư vấn & Soạn thảo', en: 'Advisory & Drafting' },
@@ -59,7 +60,7 @@ export default function FeeSchedulePage() {
     } catch {
       // Ignore storage failures in restricted contexts
     }
-    window.location.hash = '#/lien-he';
+    navigate('/lien-he');
   };
 
   return (

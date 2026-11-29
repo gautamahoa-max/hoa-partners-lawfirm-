@@ -4,6 +4,7 @@ import Footer from './Footer';
 import FloatingContact from './FloatingContact';
 import { useLanguage } from '../context/LanguageContext';
 import { LEGAL_KNOWLEDGE } from '../i18n/legalKnowledge';
+import { handleSpaLink, navigate, setDocumentMeta } from '../utils/router';
 
 export default function LegalKnowledgePage({ articleId, onBack }) {
   const { lang, t } = useLanguage();
@@ -39,20 +40,23 @@ export default function LegalKnowledgePage({ articleId, onBack }) {
     return knowledge.articles.find((a) => a.id === articleId) || null;
   }, [articleId, knowledge.articles]);
 
-  // Override document title & meta description when viewing a specific article
+  // Override document title, description & canonical when viewing a specific article
   useEffect(() => {
     if (!articleId) return;
     const firmName =
       lang === 'en' ? 'Hoa & Associates Law Firm LLC' : 'Công ty Luật TNHH Hoà và Cộng sự';
     if (activeArticle) {
-      document.title = `${activeArticle.displayTitle || activeArticle.title} | ${firmName}`;
-      const descEl = document.querySelector('meta[name="description"]');
-      if (descEl && activeArticle.summary) {
-        descEl.setAttribute('content', activeArticle.summary);
-      }
+      setDocumentMeta({
+        title: `${activeArticle.displayTitle || activeArticle.title} | ${firmName}`,
+        description: activeArticle.summary,
+        canonicalPath: `/kien-thuc-phap-luat/${activeArticle.id}`,
+      });
       return;
     }
-    document.title = `${knowledge.pageTitle} | ${firmName}`;
+    setDocumentMeta({
+      title: `${knowledge.pageTitle} | ${firmName}`,
+      canonicalPath: '/kien-thuc-phap-luat',
+    });
   }, [articleId, activeArticle, lang, knowledge.pageTitle]);
 
   // Reset all filters
@@ -67,12 +71,12 @@ export default function LegalKnowledgePage({ articleId, onBack }) {
 
   // Navigate to an article's detail page
   const openArticle = (article) => {
-    window.location.hash = `#/kien-thuc-phap-luat/${article.id}`;
+    navigate(`/kien-thuc-phap-luat/${article.id}`);
   };
 
   // Return to the legal updates listing page
   const backToList = () => {
-    window.location.hash = '#/kien-thuc-phap-luat';
+    navigate('/kien-thuc-phap-luat');
   };
 
   // Copy article URL
@@ -328,14 +332,15 @@ export default function LegalKnowledgePage({ articleId, onBack }) {
               {/* Lawyer Portrait & Info */}
               <div className="w-48 sm:w-52 text-center my-4">
                 <a
-                  href="#/luat-su"
+                  href="/luat-su"
+                  onClick={(e) => handleSpaLink(e, '/luat-su')}
                   className="group inline-block text-center focus:outline-none"
                 >
                   <div className="w-32 h-32 sm:w-36 sm:h-36 mx-auto rounded-full overflow-hidden mb-3.5 border border-slate-200/80 shadow-sm">
                     <picture className="w-full h-full block">
-                      <source srcSet="./lawyer-vo-van-hoa.webp" type="image/webp" />
+                      <source srcSet="/lawyer-vo-van-hoa.webp" type="image/webp" />
                       <img
-                        src="./lawyer-vo-van-hoa.jpg"
+                        src="/lawyer-vo-van-hoa.jpg"
                         alt={knowledge.lawyerName}
                         width="144"
                         height="144"
@@ -377,9 +382,9 @@ export default function LegalKnowledgePage({ articleId, onBack }) {
       {/* Editorial News Banner (YKVN Style) */}
       <div className="w-full h-44 sm:h-56 md:h-64 lg:h-72 overflow-hidden relative border-b border-slate-200 bg-slate-900">
         <picture className="w-full h-full block">
-          <source srcSet="./news-banner.webp" type="image/webp" />
+          <source srcSet="/news-banner.webp" type="image/webp" />
           <img
-            src="./news-banner.jpg"
+            src="/news-banner.jpg"
             alt={knowledge.pageTitle}
             width="1600"
             height="585"
@@ -447,10 +452,11 @@ export default function LegalKnowledgePage({ articleId, onBack }) {
                           className="text-sm sm:text-base font-extrabold text-[#0F2144] uppercase tracking-wide leading-snug group-hover:text-blue-900 group-hover:underline transition-colors mb-2"
                         >
                           <a
-                            href={`#/kien-thuc-phap-luat/${article.id}`}
+                            href={`/kien-thuc-phap-luat/${article.id}`}
                             onClick={(e) => {
-                              e.preventDefault();
-                              openArticle(article);
+                              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                              e.stopPropagation();
+                              handleSpaLink(e, `/kien-thuc-phap-luat/${article.id}`);
                             }}
                             className="focus:outline-none"
                           >

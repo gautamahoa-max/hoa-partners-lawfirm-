@@ -1,6 +1,7 @@
 import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { FEE_HOMEPAGE_GROUPS } from '../i18n/feeHomepageGroups';
+import { handleSpaLink, navigate } from '../utils/router';
 
 const CARD_WATERMARKS = {
   advisory: (
@@ -71,7 +72,7 @@ export default function LegalCalculator() {
     } catch {
       // Ignore storage failures in restricted contexts
     }
-    window.location.hash = '#/lien-he';
+    navigate('/lien-he');
   };
 
   return (
@@ -162,7 +163,8 @@ export default function LegalCalculator() {
 
         <div className="mt-10 text-center">
           <a
-            href="#/bang-gia"
+            href="/bang-gia"
+            onClick={(e) => handleSpaLink(e, '/bang-gia')}
             className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 rounded-full bg-white/80 hover:bg-white border border-[#0F2144]/20 hover:border-[#0F2144] text-sm font-semibold text-[#0F2144] shadow-sm transition-all"
           >
             <span>

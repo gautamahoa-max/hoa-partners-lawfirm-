@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { PhoneIcon } from './Icons';
 import { useLanguage } from '../context/LanguageContext';
-import { safeScrollToAnchor } from '../utils/security';
+import { handleSpaLink, navigate } from '../utils/router';
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -21,24 +21,9 @@ export default function Navbar() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [mobileMenuOpen]);
 
-  const handleNavClick = (href) => {
+  const handleNavClick = (e, href) => {
     setMobileMenuOpen(false);
-    if (href.startsWith('#/')) {
-      if (window.location.hash === href) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
-      }
-      window.location.hash = href;
-      return;
-    }
-    if (window.location.hash.startsWith('#/')) {
-      window.location.hash = '';
-      setTimeout(() => {
-        safeScrollToAnchor(href);
-      }, 80);
-      return;
-    }
-    safeScrollToAnchor(href);
+    handleSpaLink(e, href);
   };
 
   return (
@@ -97,19 +82,20 @@ export default function Navbar() {
         <div className="flex items-center justify-between gap-2 h-20">
           {/* Logo Wordmark tối giản, đĩnh đạc */}
           <a
-            href="#"
+            href="/"
             onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
               e.preventDefault();
-              window.location.hash = '';
+              navigate('/');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
             className="flex items-center gap-2 sm:gap-3 text-left group min-w-0 flex-1 pr-1"
           >
             <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-lg bg-[#0F2144] p-1.5 flex items-center justify-center shrink-0 shadow-sm border border-slate-700/20 transition-transform group-hover:scale-105">
               <picture className="w-full h-full block">
-                <source srcSet="./logo-emblem-gold.webp" type="image/webp" />
+                <source srcSet="/logo-emblem-gold.webp" type="image/webp" />
                 <img
-                  src="./logo-emblem-gold.png"
+                  src="/logo-emblem-gold.png"
                   alt={lang === 'en' ? 'Hoa & Associates Law Firm LLC Logo' : 'Logo Công ty Luật TNHH Hoà & Cộng sự'}
                   width="44"
                   height="44"
@@ -137,10 +123,7 @@ export default function Navbar() {
               <a
                 key={link.name}
                 href={link.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick(link.href);
-                }}
+                onClick={(e) => handleNavClick(e, link.href)}
                 className="px-2.5 xl:px-3.5 py-2 text-xs xl:text-sm font-medium text-slate-700 hover:text-[#0F2144] hover:bg-slate-50 rounded transition-colors whitespace-nowrap"
               >
                 {link.name}
@@ -212,10 +195,7 @@ export default function Navbar() {
               <a
                 key={link.name}
                 href={link.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick(link.href);
-                }}
+                onClick={(e) => handleNavClick(e, link.href)}
                 className="block px-4 py-3 text-sm font-medium text-slate-700 hover:bg-slate-50 rounded"
               >
                 {link.name}

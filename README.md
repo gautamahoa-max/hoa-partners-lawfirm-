@@ -3,7 +3,7 @@
 > **Hãng luật Chuyên sâu Tranh tụng & Tư vấn Pháp luật Dân sự**
 > *"Tận tâm - Bản lĩnh - Hiệu quả"*
 > Luật sư Sáng lập & Điều hành: **Luật sư Võ Văn Hoà**
-> 🌐 **Website trực tuyến:** [https://gautamahoa-max.github.io/hoa-partners-lawfirm-/](https://gautamahoa-max.github.io/hoa-partners-lawfirm-/)
+> 🌐 **Website trực tuyến:** [https://hoabestrong.com/](https://hoabestrong.com/)
 
 ---
 
@@ -28,11 +28,11 @@ Website chính thức của **Công ty Luật TNHH Hoà và Cộng sự** (*Hoa 
 
 ## Kiến Trúc Kỹ Thuật & Tuân Thủ Pháp Lý
 
-- **Frontend:** React 18, Vite, Tailwind CSS (`@fontsource/be-vietnam-pro` cho giao diện UI & `@fontsource/lora` cho tiêu đề biên tập, self-hosted hoàn toàn không phụ thuộc CDN font bên ngoài).
+- **Frontend & SSG:** React 19, Vite, Tailwind CSS (`@fontsource/be-vietnam-pro` cho giao diện UI & `@fontsource/lora` cho tiêu đề biên tập, self-hosted hoàn toàn), Clean URLs (`History API`) kèm kịch bản pre-render tĩnh (`scripts/prerender.mjs`) xuất toàn bộ route ra HTML trước khi phục vụ trên **Cloudflare Pages** với HTTP Security Headers (`public/_headers`: `X-Frame-Options: DENY`, `frame-ancestors 'none'`, `HSTS`).
 - **Backend & Bảo mật (`Firebase`):** Cloud Firestore + Firebase Auth + App Check (`firestore.rules` xác thực quyền quản trị phía máy chủ qua Firebase Auth custom claim `admin == true` hoặc email xác thực trong quy tắc; đánh số Thư chấp thuận tự động theo giao dịch `counters/consent_YYYY` dạng `XX/2026/TCT-HCS`).
 - **Tuân thủ PDPL (`91/2025/QH15` & `356/2025/NĐ-CP`):**
-  - Chính sách bảo mật dữ liệu cá nhân (`#/chinh-sach-bao-mat`) & Điều khoản sử dụng (`#/dieu-khoan-su-dung`).
-  - Trình xem Thư chấp thuận chỉ xem mẫu `HP-PDPL-03/2026` trước khi gửi biểu mẫu tư vấn tại `#/lien-he`.
+  - Chính sách bảo mật dữ liệu cá nhân (`/chinh-sach-bao-mat`) & Điều khoản sử dụng (`/dieu-khoan-su-dung`).
+  - Trình xem Thư chấp thuận chỉ xem mẫu `HP-PDPL-03/2026` trước khi gửi biểu mẫu tư vấn tại `/lien-he`.
   - Hồ sơ đánh giá tác động DPIA/CTIA lưu tại [`docs/compliance/ho-so-dpia-ctia-nd356-2026.md`](./docs/compliance/ho-so-dpia-ctia-nd356-2026.md).
 
 ---

@@ -3,7 +3,7 @@
 
 - **Đơn vị lập hồ sơ:** Công ty Luật TNHH Hoà và Cộng sự (*Hoa & Associates Law Firm LLC*)
 - **Mã phiên bản Thư chấp thuận tương ứng:** `HP-PDPL-03/2026`
-- **Hệ thống áp dụng:** Website giới thiệu & Biểu mẫu tiếp nhận yêu cầu tư vấn trực tuyến (`hoa-partners` / Google Firebase)
+- **Hệ thống áp dụng:** Website giới thiệu (`https://hoabestrong.com/`) & Biểu mẫu tiếp nhận yêu cầu tư vấn trực tuyến (`hoa-partners` / Google Firebase)
 - **Ngày cập nhật hồ sơ dự thảo:** 28/11/2026 *(Cần Luật sư Giám đốc rà soát các mục `[Điền: ...]`, ký ban hành nội bộ và nộp tới Cục A05 theo quy định)*
 
 ---
@@ -58,19 +58,19 @@ Theo Điều 38 Luật 91/2025/QH15 và Điều 41 Nghị định 356/2025/NĐ-C
   - Hồ sơ vụ việc đã giao kết Hợp đồng dịch vụ pháp lý: lưu theo thời hạn hợp đồng, thời hiệu khởi kiện/giải quyết tranh chấp và quy định lưu trữ hồ sơ luật sư.
 
 ### 4. Sơ đồ luồng xử lý dữ liệu (Data Mapping)
-1. **Minh bạch trước khi thu thập (`#/chinh-sach-bao-mat` & `#/dieu-khoan-su-dung`):** Website công bố đầy đủ Chính sách Bảo vệ Dữ liệu Cá nhân và Điều khoản Sử dụng & Miễn trừ Trách nhiệm song ngữ Việt – Anh; phông chữ lưu cục bộ (self-hosted `@fontsource`), không đặt cookie theo dõi quảng cáo và chỉ nạp nhúng Google Maps khi người dùng cuộn tới hoặc chủ động nhấn tải bản đồ.
-2. **Thu thập (Frontend SPA — GitHub Pages / HTTPS):** Khách hàng truy cập `#/lien-he`, mở xem toàn văn chỉ xem PDF `Thư chấp thuận (Mã HP-PDPL-03/2026)`, tự tay đánh dấu đồng ý (`consent` mặc định `false`, ghi nhận `consentVersion` + `consentAcceptedAt`) và gửi Biểu mẫu.
+1. **Minh bạch trước khi thu thập (`/chinh-sach-bao-mat` & `/dieu-khoan-su-dung`):** Website công bố đầy đủ Chính sách Bảo vệ Dữ liệu Cá nhân và Điều khoản Sử dụng & Miễn trừ Trách nhiệm song ngữ Việt – Anh; phông chữ lưu cục bộ (self-hosted `@fontsource`), không đặt cookie theo dõi quảng cáo và chỉ nạp nhúng Google Maps khi người dùng cuộn tới hoặc chủ động nhấn tải bản đồ.
+2. **Thu thập (Frontend SPA/SSG — Cloudflare Pages `https://hoabestrong.com/` / HTTPS):** Khách hàng truy cập `/lien-he`, mở xem toàn văn chỉ xem PDF `Thư chấp thuận (Mã HP-PDPL-03/2026)`, tự tay đánh dấu đồng ý (`consent` mặc định `false`, ghi nhận `consentVersion` + `consentAcceptedAt`) và gửi Biểu mẫu.
 3. **Làm sạch & kiểm soát chống lạm dụng (Client-side Validation):** Loại bỏ thẻ HTML/ký tự điều khiển (`sanitizeInput`), kiểm tra định dạng SĐT (`isValidPhone`) và email tùy chọn (`isValidEmail`), chặn gửi tự động bằng Honeypot (`botField`) và giới hạn tần suất theo phiên (`cooldown 60s`, tối đa 5 lần/phiên), không lưu PII vào `localStorage`.
 4. **Truyền tải & Đánh số chứng từ (Google Cloud Firestore `hoa-partners`):** Truyền tải qua kết nối mã hóa TLS/HTTPS; thực thi giao dịch nguyên tử cập nhật bộ đếm hàng năm (`counters/consent_YYYY`) để cấp số Thư chấp thuận duy nhất (`consentSeq`, `consentNumber`: `XX/2026/TCT-HCS`); kiểm tra cấu trúc nghiêm ngặt tại tầng máy chủ bằng `firestore.rules` (`isValidConsultationCreate` chỉ cho phép các trường định sẵn, khóa bất biến `createdAt`, `consentVersion`, `consentAcceptedAt`, `consentSeq`, `consentNumber`).
-5. **Khai thác & Quản trị nội bộ (`#/quan-tri` / `#/admin`):** Ủy quyền hoàn toàn phía máy chủ thông qua `isAdmin()` trong `firestore.rules` (yêu cầu tài khoản Google có custom claim `admin == true` hoặc `email_verified == true` thuộc tài khoản quản trị được cấp phép trong rules; đã loại bỏ hoàn toàn danh sách email quản trị khỏi mã nguồn client). Quản trị viên được phép đọc, cập nhật trạng thái (`new`, `contacted`, `in_progress`, `completed`), thêm `lawyerNotes`, xuất CSV (đã chống lỗi CSV Formula Injection + gắn đầy đủ `Email`, `Dịch vụ quan tâm`, `consentNumber`, `consentVersion`, `consentAcceptedAt`) hoặc xóa bản ghi.
+5. **Khai thác & Quản trị nội bộ (`/quan-tri` / `/admin`):** Ủy quyền hoàn toàn phía máy chủ thông qua `isAdmin()` trong `firestore.rules` (yêu cầu tài khoản Google có custom claim `admin == true` hoặc `email_verified == true` thuộc tài khoản quản trị được cấp phép trong rules; đã loại bỏ hoàn toàn danh sách email quản trị khỏi mã nguồn client). Quản trị viên được phép đọc, cập nhật trạng thái (`new`, `contacted`, `in_progress`, `completed`), thêm `lawyerNotes`, xuất CSV (đã chống lỗi CSV Formula Injection + gắn đầy đủ `Email`, `Dịch vụ quan tâm`, `consentNumber`, `consentVersion`, `consentAcceptedAt`) hoặc xóa bản ghi.
 
 ### 5. Đánh giá rủi ro và biện pháp bảo vệ áp dụng
 | Nguy cơ / Tác động tiềm ẩn | Mức độ | Biện pháp giảm thiểu đã & đang áp dụng |
 | :--- | :--- | :--- |
 | Lộ lọt thông tin vụ việc nhạy cảm qua truy cập trái phép | Cao | Khóa quyền đọc/sửa/xóa toàn bộ collection `consultations` cho tới khi xác thực `isAdmin()` phía máy chủ + `email_verified`; chặn toàn bộ collection khác (`allow read, write: if false`). |
 | Không chứng minh được sự đồng ý hợp lệ (Khoản 3 Điều 9) | Cao | Checkbox không tick sẵn; hiển thị toàn văn PDF chỉ xem (`HP-PDPL-03/2026`); ghi nhận trường bất biến `consentSeq`, `consentNumber`, `consentVersion` & `consentAcceptedAt` trong mỗi document Firestore và CSV kiểm toán. |
-| Gửi dữ liệu giả mạo, XSS hoặc rò rỉ yêu cầu bên thứ ba | Trung bình | CSP nghiêm ngặt (`font-src 'self' data:` — tự lưu trữ font không gọi Google Fonts CDN); `sanitizeInput` lọc HTML/script; không lưu dữ liệu khách vào `localStorage`; Google Maps lazy-mount; xuất CSV thoát công thức (`= + - @`). |
-| Chậm giải quyết yêu cầu rút đồng ý / xóa dữ liệu | Trung bình | Quy trình nội bộ cam kết phản hồi trong **02 ngày làm việc**, xóa/ngừng xử lý trong **15 ngày** (hoặc **20 ngày** nếu liên quan bên thứ ba) trên trang `#/quan-tri`. |
+| Gửi dữ liệu giả mạo, clickjacking, XSS hoặc rò rỉ yêu cầu bên thứ ba | Trung bình | HTTP Security Headers trên Cloudflare Pages (`X-Frame-Options: DENY`, CSP `frame-ancestors 'none'`, `font-src 'self' data:`, `HSTS`); `sanitizeInput` lọc HTML/script; không lưu dữ liệu khách vào `localStorage`; Google Maps lazy-mount; xuất CSV thoát công thức (`= + - @`). |
+| Chậm giải quyết yêu cầu rút đồng ý / xóa dữ liệu | Trung bình | Quy trình nội bộ cam kết phản hồi trong **02 ngày làm việc**, xóa/ngừng xử lý trong **15 ngày** (hoặc **20 ngày** nếu liên quan bên thứ ba) trên trang `/quan-tri`. |
 
 ---
 
@@ -84,12 +84,12 @@ Theo Điều 38 Luật 91/2025/QH15 và Điều 41 Nghị định 356/2025/NĐ-C
   - *Thỏa thuận xử lý dữ liệu ràng buộc:* Google Cloud Data Processing Addendum (CDPA) & Firebase Data Processing and Security Terms tích hợp trong hợp đồng sử dụng dịch vụ điện toán đám mây của dự án `hoa-partners`.
 
 ### 2. Phạm vi, mục đích & luồng chuyển dữ liệu xuyên biên giới
-- **Mục đích chuyển:** Chỉ nhằm mục đích lưu trữ an toàn cơ sở dữ liệu trực tuyến phục vụ tiếp nhận yêu cầu đặt lịch tư vấn từ website (`web_contact_form`, `bang_gia:#XX`, `trang_chu:*`, `kien_thuc`, `luat_su`) và đồng bộ tức thời cho Luật sư Điều hành thụ lý qua Cổng quản trị (`#/quan-tri`). Công ty Luật không bán, không chia sẻ dữ liệu khách hàng cho bên thứ ba thương mại và **không đưa dữ liệu vụ việc vào huấn luyện các mô hình AI công cộng**.
+- **Mục đích chuyển:** Chỉ nhằm mục đích lưu trữ an toàn cơ sở dữ liệu trực tuyến phục vụ tiếp nhận yêu cầu đặt lịch tư vấn từ website (`web_contact_form`, `bang_gia:#XX`, `trang_chu:*`, `kien_thuc`, `luat_su`) và đồng bộ tức thời cho Luật sư Điều hành thụ lý qua Cổng quản trị (`/quan-tri`). Công ty Luật không bán, không chia sẻ dữ liệu khách hàng cho bên thứ ba thương mại và **không đưa dữ liệu vụ việc vào huấn luyện các mô hình AI công cộng**.
 - **Nhóm dữ liệu chuyển ra nước ngoài:** Họ tên, Số điện thoại, Email tùy chọn, Dịch vụ quan tâm tùy chọn, Tóm tắt nội dung vụ việc, Ngôn ngữ, Nguồn tiếp nhận, Thời điểm gửi và Bằng chứng đồng ý (`consentSeq`, `consentNumber`, `consentVersion`, `consentAcceptedAt`).
-- **Sơ đồ luồng:** Trình duyệt Khách hàng (Việt Nam) $\xrightarrow{\text{HTTPS / TLS 1.3}}$ Cloud Firestore (`hoa-partners`, `[Điền: GCP Region]`) $\xrightarrow{\text{OAuth 2.0 HTTPS}}$ Trình duyệt Luật sư Điều hành tại Việt Nam (`#/quan-tri`).
+- **Sơ đồ luồng:** Trình duyệt Khách hàng (Việt Nam) $\xrightarrow{\text{HTTPS / TLS 1.3}}$ Cloud Firestore (`hoa-partners`, `[Điền: GCP Region]`) $\xrightarrow{\text{OAuth 2.0 HTTPS}}$ Trình duyệt Luật sư Điều hành tại Việt Nam (`/quan-tri`).
 
 ### 3. Cơ chế đồng ý của Chủ thể dữ liệu
-- Khách hàng được thông báo công khai tại **Điều 3 mục 3** của `Thư chấp thuận (Mã HP-PDPL-03/2026)` và mục tương ứng trong `#/chinh-sach-bao-mat` về việc dữ liệu biểu mẫu trực tuyến lưu trên hạ tầng Google Firebase / Google Cloud đặt máy chủ ngoài lãnh thổ Việt Nam.
+- Khách hàng được thông báo công khai tại **Điều 3 mục 3** của `Thư chấp thuận (Mã HP-PDPL-03/2026)` và mục tương ứng trong `/chinh-sach-bao-mat` về việc dữ liệu biểu mẫu trực tuyến lưu trên hạ tầng Google Firebase / Google Cloud đặt máy chủ ngoài lãnh thổ Việt Nam.
 - Ngoài ra, **Điều 2** của Thư chấp thuận nêu rõ lựa chọn thay thế không chuyển dữ liệu qua biểu mẫu cloud: Khách hàng có thể gọi trực tiếp Hotline **098.888.6447** hoặc đến trực tiếp Trụ sở/Văn phòng đại diện.
 
 ### 4. Đánh giá rủi ro xuyên biên giới & Biện pháp bảo vệ
@@ -97,8 +97,8 @@ Theo Điều 38 Luật 91/2025/QH15 và Điều 41 Nghị định 356/2025/NĐ-C
 - **Biện pháp bảo vệ:**
   1. Dữ liệu trên Cloud Firestore được Google mã hóa mặc định khi truyền tải (in-transit TLS) và khi lưu trữ (at-rest AES-256).
   2. Hạn chế tối đa lượng dữ liệu đẩy lên cloud (nguyên tắc tối thiểu hóa — biểu mẫu web chỉ thu Họ tên, SĐT, Email tùy chọn và Tóm tắt ngắn; chứng cứ, CCCD, Sổ đỏ, hồ sơ bệnh án chỉ tiếp nhận trực tiếp sau khi ký hợp đồng).
-  3. Toàn bộ quyền quản trị Firebase Console và `#/quan-tri` giới hạn cho tài khoản xác thực đa lớp (2FA) đáp ứng điều kiện `isAdmin()` trên `firestore.rules`.
-  4. Thực hiện xóa bản ghi ngay trên Cloud Firestore tại `#/quan-tri` khi hết mục đích xử lý hoặc khi có yêu cầu rút đồng ý/xóa dữ liệu hợp lệ.
+  3. Toàn bộ quyền quản trị Firebase Console và `/quan-tri` giới hạn cho tài khoản xác thực đa lớp (2FA) đáp ứng điều kiện `isAdmin()` trên `firestore.rules`.
+  4. Thực hiện xóa bản ghi ngay trên Cloud Firestore tại `/quan-tri` khi hết mục đích xử lý hoặc khi có yêu cầu rút đồng ý/xóa dữ liệu hợp lệ.
 
 ---
 

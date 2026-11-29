@@ -5,6 +5,7 @@ import FloatingContact from './FloatingContact';
 import { useLanguage } from '../context/LanguageContext';
 import { PRIVACY_POLICY_CONTENT } from '../i18n/privacyPolicy';
 import { TERMS_OF_USE_CONTENT } from '../i18n/termsOfUse';
+import { handleSpaLink } from '../utils/router';
 
 const PdfConsentModal = React.lazy(() => import('./PdfConsentModal'));
 
@@ -245,13 +246,13 @@ export default function LegalPolicyPage({ mode = 'privacy' }) {
     {
       key: 'privacy',
       label: privacyDoc.title,
-      href: '#/chinh-sach-bao-mat',
+      href: '/chinh-sach-bao-mat',
       active: !isTerms,
     },
     {
       key: 'terms',
       label: termsDoc.title,
-      href: '#/dieu-khoan-su-dung',
+      href: '/dieu-khoan-su-dung',
       active: isTerms,
     },
   ];
@@ -300,6 +301,7 @@ export default function LegalPolicyPage({ mode = 'privacy' }) {
                   <a
                     key={item.key}
                     href={item.href}
+                    onClick={(e) => handleSpaLink(e, item.href)}
                     aria-current={item.active ? 'page' : undefined}
                     className={`min-h-[46px] px-6 py-2.5 rounded-none text-sm font-medium transition-colors inline-flex items-center justify-center ${
                       item.active
@@ -349,7 +351,10 @@ export default function LegalPolicyPage({ mode = 'privacy' }) {
                       <a
                         key={item.key}
                         href={item.href}
-                        onClick={() => setMobileMenuOpen(false)}
+                        onClick={(e) => {
+                          setMobileMenuOpen(false);
+                          handleSpaLink(e, item.href);
+                        }}
                         aria-current={item.active ? 'page' : undefined}
                         className={`min-h-[44px] px-4 py-2.5 text-sm font-medium flex items-center ${
                           item.active

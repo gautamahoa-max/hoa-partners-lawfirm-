@@ -38,6 +38,7 @@ import { LEGAL_KNOWLEDGE } from '../i18n/legalKnowledge.js';
 import { TRANSLATIONS } from '../i18n/translations.js';
 import { PRIVACY_POLICY_CONTENT } from '../i18n/privacyPolicy.js';
 import { TERMS_OF_USE_CONTENT } from '../i18n/termsOfUse.js';
+import { normalizePathname, resolveRoute, parseLegacyHashPath } from './router.js';
 
 test('sanitizeInput strips HTML, control characters, dangerous protocols, and enforces maxLength', () => {
   assert.equal(sanitizeInput('<script>alert(1)</script>Hello'), 'alert(1)Hello');
@@ -434,7 +435,7 @@ test('createManualConsultation rejects invalid inputs and disallowed sources', a
 
 test('GEO/AEO artifacts (index.html JSON-LD, llms.txt, robots.txt, sitemap.xml) stay in sync', async () => {
   const fs = await import('node:fs');
-  const baseUrl = 'https://gautamahoa-max.github.io/hoa-partners-lawfirm-/';
+  const baseUrl = 'https://hoabestrong.com/';
 
   const indexHtml = fs.readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
   const ldMatch = indexHtml.match(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/);
@@ -480,7 +481,17 @@ test('GEO/AEO artifacts (index.html JSON-LD, llms.txt, robots.txt, sitemap.xml) 
   const sitemapXml = fs.readFileSync(new URL('../../public/sitemap.xml', import.meta.url), 'utf8');
   assert.ok(sitemapXml.includes(`<loc>${baseUrl}</loc>`));
   assert.ok(sitemapXml.includes(`<loc>${baseUrl}llms.txt</loc>`));
+  for (const slug of ['/luat-su', '/bang-gia', '/lien-he', '/kien-thuc-phap-luat', '/chinh-sach-bao-mat', '/dieu-khoan-su-dung']) {
+    assert.ok(sitemapXml.includes(`<loc>https://hoabestrong.com${slug}</loc>`), `Missing ${slug} in sitemap.xml`);
+  }
+  for (const article of LEGAL_KNOWLEDGE.vi.articles) {
+    assert.ok(
+      sitemapXml.includes(`<loc>https://hoabestrong.com/kien-thuc-phap-luat/${article.id}</loc>`),
+      `Missing article ${article.id} in sitemap.xml`
+    );
+  }
   assert.equal(sitemapXml.includes('#/'), false);
+  assert.equal(robotsTxt.includes('Disallow: /quan-tri'), true);
 });
 
 test('Consent modal zoom clamping and pinch focal-point scroll calculation', () => {
@@ -605,4 +616,36 @@ test('P1 content accuracy, EN formatting consistency, and source labels hold acr
   assert.equal(TRANSLATIONS.en.contactPage.sidebar.zaloVal, '+84 98.888.6447');
   assert.equal(formatConsultationSource('kien_thuc'), 'Cập nhật pháp luật');
   assert.equal(formatConsultationSource('luat_su'), 'Hồ sơ luật sư');
+});
+
+test('Clean URL router resolves canonical paths, legacy hash redirects, and Cloudflare Pages security headers', async () => {
+  const fs = await import('node:fs');
+
+  assert.equal(normalizePathname('/bang-gia/'), '/bang-gia');
+  assert.equal(normalizePathname('luat-su?utm=1#top'), '/luat-su');
+  assert.equal(normalizePathname('/kien-thuc-phap-luat/index.html'), '/kien-thuc-phap-luat');
+
+  assert.deepEqual(resolveRoute('/'), { key: 'home', canonicalPath: '/', articleId: null });
+  assert.deepEqual(resolveRoute('/gioi-thieu'), { key: 'lawyer', canonicalPath: '/luat-su', articleId: null });
+  assert.deepEqual(resolveRoute('/phi-dich-vu/'), { key: 'feeSchedule', canonicalPath: '/bang-gia', articleId: null });
+  assert.deepEqual(resolveRoute('/kien-thuc-phap-luat/bay-phap-ly-hop-dong-dat-coc-luat-dat-dai-2024'), {
+    key: 'knowledge',
+    canonicalPath: '/kien-thuc-phap-luat/bay-phap-ly-hop-dong-dat-coc-luat-dat-dai-2024',
+    articleId: 'bay-phap-ly-hop-dong-dat-coc-luat-dat-dai-2024',
+  });
+
+  assert.equal(parseLegacyHashPath('#/bang-gia'), '/bang-gia');
+  assert.equal(parseLegacyHashPath('#/kien-thuc-phap-luat/bay-phap-ly-hop-dong-dat-coc-luat-dat-dai-2024'), '/kien-thuc-phap-luat/bay-phap-ly-hop-dong-dat-coc-luat-dat-dai-2024');
+  assert.equal(parseLegacyHashPath('#linh-vuc'), null);
+
+  const headers = fs.readFileSync(new URL('../../public/_headers', import.meta.url), 'utf8');
+  assert.ok(headers.includes('X-Frame-Options: DENY'));
+  assert.ok(headers.includes("frame-ancestors 'none'"));
+  assert.ok(headers.includes('Strict-Transport-Security:'));
+  assert.ok(headers.includes('Cross-Origin-Opener-Policy: same-origin-allow-popups'));
+  assert.ok(headers.includes('X-Robots-Tag: noindex, nofollow'));
+
+  const redirects = fs.readFileSync(new URL('../../public/_redirects', import.meta.url), 'utf8');
+  assert.ok(redirects.includes('/contact /lien-he 301'));
+  assert.ok(redirects.includes('/admin /quan-tri 301'));
 });

@@ -1,41 +1,29 @@
 import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import { handleSpaLink, navigate } from '../utils/router';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
   const { t, lang } = useLanguage();
   const footer = t.footer;
 
-  const scrollTo = (id) => {
-    if (window.location.hash.startsWith('#/')) {
-      window.location.hash = '';
-      setTimeout(() => {
-        const el = document.getElementById(id);
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-      }, 60);
-      return;
-    }
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
-
   const copyrightText = footer.copyright.replace('{year}', currentYear);
 
   return (
     <footer id="lien-he" className="bg-white text-slate-900 pt-16 pb-12 border-t border-slate-200/90 scroll-mt-10 cv-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Phần trên: Thương hiệu bên trái & Các liên kết tối giản bên phải kiểu Cravath */}
         <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-10 text-left">
-          
+
           {/* Cột trái: Tên hãng luật sang trọng & Địa chỉ các văn phòng */}
           <div className="max-w-xl">
             <div className="flex items-center gap-3.5 mb-3">
               <div className="w-12 h-12 rounded-lg bg-[#0F2144] p-2 flex items-center justify-center shrink-0 shadow-sm border border-slate-700/20">
                 <picture className="w-full h-full block">
-                  <source srcSet="./logo-emblem-gold.webp" type="image/webp" />
+                  <source srcSet="/logo-emblem-gold.webp" type="image/webp" />
                   <img
-                    src="./logo-emblem-gold.png"
+                    src="/logo-emblem-gold.png"
                     alt={lang === 'en' ? 'Hoa & Associates Law Firm LLC Emblem' : 'Biểu trưng Công ty Luật TNHH Hoà & Cộng sự'}
                     width="44"
                     height="44"
@@ -88,56 +76,57 @@ export default function Footer() {
             </div>
 
             <div>
-              <button
-                onClick={() => scrollTo('linh-vuc')}
+              <a
+                href="/#linh-vuc"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  navigate('/#linh-vuc');
+                }}
                 className="hover:underline underline-offset-4 transition-all text-left block"
               >
                 {footer.practice}
-              </button>
+              </a>
             </div>
 
             <div>
-              <button
-                onClick={() => {
-                  window.location.hash = '#/bang-gia';
-                }}
+              <a
+                href="/bang-gia"
+                onClick={(e) => handleSpaLink(e, '/bang-gia')}
                 className="hover:underline underline-offset-4 transition-all text-left block"
               >
                 {footer.pricing || (lang === 'vi' ? 'BẢNG GIÁ & THÙ LAO' : 'FEE SCHEDULE')}
-              </button>
+              </a>
             </div>
 
             <div>
-              <button
-                onClick={() => {
-                  window.location.hash = '#/luat-su';
-                }}
+              <a
+                href="/luat-su"
+                onClick={(e) => handleSpaLink(e, '/luat-su')}
                 className="hover:underline underline-offset-4 transition-all text-left block"
               >
                 {footer.about}
-              </button>
+              </a>
             </div>
 
             <div>
-              <button
-                onClick={() => {
-                  window.location.hash = '#/kien-thuc-phap-luat';
-                }}
+              <a
+                href="/kien-thuc-phap-luat"
+                onClick={(e) => handleSpaLink(e, '/kien-thuc-phap-luat')}
                 className="hover:underline underline-offset-4 transition-all text-left block"
               >
                 {footer.knowledge || (lang === 'vi' ? 'KIẾN THỨC PHÁP LUẬT' : 'LEGAL KNOWLEDGE')}
-              </button>
+              </a>
             </div>
 
             <div>
-              <button
-                onClick={() => {
-                  window.location.hash = '#/lien-he';
-                }}
+              <a
+                href="/lien-he"
+                onClick={(e) => handleSpaLink(e, '/lien-he')}
                 className="hover:underline underline-offset-4 transition-all text-left block"
               >
                 {footer.contact || (lang === 'vi' ? 'LIÊN HỆ TRỰC TIẾP' : 'DIRECT CONTACT')}
-              </button>
+              </a>
             </div>
           </div>
 
@@ -152,14 +141,16 @@ export default function Footer() {
             <p>{copyrightText}</p>
             <div className="flex flex-wrap items-center gap-4 uppercase tracking-wider font-semibold text-[#0F2144]">
               <a
-                href="#/chinh-sach-bao-mat"
+                href="/chinh-sach-bao-mat"
+                onClick={(e) => handleSpaLink(e, '/chinh-sach-bao-mat')}
                 className="py-1 hover:underline underline-offset-4 transition-colors"
               >
                 {footer.privacyLink || (lang === 'en' ? 'PRIVACY POLICY' : 'CHÍNH SÁCH BẢO MẬT')}
               </a>
               <span aria-hidden="true" className="text-slate-300">|</span>
               <a
-                href="#/dieu-khoan-su-dung"
+                href="/dieu-khoan-su-dung"
+                onClick={(e) => handleSpaLink(e, '/dieu-khoan-su-dung')}
                 className="py-1 hover:underline underline-offset-4 transition-colors"
               >
                 {footer.termsLink || (lang === 'en' ? 'TERMS & DISCLAIMER' : 'ĐIỀU KHOẢN & MIỄN TRỪ')}
