@@ -495,11 +495,11 @@ export default function ContactPage({ onBack }) {
                   <div className="rounded-xl bg-white border border-slate-200/90 p-3.5 sm:p-4 hover:border-slate-300 transition-colors">
                     <div className="flex items-start gap-3">
                       <button
-                        id="privacyConsent"
+                        id="contact-agreement"
                         type="button"
                         role="checkbox"
                         aria-checked={formData.consent}
-                        aria-labelledby="privacyConsentLabel"
+                        aria-labelledby="contact-agreement-label"
                         onClick={toggleConsent}
                         style={{
                           width: '22px',
@@ -530,7 +530,7 @@ export default function ContactPage({ onBack }) {
                           </svg>
                         )}
                       </button>
-                      <div id="privacyConsentLabel" className="text-xs text-slate-700 leading-relaxed text-left">
+                      <div id="contact-agreement-label" className="text-xs text-slate-700 leading-relaxed text-left">
                         <span onClick={toggleConsent} className="cursor-pointer">
                           {formT.consentPrefix}
                         </span>

@@ -827,15 +827,19 @@ test('Telegram Pages Function enforces POST method, Origin allowlist, and App Ch
   assert.equal(missingTokenRes.status, 401);
 });
 
-test('ContactPage renders explicit cross-browser visible consent checkbox (#privacyConsent)', async () => {
+test('ContactPage renders explicit cross-browser visible consent checkbox (#contact-agreement) without adblock-filtered IDs', async () => {
   const fs = await import('node:fs');
   const contactSrc = fs.readFileSync(new URL('../components/ContactPage.jsx', import.meta.url), 'utf8');
-  assert.ok(contactSrc.includes('id="privacyConsent"'));
+  const pdfModalSrc = fs.readFileSync(new URL('../components/PdfConsentModal.jsx', import.meta.url), 'utf8');
+  assert.ok(contactSrc.includes('id="contact-agreement"'));
+  assert.equal(contactSrc.includes('privacyConsent'), false);
   assert.ok(contactSrc.includes('role="checkbox"'));
   assert.ok(contactSrc.includes('onClick={toggleConsent}'));
   assert.ok(contactSrc.includes("borderWidth: '2px'"));
   assert.ok(contactSrc.includes("borderColor: '#0F2144'"));
   assert.ok(contactSrc.includes("formData.consent ? '#0F2144' : '#FFFFFF'"));
+  assert.equal(pdfModalSrc.includes('pdf-consent-modal-title'), false);
+  assert.ok(pdfModalSrc.includes('id="hp-doc-viewer-title"'));
 });
 
 test('FeeSchedulePage aligns body/price typography with site Be Vietnam Pro + Lora system (no monospace)', async () => {

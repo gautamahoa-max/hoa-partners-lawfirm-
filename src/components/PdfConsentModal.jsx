@@ -343,7 +343,7 @@ export default function PdfConsentModal({
       className="fixed inset-0 h-dvh z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4 select-none print:hidden"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="pdf-consent-modal-title"
+      aria-labelledby="hp-doc-viewer-title"
       onClick={onClose}
       onContextMenu={(e) => e.preventDefault()}
       onCopy={(e) => e.preventDefault()}
@@ -358,7 +358,7 @@ export default function PdfConsentModal({
         <div className="px-3.5 sm:px-6 py-2.5 sm:py-3.5 border-b border-slate-200 bg-white flex items-center justify-between gap-2 shrink-0">
           <div className="min-w-0">
             <h2
-              id="pdf-consent-modal-title"
+              id="hp-doc-viewer-title"
               className="text-sm sm:text-base font-bold text-[#0F2144] tracking-tight truncate"
             >
               {formT.privacyModalTitle}
