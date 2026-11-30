@@ -91,6 +91,12 @@ const SOURCE_LABELS = {
   'trang_chu:advisory': 'Trang chủ • Tư vấn',
   'trang_chu:representation': 'Trang chủ • Ngoài tố tụng',
   'trang_chu:litigation': 'Trang chủ • Tranh tụng',
+  'linh_vuc:litigation': 'Lĩnh vực • Tranh tụng Dân sự',
+  'linh_vuc:real-estate': 'Lĩnh vực • Đất đai & BĐS',
+  'linh_vuc:inheritance': 'Lĩnh vực • Thừa kế & Di sản',
+  'linh_vuc:contract': 'Lĩnh vực • Hợp đồng Dân sự',
+  'linh_vuc:family': 'Lĩnh vực • Hôn nhân & Gia đình',
+  'linh_vuc:tort': 'Lĩnh vực • Bồi thường Dân sự',
 };
 
 /**

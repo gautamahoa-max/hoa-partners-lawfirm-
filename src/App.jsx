@@ -22,6 +22,7 @@ const LawyerBioPage = React.lazy(() => import('./components/LawyerBioPage'));
 const ContactPage = React.lazy(() => import('./components/ContactPage'));
 const LegalKnowledgePage = React.lazy(() => import('./components/LegalKnowledgePage'));
 const FeeSchedulePage = React.lazy(() => import('./components/FeeSchedulePage'));
+const PracticeAreaPage = React.lazy(() => import('./components/PracticeAreaPage'));
 const LegalPolicyPage = React.lazy(() => import('./components/LegalPolicyPage'));
 const AdminPage = React.lazy(() => import('./components/AdminPage'));
 
@@ -69,14 +70,16 @@ function MainContent() {
   }, []);
 
   const route = resolveRoute(pathname);
-  const { key: routeKey, canonicalPath, articleId } = route;
+  const { key: routeKey, canonicalPath, articleId, practiceSlug } = route;
 
   useEffect(() => {
     const locale = lang === 'en' ? 'en' : 'vi';
     document.documentElement.lang = locale;
 
-    // Article detail route sets its own dynamic title, description & canonical in LegalKnowledgePage
-    if (routeKey === 'knowledge' && articleId) return;
+    // Article & practice area detail pages set their own dynamic title, description & canonical
+    if ((routeKey === 'knowledge' && articleId) || (routeKey === 'practiceArea' && practiceSlug)) {
+      return;
+    }
 
     const meta = ROUTE_META[routeKey]?.[locale] || ROUTE_META.home[locale];
     setDocumentMeta({
@@ -85,7 +88,7 @@ function MainContent() {
       canonicalPath,
       noindex: routeKey === 'admin',
     });
-  }, [lang, routeKey, canonicalPath, articleId]);
+  }, [lang, routeKey, canonicalPath, articleId, practiceSlug]);
 
   if (routeKey === 'feeSchedule') {
     return (
@@ -137,6 +140,17 @@ function MainContent() {
     return (
       <React.Suspense fallback={<div className="min-h-screen bg-white" />}>
         <LegalPolicyPage mode="terms" onBack={() => navigate('/')} />
+      </React.Suspense>
+    );
+  }
+
+  if (routeKey === 'practiceArea' && practiceSlug) {
+    return (
+      <React.Suspense fallback={<div className="min-h-screen bg-white" />}>
+        <PracticeAreaPage
+          slug={practiceSlug}
+          onBack={() => navigate('/#linh-vuc')}
+        />
       </React.Suspense>
     );
   }

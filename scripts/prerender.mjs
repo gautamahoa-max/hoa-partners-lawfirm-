@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { SITE_ORIGIN, ROUTE_META } from '../src/utils/router.js';
 import { TRANSLATIONS } from '../src/i18n/translations.js';
 import { LEGAL_KNOWLEDGE } from '../src/i18n/legalKnowledge.js';
+import { getAllPracticeAreas } from '../src/i18n/practiceAreas.js';
 import { FEE_SCHEDULE_ITEMS } from '../src/i18n/feeSchedule.js';
 import { PRIVACY_POLICY_CONTENT } from '../src/i18n/privacyPolicy.js';
 import { TERMS_OF_USE_CONTENT } from '../src/i18n/termsOfUse.js';
@@ -146,6 +147,23 @@ function renderKnowledgeListBody() {
           )
           .join('')}
       </div>
+    </main>
+  `;
+}
+
+function renderPracticeAreaBody(area) {
+  return `
+    ${renderShellNav()}
+    <main id="main-content" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+      <p><a href="/#linh-vuc">Lĩnh vực hành nghề</a> / ${esc(area.shortName)}</p>
+      <h1 class="text-3xl font-bold text-[#0F2144] font-serif">${esc(area.title)}</h1>
+      ${(area.overview || []).map((p) => `<p>${esc(p)}</p>`).join('')}
+      <h2>Bao gồm các dịch vụ</h2>
+      <ol>${(area.servicesList || []).map((svc) => `<li>${esc(svc)}</li>`).join('')}</ol>
+      <h2>Quy trình triển khai 4 bước</h2>
+      <ol>${(area.steps || []).map((step) => `<li>${esc(step)}</li>`).join('')}</ol>
+      <p><strong>Căn cứ pháp lý áp dụng:</strong> ${esc(area.basis)}</p>
+      <p><a href="/lien-he">Liên hệ ngay</a> • <a href="/bang-gia">Xem bảng giá tham khảo</a></p>
     </main>
   `;
 }
@@ -299,6 +317,31 @@ export function buildAllRoutes() {
       bodyHtml: `${renderShellNav()}<main id="main-content" class="max-w-md mx-auto py-16 px-4"><h1>Cổng Quản Trị Nội Bộ</h1></main>`,
     },
   ];
+
+  for (const area of getAllPracticeAreas('vi')) {
+    const cleanPath = `/linh-vuc/${area.slug}`;
+    const fullUrl = `${SITE_ORIGIN}${cleanPath}`;
+    routes.push({
+      path: cleanPath,
+      title: `${area.title} | ${FIRM_NAME}`,
+      description: area.shortDesc,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: area.title,
+        description: area.shortDesc,
+        serviceType: area.shortName,
+        areaServed: 'VN',
+        provider: {
+          '@type': 'LegalService',
+          name: FIRM_NAME,
+          url: `${SITE_ORIGIN}/`,
+        },
+        url: fullUrl,
+      },
+      bodyHtml: renderPracticeAreaBody(area),
+    });
+  }
 
   for (const article of LEGAL_KNOWLEDGE.vi.articles) {
     const cleanPath = `/kien-thuc-phap-luat/${article.id}`;

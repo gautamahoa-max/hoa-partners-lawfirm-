@@ -35,6 +35,7 @@ import {
   FEE_SCHEDULE_ITEMS,
 } from '../i18n/feeSchedule.js';
 import { LEGAL_KNOWLEDGE } from '../i18n/legalKnowledge.js';
+import { PRACTICE_AREA_DETAILS, getAllPracticeAreas, getPracticeAreaPath } from '../i18n/practiceAreas.js';
 import { TRANSLATIONS } from '../i18n/translations.js';
 import { PRIVACY_POLICY_CONTENT } from '../i18n/privacyPolicy.js';
 import { TERMS_OF_USE_CONTENT } from '../i18n/termsOfUse.js';
@@ -849,4 +850,59 @@ test('FeeSchedulePage aligns body/price typography with site Be Vietnam Pro + Lo
   assert.ok(feeSrc.includes('font-sans'));
   assert.ok(feeSrc.includes('font-serif'));
   assert.ok(feeSrc.includes('font-extrabold text-[#0F2144] tracking-tight tabular-nums'));
+});
+
+test('Practice Area detail pages resolve all 6 canonical slugs, bilingual LFG sections, CRM/Telegram labels, and sitemap URLs', async () => {
+  const fs = await import('node:fs');
+  const articleIds = new Set(LEGAL_KNOWLEDGE.vi.articles.map((a) => a.id));
+  const sitemapXml = fs.readFileSync(new URL('../../public/sitemap.xml', import.meta.url), 'utf8');
+  const pageSrc = fs.readFileSync(new URL('../components/PracticeAreaPage.jsx', import.meta.url), 'utf8');
+
+  assert.equal(PRACTICE_AREA_DETAILS.length, 6);
+  assert.equal(pageSrc.includes('font-mono'), false);
+
+  for (const locale of ['vi', 'en']) {
+    const merged = getAllPracticeAreas(locale);
+    assert.equal(merged.length, 6);
+    for (const area of merged) {
+      assert.ok(area.title && area.shortName && area.basis && area.deliverables);
+      assert.equal(area.overview.length >= 2, true);
+      assert.equal(area.servicesList.length >= 5, true);
+      assert.equal(area.steps.length, 4);
+      assert.equal(getPracticeAreaPath(area.id), `/linh-vuc/${area.slug}`);
+
+      for (const relId of area.relatedArticleIds) {
+        assert.ok(articleIds.has(relId), `Missing related article ${relId} on ${area.slug}`);
+      }
+
+      assert.deepEqual(resolveRoute(`/linh-vuc/${area.slug}`), {
+        key: 'practiceArea',
+        canonicalPath: `/linh-vuc/${area.slug}`,
+        articleId: null,
+        practiceSlug: area.slug,
+      });
+      assert.deepEqual(resolveRoute(`/linh-vuc/${area.id}`), {
+        key: 'practiceArea',
+        canonicalPath: `/linh-vuc/${area.slug}`,
+        articleId: null,
+        practiceSlug: area.slug,
+      });
+      assert.ok(
+        sitemapXml.includes(`<loc>https://hoabestrong.com/linh-vuc/${area.slug}</loc>`),
+        `Missing /linh-vuc/${area.slug} in sitemap.xml`
+      );
+    }
+  }
+
+  assert.equal(formatConsultationSource('linh_vuc:real-estate'), 'Lĩnh vực • Đất đai & BĐS');
+  const tgAlert = formatTelegramAlert(
+    {
+      fullName: 'Khách thử',
+      phone: '0988886447',
+      source: 'linh_vuc:real-estate',
+      lang: 'vi',
+    },
+    new Date('2026-11-30T04:00:00.000Z')
+  );
+  assert.ok(tgAlert.includes('Lĩnh vực • Đất đai &amp; BĐS (VI)'));
 });

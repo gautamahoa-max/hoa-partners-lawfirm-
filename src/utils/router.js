@@ -120,6 +120,23 @@ const STATIC_ROUTE_ALIASES = new Map([
 const KNOWLEDGE_PATH_RE =
   /^\/(?:cap-nhat-phap-luat|legal-updates|kien-thuc-phap-luat|kien-thuc|legal-knowledge)(?:\/([\w-]+))?$/;
 
+const PRACTICE_PATH_RE = /^\/(?:linh-vuc|linh-vuc-hoat-dong|practice-areas)\/([\w-]+)$/;
+
+export const PRACTICE_AREA_SLUG_MAP = new Map([
+  ['tranh-tung-dan-su', 'tranh-tung-dan-su'],
+  ['litigation', 'tranh-tung-dan-su'],
+  ['tranh-chap-dat-dai-bat-dong-san', 'tranh-chap-dat-dai-bat-dong-san'],
+  ['real-estate', 'tranh-chap-dat-dai-bat-dong-san'],
+  ['thua-ke-phan-chia-di-san', 'thua-ke-phan-chia-di-san'],
+  ['inheritance', 'thua-ke-phan-chia-di-san'],
+  ['hop-dong-dan-su-nghia-vu-tai-san', 'hop-dong-dan-su-nghia-vu-tai-san'],
+  ['contract', 'hop-dong-dan-su-nghia-vu-tai-san'],
+  ['hon-nhan-va-gia-dinh', 'hon-nhan-va-gia-dinh'],
+  ['family', 'hon-nhan-va-gia-dinh'],
+  ['boi-thuong-thiet-hai-ngoai-hop-dong', 'boi-thuong-thiet-hai-ngoai-hop-dong'],
+  ['tort', 'boi-thuong-thiet-hai-ngoai-hop-dong'],
+]);
+
 /**
  * Normalize a browser pathname or path-like string to a canonical leading-slash route without trailing slash.
  */
@@ -168,6 +185,19 @@ export function resolveRoute(pathname) {
       canonicalPath: articleId ? `/kien-thuc-phap-luat/${articleId}` : '/kien-thuc-phap-luat',
       articleId,
     };
+  }
+
+  const practiceMatch = clean.match(PRACTICE_PATH_RE);
+  if (practiceMatch) {
+    const practiceSlug = PRACTICE_AREA_SLUG_MAP.get(practiceMatch[1].toLowerCase()) || null;
+    if (practiceSlug) {
+      return {
+        key: 'practiceArea',
+        canonicalPath: `/linh-vuc/${practiceSlug}`,
+        articleId: null,
+        practiceSlug,
+      };
+    }
   }
 
   return { key: 'home', canonicalPath: '/', articleId: null };
