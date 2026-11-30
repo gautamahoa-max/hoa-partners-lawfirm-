@@ -54,18 +54,14 @@ function PracticeAreaCard({ item, isLeft, locale }) {
             className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent"
           />
 
-          <div className="relative z-10 grid grid-cols-[auto_1fr_auto] md:grid-cols-[1fr_auto] items-start gap-x-3 md:gap-x-4 gap-y-2 md:gap-y-5">
-            <div className="col-start-1 row-start-1 w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl bg-white/75 backdrop-blur-md border border-white/90 shadow-[0_6px_18px_rgba(15,33,68,0.08),inset_0_1px_1px_rgba(255,255,255,0.95)] text-[#0F2144] flex items-center justify-center shrink-0 group-hover:bg-white group-hover:scale-[1.03] transition-all duration-300">
+          <div className="relative z-10 flex items-center md:flex-col md:items-start gap-3 md:gap-5">
+            <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl bg-white/75 backdrop-blur-md border border-white/90 shadow-[0_6px_18px_rgba(15,33,68,0.08),inset_0_1px_1px_rgba(255,255,255,0.95)] text-[#0F2144] flex items-center justify-center shrink-0 group-hover:bg-white group-hover:scale-[1.03] transition-all duration-300">
               <Icon className="w-[18px] h-[18px] md:w-5 md:h-5" />
             </div>
 
-            <h3 className="col-start-2 row-start-1 md:col-[1/-1] md:row-start-2 self-center md:self-auto text-base sm:text-lg md:text-xl font-bold text-[#0F2144] leading-snug tracking-tight">
+            <h3 className="text-base sm:text-lg md:text-xl font-bold text-[#0F2144] leading-snug tracking-tight">
               {item.title}
             </h3>
-
-            <span className="col-start-3 row-start-1 md:col-start-2 md:row-start-1 justify-self-end inline-flex items-center justify-center px-2.5 py-1 rounded-full bg-white/65 backdrop-blur-md border border-white/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_8px_rgba(15,33,68,0.05)] tabular-nums text-xs font-bold text-[#0F2144]/80">
-              {item.num}
-            </span>
           </div>
 
           <div className="relative z-10 mt-auto pt-3.5 md:pt-5 flex items-center gap-1.5 text-xs font-bold text-[#0F2144] group-hover:text-amber-700 transition-colors">
