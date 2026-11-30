@@ -125,17 +125,8 @@ export default function PracticeAreaPage({ slug }) {
                     </span>
                   </div>
 
-                  <div className="relative z-10 space-y-4">
+                  <div className="relative z-10">
                     <div>
-                      <span className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                        {locale === 'en' ? 'Applicable Legal Framework' : 'Căn cứ pháp lý áp dụng'}
-                      </span>
-                      <p className="text-sm text-slate-800 leading-relaxed font-medium">
-                        {area.basis}
-                      </p>
-                    </div>
-
-                    <div className="pt-4 border-t border-white/80">
                       <span className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
                         {locale === 'en' ? 'Client Deliverable' : 'Giá trị bàn giao cam kết'}
                       </span>
@@ -241,39 +232,9 @@ export default function PracticeAreaPage({ slug }) {
           </div>
         </section>
 
-        {/* 3. 4-Step Execution Workflow tailored to this Practice Area */}
-        <section className="py-14 sm:py-16 bg-[#FAF9F6] border-b border-slate-200/80">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto mb-10">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-600 mb-2">
-                {locale === 'en' ? 'WORKFLOW' : 'LỘ TRÌNH THỤ LÝ'}
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#0F2144] font-serif tracking-tight">
-                {locale === 'en'
-                  ? '4-Stage Case Resolution Roadmap'
-                  : 'Quy trình triển khai 4 bước'}
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-              {(area.steps || []).map((stepText, idx) => (
-                <div
-                  key={idx}
-                  className="rounded-2xl bg-white border border-slate-200/80 p-5 sm:p-6 shadow-sm text-left"
-                >
-                  <span className="inline-block text-xs font-bold uppercase tracking-wider text-amber-700 mb-2">
-                    {locale === 'en' ? `Stage 0${idx + 1}` : `Giai đoạn 0${idx + 1}`}
-                  </span>
-                  <p className="text-sm text-slate-700 leading-relaxed">{stepText}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 4. Related Legal Knowledge Articles */}
+        {/* 3. Related Legal Knowledge Articles */}
         {relatedArticles.length > 0 && (
-          <section className="py-14 sm:py-16 bg-white border-b border-slate-200/80">
+          <section className="py-14 sm:py-16 bg-[#FAF9F6] border-b border-slate-200/80">
             <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="flex flex-wrap items-end justify-between gap-4 mb-8 text-left">
                 <div>
@@ -299,7 +260,7 @@ export default function PracticeAreaPage({ slug }) {
                     key={article.id}
                     href={`/kien-thuc-phap-luat/${article.id}`}
                     onClick={(e) => handleSpaLink(e, `/kien-thuc-phap-luat/${article.id}`)}
-                    className="group rounded-2xl bg-[#FAF9F6] hover:bg-white border border-slate-200/90 hover:border-[#0F2144]/35 hover:shadow-md p-6 text-left flex flex-col justify-between transition-all"
+                    className="group rounded-2xl bg-white hover:bg-white border border-slate-200/90 hover:border-[#0F2144]/35 hover:shadow-md p-6 text-left flex flex-col justify-between transition-all"
                   >
                     <div>
                       <span className="inline-block text-xs font-bold uppercase tracking-wider text-amber-700 mb-2">

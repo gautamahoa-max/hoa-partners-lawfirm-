@@ -160,9 +160,6 @@ function renderPracticeAreaBody(area) {
       ${(area.overview || []).map((p) => `<p>${esc(p)}</p>`).join('')}
       <h2>Bao gồm các dịch vụ</h2>
       <ol>${(area.servicesList || []).map((svc) => `<li>${esc(svc)}</li>`).join('')}</ol>
-      <h2>Quy trình triển khai 4 bước</h2>
-      <ol>${(area.steps || []).map((step) => `<li>${esc(step)}</li>`).join('')}</ol>
-      <p><strong>Căn cứ pháp lý áp dụng:</strong> ${esc(area.basis)}</p>
       <p><a href="/lien-he">Liên hệ ngay</a> • <a href="/bang-gia">Xem bảng giá tham khảo</a></p>
     </main>
   `;
