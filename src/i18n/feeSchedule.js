@@ -21,8 +21,8 @@ export const FEE_SCHEDULE_ITEMS = [
       en: '1,000,000 – 2,000,000',
     },
     note: {
-      vi: 'Tư vấn pháp luật Dân sự tối đa 60 phút (quá thời lượng tính phí phụ trội). Được khấu trừ 100% khi ký Hợp đồng dịch vụ pháp lý.',
-      en: 'Civil Law consultation up to 60 minutes per session. Credited 100% toward legal fees upon signing a Legal Service Contract.',
+      vi: 'Tư vấn pháp luật Dân sự tối đa 60 phút (phần quá thời lượng tính theo block 30 phút). Khấu trừ 100% khi ký Hợp đồng dịch vụ pháp lý; hỗ trợ sàng lọc sơ bộ ban đầu qua điện thoại/Zalo.',
+      en: 'Civil Law consultation up to 60 minutes per session (overtime billed in 30-minute blocks). Credited 100% upon signing a Legal Service Contract; includes initial phone/Zalo intake screening.',
     },
   },
   {
@@ -53,8 +53,8 @@ export const FEE_SCHEDULE_ITEMS = [
       en: '2,000,000 – 5,000,000',
     },
     note: {
-      vi: 'Bao gồm cả đơn đề nghị giám đốc thẩm, rà soát thời hiệu khởi kiện, đánh giá chứng cứ ban đầu và lập luận theo Bộ luật Tố tụng Dân sự 2015.',
-      en: 'Includes cassation petitions, statute-of-limitations checks, initial evidence review, and pleadings structured under the Civil Procedure Code 2015.',
+      vi: 'Bao gồm cả đơn đề nghị giám đốc thẩm (riêng hồ sơ bản án dày báo phí cụ thể theo khối lượng tài liệu), rà soát thời hiệu khởi kiện, đánh giá chứng cứ và lập luận theo Bộ luật Tố tụng Dân sự 2015.',
+      en: 'Includes cassation petitions (extensive appellate/trial dossiers quoted based on volume), statute-of-limitations checks, evidence review, and pleadings under the Civil Procedure Code 2015.',
     },
   },
   {
@@ -65,12 +65,12 @@ export const FEE_SCHEDULE_ITEMS = [
       en: 'Drafting & Reviewing Civil Contracts',
     },
     fee: {
-      vi: '2.000.000 – 8.000.000',
-      en: '2,000,000 – 8,000,000',
+      vi: '2.000.000 – 10.000.000',
+      en: '2,000,000 – 10,000,000',
     },
     note: {
-      vi: 'Áp dụng cho hợp đồng đặt cọc, chuyển nhượng nhà đất, vay tài sản, thế chấp bảo lãnh; kiểm soát rủi ro vô hiệu và phạt vi phạm (chưa gồm phí công chứng).',
-      en: 'Covers real estate deposit, property transfer, loan, and security contracts; screens nullity risks and penalty clauses (excludes notarization fees).',
+      vi: 'Áp dụng cho hợp đồng đặt cọc, chuyển nhượng nhà đất nhiều bên/phức tạp, vay tài sản, thế chấp bảo lãnh; kiểm soát rủi ro vô hiệu và phạt vi phạm (chưa gồm phí công chứng, dịch thuật).',
+      en: 'Covers real estate deposit, complex/multi-party property transfer, loan, and security contracts; screens nullity risks and penalty clauses (excludes notarization and translation fees).',
     },
   },
   {
@@ -85,8 +85,8 @@ export const FEE_SCHEDULE_ITEMS = [
       en: '3,000,000 – 8,000,000',
     },
     note: {
-      vi: 'Bao gồm di chúc hợp pháp, thỏa thuận tài sản vợ chồng và phân chia di sản; đã gồm tư vấn hàng thừa kế (chưa gồm phí công chứng, dịch thuật).',
-      en: 'Includes statutory wills, marital property agreements, and inheritance distribution deeds; includes heir consultation (excludes notarization and translation fees).',
+      vi: 'Bao gồm di chúc hợp pháp, thỏa thuận tài sản vợ chồng và phân chia di sản; đã gồm tư vấn hàng thừa kế (chưa gồm phí công chứng, dịch thuật và phụ phí đi làm chứng/công chứng ngoài trụ sở nếu có).',
+      en: 'Includes statutory wills, marital property agreements, and inheritance distribution deeds; includes heir consultation (excludes notarization, translation, and off-site witnessing fees if requested).',
     },
   },
   {
@@ -97,16 +97,16 @@ export const FEE_SCHEDULE_ITEMS = [
       en: 'Written Legal Opinion & Case Assessment',
     },
     fee: {
-      vi: '5.000.000 – 15.000.000',
-      en: '5,000,000 – 15,000,000',
+      vi: '3.000.000 – 15.000.000',
+      en: '3,000,000 – 15,000,000',
     },
     note: {
-      vi: 'Nghiên cứu toàn bộ hồ sơ tranh chấp phức tạp, phân tích xác suất thắng kiện, rủi ro pháp lý và đề xuất lộ trình giải quyết bằng văn bản (Legal Opinion).',
-      en: 'Full audit of complex dispute dossiers, evaluating win probability, legal risks, and a written resolution roadmap (Legal Opinion).',
+      vi: 'Từ 3–5 triệu đồng cho thẩm định hồ sơ sơ bộ và 8–15 triệu đồng cho Thư tư vấn bằng văn bản (Legal Opinion) đánh giá toàn diện rủi ro, xác suất thắng kiện và lộ trình giải quyết; được khấu trừ khi ký Hợp đồng tố tụng.',
+      en: '3–5 million VND for initial dossier assessment and 8–15 million VND for a comprehensive written Legal Opinion evaluating risks, litigation odds, and roadmap; credited upon signing a litigation contract.',
     },
   },
 
-  // Nhóm 2: Đại diện Ngoài tố tụng (Từ 8.000.000 VNĐ)
+  // Nhóm 2: Đại diện Ngoài tố tụng (Từ 5.000.000 VNĐ)
   {
     stt: 7,
     category: 'representation',
@@ -115,12 +115,12 @@ export const FEE_SCHEDULE_ITEMS = [
       en: 'Uncontested Mutual Divorce',
     },
     fee: {
-      vi: '8.000.000 – 15.000.000',
-      en: '8,000,000 – 15,000,000',
+      vi: '6.000.000 – 12.000.000',
+      en: '6,000,000 – 12,000,000',
     },
     note: {
-      vi: 'Bao gồm thỏa thuận quyền trực tiếp nuôi con và phân chia tài sản chung rõ ràng; soạn trọn bộ hồ sơ, bảo mật tuyệt đối (chưa gồm án phí nhà nước).',
-      en: 'Includes agreed child custody and clear marital property division; end-to-end filing preparation under strict confidentiality (excludes statutory court fees).',
+      vi: 'Áp dụng cho ly hôn thuận tình không tranh chấp tài sản lớn, đã gồm thỏa thuận nuôi con rõ ràng và soạn trọn bộ hồ sơ, bảo mật tuyệt đối (chưa gồm lệ phí Tòa án 300.000 VNĐ theo Nghị quyết 326).',
+      en: 'Covers uncontested mutual divorce without major asset disputes, including agreed child custody and complete filing preparation under strict confidentiality (excludes 300,000 VND statutory court fee under Res. 326).',
     },
   },
   {
@@ -135,8 +135,8 @@ export const FEE_SCHEDULE_ITEMS = [
       en: '10,000,000 – 35,000,000',
     },
     note: {
-      vi: 'Áp dụng tại Đắk Lắk và TP.HCM tùy tính chất hồ sơ đất đai; chưa bao gồm thuế, lệ phí trước bạ, đo đạc và công chứng.',
-      en: 'Applicable in Dak Lak and HCMC based on dossier complexity; excludes taxes, stamp duty, survey, and notary fees.',
+      vi: 'Phân tách theo phạm vi chỉ sang tên hoặc trọn gói khai nhận di sản + sang tên tại Đắk Lắk và TP.HCM tùy tính chất hồ sơ đất đai; chưa bao gồm thuế, lệ phí trước bạ, đo đạc và công chứng.',
+      en: 'Scoped separately for title transfer alone or bundled probate + title transfer in Dak Lak and HCMC based on dossier complexity; excludes taxes, stamp duty, survey, and notary fees.',
     },
   },
   {
@@ -147,12 +147,12 @@ export const FEE_SCHEDULE_ITEMS = [
       en: 'Land Mediation, Negotiation & Debt Recovery',
     },
     fee: {
-      vi: '8.000.000 – 20.000.000',
-      en: '8,000,000 – 20,000,000',
+      vi: '5.000.000 – 20.000.000',
+      en: '5,000,000 – 20,000,000',
     },
     note: {
-      vi: 'Đại diện theo ủy quyền hòa giải tại UBND và thương lượng giai đoạn tiền tố tụng; thỏa thuận gắn % thu hồi (nếu có) quy định rõ trong Hợp đồng.',
-      en: 'Authorized representation in communal land conciliation and pre-suit negotiation; recovery-% terms (if any) are explicitly set by contract.',
+      vi: 'Từ 5 triệu đồng cho đại diện 01 phiên hòa giải đất đai tại UBND xã/phường và 8–20 triệu đồng cho đàm phán, thu hồi nợ nhiều phiên; thỏa thuận gắn % thu hồi (nếu có) quy định rõ trong Hợp đồng.',
+      en: 'From 5 million VND for single-session communal land mediation and 8–20 million VND for multi-round negotiation or pre-suit debt recovery; recovery-% terms (if any) are explicitly set by contract.',
     },
   },
   {
@@ -167,8 +167,8 @@ export const FEE_SCHEDULE_ITEMS = [
       en: '8,000,000 – 20,000,000',
     },
     note: {
-      vi: 'Xác minh hồ sơ, trích lục bản đồ địa chính, thông tin quy hoạch và hỗ trợ lập vi bằng tại Đắk Lắk – TP.HCM (chưa gồm lệ phí nhà nước, thừa phát lại, công tác phí).',
-      en: 'Evidence verification, cadastral map extracts, zoning records, and bailiff attestation support in Dak Lak & HCMC (excludes statutory, bailiff, and travel fees).',
+      vi: 'Xác minh hồ sơ, trích lục bản đồ địa chính, thông tin quy hoạch và phối hợp lập vi bằng tại Đắk Lắk – TP.HCM; lệ phí nhà nước, phí Thừa phát lại bên thứ ba và công tác phí ngoại tỉnh tính riêng theo chứng từ thực tế.',
+      en: 'Evidence verification, cadastral extracts, zoning records, and bailiff coordination in Dak Lak & HCMC; government charges, third-party bailiff fees, and out-of-province travel are billed separately at actual receipts.',
     },
   },
   {
@@ -179,12 +179,12 @@ export const FEE_SCHEDULE_ITEMS = [
       en: 'Out-of-Court Property & Cross-Border Civil Representation',
     },
     fee: {
-      vi: '15.000.000 – 35.000.000',
-      en: '15,000,000 – 35,000,000',
+      vi: 'Từ 15.000.000',
+      en: 'From 15,000,000',
     },
     note: {
-      vi: 'Đại diện ngoài tố tụng về tài sản, bồi thường thiệt hại và quan hệ dân sự có yếu tố nước ngoài; chưa gồm hợp pháp hóa lãnh sự, dịch thuật và công tác phí ngoại tỉnh.',
-      en: 'Out-of-court representation for property, tort, and cross-border civil matters; excludes consular legalization, certified translation, and inter-provincial travel.',
+      vi: 'Báo giá trọn gói theo hồ sơ thực tế, đặc biệt các vụ việc có ủy thác tư pháp quốc tế hoặc đương sự ở nước ngoài; chưa gồm hợp pháp hóa lãnh sự, dịch thuật, phí ủy thác tư pháp và công tác phí ngoại tỉnh.',
+      en: 'Quoted by dossier based on scope, especially matters requiring international judicial assistance or overseas parties; excludes consular legalization, translation, judicial-assistance fees, and inter-provincial travel.',
     },
   },
   {
@@ -198,9 +198,13 @@ export const FEE_SCHEDULE_ITEMS = [
       vi: '8.000.000 – 16.000.000',
       en: '8,000,000 – 16,000,000',
     },
+    unit: {
+      vi: '/tháng',
+      en: '/month',
+    },
     note: {
-      vi: 'Kiểm soát hợp đồng dân sự, công nợ và tài sản theo định mức giờ luật sư hàng tháng; được ưu đãi giảm phí khi phát sinh án tố tụng.',
-      en: 'Monthly retainer governing civil contracts, debt, and assets based on attorney hours; includes preferred fee discounts for subsequent litigation.',
+      vi: 'Kiểm soát hợp đồng dân sự, công nợ và tài sản theo định mức tham chiếu 8–12 giờ luật sư/tháng (có gói linh hoạt cho gia đình, hộ kinh doanh tại TP.HCM – Đắk Lắk); được ưu đãi giảm phí khi phát sinh án tố tụng.',
+      en: 'Monthly retainer covering civil contracts, debt, and assets at a 8–12 attorney-hour reference allocation (flexible packages for families and businesses in HCMC & Dak Lak); includes preferred discounts for subsequent litigation.',
     },
   },
 
@@ -265,8 +269,8 @@ export const FEE_SCHEDULE_ITEMS = [
       en: 'From 20,000,000',
     },
     note: {
-      vi: 'Mức phí điều chỉnh theo giá trị khối tài sản chung tranh chấp, yêu cầu cấp dưỡng hoặc trường hợp có đương sự cư trú ở nước ngoài.',
-      en: 'Adjusted according to disputed marital estate value, alimony claims, or cross-border party involvement.',
+      vi: 'Áp dụng cho ly hôn đơn phương có tranh chấp quyền nuôi con hoặc tài sản chung (vụ việc đơn phương không tranh chấp tài sản lớn báo phí linh hoạt theo hồ sơ); điều chỉnh theo giá trị tài sản hoặc yếu tố nước ngoài.',
+      en: 'Applies to contested divorce involving custody or marital property disputes (uncontested-asset unilateral filings quoted flexibly by dossier); adjusted for disputed estate value or cross-border elements.',
     },
   },
   {
@@ -297,8 +301,8 @@ export const FEE_SCHEDULE_ITEMS = [
       en: 'From 25,000,000',
     },
     note: {
-      vi: 'Áp dụng cho xét xử phúc thẩm, đề nghị giám đốc thẩm/tái thẩm hoặc khởi kiện quyết định hành chính về đất đai; báo phí chính xác sau khi nghiên cứu bản án.',
-      en: 'Applies to appellate trials, cassation/retrial petitions, or administrative land suits; exact fee confirmed upon reviewing the lower-court judgment.',
+      vi: 'Áp dụng cho xét xử phúc thẩm (ưu đãi giảm 30%–40% phí phúc thẩm nếu Luật sư đã tham gia từ cấp sơ thẩm), đề nghị giám đốc thẩm/tái thẩm hoặc khởi kiện quyết định hành chính về đất đai; báo phí chính xác sau khi nghiên cứu bản án.',
+      en: 'Applies to appellate trials (30%–40% discount on appellate fees when retained since first instance), cassation petitions, or administrative land suits; exact fee confirmed upon judgment review.',
     },
   },
   {
@@ -313,8 +317,8 @@ export const FEE_SCHEDULE_ITEMS = [
       en: 'By Agreement',
     },
     note: {
-      vi: 'Tổ chức thu hồi thực tế theo bản án có hiệu lực; thỏa thuận cố định hoặc kết hợp tỷ lệ % trên giá trị thu hồi ghi rõ trong Hợp đồng.',
-      en: 'Post-judgment asset recovery under enforceable rulings; fixed fee or percentage tied to actual recovered value as stated in the Contract.',
+      vi: 'Tổ chức thu hồi thực tế theo bản án có hiệu lực (mức tham chiếu khởi điểm từ 10.000.000 VNĐ cho đôn đốc hồ sơ cơ bản hoặc cố định kết hợp tỷ lệ % giá trị thu hồi ghi trong Hợp đồng); tách riêng phí thi hành án nộp Nhà nước.',
+      en: 'Post-judgment asset recovery under enforceable rulings (reference floor from 10,000,000 VND for basic enforcement follow-up, or fixed fee plus % of actual recovery stated in Contract); statutory enforcement fees excluded.',
     },
   },
   {

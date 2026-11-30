@@ -91,7 +91,7 @@ function renderFeeScheduleBody() {
     ${renderShellNav()}
     <main id="main-content" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
       <h1 class="text-3xl font-bold text-[#0F2144] font-serif">Bảng giá dịch vụ luật sư</h1>
-      <p>Biểu phí tham chiếu gồm 20 hạng mục tư vấn, soạn thảo, đại diện ngoài tố tụng và tranh tụng dân sự tại Tòa án nhân dân các cấp.</p>
+      <p>Biểu phí tham chiếu gồm 20 hạng mục tư vấn, soạn thảo, đại diện ngoài tố tụng và tranh tụng dân sự tại Tòa án nhân dân các cấp (chưa gồm thuế GTGT/VAT và án phí, lệ phí Nhà nước; miễn công tác phí nội tỉnh tại TP.HCM &amp; Đắk Lắk).</p>
       <table>
         <thead>
           <tr><th>STT</th><th>Dịch vụ pháp lý</th><th>Mức phí tham chiếu (VNĐ)</th><th>Ghi chú</th></tr>
@@ -102,7 +102,7 @@ function renderFeeScheduleBody() {
               <tr>
                 <td>${esc(item.stt)}</td>
                 <td>${esc(item.service.vi)}</td>
-                <td>${esc(item.fee.vi)}</td>
+                <td>${esc(item.fee.vi)}${esc(item.unit?.vi || '')}</td>
                 <td>${esc(item.note.vi)}</td>
               </tr>`
           ).join('')}

@@ -251,6 +251,8 @@ test('FEE_SCHEDULE_ITEMS contains 20 civil-law rows synced in content and floor 
 
   assert.equal(FEE_HOMEPAGE_GROUPS.vi.length, 3);
   assert.equal(FEE_HOMEPAGE_GROUPS.en.length, 3);
+  assert.equal(FEE_HOMEPAGE_GROUPS.vi[1].priceText, '5.000.000');
+  assert.equal(FEE_HOMEPAGE_GROUPS.en[1].priceText, '5.000.000');
   for (const group of FEE_HOMEPAGE_GROUPS.vi) {
     const groupRows = FEE_SCHEDULE_ITEMS.filter((row) => row.category === group.id);
     assert.ok(groupRows.length >= 4, `Group ${group.id} should back homepage bullets`);
@@ -464,6 +466,14 @@ test('GEO/AEO artifacts (index.html JSON-LD, llms.txt, robots.txt, sitemap.xml) 
       `Missing service in JSON-LD OfferCatalog: ${item.service.vi}`
     );
   }
+  const offers = firm.hasOfferCatalog.itemListElement;
+  assert.equal(offers[3]?.priceSpecification?.maxPrice, 10000000);
+  assert.equal(offers[5]?.priceSpecification?.minPrice, 3000000);
+  assert.equal(offers[6]?.priceSpecification?.minPrice, 6000000);
+  assert.equal(offers[6]?.priceSpecification?.maxPrice, 12000000);
+  assert.equal(offers[8]?.priceSpecification?.minPrice, 5000000);
+  assert.equal(offers[10]?.priceSpecification?.minPrice, 15000000);
+  assert.equal(offers[10]?.priceSpecification?.maxPrice, undefined);
 
   assert.equal(FAQ_ITEMS.vi.length, 6);
   assert.equal(FAQ_ITEMS.en.length, 6);
@@ -850,6 +860,9 @@ test('FeeSchedulePage aligns body/price typography with site Be Vietnam Pro + Lo
   assert.ok(feeSrc.includes('font-sans'));
   assert.ok(feeSrc.includes('font-serif'));
   assert.ok(feeSrc.includes('font-extrabold text-[#0F2144] tracking-tight tabular-nums'));
+  assert.ok(feeSrc.includes('chưa gồm VAT'));
+  assert.ok(feeSrc.includes('excl. VAT'));
+  assert.ok(feeSrc.includes('40%–50%'));
 });
 
 test('Practice Area detail pages resolve all 6 canonical slugs, bilingual LFG sections, CRM/Telegram labels, and sitemap URLs', async () => {

@@ -24,23 +24,23 @@
 
 ## Biểu phí dịch vụ pháp lý tham chiếu (20 hạng mục, đơn vị VNĐ)
 
-Mức phí chính thức được thống nhất minh bạch bằng Hợp đồng dịch vụ pháp lý theo Điều 55 Luật Luật sư.
+Mức phí chính thức được thống nhất minh bạch bằng Hợp đồng dịch vụ pháp lý theo Điều 55 Luật Luật sư (chưa bao gồm thuế GTGT/VAT và án phí, lệ phí Nhà nước; miễn công tác phí nội tỉnh tại TP.HCM & Đắk Lắk).
 
 ### Nhóm 1: Tư vấn & Soạn thảo (Từ 1.000.000 VNĐ)
-1. **Tư vấn trực tiếp với Luật sư:** 1.000.000 – 2.000.000 VNĐ (tối đa 60 phút; khấu trừ 100% khi ký Hợp đồng dịch vụ pháp lý).
+1. **Tư vấn trực tiếp với Luật sư:** 1.000.000 – 2.000.000 VNĐ (tối đa 60 phút; phần quá giờ tính theo block 30 phút; khấu trừ 100% khi ký Hợp đồng dịch vụ pháp lý).
 2. **Soạn đơn khiếu nại, kiến nghị & văn bản gửi bên thứ ba:** 1.000.000 – 3.000.000 VNĐ.
 3. **Soạn Đơn khởi kiện, Kháng cáo & Bản tự bảo vệ:** 2.000.000 – 5.000.000 VNĐ.
-4. **Soạn thảo & Rà soát Hợp đồng dân sự:** 2.000.000 – 8.000.000 VNĐ (đặt cọc, mua bán, vay, thế chấp; chưa gồm phí công chứng).
-5. **Soạn Di chúc & Văn bản phân chia tài sản:** 3.000.000 – 8.000.000 VNĐ (chưa gồm phí công chứng, dịch thuật).
-6. **Thẩm định hồ sơ & Thư tư vấn bằng văn bản:** 5.000.000 – 15.000.000 VNĐ (Legal Opinion).
+4. **Soạn thảo & Rà soát Hợp đồng dân sự:** 2.000.000 – 10.000.000 VNĐ (đặt cọc, mua bán nhà đất phức tạp, vay, thế chấp; chưa gồm phí công chứng, dịch thuật).
+5. **Soạn Di chúc & Văn bản phân chia tài sản:** 3.000.000 – 8.000.000 VNĐ (chưa gồm phí công chứng, dịch thuật, phụ phí ngoài trụ sở nếu có).
+6. **Thẩm định hồ sơ & Thư tư vấn bằng văn bản:** 3.000.000 – 15.000.000 VNĐ (3–5 triệu thẩm định hồ sơ sơ bộ; 8–15 triệu Legal Opinion toàn diện; khấu trừ khi ký Hợp đồng tố tụng).
 
-### Nhóm 2: Đại diện Ngoài tố tụng (Từ 8.000.000 VNĐ)
-7. **Thủ tục Ly hôn thuận tình:** 8.000.000 – 15.000.000 VNĐ (chưa gồm án phí nhà nước).
+### Nhóm 2: Đại diện Ngoài tố tụng (Từ 5.000.000 VNĐ)
+7. **Thủ tục Ly hôn thuận tình:** 6.000.000 – 12.000.000 VNĐ (chưa gồm lệ phí Tòa án 300.000 VNĐ theo NQ 326).
 8. **Khai nhận thừa kế & Sang tên, cấp đổi Sổ đỏ:** 10.000.000 – 35.000.000 VNĐ (chưa gồm thuế, lệ phí trước bạ, đo đạc, công chứng).
-9. **Đại diện hòa giải đất đai, đàm phán & thu hồi nợ:** 8.000.000 – 20.000.000 VNĐ.
-10. **Thu thập chứng cứ, trích lục hồ sơ & lập vi bằng:** 8.000.000 – 20.000.000 VNĐ.
-11. **Giải quyết tranh chấp tài sản & vụ việc có yếu tố nước ngoài:** 15.000.000 – 35.000.000 VNĐ.
-12. **Cố vấn pháp lý thường xuyên cho Gia đình & Doanh nghiệp:** 8.000.000 – 16.000.000 VNĐ/tháng.
+9. **Đại diện hòa giải đất đai, đàm phán & thu hồi nợ:** 5.000.000 – 20.000.000 VNĐ (từ 5 triệu hòa giải UBND xã/phường).
+10. **Thu thập chứng cứ, trích lục hồ sơ & lập vi bằng:** 8.000.000 – 20.000.000 VNĐ (chưa gồm phí Thừa phát lại bên thứ ba, lệ phí nhà nước).
+11. **Giải quyết tranh chấp tài sản & vụ việc có yếu tố nước ngoài:** Từ 15.000.000 VNĐ (báo phí trọn gói theo hồ sơ).
+12. **Cố vấn pháp lý thường xuyên cho Gia đình & Doanh nghiệp:** 8.000.000 – 16.000.000 VNĐ/tháng (định mức tham chiếu 8–12 giờ/tháng).
 
 ### Nhóm 3: Tranh tụng tại Tòa án (Từ 20.000.000 VNĐ)
 13. **Tranh tụng Hợp đồng dân sự (vay nợ, đặt cọc, mua bán):** Từ 20.000.000 VNĐ (01 cấp xét xử).
@@ -48,8 +48,8 @@ Mức phí chính thức được thống nhất minh bạch bằng Hợp đồn
 15. **Tranh tụng Thừa kế & Phân chia di sản:** Từ 25.000.000 VNĐ (01 cấp xét xử).
 16. **Tranh tụng Ly hôn đơn phương, nuôi con & chia tài sản:** Từ 20.000.000 VNĐ.
 17. **Tranh tụng Bồi thường thiệt hại ngoài hợp đồng:** Từ 20.000.000 VNĐ.
-18. **Kháng cáo Phúc thẩm, Giám đốc thẩm & Hành chính đất đai:** Từ 25.000.000 VNĐ.
-19. **Đại diện Thi hành án dân sự & Thu hồi tài sản:** Theo thỏa thuận.
+18. **Kháng cáo Phúc thẩm, Giám đốc thẩm & Hành chính đất đai:** Từ 25.000.000 VNĐ (giảm 30%–40% phí phúc thẩm nếu đã theo từ cấp sơ thẩm).
+19. **Đại diện Thi hành án dân sự & Thu hồi tài sản:** Theo thỏa thuận (khởi điểm tham chiếu từ 10.000.000 VNĐ hoặc cố định + % thu hồi).
 20. **Các vụ việc Dân sự, Đất đai khác theo yêu cầu:** Theo thỏa thuận.
 
 ## Quy trình tiếp nhận và giải quyết vụ việc (5 bước)
@@ -68,8 +68,8 @@ Mức phí chính thức được thống nhất minh bạch bằng Hợp đồn
 ## Câu hỏi thường gặp (FAQ)
 
 - **Phí tư vấn pháp luật trực tiếp với Luật sư là bao nhiêu và có được khấu trừ không?** 1.000.000 – 2.000.000 VNĐ cho phiên tối đa 60 phút, được khấu trừ 100% khi ký Hợp đồng dịch vụ pháp lý.
-- **Chi phí thuê Luật sư tranh chấp đất đai, thừa kế hoặc hợp đồng dân sự khoảng bao nhiêu?** Tư vấn & soạn thảo từ 1.000.000 VNĐ; Đại diện ngoài tố tụng từ 8.000.000 VNĐ; Tranh tụng tại Tòa án từ 20.000.000 VNĐ (đất đai và thừa kế từ 25.000.000 VNĐ cho 01 cấp xét xử).
-- **Mức phí niêm yết đã bao gồm án phí Tòa án và các lệ phí nhà nước chưa?** Chưa. Chưa gồm án phí theo Nghị quyết 326/2016/UBTVQH14, lệ phí công chứng, đo đạc địa chính, định giá tài sản hay công tác phí ngoại tỉnh.
+- **Chi phí thuê Luật sư tranh chấp đất đai, thừa kế hoặc hợp đồng dân sự khoảng bao nhiêu?** Tư vấn & soạn thảo từ 1.000.000 VNĐ; Đại diện ngoài tố tụng từ 5.000.000 VNĐ; Tranh tụng tại Tòa án từ 20.000.000 VNĐ (đất đai và thừa kế từ 25.000.000 VNĐ cho 01 cấp xét xử).
+- **Mức phí niêm yết đã bao gồm án phí Tòa án và các lệ phí nhà nước chưa?** Chưa. Chưa gồm thuế GTGT/VAT, án phí theo Nghị quyết 326/2016/UBTVQH14, lệ phí công chứng, phí thừa phát lại, đo đạc địa chính, định giá tài sản hay công tác phí ngoại tỉnh ngoài TP.HCM và Đắk Lắk.
 - **Công ty Luật TNHH Hoà và Cộng sự tiếp nhận vụ việc tại những khu vực nào?** TP. Hồ Chí Minh, Đắk Lắk và các tỉnh thành phía Nam.
 - **Cần chuẩn bị giấy tờ gì trước khi gửi yêu cầu hoặc gặp Luật sư tư vấn?** Bản chụp/bản sao hợp đồng, sổ đỏ, di chúc, thông báo hoặc bản án/quyết định của Tòa án (nếu có) và tóm tắt mốc thời gian sự việc.
 - **Thông tin vụ việc và dữ liệu cá nhân của thân chủ được bảo mật như thế nào?** Bảo mật theo Điều 25 Luật Luật sư và quy trình đồng ý theo Luật 91/2025/QH15 (`HP-PDPL-03/2026`).

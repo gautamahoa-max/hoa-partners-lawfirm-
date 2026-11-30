@@ -19,7 +19,7 @@ export const FEE_HOMEPAGE_GROUPS = {
       id: 'representation',
       title: 'Đại diện Ngoài tố tụng',
       fromLabel: 'Từ',
-      priceText: '8.000.000',
+      priceText: '5.000.000',
       currency: 'VNĐ',
       popularLabel: 'Dịch vụ phổ biến',
       items: [
@@ -66,7 +66,7 @@ export const FEE_HOMEPAGE_GROUPS = {
       id: 'representation',
       title: 'Pre-Litigation & Representation',
       fromLabel: 'From',
-      priceText: '8.000.000',
+      priceText: '5.000.000',
       currency: 'VND',
       popularLabel: 'Popular Services',
       items: [

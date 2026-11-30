@@ -6,11 +6,11 @@ export const FAQ_ITEMS = {
     },
     {
       q: 'Chi phí thuê Luật sư tranh chấp đất đai, thừa kế hoặc hợp đồng dân sự khoảng bao nhiêu?',
-      a: 'Mức phí tham chiếu gồm 3 nhóm: Tư vấn & soạn thảo từ 1.000.000 VNĐ; Đại diện ngoài tố tụng từ 8.000.000 VNĐ; Tranh tụng tại Tòa án từ 20.000.000 VNĐ (vụ án đất đai và thừa kế từ 25.000.000 VNĐ cho 01 cấp xét xử). Mức phí chính thức được thống nhất bằng Hợp đồng dịch vụ pháp lý theo Điều 55 Luật Luật sư.',
+      a: 'Mức phí tham chiếu gồm 3 nhóm: Tư vấn & soạn thảo từ 1.000.000 VNĐ; Đại diện ngoài tố tụng từ 5.000.000 VNĐ; Tranh tụng tại Tòa án từ 20.000.000 VNĐ (vụ án đất đai và thừa kế từ 25.000.000 VNĐ cho 01 cấp xét xử). Mức phí chính thức được thống nhất bằng Hợp đồng dịch vụ pháp lý theo Điều 55 Luật Luật sư.',
     },
     {
       q: 'Mức phí niêm yết đã bao gồm án phí Tòa án và các lệ phí nhà nước chưa?',
-      a: 'Chưa. Biểu phí công bố là thù lao dịch vụ luật sư; chưa bao gồm án phí, tạm ứng án phí theo Nghị quyết 326/2016/UBTVQH14, thuế, lệ phí trước bạ, phí công chứng, đo đạc địa chính, định giá tài sản hoặc chi phí đi lại ngoại tỉnh (nếu phát sinh).',
+      a: 'Chưa. Biểu phí công bố là thù lao dịch vụ luật sư (chưa bao gồm thuế GTGT/VAT); chưa gồm án phí, tạm ứng án phí theo Nghị quyết 326/2016/UBTVQH14, lệ phí trước bạ, phí công chứng, phí thừa phát lại, đo đạc địa chính, định giá tài sản hoặc công tác phí ngoại tỉnh ngoài TP.HCM và Đắk Lắk (nếu phát sinh).',
     },
     {
       q: 'Công ty Luật TNHH Hoà và Cộng sự tiếp nhận vụ việc tại những khu vực nào?',
@@ -32,11 +32,11 @@ export const FAQ_ITEMS = {
     },
     {
       q: 'How much does it cost to hire a lawyer for land, inheritance, or civil contract disputes?',
-      a: 'Reference fees cover three tiers: Advisory & Drafting from 1,000,000 VND; Pre-Litigation & Representation from 8,000,000 VND; and Courtroom Litigation from 20,000,000 VND (land and inheritance litigation from 25,000,000 VND per court instance). Exact fees are set transparently by a written Legal Service Contract under Article 55 of the Law on Lawyers.',
+      a: 'Reference fees cover three tiers: Advisory & Drafting from 1,000,000 VND; Pre-Litigation & Representation from 5,000,000 VND; and Courtroom Litigation from 20,000,000 VND (land and inheritance litigation from 25,000,000 VND per court instance). Exact fees are set transparently by a written Legal Service Contract under Article 55 of the Law on Lawyers.',
     },
     {
       q: 'Do the listed attorney fees include statutory court fees or government charges?',
-      a: 'No. The published fee schedule covers attorney service fees only; it excludes statutory court fees and advances under Resolution 326/2016/UBTVQH14, taxes, stamp duties, notarization charges, cadastral survey or asset appraisal fees, and inter-provincial travel expenses if applicable.',
+      a: 'No. The published fee schedule covers attorney service fees only (excluding VAT); it excludes statutory court fees and advances under Resolution 326/2016/UBTVQH14, stamp duties, notarization charges, bailiff fees, cadastral survey or asset appraisal fees, and inter-provincial travel expenses outside HCMC and Dak Lak if applicable.',
     },
     {
       q: 'Which regions does Hoa & Associates Law Firm LLC serve?',

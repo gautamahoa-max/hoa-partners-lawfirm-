@@ -376,7 +376,7 @@ export const TRANSLATIONS = {
           {
             heading: '4. Nguyên tắc tham chiếu Biểu phí dịch vụ',
             paragraphs: [
-              'Mức phí công khai tại /bang-gia là mức tham chiếu minh bạch đối với 20 nhóm công việc dân sự phổ biến theo Điều 55 Luật Luật sư. Thù lao chính thức được xác định bằng văn bản sau khi thẩm định hồ sơ thực tế và chưa bao gồm án phí Tòa án (Nghị quyết 326/2016/UBTVQH14), lệ phí công chứng, đo đạc, định giá tài sản hay chi phí đi lại ngoài địa bàn (nếu có).',
+              'Mức phí công khai tại /bang-gia là mức tham chiếu minh bạch đối với 20 nhóm công việc dân sự phổ biến theo Điều 55 Luật Luật sư. Thù lao chính thức được xác định bằng văn bản sau khi thẩm định hồ sơ thực tế và chưa bao gồm thuế GTGT (VAT), án phí Tòa án (Nghị quyết 326/2016/UBTVQH14), lệ phí công chứng, thừa phát lại, đo đạc, định giá tài sản hay chi phí đi lại ngoài địa bàn (nếu có).',
             ],
           },
           {
@@ -843,7 +843,7 @@ export const TRANSLATIONS = {
           {
             heading: '4. Reference Fee Schedule Principles',
             paragraphs: [
-              'Fees published at /bang-gia serve as transparent reference ranges for 20 common civil matters under Article 55 of the Law on Lawyers. Binding honoraria are quoted in writing following dossier review and exclude statutory court fees (Resolution 326/2016/UBTVQH14), notarization, surveying, valuation, and out-of-province travel.',
+              'Fees published at /bang-gia serve as transparent reference ranges for 20 common civil matters under Article 55 of the Law on Lawyers. Binding honoraria are quoted in writing following dossier review and exclude VAT, statutory court fees (Resolution 326/2016/UBTVQH14), notarization, bailiff fees, surveying, valuation, and out-of-province travel.',
             ],
           },
           {

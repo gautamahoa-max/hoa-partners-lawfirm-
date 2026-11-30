@@ -13,12 +13,13 @@ const CATEGORY_BADGES = {
   litigation: { vi: 'Tranh tụng tại Tòa án', en: 'Court Litigation' },
 };
 
-function formatDisplayFee(feeText, locale) {
+function formatDisplayFee(feeText, locale, unit = '') {
   const lower = String(feeText || '').toLowerCase();
   if (!feeText || lower.includes('thỏa thuận') || lower.includes('agreement')) {
     return feeText;
   }
-  return locale === 'vi' ? `${feeText} VNĐ` : `${feeText} VND`;
+  const currency = locale === 'vi' ? 'VNĐ' : 'VND';
+  return `${feeText} ${currency}${unit || ''}`;
 }
 
 export default function FeeSchedulePage() {
@@ -49,13 +50,13 @@ export default function FeeSchedulePage() {
 
   const handleRequestQuote = (item) => {
     try {
-      sessionStorage.setItem(
-        'hp_prefill_service',
-        JSON.stringify({
-          label: `#${item.stt} ${item.service[locale]}`,
-          fee: formatDisplayFee(item.fee[locale], locale),
-        })
-      );
+        sessionStorage.setItem(
+          'hp_prefill_service',
+          JSON.stringify({
+            label: `#${item.stt} ${item.service[locale]}`,
+            fee: formatDisplayFee(item.fee[locale], locale, item.unit?.[locale]),
+          })
+        );
       sessionStorage.setItem('hp_prefill_source', `bang_gia:#${String(item.stt).padStart(2, '0')}`);
     } catch {
       // Ignore storage failures in restricted contexts
@@ -78,6 +79,11 @@ export default function FeeSchedulePage() {
               <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-[#0F2144] font-serif tracking-tight leading-[1.2]">
                 {locale === 'vi' ? 'Bảng giá dịch vụ luật sư' : 'Legal Service Fee Schedule'}
               </h1>
+              <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+                {locale === 'vi'
+                  ? 'Mức thù lao tham chiếu theo Điều 55 Luật Luật sư, chưa bao gồm thuế GTGT (VAT), án phí/lệ phí Nhà nước và công tác phí ngoại tỉnh; miễn công tác phí nội tỉnh tại TP.HCM và Đắk Lắk. Báo phí chính thức được xác nhận bằng văn bản trước khi ký Hợp đồng dịch vụ pháp lý.'
+                  : 'Reference attorney honoraria under Article 55 of the Law on Lawyers, excluding VAT, statutory court/government fees, and inter-provincial travel; no local travel fee applies within Ho Chi Minh City and Dak Lak. Binding quotes are confirmed in writing prior to signing a Legal Service Contract.'}
+              </p>
             </div>
           </div>
         </section>
@@ -142,7 +148,7 @@ export default function FeeSchedulePage() {
                   : `Showing ${filteredItems.length} of ${FEE_SCHEDULE_ITEMS.length} service items`}
               </span>
               <span className="font-medium tabular-nums">
-                {locale === 'vi' ? 'Đơn vị: VNĐ' : 'Currency: VND'}
+                {locale === 'vi' ? 'Đơn vị: VNĐ (chưa gồm VAT)' : 'Currency: VND (excl. VAT)'}
               </span>
             </div>
 
@@ -200,7 +206,7 @@ export default function FeeSchedulePage() {
                             {locale === 'vi' ? 'Mức phí tham khảo' : 'Reference Fee'}
                           </span>
                           <span className="mt-0.5 block text-lg sm:text-xl font-extrabold text-[#0F2144] tracking-tight tabular-nums">
-                            {formatDisplayFee(item.fee[locale], locale)}
+                            {formatDisplayFee(item.fee[locale], locale, item.unit?.[locale])}
                           </span>
                         </div>
 
@@ -217,6 +223,58 @@ export default function FeeSchedulePage() {
                 })}
               </div>
             )}
+
+            {/* Billing & Payment Transparency Principles */}
+            <div className="mt-10 sm:mt-12">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#0F2144] font-serif tracking-tight mb-5">
+                {locale === 'vi'
+                  ? 'Nguyên tắc báo phí & thanh toán minh bạch'
+                  : 'Transparent Billing & Payment Principles'}
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+                <article className="rounded-[22px] bg-white p-6 border border-slate-200/70 shadow-[0_2px_16px_rgba(15,33,68,0.04)]">
+                  <p className="text-xs font-bold uppercase tracking-wider text-amber-700">01</p>
+                  <h3 className="mt-2 text-base font-bold text-[#0F2144] leading-snug">
+                    {locale === 'vi'
+                      ? 'Thuế GTGT (VAT) & Chi phí ngoài thù lao'
+                      : 'VAT & Non-Attorney Disbursements'}
+                  </h3>
+                  <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                    {locale === 'vi'
+                      ? 'Biểu phí là thù lao luật sư (chưa bao gồm VAT). Tách bạch án phí theo Nghị quyết 326/2016/UBTVQH14, lệ phí công chứng, thừa phát lại, đo đạc và định giá theo chứng từ thực tế.'
+                      : 'Published ranges cover attorney fees only (excl. VAT). Statutory court fees under Res. 326/2016/UBTVQH14, notary, bailiff, survey, and valuation charges are separated by actual receipts.'}
+                  </p>
+                </article>
+
+                <article className="rounded-[22px] bg-white p-6 border border-slate-200/70 shadow-[0_2px_16px_rgba(15,33,68,0.04)]">
+                  <p className="text-xs font-bold uppercase tracking-wider text-amber-700">02</p>
+                  <h3 className="mt-2 text-base font-bold text-[#0F2144] leading-snug">
+                    {locale === 'vi'
+                      ? 'Thanh toán 3 đợt & Khấu trừ 100%'
+                      : '3-Installment Schedule & 100% Credit'}
+                  </h3>
+                  <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                    {locale === 'vi'
+                      ? 'Án tố tụng phân kỳ linh hoạt 3 đợt: 40%–50% khi ký Hợp đồng, 30% khi Tòa thụ lý/hòa giải và 20%–30% trước phiên tòa. Khấu trừ 100% phí tư vấn ban đầu khi ký Hợp đồng.'
+                      : 'Litigation engagements follow 3 stages: 40%–50% on signing, 30% upon court docket/mediation, and 20%–30% pre-trial. Initial consultation fees are 100% credited upon contract signing.'}
+                  </p>
+                </article>
+
+                <article className="rounded-[22px] bg-white p-6 border border-slate-200/70 shadow-[0_2px_16px_rgba(15,33,68,0.04)]">
+                  <p className="text-xs font-bold uppercase tracking-wider text-amber-700">03</p>
+                  <h3 className="mt-2 text-base font-bold text-[#0F2144] leading-snug">
+                    {locale === 'vi'
+                      ? 'Công tác phí & Ưu đãi tiếp cấp'
+                      : 'Travel Expenses & Appellate Discount'}
+                  </h3>
+                  <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                    {locale === 'vi'
+                      ? 'Miễn công tác phí nội tỉnh tại TP.HCM và Đắk Lắk; đi tỉnh ngoài thỏa thuận trước theo chứng từ hoặc khoán. Giảm 30%–40% phí phúc thẩm nếu đã đồng hành từ cấp sơ thẩm.'
+                      : 'No local travel fees within HCMC or Dak Lak; inter-provincial travel is agreed upfront at receipt cost or flat allowance. Enjoy 30%–40% off appellate fees when retained since trial.'}
+                  </p>
+                </article>
+              </div>
+            </div>
           </div>
         </section>
 
