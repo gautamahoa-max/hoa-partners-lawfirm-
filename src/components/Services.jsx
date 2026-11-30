@@ -1,65 +1,62 @@
 import React from 'react';
-import {
-  BriefcaseIcon,
-  FileTextIcon,
-  HeartHandshakeIcon,
-  LandmarkIcon,
-  ScaleIcon,
-  ShieldCheckIcon,
-} from './Icons';
 import { useLanguage } from '../context/LanguageContext';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { getPracticeAreaPath } from '../i18n/practiceAreas';
 import { handleSpaLink } from '../utils/router';
 import CaseWorkflowTimeline from './CaseWorkflowTimeline';
 
-const ICON_MAP = {
-  litigation: ScaleIcon,
-  'real-estate': LandmarkIcon,
-  inheritance: FileTextIcon,
-  contract: BriefcaseIcon,
-  family: HeartHandshakeIcon,
-  tort: ShieldCheckIcon,
+const PRACTICE_IMAGE_MAP = {
+  litigation: '/practice/litigation.jpg',
+  'real-estate': '/practice/real-estate.jpg',
+  inheritance: '/practice/inheritance.jpg',
+  contract: '/practice/contract.jpg',
+  family: '/practice/family.jpg',
+  tort: '/practice/tort.jpg',
 };
 
-function PracticeAreaCard({ item, isLeft }) {
-  const Icon = ICON_MAP[item.id] || ScaleIcon;
+function PracticeAreaCard({ item, idx }) {
+  const imageSrc = PRACTICE_IMAGE_MAP[item.id] || PRACTICE_IMAGE_MAP.litigation;
   const [cardRef, isVisible] = useScrollReveal({ rootMargin: '0px 0px -40px 0px' });
   const href = getPracticeAreaPath(item.id);
+  const staggerDelay = idx % 3 === 1 ? 'lg:delay-75' : idx % 3 === 2 ? 'lg:delay-150' : '';
 
   return (
     <div
       ref={cardRef}
-      className={`h-full transition-all duration-700 ease-out transform motion-reduce:transition-none ${
-        !isLeft ? 'md:delay-100 motion-reduce:delay-0' : ''
-      } ${
-        isVisible
-          ? 'opacity-100 translate-y-0 md:translate-x-0 scale-100'
-          : `opacity-0 translate-y-8 scale-[0.98] ${isLeft ? 'md:-translate-x-8' : 'md:translate-x-8'}`
+      className={`h-full transition-all duration-700 ease-out transform motion-reduce:transition-none ${staggerDelay} ${
+        isVisible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-6 scale-[0.98]'
       }`}
     >
       <a
         href={href}
         onClick={(e) => handleSpaLink(e, href)}
-        className="block h-full rounded-[24px] md:rounded-[28px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2144] focus-visible:ring-offset-2"
+        className="block h-full rounded-[22px] md:rounded-[26px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2144] focus-visible:ring-offset-2"
       >
-        <article className="group relative h-full overflow-hidden rounded-[24px] md:rounded-[28px] bg-white/55 hover:bg-white/70 backdrop-blur-2xl backdrop-saturate-150 p-5 md:p-7 border border-white/80 shadow-[0_16px_44px_rgba(15,33,68,0.08),inset_0_1px_1px_rgba(255,255,255,0.95),inset_0_-1px_2px_rgba(15,33,68,0.05)] hover:shadow-[0_24px_56px_rgba(15,33,68,0.12),inset_0_1px_1px_rgba(255,255,255,1)] hover:-translate-y-1 flex flex-col justify-center text-left transition-all duration-300">
-          {/* Specular Liquid Glass sheen & top-rim refraction */}
+        <article className="group relative h-full overflow-hidden rounded-[22px] md:rounded-[26px] bg-white/65 hover:bg-white/85 backdrop-blur-2xl backdrop-saturate-150 border border-white/85 shadow-[0_16px_44px_rgba(15,33,68,0.08),inset_0_1px_1px_rgba(255,255,255,0.95)] hover:shadow-[0_24px_56px_rgba(15,33,68,0.14),inset_0_1px_1px_rgba(255,255,255,1)] hover:-translate-y-1 flex flex-col text-left transition-all duration-300">
+          {/* Specular top-rim refraction */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/65 via-white/15 to-sky-100/20"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent"
+            className="pointer-events-none absolute inset-x-6 top-0 z-20 h-px bg-gradient-to-r from-transparent via-white to-transparent"
           />
 
-          <div className="relative z-10 flex items-center md:flex-col md:items-start gap-3 md:gap-5">
-            <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl bg-white/75 backdrop-blur-md border border-white/90 shadow-[0_6px_18px_rgba(15,33,68,0.08),inset_0_1px_1px_rgba(255,255,255,0.95)] text-[#0F2144] flex items-center justify-center shrink-0 group-hover:bg-white group-hover:scale-[1.03] transition-all duration-300">
-              <Icon className="w-[18px] h-[18px] md:w-5 md:h-5" />
-            </div>
+          <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-200/70">
+            <img
+              src={imageSrc}
+              alt={item.title}
+              width={960}
+              height={600}
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0F2144]/15 via-transparent to-white/10"
+            />
+          </div>
 
-            <h3 className="text-base sm:text-lg md:text-xl font-bold text-[#0F2144] group-hover:text-amber-700 leading-snug tracking-tight transition-colors">
+          <div className="relative z-10 flex flex-1 items-center px-5 py-4 md:px-6 md:py-5">
+            <h3 className="text-base sm:text-lg font-bold text-[#0F2144] group-hover:text-amber-700 leading-snug tracking-tight transition-colors">
               {item.title}
             </h3>
           </div>
@@ -98,9 +95,9 @@ export default function Services() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 md:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
             {servicesText.items.map((item, idx) => (
-              <PracticeAreaCard key={item.id} item={item} isLeft={idx % 2 === 0} />
+              <PracticeAreaCard key={item.id} item={item} idx={idx} />
             ))}
           </div>
         </div>
