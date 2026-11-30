@@ -22,7 +22,7 @@ const ICON_MAP = {
   tort: ShieldCheckIcon,
 };
 
-function PracticeAreaCard({ item, isLeft, locale }) {
+function PracticeAreaCard({ item, isLeft }) {
   const Icon = ICON_MAP[item.id] || ScaleIcon;
   const [cardRef, isVisible] = useScrollReveal({ rootMargin: '0px 0px -40px 0px' });
   const href = getPracticeAreaPath(item.id);
@@ -43,7 +43,7 @@ function PracticeAreaCard({ item, isLeft, locale }) {
         onClick={(e) => handleSpaLink(e, href)}
         className="block h-full rounded-[24px] md:rounded-[28px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2144] focus-visible:ring-offset-2"
       >
-        <article className="group relative h-full overflow-hidden rounded-[24px] md:rounded-[28px] bg-white/55 hover:bg-white/70 backdrop-blur-2xl backdrop-saturate-150 p-5 md:p-7 border border-white/80 shadow-[0_16px_44px_rgba(15,33,68,0.08),inset_0_1px_1px_rgba(255,255,255,0.95),inset_0_-1px_2px_rgba(15,33,68,0.05)] hover:shadow-[0_24px_56px_rgba(15,33,68,0.12),inset_0_1px_1px_rgba(255,255,255,1)] hover:-translate-y-1 flex flex-col text-left transition-all duration-300">
+        <article className="group relative h-full overflow-hidden rounded-[24px] md:rounded-[28px] bg-white/55 hover:bg-white/70 backdrop-blur-2xl backdrop-saturate-150 p-5 md:p-7 border border-white/80 shadow-[0_16px_44px_rgba(15,33,68,0.08),inset_0_1px_1px_rgba(255,255,255,0.95),inset_0_-1px_2px_rgba(15,33,68,0.05)] hover:shadow-[0_24px_56px_rgba(15,33,68,0.12),inset_0_1px_1px_rgba(255,255,255,1)] hover:-translate-y-1 flex flex-col justify-center text-left transition-all duration-300">
           {/* Specular Liquid Glass sheen & top-rim refraction */}
           <div
             aria-hidden="true"
@@ -59,16 +59,9 @@ function PracticeAreaCard({ item, isLeft, locale }) {
               <Icon className="w-[18px] h-[18px] md:w-5 md:h-5" />
             </div>
 
-            <h3 className="text-base sm:text-lg md:text-xl font-bold text-[#0F2144] leading-snug tracking-tight">
+            <h3 className="text-base sm:text-lg md:text-xl font-bold text-[#0F2144] group-hover:text-amber-700 leading-snug tracking-tight transition-colors">
               {item.title}
             </h3>
-          </div>
-
-          <div className="relative z-10 mt-auto pt-3.5 md:pt-5 flex items-center gap-1.5 text-xs font-bold text-[#0F2144] group-hover:text-amber-700 transition-colors">
-            <span>{locale === 'en' ? 'Explore services' : 'Xem chi tiết dịch vụ'}</span>
-            <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">
-              →
-            </span>
           </div>
         </article>
       </a>
@@ -77,8 +70,7 @@ function PracticeAreaCard({ item, isLeft, locale }) {
 }
 
 export default function Services() {
-  const { lang, t } = useLanguage();
-  const locale = lang === 'en' ? 'en' : 'vi';
+  const { t } = useLanguage();
   const servicesText = t.services;
 
   return (
@@ -108,7 +100,7 @@ export default function Services() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 md:gap-6">
             {servicesText.items.map((item, idx) => (
-              <PracticeAreaCard key={item.id} item={item} isLeft={idx % 2 === 0} locale={locale} />
+              <PracticeAreaCard key={item.id} item={item} isLeft={idx % 2 === 0} />
             ))}
           </div>
         </div>
