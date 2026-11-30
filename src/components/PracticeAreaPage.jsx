@@ -4,7 +4,6 @@ import {
   FileTextIcon,
   HeartHandshakeIcon,
   LandmarkIcon,
-  PhoneIcon,
   ScaleIcon,
   ShieldCheckIcon,
 } from './Icons';
@@ -326,44 +325,9 @@ export default function PracticeAreaPage({ slug }) {
           </section>
         )}
 
-        {/* 5. Bottom CTA ("Liên hệ ngay") & Other 5 Practice Areas */}
+        {/* 5. Other 5 Practice Areas */}
         <section className="py-14 sm:py-16 bg-[#F5F5F7]">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-            <div className="rounded-[24px] bg-[#0F2144] text-white p-7 sm:p-10 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-6 text-left">
-              <div className="max-w-xl">
-                <span className="block text-xs font-bold uppercase tracking-[0.2em] text-amber-300 mb-2">
-                  {locale === 'en' ? 'CONFIDENTIAL INTAKE • ART. 25 LAW ON LAWYERS' : 'BẢO MẬT TUYỆT ĐỐI • ĐIỀU 25 LUẬT LUẬT SƯ'}
-                </span>
-                <h2 className="text-xl sm:text-2xl font-bold font-serif tracking-tight">
-                  {locale === 'en'
-                    ? `Need Legal Assistance With ${area.shortName}?`
-                    : `Quý khách cần Luật sư tư vấn về ${area.shortName}?`}
-                </h2>
-                <p className="mt-2 text-sm text-slate-300 leading-relaxed">
-                  {locale === 'en'
-                    ? 'Send a preliminary summary directly to Managing Partner Vo Van Hoa or call our 24/7 Hotline.'
-                    : 'Gửi tóm tắt vụ việc trực tiếp tới Luật sư Võ Văn Hoà hoặc liên hệ Hotline 24/7 để được định hướng pháp lý kịp thời.'}
-                </p>
-              </div>
-
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
-                <button
-                  type="button"
-                  onClick={handleConsultClick}
-                  className="min-h-[46px] px-6 py-3 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-bold transition-colors cursor-pointer"
-                >
-                  {locale === 'en' ? 'Contact Now' : 'Liên hệ ngay'}
-                </button>
-                <a
-                  href="tel:0988886447"
-                  className="min-h-[46px] px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
-                >
-                  <PhoneIcon className="w-4 h-4 text-amber-300" />
-                  <span>{locale === 'en' ? '+84 98.888.6447' : '098.888.6447'}</span>
-                </a>
-              </div>
-            </div>
-
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-left">
               <h2 className="text-lg sm:text-xl font-bold text-[#0F2144] font-serif mb-5">
                 {locale === 'en' ? 'Other Core Practice Areas' : 'Các lĩnh vực hành nghề khác'}
