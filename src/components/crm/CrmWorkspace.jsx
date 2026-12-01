@@ -109,24 +109,40 @@ export default function CrmWorkspace({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [showManualSheet, selectedId]);
 
-  // Lock outer document scroll & bounce so iOS mobile shell and bottom tab bar stay fixed
+  // Lock outer document scroll & bounce so iOS mobile shell and inspector stay rock-solid
   useEffect(() => {
+    window.scrollTo(0, 0);
     const html = document.documentElement;
     const body = document.body;
     const prevHtmlOverflow = html.style.overflow;
-    const prevBodyOverflow = body.style.overflow;
     const prevHtmlOverscroll = html.style.overscrollBehavior;
+    const prevHtmlHeight = html.style.height;
+    const prevBodyPosition = body.style.position;
+    const prevBodyInset = body.style.inset;
+    const prevBodyWidth = body.style.width;
+    const prevBodyHeight = body.style.height;
+    const prevBodyOverflow = body.style.overflow;
     const prevBodyOverscroll = body.style.overscrollBehavior;
 
     html.style.overflow = 'hidden';
-    body.style.overflow = 'hidden';
     html.style.overscrollBehavior = 'none';
+    html.style.height = '100%';
+    body.style.position = 'fixed';
+    body.style.inset = '0';
+    body.style.width = '100%';
+    body.style.height = '100%';
+    body.style.overflow = 'hidden';
     body.style.overscrollBehavior = 'none';
 
     return () => {
       html.style.overflow = prevHtmlOverflow;
-      body.style.overflow = prevBodyOverflow;
       html.style.overscrollBehavior = prevHtmlOverscroll;
+      html.style.height = prevHtmlHeight;
+      body.style.position = prevBodyPosition;
+      body.style.inset = prevBodyInset;
+      body.style.width = prevBodyWidth;
+      body.style.height = prevBodyHeight;
+      body.style.overflow = prevBodyOverflow;
       body.style.overscrollBehavior = prevBodyOverscroll;
     };
   }, []);

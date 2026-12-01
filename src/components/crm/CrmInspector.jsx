@@ -181,10 +181,10 @@ export default function CrmInspector({
   return (
     <aside
       aria-label="Chi tiết hồ sơ"
-      className="fixed inset-0 z-40 lg:static lg:z-auto lg:w-[400px] lg:shrink-0 flex flex-col bg-white border-l border-black/[0.08] text-left overflow-hidden overscroll-none"
+      className="fixed inset-0 z-40 lg:static lg:z-auto w-full max-w-full lg:w-[400px] lg:shrink-0 flex flex-col bg-white lg:border-l border-black/[0.08] text-left overflow-hidden overscroll-none"
     >
       {/* Inspector Header (iOS Back bar on mobile, docked header on desktop) */}
-      <div className="shrink-0 px-4 lg:px-5 pb-3.5 pt-[max(0.75rem,env(safe-area-inset-top))] lg:py-4 border-b border-black/[0.08] bg-white/95 backdrop-blur-2xl">
+      <div className="shrink-0 touch-none lg:touch-auto px-4 lg:px-5 pb-3.5 pt-[max(0.75rem,env(safe-area-inset-top))] lg:py-4 border-b border-black/[0.08] bg-white/95 backdrop-blur-2xl">
         <div className="flex items-center justify-between gap-3">
           <button
             type="button"
@@ -218,7 +218,7 @@ export default function CrmInspector({
       </div>
 
       {/* Scrollable Inspector Body */}
-      <div className="flex-1 min-h-0 overflow-y-auto px-4 lg:px-5 pt-4 pb-[calc(5.5rem+env(safe-area-inset-bottom))] lg:py-4 space-y-5 text-[14px] lg:text-[13px] overscroll-y-contain">
+      <div className="flex-1 min-h-0 min-w-0 w-full max-w-full overflow-y-auto overflow-x-hidden touch-pan-y overscroll-none px-4 lg:px-5 pt-4 pb-[calc(5.5rem+env(safe-area-inset-bottom))] lg:py-4 space-y-5 text-[14px] lg:text-[13px]">
         {/* Status Segmented Control */}
         <div>
           <p className="text-[12px] font-semibold text-[#6E6E73] mb-2">Trạng thái xử lý</p>
@@ -235,7 +235,7 @@ export default function CrmInspector({
                     if (!active) onUpdateStatus(item.id, st);
                   }}
                   style={active ? { backgroundColor: meta.tintBg, color: meta.textColor } : undefined}
-                  className={`min-h-[44px] lg:min-h-0 flex items-center gap-2 px-3 py-2 rounded-[8px] border text-[13px] lg:text-[12px] font-medium transition-colors motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] ${
+                  className={`min-w-0 min-h-[44px] lg:min-h-0 flex items-center gap-2 px-3 py-2 rounded-[8px] border text-[13px] lg:text-[12px] font-medium transition-colors motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] ${
                     active
                       ? 'border-black/[0.12]'
                       : 'border-black/[0.08] bg-white text-[#1D1D1F] hover:bg-[#F5F5F7]'
@@ -310,7 +310,7 @@ export default function CrmInspector({
                 id="inspector-practice-area"
                 value={item.practiceArea || ''}
                 onChange={(e) => onUpdateFields(item.id, { practiceArea: e.target.value })}
-                className="w-full min-h-[44px] lg:min-h-0 px-3 py-2 rounded-[8px] border border-black/[0.12] bg-white text-[16px] lg:text-[13px] text-[#1D1D1F] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
+                className="block w-full min-w-0 max-w-full box-border min-h-[44px] lg:min-h-0 px-3 py-2 rounded-[8px] border border-black/[0.12] bg-white text-[16px] lg:text-[13px] text-[#1D1D1F] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
               >
                 <option value="">Chưa phân loại</option>
                 {CRM_PRACTICE_AREAS.map((areaId) => (
@@ -336,7 +336,7 @@ export default function CrmInspector({
                         if (!active) onUpdateFields(item.id, { priority: p });
                       }}
                       style={active ? { backgroundColor: pMeta.tintBg, color: pMeta.textColor } : undefined}
-                      className={`min-h-[44px] lg:min-h-0 flex items-center gap-2 px-2.5 py-1.5 rounded-[8px] border text-[13px] lg:text-[12px] font-medium transition-colors motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] ${
+                      className={`min-w-0 min-h-[44px] lg:min-h-0 flex items-center gap-2 px-2.5 py-1.5 rounded-[8px] border text-[13px] lg:text-[12px] font-medium transition-colors motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] ${
                         active
                           ? 'border-black/[0.12]'
                           : 'border-black/[0.08] bg-white text-[#1D1D1F] hover:bg-[#F5F5F7]'
@@ -374,7 +374,7 @@ export default function CrmInspector({
                 aria-label="Thời gian hẹn hoặc hạn xử lý"
                 value={actionAtDraft}
                 onChange={(e) => setActionAtDraft(e.target.value)}
-                className="w-full min-h-[44px] lg:min-h-0 px-3 py-1.5 rounded-[8px] border border-black/[0.12] bg-white text-[16px] lg:text-[13px] text-[#1D1D1F] tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
+                className="block w-full min-w-0 max-w-full box-border appearance-none min-h-[44px] lg:min-h-0 px-3 py-1.5 rounded-[8px] border border-black/[0.12] bg-white text-[16px] lg:text-[13px] text-[#1D1D1F] tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
               />
               <input
                 type="text"
@@ -383,7 +383,7 @@ export default function CrmInspector({
                 value={actionNoteDraft}
                 onChange={(e) => setActionNoteDraft(e.target.value)}
                 placeholder="Gọi xác nhận hồ sơ, hẹn gặp tại VP..."
-                className="w-full min-h-[44px] lg:min-h-0 px-3 py-1.5 rounded-[8px] border border-black/[0.12] bg-white text-[16px] lg:text-[13px] text-[#1D1D1F] placeholder:text-[#6E6E73]/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
+                className="block w-full min-w-0 max-w-full box-border min-h-[44px] lg:min-h-0 px-3 py-1.5 rounded-[8px] border border-black/[0.12] bg-white text-[16px] lg:text-[13px] text-[#1D1D1F] placeholder:text-[#6E6E73]/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
               />
               <div className="flex items-center gap-2">
                 <button
@@ -426,7 +426,7 @@ export default function CrmInspector({
                       if (!active) onUpdateFields(item.id, { conflictCheck: cState });
                     }}
                     style={active ? { backgroundColor: cMeta.tintBg, color: cMeta.textColor } : undefined}
-                    className={`min-h-[44px] lg:min-h-0 px-2 py-1.5 rounded-[8px] border text-[12px] font-medium transition-colors motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] ${
+                    className={`min-w-0 truncate min-h-[44px] lg:min-h-0 px-2 py-1.5 rounded-[8px] border text-[12px] font-medium transition-colors motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] ${
                       active
                         ? 'border-black/[0.12]'
                         : 'border-black/[0.08] bg-white text-[#1D1D1F] hover:bg-[#F5F5F7]'
@@ -444,7 +444,7 @@ export default function CrmInspector({
               value={conflictNotesDraft}
               onChange={(e) => setConflictNotesDraft(e.target.value)}
               placeholder="Tên đối phương, bên liên quan đã đối chiếu..."
-              className="w-full p-2.5 rounded-[8px] border border-black/[0.12] bg-white text-[16px] lg:text-[12px] text-[#1D1D1F] placeholder:text-[#6E6E73]/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
+              className="block w-full min-w-0 max-w-full box-border p-2.5 rounded-[8px] border border-black/[0.12] bg-white text-[16px] lg:text-[12px] text-[#1D1D1F] placeholder:text-[#6E6E73]/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
             />
             <button
               type="button"
@@ -460,7 +460,7 @@ export default function CrmInspector({
         {/* Case Summary */}
         <div className="pt-4 border-t border-black/[0.08]">
           <h3 className="text-[15px] font-semibold text-[#1D1D1F] mb-2">Tóm tắt vụ việc</h3>
-          <div className="rounded-[10px] bg-[#F5F5F7] border border-black/[0.06] p-3.5 text-[14px] lg:text-[13px] text-[#1D1D1F] leading-relaxed whitespace-pre-wrap">
+          <div className="rounded-[10px] bg-[#F5F5F7] border border-black/[0.06] p-3.5 text-[14px] lg:text-[13px] text-[#1D1D1F] leading-relaxed whitespace-pre-wrap break-words [overflow-wrap:anywhere]">
             {item.notes}
           </div>
         </div>
@@ -491,7 +491,7 @@ export default function CrmInspector({
                 value={noteDraft}
                 onChange={(e) => setNoteDraft(e.target.value)}
                 placeholder="Đánh giá sơ bộ, tài liệu cần yêu cầu bổ sung hoặc lịch hẹn..."
-                className="w-full p-3 rounded-[10px] border border-black/[0.14] bg-white text-[16px] lg:text-[13px] text-[#1D1D1F] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
+                className="block w-full min-w-0 max-w-full box-border p-3 rounded-[10px] border border-black/[0.14] bg-white text-[16px] lg:text-[13px] text-[#1D1D1F] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
               />
               <div className="flex items-center gap-2">
                 <button
@@ -516,7 +516,7 @@ export default function CrmInspector({
               </div>
             </div>
           ) : (
-            <div className="rounded-[10px] bg-[#F5F5F7] border border-black/[0.06] p-3.5 text-[14px] lg:text-[13px] leading-relaxed whitespace-pre-wrap">
+            <div className="rounded-[10px] bg-[#F5F5F7] border border-black/[0.06] p-3.5 text-[14px] lg:text-[13px] leading-relaxed whitespace-pre-wrap break-words [overflow-wrap:anywhere]">
               {item.lawyerNotes ? (
                 <span className="text-[#1D1D1F]">{item.lawyerNotes}</span>
               ) : (
@@ -633,7 +633,7 @@ export default function CrmInspector({
       </div>
 
       {/* Sticky Bottom Thumb-Zone Bar on Mobile (< lg) */}
-      <div className="lg:hidden fixed bottom-0 inset-x-0 z-50 px-4 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-white/95 backdrop-blur-2xl border-t border-black/[0.08] flex items-center gap-2.5">
+      <div className="lg:hidden fixed bottom-0 inset-x-0 z-50 touch-none px-4 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-white/95 backdrop-blur-2xl border-t border-black/[0.08] flex items-center gap-2.5">
         <a
           href={`tel:${item.phone}`}
           className="flex-1 min-h-[46px] px-4 rounded-[12px] bg-[#0F2144] text-white text-[15px] font-semibold inline-flex items-center justify-center gap-2 active:scale-[0.98] transition-transform motion-reduce:transition-none"

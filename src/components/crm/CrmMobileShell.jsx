@@ -220,7 +220,7 @@ export default function CrmMobileShell({
         )}
 
         {tab === 'inbox' && (
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 -mx-4 px-4">
+          <div className="flex items-center gap-1.5 overflow-x-auto touch-pan-x no-scrollbar pb-0.5 -mx-4 px-4">
             {STATUS_PILLS.map((pill) => {
               const active = statusFilter === pill.id;
               return (
@@ -253,7 +253,7 @@ export default function CrmMobileShell({
         )}
 
         {tab === 'attention' && (
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 -mx-4 px-4">
+          <div className="flex items-center gap-1.5 overflow-x-auto touch-pan-x no-scrollbar pb-0.5 -mx-4 px-4">
             {[
               { id: 'all', label: 'Tất cả', count: attentionCounts.total },
               { id: 'high_priority', label: 'Ưu tiên cao', count: attentionCounts.highPriority, dotColor: '#FF3B30' },
@@ -292,7 +292,7 @@ export default function CrmMobileShell({
       </header>
 
       {/* Scrollable iOS Inset Feed */}
-      <main className="flex-1 min-h-0 overflow-y-auto px-4 pt-3 pb-[calc(5.25rem+env(safe-area-inset-bottom))] space-y-2.5 overscroll-y-contain">
+      <main className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden touch-pan-y overscroll-none px-4 pt-3 pb-[calc(5.25rem+env(safe-area-inset-bottom))] space-y-2.5">
         {dataError && (
           <div
             role="alert"
@@ -568,7 +568,7 @@ export default function CrmMobileShell({
       {/* Native iOS Bottom Tab Bar (Home Indicator Safe-Area Ready) */}
       <nav
         aria-label="Thanh điều hướng chính"
-        className="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-2xl border-t border-black/[0.08] px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] grid grid-cols-4"
+        className="fixed bottom-0 inset-x-0 z-30 touch-none bg-white/95 backdrop-blur-2xl border-t border-black/[0.08] px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] grid grid-cols-4"
       >
         {tabItems.map((t) => {
           const active = tab === t.id;
