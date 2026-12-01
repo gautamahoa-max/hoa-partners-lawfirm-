@@ -1,0 +1,235 @@
+import { normalizePhone } from './security.js';
+import { normalizeSearchText } from './feeFilter.js';
+import {
+  OFFLINE_MANUAL_SOURCES,
+  isOfflineManualSource,
+  formatConsultationSource,
+  deriveFallbackConsentNumber,
+} from './formatters.js';
+
+export const CRM_STATUSES = ['new', 'contacted', 'in_progress', 'completed'];
+
+const STATUS_SET = new Set(CRM_STATUSES);
+const SEVEN_DAYS_MS = 7 * 86400000;
+
+/**
+ * Convert a Firestore Timestamp, seconds object, ISO string, or Date into a valid Date or null.
+ */
+export function toDate(ts) {
+  if (!ts) return null;
+  if (typeof ts?.toDate === 'function') {
+    const converted = ts.toDate();
+    return converted instanceof Date && !Number.isNaN(converted.getTime()) ? converted : null;
+  }
+  if (typeof ts === 'object' && typeof ts.seconds === 'number') {
+    const d = new Date(ts.seconds * 1000);
+    return Number.isNaN(d.getTime()) ? null : d;
+  }
+  const d = ts instanceof Date ? new Date(ts.getTime()) : new Date(ts);
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
+/**
+ * Resolve normalized consultation pipeline status, defaulting unknown/empty values to 'new'.
+ */
+export function getStatus(item) {
+  const status = item?.status;
+  return STATUS_SET.has(status) ? status : 'new';
+}
+
+/**
+ * Map a raw intake source identifier to its CRM channel group ('web', 'zalo', 'hotline', 'office').
+ */
+export function getSourceGroup(source) {
+  return OFFLINE_MANUAL_SOURCES.includes(source) ? source : 'web';
+}
+
+/**
+ * Count normalized phone occurrences across all inquiries for duplicate detection.
+ */
+export function buildPhoneCounts(inquiries = []) {
+  const counts = new Map();
+  for (const row of inquiries || []) {
+    const norm = normalizePhone(row?.phone);
+    if (norm) {
+      counts.set(norm, (counts.get(norm) || 0) + 1);
+    }
+  }
+  return counts;
+}
+
+/**
+ * Return true when an online web inquiry lacks recorded PDPL consent proof.
+ */
+export function hasMissingConsent(item) {
+  return !item?.consentVersion && !isOfflineManualSource(item?.source);
+}
+
+/**
+ * Filter inquiries by smart sidebar list ('all', status, 'source:*', 'duplicates', 'missing_consent').
+ */
+export function filterBySmartList(items = [], listId = 'all', phoneCounts = new Map()) {
+  const list = items || [];
+  if (!listId || listId === 'all') return list;
+  if (STATUS_SET.has(listId)) {
+    return list.filter((item) => getStatus(item) === listId);
+  }
+  if (listId.startsWith('source:')) {
+    const group = listId.slice('source:'.length);
+    if (group === 'web' || OFFLINE_MANUAL_SOURCES.includes(group)) {
+      return list.filter((item) => getSourceGroup(item?.source) === group);
+    }
+    return list;
+  }
+  if (listId === 'duplicates') {
+    return list.filter((item) => {
+      const norm = normalizePhone(item?.phone);
+      return norm && (phoneCounts.get(norm) || 0) > 1;
+    });
+  }
+  if (listId === 'missing_consent') {
+    return list.filter((item) => hasMissingConsent(item));
+  }
+  return list;
+}
+
+/**
+ * Check whether an inquiry matches a Vietnamese diacritic-insensitive text or phone query.
+ */
+export function matchesInquiry(item, query, allInquiries = []) {
+  const rawQuery = String(query || '').trim();
+  const normQuery = normalizeSearchText(rawQuery);
+  if (!normQuery) return true;
+
+  const phoneDigitsQuery = normalizePhone(rawQuery);
+  if (phoneDigitsQuery.length >= 3 && normalizePhone(item?.phone).includes(phoneDigitsQuery)) {
+    return true;
+  }
+  if ((item?.phone || '').includes(rawQuery)) {
+    return true;
+  }
+
+  const haystacks = [
+    item?.fullName,
+    item?.email,
+    item?.service,
+    item?.notes,
+    item?.lawyerNotes,
+    item?.consentVersion,
+    formatConsultationSource(item?.source),
+    deriveFallbackConsentNumber(item, allInquiries),
+  ];
+
+  return haystacks.some((val) => normalizeSearchText(val).includes(normQuery));
+}
+
+/**
+ * Group inquiries into the 4 ordered CRM pipeline columns while preserving input order.
+ */
+export function groupByStatus(items = []) {
+  const buckets = {
+    new: [],
+    contacted: [],
+    in_progress: [],
+    completed: [],
+  };
+  for (const item of items || []) {
+    buckets[getStatus(item)].push(item);
+  }
+  return buckets;
+}
+
+/**
+ * Compute summary CRM metrics across total, pending, 7-day intake, and completion rate.
+ */
+export function computeCrmMetrics(inquiries = [], now = new Date()) {
+  const list = inquiries || [];
+  const total = list.length;
+  const nowMs = now instanceof Date ? now.getTime() : new Date(now).getTime();
+
+  let pending = 0;
+  let completed = 0;
+  let last7Days = 0;
+
+  for (const item of list) {
+    const status = getStatus(item);
+    if (status === 'new') pending += 1;
+    if (status === 'completed') completed += 1;
+
+    const created = toDate(item?.createdAt);
+    if (created) {
+      const ageMs = nowMs - created.getTime();
+      if (ageMs >= 0 && ageMs <= SEVEN_DAYS_MS) {
+        last7Days += 1;
+      }
+    }
+  }
+
+  return {
+    total,
+    pending,
+    last7Days,
+    completionRate: total ? Math.round((completed / total) * 100) : 0,
+  };
+}
+
+/**
+ * Build reverse-chronological activity events from an inquiry's audit timestamps.
+ */
+export function buildActivityTimeline(item) {
+  if (!item) return [];
+  const events = [
+    {
+      type: 'received',
+      date: toDate(item.createdAt),
+      label: 'Tiếp nhận hồ sơ',
+      detail: formatConsultationSource(item.source),
+    },
+    {
+      type: 'consent',
+      date: toDate(item.consentAcceptedAt),
+      label: 'Xác nhận thư chấp thuận',
+      detail: item.consentVersion || '',
+    },
+    {
+      type: 'updated',
+      date: toDate(item.updatedAt),
+      label: 'Cập nhật gần nhất',
+      detail: item.updatedBy || '',
+    },
+  ];
+
+  return events
+    .filter((ev) => ev.date !== null)
+    .sort((a, b) => b.date.getTime() - a.date.getTime());
+}
+
+/**
+ * Format a timestamp into concise Vietnamese relative time or dd/mm/yyyy after 7 days.
+ */
+export function formatRelativeTimeVi(input, now = new Date()) {
+  const date = toDate(input);
+  if (!date) return '';
+  const nowMs = now instanceof Date ? now.getTime() : new Date(now).getTime();
+  const diffSec = Math.floor((nowMs - date.getTime()) / 1000);
+
+  if (diffSec < 60) return 'Vừa xong';
+  const diffMin = Math.floor(diffSec / 60);
+  if (diffMin < 60) return `${diffMin} phút trước`;
+  const diffHour = Math.floor(diffMin / 60);
+  if (diffHour < 24) return `${diffHour} giờ trước`;
+  const diffDay = Math.floor(diffHour / 24);
+  if (diffDay < 7) return `${diffDay} ngày trước`;
+  return date.toLocaleDateString('vi-VN');
+}
+
+/**
+ * Find other consultation records sharing the same normalized phone number.
+ */
+export function findRelatedInquiries(item, inquiries = []) {
+  const targetPhone = normalizePhone(item?.phone);
+  if (!targetPhone) return [];
+  return (inquiries || []).filter(
+    (other) => other?.id !== item?.id && normalizePhone(other?.phone) === targetPhone
+  );
+}

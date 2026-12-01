@@ -1,0 +1,363 @@
+import React, { useState, useEffect } from 'react';
+import {
+  CRM_STATUSES,
+  getStatus,
+  toDate,
+  buildActivityTimeline,
+  findRelatedInquiries,
+  hasMissingConsent,
+} from '../../utils/crm';
+import {
+  formatConsultationSource,
+  deriveFallbackConsentNumber,
+  buildZaloContextMessage,
+  isOfflineManualSource,
+} from '../../utils/formatters';
+import { normalizePhone } from '../../utils/security';
+import { PhoneIcon } from '../Icons';
+import { STATUS_META } from './crmTheme';
+
+export default function CrmInspector({
+  item,
+  allInquiries,
+  exportingPdfId,
+  onClose,
+  onSelect,
+  onUpdateStatus,
+  onSaveNotes,
+  onExportPdf,
+  onDelete,
+}) {
+  const [isEditingNote, setIsEditingNote] = useState(false);
+  const [noteDraft, setNoteDraft] = useState('');
+  const [isSavingNote, setIsSavingNote] = useState(false);
+  const [copiedZalo, setCopiedZalo] = useState(false);
+
+  useEffect(() => {
+    setIsEditingNote(false);
+    setNoteDraft(item?.lawyerNotes || '');
+    setCopiedZalo(false);
+  }, [item?.id, item?.lawyerNotes]);
+
+  if (!item) return null;
+
+  const status = getStatus(item);
+  const consentNumber = deriveFallbackConsentNumber(item, allInquiries);
+  const consentTime = toDate(item.consentAcceptedAt);
+  const timeline = buildActivityTimeline(item);
+  const related = findRelatedInquiries(item, allInquiries);
+  const zaloTarget = normalizePhone(item.phone).replace(/^\+/, '');
+  const isOffline = isOfflineManualSource(item.source);
+  const missingConsent = hasMissingConsent(item);
+
+  const handleSaveNotes = async () => {
+    if (isSavingNote) return;
+    setIsSavingNote(true);
+    try {
+      const ok = await onSaveNotes(item.id, noteDraft.trim());
+      if (ok) {
+        setIsEditingNote(false);
+      }
+    } finally {
+      setIsSavingNote(false);
+    }
+  };
+
+  const handleCopyZalo = async () => {
+    const text = buildZaloContextMessage({
+      fullName: item.fullName,
+      consentNumber,
+      notes: item.notes,
+      lang: item.lang || 'vi',
+    });
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedZalo(true);
+      setTimeout(() => setCopiedZalo(false), 2000);
+    } catch {
+      // Clipboard unavailable in restricted context
+    }
+  };
+
+  return (
+    <aside
+      aria-label="Chi tiết hồ sơ"
+      className="fixed inset-0 z-40 lg:static lg:z-auto lg:w-[400px] lg:shrink-0 flex flex-col bg-white border-l border-black/[0.08] text-left overflow-hidden"
+    >
+      {/* Inspector Header */}
+      <div className="px-5 py-4 border-b border-black/[0.08] flex items-start justify-between gap-3 bg-white/80 backdrop-blur-xl">
+        <div className="min-w-0">
+          <h2 className="text-[22px] font-semibold text-[#1D1D1F] tracking-tight leading-tight">
+            {item.fullName}
+          </h2>
+          <p className="mt-1 text-[13px] text-[#6E6E73]">
+            {formatConsultationSource(item.source)}
+            {item.service ? ` — ${item.service}` : ''}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={onClose}
+          className="shrink-0 px-2.5 py-1 rounded-[8px] text-[13px] font-medium text-[#6E6E73] hover:text-[#1D1D1F] hover:bg-black/[0.05] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] transition-colors motion-reduce:transition-none"
+        >
+          Đóng
+        </button>
+      </div>
+
+      {/* Scrollable Inspector Body */}
+      <div className="flex-1 overflow-y-auto px-5 py-4 space-y-5 text-[13px]">
+        {/* Status Segmented Control */}
+        <div>
+          <p className="text-[12px] font-semibold text-[#6E6E73] mb-2">Trạng thái xử lý</p>
+          <div className="grid grid-cols-2 gap-1.5">
+            {CRM_STATUSES.map((st) => {
+              const meta = STATUS_META[st];
+              const active = status === st;
+              return (
+                <button
+                  key={st}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => {
+                    if (!active) onUpdateStatus(item.id, st);
+                  }}
+                  style={active ? { backgroundColor: meta.tintBg, color: meta.textColor } : undefined}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-[8px] border text-[12px] font-medium transition-colors motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] ${
+                    active
+                      ? 'border-black/[0.12]'
+                      : 'border-black/[0.08] bg-white text-[#1D1D1F] hover:bg-[#F5F5F7]'
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="w-2 h-2 rounded-full shrink-0"
+                    style={{ backgroundColor: meta.dotColor }}
+                  />
+                  <span className="truncate">{meta.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Contact Actions */}
+        <div className="pt-4 border-t border-black/[0.08] space-y-2">
+          <div className="flex flex-wrap gap-2">
+            <a
+              href={`tel:${item.phone}`}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-[#0F2144] hover:bg-[#162A56] text-white text-[13px] font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] transition-colors motion-reduce:transition-none"
+            >
+              <PhoneIcon className="w-3.5 h-3.5" />
+              <span>Gọi {item.phone}</span>
+            </a>
+
+            {zaloTarget && (
+              <a
+                href={`https://zalo.me/${zaloTarget}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center px-3 py-1.5 rounded-[8px] border border-black/[0.12] bg-white hover:bg-[#F5F5F7] text-[#1D1D1F] text-[13px] font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] transition-colors motion-reduce:transition-none"
+              >
+                Mở Zalo
+              </a>
+            )}
+
+            {item.email && (
+              <a
+                href={`mailto:${item.email}`}
+                className="inline-flex items-center px-3 py-1.5 rounded-[8px] border border-black/[0.12] bg-white hover:bg-[#F5F5F7] text-[#1D1D1F] text-[13px] font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] transition-colors motion-reduce:transition-none"
+              >
+                Gửi email
+              </a>
+            )}
+
+            <button
+              type="button"
+              onClick={handleCopyZalo}
+              className="inline-flex items-center px-3 py-1.5 rounded-[8px] border border-black/[0.12] bg-white hover:bg-[#F5F5F7] text-[#1D1D1F] text-[13px] font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] transition-colors motion-reduce:transition-none"
+            >
+              {copiedZalo ? 'Đã sao chép' : 'Sao chép tin Zalo'}
+            </button>
+          </div>
+          {item.email && (
+            <p className="text-[12px] text-[#6E6E73] break-all">{item.email}</p>
+          )}
+        </div>
+
+        {/* Case Summary */}
+        <div className="pt-4 border-t border-black/[0.08]">
+          <h3 className="text-[15px] font-semibold text-[#1D1D1F] mb-2">Tóm tắt vụ việc</h3>
+          <div className="rounded-[10px] bg-[#F5F5F7] border border-black/[0.06] p-3.5 text-[13px] text-[#1D1D1F] leading-relaxed whitespace-pre-wrap">
+            {item.notes}
+          </div>
+        </div>
+
+        {/* Internal Lawyer Notes */}
+        <div className="pt-4 border-t border-black/[0.08]">
+          <div className="flex items-center justify-between mb-2">
+            <h3 className="text-[15px] font-semibold text-[#1D1D1F]">Ghi chú luật sư</h3>
+            {!isEditingNote && (
+              <button
+                type="button"
+                onClick={() => {
+                  setNoteDraft(item.lawyerNotes || '');
+                  setIsEditingNote(true);
+                }}
+                className="text-[13px] font-medium text-[#0F2144] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] rounded-[6px] px-1"
+              >
+                {item.lawyerNotes ? 'Sửa ghi chú' : 'Thêm ghi chú'}
+              </button>
+            )}
+          </div>
+
+          {isEditingNote ? (
+            <div className="space-y-2.5">
+              <textarea
+                rows={4}
+                maxLength={5000}
+                value={noteDraft}
+                onChange={(e) => setNoteDraft(e.target.value)}
+                placeholder="Đánh giá sơ bộ, tài liệu cần yêu cầu bổ sung hoặc lịch hẹn..."
+                className="w-full p-3 rounded-[10px] border border-black/[0.14] bg-white text-[13px] text-[#1D1D1F] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
+              />
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  disabled={isSavingNote}
+                  onClick={handleSaveNotes}
+                  className="px-3.5 py-1.5 rounded-[8px] bg-[#0F2144] hover:bg-[#162A56] disabled:opacity-50 text-white text-[13px] font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] transition-colors motion-reduce:transition-none"
+                >
+                  {isSavingNote ? 'Đang lưu...' : 'Lưu ghi chú'}
+                </button>
+                <button
+                  type="button"
+                  disabled={isSavingNote}
+                  onClick={() => {
+                    setIsEditingNote(false);
+                    setNoteDraft(item.lawyerNotes || '');
+                  }}
+                  className="px-3.5 py-1.5 rounded-[8px] border border-black/[0.12] bg-white hover:bg-[#F5F5F7] text-[#1D1D1F] text-[13px] font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] transition-colors motion-reduce:transition-none"
+                >
+                  Hủy
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="rounded-[10px] bg-[#F5F5F7] border border-black/[0.06] p-3.5 text-[13px] leading-relaxed whitespace-pre-wrap">
+              {item.lawyerNotes ? (
+                <span className="text-[#1D1D1F]">{item.lawyerNotes}</span>
+              ) : (
+                <span className="text-[#6E6E73]">Chưa có ghi chú nội bộ</span>
+              )}
+            </div>
+          )}
+        </div>
+
+        {/* Consent Archive (Case File Touch: Lora serif on consent number) */}
+        <div className="pt-4 border-t border-black/[0.08]">
+          <h3 className="text-[15px] font-semibold text-[#1D1D1F] mb-2">Thư chấp thuận</h3>
+          {consentNumber || item.consentVersion || consentTime ? (
+            <div className="rounded-[10px] bg-[#F5F5F7] border border-black/[0.06] p-3.5 space-y-2.5">
+              {consentNumber && (
+                <div>
+                  <span className="block text-[11px] text-[#6E6E73]">Số hồ sơ lưu trữ</span>
+                  <span className="font-serif text-[20px] font-semibold text-[#0F2144] tracking-tight tabular-nums">
+                    {consentNumber}
+                  </span>
+                </div>
+              )}
+              <div className="text-[12px] text-[#6E6E73] space-y-0.5">
+                {item.consentVersion && <p>Phiên bản: {item.consentVersion}</p>}
+                {consentTime && <p>Xác nhận lúc: {consentTime.toLocaleString('vi-VN')}</p>}
+              </div>
+              <button
+                type="button"
+                disabled={exportingPdfId === item.id}
+                onClick={() => onExportPdf(item, consentNumber)}
+                className="w-full py-2 px-3 rounded-[8px] border border-black/[0.12] bg-white hover:bg-black/[0.03] disabled:opacity-50 text-[#0F2144] text-[13px] font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] transition-colors motion-reduce:transition-none"
+              >
+                {exportingPdfId === item.id ? 'Đang xuất PDF...' : 'Tải PDF chấp thuận'}
+              </button>
+            </div>
+          ) : isOffline ? (
+            <p className="text-[13px] text-[#6E6E73]">Tiếp nhận ngoài website</p>
+          ) : missingConsent ? (
+            <p className="text-[13px] font-medium text-[#C93400]">Thiếu dấu vết chấp thuận</p>
+          ) : null}
+        </div>
+
+        {/* Activity Timeline */}
+        {timeline.length > 0 && (
+          <div className="pt-4 border-t border-black/[0.08]">
+            <h3 className="text-[15px] font-semibold text-[#1D1D1F] mb-2.5">Lịch sử</h3>
+            <ol className="space-y-3 border-l border-black/[0.1] ml-1.5 pl-4">
+              {timeline.map((ev) => (
+                <li key={ev.type} className="relative">
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-[21px] top-1.5 w-2 h-2 rounded-full bg-[#0F2144]"
+                  />
+                  <p className="text-[13px] font-medium text-[#1D1D1F]">{ev.label}</p>
+                  {ev.detail && <p className="text-[12px] text-[#6E6E73]">{ev.detail}</p>}
+                  <p className="text-[11px] text-[#6E6E73] tabular-nums">
+                    {ev.date.toLocaleString('vi-VN')}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
+
+        {/* Related Records with Same Phone */}
+        {related.length > 0 && (
+          <div className="pt-4 border-t border-black/[0.08]">
+            <h3 className="text-[15px] font-semibold text-[#1D1D1F] mb-2">
+              Hồ sơ cùng số điện thoại ({related.length})
+            </h3>
+            <div className="space-y-1.5">
+              {related.map((other) => {
+                const otherDate = toDate(other.createdAt);
+                const otherMeta = STATUS_META[getStatus(other)];
+                return (
+                  <button
+                    key={other.id}
+                    type="button"
+                    onClick={() => onSelect(other.id)}
+                    className="w-full text-left p-2.5 rounded-[8px] border border-black/[0.08] bg-white hover:bg-[#F5F5F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] transition-colors motion-reduce:transition-none"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-medium text-[#1D1D1F] truncate">{other.fullName}</span>
+                      <span
+                        className="shrink-0 text-[11px] font-medium"
+                        style={{ color: otherMeta.textColor }}
+                      >
+                        {otherMeta.label}
+                      </span>
+                    </div>
+                    <p className="mt-0.5 text-[12px] text-[#6E6E73] truncate">{other.notes}</p>
+                    {otherDate && (
+                      <p className="mt-0.5 text-[11px] text-[#6E6E73] tabular-nums">
+                        {otherDate.toLocaleDateString('vi-VN')}
+                      </p>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Delete Record */}
+        <div className="pt-4 border-t border-black/[0.08]">
+          <button
+            type="button"
+            onClick={() => onDelete(item.id)}
+            className="px-3 py-1.5 rounded-[8px] text-[13px] font-medium text-[#C93400] hover:bg-[#FF3B30]/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] transition-colors motion-reduce:transition-none"
+          >
+            Xóa hồ sơ
+          </button>
+        </div>
+      </div>
+    </aside>
+  );
+}
