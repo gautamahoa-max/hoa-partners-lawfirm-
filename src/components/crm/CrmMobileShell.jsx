@@ -15,7 +15,9 @@ import {
 } from '../../utils/crm';
 import { formatConsultationSource } from '../../utils/formatters';
 import { normalizePhone } from '../../utils/security';
+import { resolveDrillListLabel } from '../../utils/crmKpi';
 import { PhoneIcon } from '../Icons';
+import CrmKpiDashboard from './CrmKpiDashboard';
 import {
   STATUS_META,
   PRIORITY_META,
@@ -34,6 +36,15 @@ const STATUS_PILLS = [
 
 function MobileTabIcon({ id, active }) {
   const stroke = active ? '#0F2144' : '#6E6E73';
+  if (id === 'dashboard') {
+    return (
+      <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke={stroke} strokeWidth={1.75} aria-hidden="true">
+        <rect x="4" y="12" width="3.5" height="8" rx="1.2" />
+        <rect x="10.25" y="7" width="3.5" height="13" rx="1.2" />
+        <rect x="16.5" y="4" width="3.5" height="16" rx="1.2" />
+      </svg>
+    );
+  }
   if (id === 'inbox') {
     return (
       <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke={stroke} strokeWidth={1.75} aria-hidden="true">
@@ -88,9 +99,10 @@ export default function CrmMobileShell({
   onBack,
   onLogout,
 }) {
-  const [tab, setTab] = useState('inbox'); // 'inbox' | 'schedule' | 'attention' | 'account'
+  const [tab, setTab] = useState('dashboard'); // 'dashboard' | 'inbox' | 'schedule' | 'attention' | 'account'
   const [statusFilter, setStatusFilter] = useState('all');
   const [attentionFilter, setAttentionFilter] = useState('all');
+  const [kpiDrillFilter, setKpiDrillFilter] = useState(null);
 
   const statusCounts = useMemo(() => {
     const counts = { all: inquiries.length, new: 0, contacted: 0, in_progress: 0, completed: 0 };
@@ -135,20 +147,60 @@ export default function CrmMobileShell({
       return [];
     }
 
+    if (kpiDrillFilter && (tab === 'inbox' || tab === 'schedule')) {
+      base = filterBySmartList(base, kpiDrillFilter, phoneCounts);
+    }
+
     if (!query.trim()) return base;
     return base.filter((item) => matchesInquiry(item, query, inquiries));
-  }, [tab, statusFilter, attentionFilter, inquiries, scheduledItems, phoneCounts, query]);
+  }, [tab, statusFilter, attentionFilter, kpiDrillFilter, inquiries, scheduledItems, phoneCounts, query]);
+
+  const handleMobileDrillDown = (listId) => {
+    if (!listId || listId === 'all' || CRM_STATUSES.includes(listId)) {
+      setStatusFilter(listId || 'all');
+      setKpiDrillFilter(null);
+      setTab('inbox');
+      return;
+    }
+    if (listId === 'overdue') {
+      setKpiDrillFilter('overdue');
+      setTab('schedule');
+      return;
+    }
+    if (listId === 'scheduled') {
+      setKpiDrillFilter(null);
+      setTab('schedule');
+      return;
+    }
+    if (listId === 'high_priority' || listId === 'duplicates' || listId === 'missing_consent') {
+      setAttentionFilter(listId);
+      setKpiDrillFilter(null);
+      setTab('attention');
+      return;
+    }
+    setStatusFilter('all');
+    setKpiDrillFilter(listId);
+    setTab('inbox');
+  };
 
   const tabTitle =
-    tab === 'inbox'
-      ? 'Hồ sơ'
-      : tab === 'schedule'
-        ? 'Lịch hẹn'
-        : tab === 'attention'
-          ? 'Cần chú ý'
-          : 'Tài khoản';
+    tab === 'dashboard'
+      ? 'Tổng quan KPI'
+      : tab === 'inbox'
+        ? 'Hồ sơ'
+        : tab === 'schedule'
+          ? 'Lịch hẹn'
+          : tab === 'attention'
+            ? 'Cần chú ý'
+            : 'Tài khoản';
 
   const tabItems = [
+    {
+      id: 'dashboard',
+      label: 'Tổng quan',
+      badge: 0,
+      urgentBadge: false,
+    },
     {
       id: 'inbox',
       label: 'Hồ sơ',
@@ -194,7 +246,7 @@ export default function CrmMobileShell({
           )}
         </div>
 
-        {tab !== 'account' && (
+        {tab !== 'account' && tab !== 'dashboard' && (
           <div className="relative">
             <label htmlFor="crm-mobile-search" className="sr-only">
               Tìm kiếm hồ sơ
@@ -228,7 +280,10 @@ export default function CrmMobileShell({
                   key={pill.id}
                   type="button"
                   aria-pressed={active}
-                  onClick={() => setStatusFilter(pill.id)}
+                  onClick={() => {
+                    setStatusFilter(pill.id);
+                    setKpiDrillFilter(null);
+                  }}
                   className={`shrink-0 min-h-[36px] inline-flex items-center gap-1.5 px-3 rounded-full text-[13px] font-medium transition-colors motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] ${
                     active
                       ? 'bg-[#0F2144] text-white'
@@ -305,7 +360,28 @@ export default function CrmMobileShell({
           </div>
         )}
 
-        {tab === 'account' ? (
+        {kpiDrillFilter && (tab === 'inbox' || tab === 'schedule') && (
+          <div className="rounded-[10px] bg-[#0F2144]/[0.08] border border-[#0F2144]/15 px-3 py-2 flex items-center justify-between gap-2 text-[13px]">
+            <span className="font-medium text-[#0F2144] truncate">
+              Đang lọc: {resolveDrillListLabel(kpiDrillFilter)}
+            </span>
+            <button
+              type="button"
+              onClick={() => setKpiDrillFilter(null)}
+              className="shrink-0 font-semibold text-[#0071E3] px-1.5 py-0.5 rounded"
+            >
+              Bỏ lọc
+            </button>
+          </div>
+        )}
+
+        {tab === 'dashboard' ? (
+          isDataLoading ? (
+            <div className="py-16 text-center text-[14px] text-[#6E6E73]">Đang tải số liệu KPI…</div>
+          ) : (
+            <CrmKpiDashboard inquiries={inquiries} onDrillDown={handleMobileDrillDown} compact />
+          )
+        ) : tab === 'account' ? (
           <div className="space-y-4">
             {/* Lawyer Profile Card */}
             <div className="rounded-[14px] bg-white border border-black/[0.06] p-4 flex items-center gap-3.5">
@@ -402,6 +478,15 @@ export default function CrmMobileShell({
                   className="min-h-[40px] px-4 rounded-full border border-black/[0.12] bg-white text-[14px] font-medium text-[#1D1D1F]"
                 >
                   Xóa từ khóa
+                </button>
+              )}
+              {kpiDrillFilter && (
+                <button
+                  type="button"
+                  onClick={() => setKpiDrillFilter(null)}
+                  className="min-h-[40px] px-4 rounded-full bg-[#0F2144] text-white text-[14px] font-medium"
+                >
+                  Bỏ lọc KPI
                 </button>
               )}
               {tab === 'inbox' && statusFilter !== 'all' && (
@@ -568,7 +653,7 @@ export default function CrmMobileShell({
       {/* Native iOS Bottom Tab Bar (Home Indicator Safe-Area Ready) */}
       <nav
         aria-label="Thanh điều hướng chính"
-        className="fixed bottom-0 inset-x-0 z-30 touch-none bg-white/95 backdrop-blur-2xl border-t border-black/[0.08] px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] grid grid-cols-4"
+        className="fixed bottom-0 inset-x-0 z-30 touch-none bg-white/95 backdrop-blur-2xl border-t border-black/[0.08] px-1.5 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] grid grid-cols-5"
       >
         {tabItems.map((t) => {
           const active = tab === t.id;
@@ -577,8 +662,11 @@ export default function CrmMobileShell({
               key={t.id}
               type="button"
               aria-pressed={active}
-              onClick={() => setTab(t.id)}
-              className="relative min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-[10px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
+              onClick={() => {
+                setTab(t.id);
+                setKpiDrillFilter(null);
+              }}
+              className="relative min-h-[48px] px-0.5 flex flex-col items-center justify-center gap-0.5 rounded-[10px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
             >
               <div className="relative">
                 <MobileTabIcon id={t.id} active={active} />
@@ -593,7 +681,7 @@ export default function CrmMobileShell({
                 )}
               </div>
               <span
-                className={`text-[11px] leading-tight ${
+                className={`text-[10px] leading-tight whitespace-nowrap ${
                   active ? 'font-semibold text-[#0F2144]' : 'font-medium text-[#6E6E73]'
                 }`}
               >

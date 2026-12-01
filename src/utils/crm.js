@@ -22,6 +22,7 @@ export const CRM_PRACTICE_AREAS = [
 const STATUS_SET = new Set(CRM_STATUSES);
 const PRIORITY_SET = new Set(CRM_PRIORITIES);
 const CONFLICT_SET = new Set(CRM_CONFLICT_STATES);
+const PRACTICE_AREA_SET = new Set(CRM_PRACTICE_AREAS);
 const SEVEN_DAYS_MS = 7 * 86400000;
 
 /**
@@ -105,9 +106,9 @@ export function hasMissingConsent(item) {
 }
 
 /**
- * Filter inquiries by smart sidebar list ('all', status, 'source:*', 'duplicates', 'missing_consent', 'high_priority', 'scheduled').
+ * Filter inquiries by smart sidebar list or KPI drill-down ID.
  */
-export function filterBySmartList(items = [], listId = 'all', phoneCounts = new Map()) {
+export function filterBySmartList(items = [], listId = 'all', phoneCounts = new Map(), now = new Date()) {
   const list = items || [];
   if (!listId || listId === 'all') return list;
   if (STATUS_SET.has(listId)) {
@@ -117,6 +118,16 @@ export function filterBySmartList(items = [], listId = 'all', phoneCounts = new 
     const group = listId.slice('source:'.length);
     if (group === 'web' || OFFLINE_MANUAL_SOURCES.includes(group)) {
       return list.filter((item) => getSourceGroup(item?.source) === group);
+    }
+    return list;
+  }
+  if (listId.startsWith('practice:')) {
+    const area = listId.slice('practice:'.length);
+    if (area === 'unclassified') {
+      return list.filter((item) => !PRACTICE_AREA_SET.has(item?.practiceArea));
+    }
+    if (PRACTICE_AREA_SET.has(area)) {
+      return list.filter((item) => item?.practiceArea === area);
     }
     return list;
   }
@@ -137,6 +148,24 @@ export function filterBySmartList(items = [], listId = 'all', phoneCounts = new 
   }
   if (listId === 'scheduled') {
     return list.filter((item) => getStatus(item) !== 'completed' && toDate(item?.nextActionAt) !== null);
+  }
+  if (listId === 'overdue') {
+    return list.filter((item) => isActionOverdue(item, now));
+  }
+  if (listId === 'conflict_issue') {
+    return list.filter((item) => getConflictCheck(item) === 'conflict');
+  }
+  if (listId === 'conflict_pending') {
+    return list.filter((item) => getStatus(item) !== 'new' && getConflictCheck(item) === 'pending');
+  }
+  if (listId === 'urgent_uncontacted') {
+    return list.filter((item) => {
+      const p = getPriority(item);
+      return getStatus(item) === 'new' && (p === 'urgent' || p === 'high');
+    });
+  }
+  if (listId === 'responded') {
+    return list.filter((item) => getStatus(item) !== 'new');
   }
   return list;
 }

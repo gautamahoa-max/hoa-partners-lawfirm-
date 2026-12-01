@@ -6,26 +6,34 @@ import {
   groupByStatus,
   computeCrmMetrics,
 } from '../../utils/crm';
-import { CRM_FONT_STACK, STATUS_META, SOURCE_GROUP_LABELS } from './crmTheme';
+import { CRM_FONT_STACK } from './crmTheme';
+import { resolveDrillListLabel } from '../../utils/crmKpi';
 import CrmSidebar from './CrmSidebar';
 import CrmMobileShell from './CrmMobileShell';
+import CrmKpiDashboard from './CrmKpiDashboard';
 import CrmPipeline from './CrmPipeline';
 import CrmTable from './CrmTable';
 import CrmInspector from './CrmInspector';
 import ManualLeadSheet from './ManualLeadSheet';
 
+const SIDEBAR_NATIVE_LISTS = new Set([
+  'all',
+  'new',
+  'contacted',
+  'in_progress',
+  'completed',
+  'source:web',
+  'source:zalo',
+  'source:hotline',
+  'source:office',
+  'duplicates',
+  'missing_consent',
+  'high_priority',
+  'scheduled',
+]);
+
 function resolveListTitle(listId) {
-  if (!listId || listId === 'all') return 'Tất cả hồ sơ';
-  if (STATUS_META[listId]) return STATUS_META[listId].label;
-  if (listId.startsWith('source:')) {
-    const key = listId.slice('source:'.length);
-    return `Nguồn ${SOURCE_GROUP_LABELS[key] || key}`;
-  }
-  if (listId === 'duplicates') return 'Hồ sơ trùng SĐT';
-  if (listId === 'missing_consent') return 'Thiếu thư chấp thuận';
-  if (listId === 'high_priority') return 'Ưu tiên cao';
-  if (listId === 'scheduled') return 'Lịch hẹn & hạn xử lý';
-  return 'Tất cả hồ sơ';
+  return resolveDrillListLabel(listId);
 }
 
 export default function CrmWorkspace({
@@ -47,7 +55,8 @@ export default function CrmWorkspace({
 }) {
   const [activeList, setActiveList] = useState('all');
   const [query, setQuery] = useState('');
-  const [view, setView] = useState('pipeline');
+  const [view, setView] = useState('dashboard'); // 'dashboard' | 'pipeline' | 'list'
+  const [lastCaseView, setLastCaseView] = useState('pipeline');
   const [selectedId, setSelectedId] = useState(null);
   const [showManualSheet, setShowManualSheet] = useState(false);
   const [sortDesc, setSortDesc] = useState(true);
@@ -178,7 +187,14 @@ export default function CrmWorkspace({
           inquiries={inquiries}
           phoneCounts={phoneCounts}
           activeList={activeList}
-          onSelectList={setActiveList}
+          isDashboard={view === 'dashboard'}
+          onOpenDashboard={() => setView('dashboard')}
+          onSelectList={(nextList) => {
+            setActiveList(nextList);
+            if (view === 'dashboard') {
+              setView(lastCaseView);
+            }
+          }}
           onBack={onBack}
           onLogout={onLogout}
         />
@@ -188,7 +204,7 @@ export default function CrmWorkspace({
           <header className="bg-white/70 backdrop-blur-xl border-b border-black/[0.08] px-5 py-3 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <h1 className="text-[22px] font-semibold tracking-tight text-[#1D1D1F] truncate">
-                {listTitle}
+                {view === 'dashboard' ? 'Tổng quan KPI' : listTitle}
               </h1>
             </div>
 
@@ -203,7 +219,14 @@ export default function CrmWorkspace({
                   id="crm-search"
                   type="text"
                   value={query}
-                  onChange={(e) => setQuery(e.target.value)}
+                  onChange={(e) => {
+                    const nextQuery = e.target.value;
+                    setQuery(nextQuery);
+                    if (nextQuery.trim() && view === 'dashboard') {
+                      setView('list');
+                      setLastCaseView('list');
+                    }
+                  }}
                   placeholder="Tìm hồ sơ, SĐT... (⌘K)"
                   className="w-full px-3 py-1.5 pr-12 rounded-[8px] border border-black/[0.12] bg-white/90 text-[13px] text-[#1D1D1F] placeholder:text-[#6E6E73] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
                 />
@@ -226,8 +249,23 @@ export default function CrmWorkspace({
               >
                 <button
                   type="button"
+                  aria-pressed={view === 'dashboard'}
+                  onClick={() => setView('dashboard')}
+                  className={`px-3 py-1 rounded-[6px] text-[12px] font-medium transition-colors motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] ${
+                    view === 'dashboard'
+                      ? 'bg-white text-[#1D1D1F] shadow-sm'
+                      : 'text-[#6E6E73] hover:text-[#1D1D1F]'
+                  }`}
+                >
+                  Tổng quan
+                </button>
+                <button
+                  type="button"
                   aria-pressed={view === 'pipeline'}
-                  onClick={() => setView('pipeline')}
+                  onClick={() => {
+                    setView('pipeline');
+                    setLastCaseView('pipeline');
+                  }}
                   className={`px-3 py-1 rounded-[6px] text-[12px] font-medium transition-colors motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] ${
                     view === 'pipeline'
                       ? 'bg-white text-[#1D1D1F] shadow-sm'
@@ -239,7 +277,10 @@ export default function CrmWorkspace({
                 <button
                   type="button"
                   aria-pressed={view === 'list'}
-                  onClick={() => setView('list')}
+                  onClick={() => {
+                    setView('list');
+                    setLastCaseView('list');
+                  }}
                   className={`px-3 py-1 rounded-[6px] text-[12px] font-medium transition-colors motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] ${
                     view === 'list'
                       ? 'bg-white text-[#1D1D1F] shadow-sm'
@@ -269,27 +310,44 @@ export default function CrmWorkspace({
             </div>
           </header>
 
-          {/* Inline Metrics Strip */}
-          <div className="px-5 py-2 bg-white/60 border-b border-black/[0.08] flex flex-wrap items-center gap-y-1 text-[12px] divide-x divide-black/[0.08]">
-            <div className="pr-4 flex items-baseline gap-1.5">
-              <span className="text-[#6E6E73]">Tổng hồ sơ</span>
-              <span className="font-semibold text-[#1D1D1F] tabular-nums">{metrics.total}</span>
+          {/* Inline Metrics Strip & KPI Drill Banner (when viewing cases) */}
+          {view !== 'dashboard' && (
+            <div className="px-5 py-2 bg-white/60 border-b border-black/[0.08] flex flex-wrap items-center justify-between gap-2 text-[12px]">
+              <div className="flex flex-wrap items-center gap-y-1 divide-x divide-black/[0.08]">
+                <div className="pr-4 flex items-baseline gap-1.5">
+                  <span className="text-[#6E6E73]">Tổng hồ sơ</span>
+                  <span className="font-semibold text-[#1D1D1F] tabular-nums">{metrics.total}</span>
+                </div>
+                <div className="px-4 flex items-baseline gap-1.5">
+                  <span className="text-[#6E6E73]">Chờ tiếp nhận</span>
+                  <span className="font-semibold text-[#C93400] tabular-nums">{metrics.pending}</span>
+                </div>
+                <div className="px-4 flex items-baseline gap-1.5">
+                  <span className="text-[#6E6E73]">7 ngày qua</span>
+                  <span className="font-semibold text-[#1D1D1F] tabular-nums">{metrics.last7Days}</span>
+                </div>
+                <div className="pl-4 flex items-baseline gap-1.5">
+                  <span className="text-[#6E6E73]">Tỷ lệ hoàn tất</span>
+                  <span className="font-semibold text-[#248A3D] tabular-nums">
+                    {metrics.completionRate}%
+                  </span>
+                </div>
+              </div>
+
+              {!SIDEBAR_NATIVE_LISTS.has(activeList) && (
+                <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-[8px] bg-[#0F2144]/[0.08] text-[#0F2144]">
+                  <span className="font-medium">Đang lọc từ KPI: {listTitle}</span>
+                  <button
+                    type="button"
+                    onClick={() => setActiveList('all')}
+                    className="font-semibold text-[#0071E3] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] rounded"
+                  >
+                    Bỏ lọc
+                  </button>
+                </div>
+              )}
             </div>
-            <div className="px-4 flex items-baseline gap-1.5">
-              <span className="text-[#6E6E73]">Chờ tiếp nhận</span>
-              <span className="font-semibold text-[#C93400] tabular-nums">{metrics.pending}</span>
-            </div>
-            <div className="px-4 flex items-baseline gap-1.5">
-              <span className="text-[#6E6E73]">7 ngày qua</span>
-              <span className="font-semibold text-[#1D1D1F] tabular-nums">{metrics.last7Days}</span>
-            </div>
-            <div className="pl-4 flex items-baseline gap-1.5">
-              <span className="text-[#6E6E73]">Tỷ lệ hoàn tất</span>
-              <span className="font-semibold text-[#248A3D] tabular-nums">
-                {metrics.completionRate}%
-              </span>
-            </div>
-          </div>
+          )}
 
           {dataError && (
             <div
@@ -312,6 +370,18 @@ export default function CrmWorkspace({
               {isDataLoading ? (
                 <div className="h-full flex items-center justify-center text-[13px] text-[#6E6E73]">
                   Đang tải hồ sơ…
+                </div>
+              ) : view === 'dashboard' ? (
+                <div className="h-full overflow-y-auto overflow-x-hidden p-5">
+                  <CrmKpiDashboard
+                    inquiries={inquiries}
+                    onDrillDown={(drillListId) => {
+                      setActiveList(drillListId || 'all');
+                      setQuery('');
+                      setView('list');
+                      setLastCaseView('list');
+                    }}
+                  />
                 </div>
               ) : filtered.length === 0 ? (
                 <div className="h-full flex flex-col items-center justify-center px-6 text-center space-y-3">

@@ -133,6 +133,8 @@ export default function CrmSidebar({
   inquiries,
   phoneCounts,
   activeList,
+  isDashboard = false,
+  onOpenDashboard,
   onSelectList,
   onBack,
   onLogout,
@@ -161,13 +163,25 @@ export default function CrmSidebar({
       </div>
 
       <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-5">
+        {onOpenDashboard && (
+          <div>
+            <p className="px-2.5 mb-1.5 text-[12px] font-semibold text-[#6E6E73]">Điều hành</p>
+            <SidebarRow
+              label="Tổng quan KPI"
+              count={counts.all}
+              selected={isDashboard}
+              onClick={onOpenDashboard}
+            />
+          </div>
+        )}
+
         <div>
           <p className="px-2.5 mb-1.5 text-[12px] font-semibold text-[#6E6E73]">Hộp hồ sơ</p>
           <div className="space-y-0.5">
             <SidebarRow
               label="Tất cả"
               count={counts.all}
-              selected={activeList === 'all'}
+              selected={!isDashboard && activeList === 'all'}
               onClick={() => onSelectList('all')}
             />
             {CRM_STATUSES.map((st) => (
@@ -176,7 +190,7 @@ export default function CrmSidebar({
                 label={STATUS_META[st].label}
                 count={counts[st]}
                 dotColor={STATUS_META[st].dotColor}
-                selected={activeList === st}
+                selected={!isDashboard && activeList === st}
                 onClick={() => onSelectList(st)}
               />
             ))}
@@ -193,7 +207,7 @@ export default function CrmSidebar({
                   key={listId}
                   label={SOURCE_GROUP_LABELS[id]}
                   count={counts[listId]}
-                  selected={activeList === listId}
+                  selected={!isDashboard && activeList === listId}
                   onClick={() => onSelectList(listId)}
                 />
               );
@@ -208,28 +222,28 @@ export default function CrmSidebar({
               label="Ưu tiên cao"
               count={counts.high_priority}
               dotColor="#FF3B30"
-              selected={activeList === 'high_priority'}
+              selected={!isDashboard && activeList === 'high_priority'}
               onClick={() => onSelectList('high_priority')}
             />
             <SidebarRow
               label="Có lịch hẹn"
               count={counts.scheduled}
               dotColor="#0A84FF"
-              selected={activeList === 'scheduled'}
+              selected={!isDashboard && activeList === 'scheduled'}
               onClick={() => onSelectList('scheduled')}
             />
             <SidebarRow
               label="Trùng SĐT"
               count={counts.duplicates}
               dotColor="#FF9F0A"
-              selected={activeList === 'duplicates'}
+              selected={!isDashboard && activeList === 'duplicates'}
               onClick={() => onSelectList('duplicates')}
             />
             <SidebarRow
               label="Thiếu chấp thuận"
               count={counts.missing_consent}
               dotColor="#C93400"
-              selected={activeList === 'missing_consent'}
+              selected={!isDashboard && activeList === 'missing_consent'}
               onClick={() => onSelectList('missing_consent')}
             />
           </div>

@@ -24,6 +24,17 @@ import {
   sortScheduledInquiries,
   countAttentionItems,
 } from './crm.js';
+import {
+  DEFAULT_KPI_TARGETS,
+  sanitizeKpiTargets,
+  loadKpiTargets,
+  saveKpiTargets,
+  scaleIntakeTarget,
+  classifyKpiHealth,
+  resolveDrillListLabel,
+  computeKpiDashboard,
+  formatKpiSummaryText,
+} from './crmKpi.js';
 
 const SAMPLE_INQUIRIES = [
   {
@@ -291,4 +302,210 @@ test('countAttentionItems counts highPriority, duplicates, missingConsent, and u
     missingConsent: 1,
     total: 3,
   });
+});
+
+test('filterBySmartList handles KPI drill-down filters (overdue, conflicts, urgent_uncontacted, responded, practice areas)', () => {
+  const now = new Date('2026-12-01T12:00:00.000Z');
+  const items = [
+    {
+      id: 'k1',
+      status: 'new',
+      priority: 'urgent',
+      practiceArea: 'real-estate',
+      conflictCheck: 'pending',
+      nextActionAt: '2026-12-01T08:00:00.000Z',
+    },
+    {
+      id: 'k2',
+      status: 'contacted',
+      priority: 'normal',
+      practiceArea: 'inheritance',
+      conflictCheck: 'pending',
+      nextActionAt: '2026-12-03T09:00:00.000Z',
+    },
+    {
+      id: 'k3',
+      status: 'in_progress',
+      priority: 'high',
+      practiceArea: '',
+      conflictCheck: 'conflict',
+      nextActionAt: '',
+    },
+    {
+      id: 'k4',
+      status: 'completed',
+      priority: 'low',
+      practiceArea: 'real-estate',
+      conflictCheck: 'clear',
+      nextActionAt: '2026-11-30T08:00:00.000Z',
+    },
+  ];
+  const counts = buildPhoneCounts(items);
+
+  assert.deepEqual(filterBySmartList(items, 'overdue', counts, now).map((x) => x.id), ['k1']);
+  assert.deepEqual(filterBySmartList(items, 'conflict_issue', counts, now).map((x) => x.id), ['k3']);
+  assert.deepEqual(filterBySmartList(items, 'conflict_pending', counts, now).map((x) => x.id), ['k2']);
+  assert.deepEqual(filterBySmartList(items, 'urgent_uncontacted', counts, now).map((x) => x.id), ['k1']);
+  assert.deepEqual(filterBySmartList(items, 'responded', counts, now).map((x) => x.id), ['k2', 'k3', 'k4']);
+  assert.deepEqual(filterBySmartList(items, 'practice:real-estate', counts, now).map((x) => x.id), ['k1', 'k4']);
+  assert.deepEqual(filterBySmartList(items, 'practice:unclassified', counts, now).map((x) => x.id), ['k3']);
+});
+
+test('KPI target helpers clamp, scale, classify health bands, and persist safely', () => {
+  assert.deepEqual(sanitizeKpiTargets({ monthlyIntake: -5, responseRate: 150, completionRate: 'abc' }), {
+    ...DEFAULT_KPI_TARGETS,
+    monthlyIntake: 1,
+    responseRate: 100,
+    completionRate: DEFAULT_KPI_TARGETS.completionRate,
+  });
+
+  assert.equal(scaleIntakeTarget(30, '7d'), 7);
+  assert.equal(scaleIntakeTarget(30, '30d'), 30);
+  assert.equal(scaleIntakeTarget(30, '90d'), 90);
+  assert.equal(scaleIntakeTarget(30, 'all'), null);
+
+  assert.equal(classifyKpiHealth(null), 'neutral');
+  assert.equal(classifyKpiHealth(100), 'green');
+  assert.equal(classifyKpiHealth(99), 'amber');
+  assert.equal(classifyKpiHealth(60), 'amber');
+  assert.equal(classifyKpiHealth(59), 'red');
+
+  const store = new Map();
+  const mockStorage = {
+    getItem: (k) => store.get(k) ?? null,
+    setItem: (k, v) => store.set(k, v),
+  };
+  saveKpiTargets({ monthlyIntake: 45, responseRate: 92 }, mockStorage);
+  const loaded = loadKpiTargets(mockStorage);
+  assert.equal(loaded.monthlyIntake, 45);
+  assert.equal(loaded.responseRate, 92);
+  assert.equal(resolveDrillListLabel('overdue'), 'Lịch hẹn quá hạn SLA');
+  assert.equal(resolveDrillListLabel('practice:contract'), 'Mảng Hợp đồng & Công nợ');
+});
+
+test('computeKpiDashboard handles empty datasets without NaN or broken alerts', () => {
+  const now = new Date('2026-12-01T12:00:00.000Z');
+  const dash = computeKpiDashboard([], { period: '30d', now });
+  assert.equal(dash.totalAll, 0);
+  assert.equal(dash.totalInPeriod, 0);
+  assert.equal(dash.cards.length, 6);
+  assert.equal(dash.cards[0].displayValue, '0');
+  assert.equal(dash.cards[1].displayValue, '—');
+  assert.equal(dash.cards[1].health, 'neutral');
+  assert.equal(dash.alerts.length, 0);
+  assert.equal(dash.trend.buckets.length, 10);
+});
+
+test('computeKpiDashboard computes cards, period comparison, funnel, sources, alerts, and summary report', () => {
+  const now = new Date('2026-12-01T12:00:00.000Z');
+  const rows = [
+    // Current 30d window: Nov 2 .. Dec 1
+    {
+      id: 'c1',
+      fullName: 'Khách A',
+      phone: '0988886447',
+      status: 'completed',
+      priority: 'normal',
+      practiceArea: 'real-estate',
+      conflictCheck: 'clear',
+      source: 'web_contact_form',
+      consentVersion: 'HP-PDPL-03/2026',
+      createdAt: '2026-11-28T09:00:00.000Z',
+    },
+    {
+      id: 'c2',
+      fullName: 'Khách B',
+      phone: '+84988886447',
+      status: 'in_progress',
+      priority: 'high',
+      practiceArea: 'real-estate',
+      conflictCheck: 'conflict',
+      source: 'zalo',
+      nextActionAt: '2026-11-30T09:00:00.000Z', // overdue
+      createdAt: '2026-11-25T10:00:00.000Z',
+    },
+    {
+      id: 'c3',
+      fullName: 'Khách C',
+      phone: '0903123456',
+      status: 'new',
+      priority: 'urgent',
+      practiceArea: '',
+      conflictCheck: 'pending',
+      source: 'web_contact_form', // missing consent
+      createdAt: '2026-11-29T11:00:00.000Z',
+    },
+    {
+      id: 'c4',
+      fullName: 'Khách D',
+      phone: '0912345678',
+      status: 'contacted',
+      priority: 'normal',
+      practiceArea: 'contract',
+      conflictCheck: 'pending',
+      source: 'hotline',
+      nextActionAt: '2026-12-05T09:00:00.000Z',
+      createdAt: '2026-11-20T08:00:00.000Z',
+    },
+    // Previous 30d window: Oct 3 .. Nov 1
+    {
+      id: 'p1',
+      fullName: 'Khách P1',
+      phone: '0901000111',
+      status: 'new',
+      source: 'office',
+      createdAt: '2026-10-20T08:00:00.000Z',
+    },
+  ];
+
+  const dash = computeKpiDashboard(rows, {
+    period: '30d',
+    targets: { ...DEFAULT_KPI_TARGETS, monthlyIntake: 4 },
+    now,
+  });
+
+  assert.equal(dash.totalInPeriod, 4);
+  assert.equal(dash.prevTotalInPeriod, 1);
+
+  const byId = Object.fromEntries(dash.cards.map((c) => [c.id, c]));
+  assert.equal(byId.intake.health, 'green');
+  assert.equal(byId.intake.delta, 300);
+
+  // Response rate: 3/4 = 75% vs prior 0% -> +75 đpt
+  assert.equal(byId.response_rate.value, 75);
+  assert.equal(byId.response_rate.delta, 75);
+
+  // SLA: c2 overdue, c4 on time -> 1/2 = 50% and forced red
+  assert.equal(byId.sla_ontime.value, 50);
+  assert.equal(byId.sla_ontime.health, 'red');
+  assert.equal(byId.sla_ontime.drillListId, 'overdue');
+
+  // PDPL: c1 compliant web, c3 missing consent web -> 1/2 = 50%
+  assert.equal(byId.pdpl_compliance.value, 50);
+  assert.equal(byId.pdpl_compliance.drillListId, 'missing_consent');
+
+  // Conflict: c2 has conflict -> forced red even if engaged check exists
+  assert.equal(byId.conflict_clearance.health, 'red');
+  assert.equal(byId.conflict_clearance.drillListId, 'conflict_issue');
+
+  // Funnel stages
+  assert.equal(dash.funnel[0].reachedCount, 4); // new+ (all)
+  assert.equal(dash.funnel[1].reachedCount, 3); // contacted+
+  assert.equal(dash.funnel[2].reachedCount, 2); // in_progress+
+  assert.equal(dash.funnel[3].reachedCount, 1); // completed
+
+  // Top practice area should be real-estate (2)
+  assert.equal(dash.practiceAreas[0].id, 'real-estate');
+  assert.equal(dash.practiceAreas[0].count, 2);
+
+  // Red alerts must sort before amber alerts
+  assert.equal(dash.alerts[0].severity, 'red');
+  assert.equal(dash.alerts.some((a) => a.id === 'overdue' && a.count === 1), true);
+  assert.equal(dash.alerts.some((a) => a.id === 'conflict_issue' && a.count === 1), true);
+  assert.equal(dash.alerts.some((a) => a.id === 'missing_consent' && a.count === 1), true);
+  assert.equal(dash.alerts.some((a) => a.id === 'duplicates' && a.count === 2), true);
+
+  const reportText = formatKpiSummaryText(dash, { now });
+  assert.match(reportText, /BÁO CÁO KPI HỒ SƠ PHÁP LÝ/);
+  assert.equal(reportText.includes('→'), false);
 });
