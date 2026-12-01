@@ -181,10 +181,10 @@ export default function CrmInspector({
   return (
     <aside
       aria-label="Chi tiết hồ sơ"
-      className="fixed inset-0 z-40 lg:static lg:z-auto lg:w-[400px] lg:shrink-0 flex flex-col bg-white border-l border-black/[0.08] text-left overflow-hidden"
+      className="fixed inset-0 z-40 lg:static lg:z-auto lg:w-[400px] lg:shrink-0 flex flex-col bg-white border-l border-black/[0.08] text-left overflow-hidden overscroll-none"
     >
       {/* Inspector Header (iOS Back bar on mobile, docked header on desktop) */}
-      <div className="px-4 lg:px-5 pb-3.5 pt-[max(0.75rem,env(safe-area-inset-top))] lg:py-4 border-b border-black/[0.08] bg-white/85 backdrop-blur-xl">
+      <div className="shrink-0 px-4 lg:px-5 pb-3.5 pt-[max(0.75rem,env(safe-area-inset-top))] lg:py-4 border-b border-black/[0.08] bg-white/95 backdrop-blur-2xl">
         <div className="flex items-center justify-between gap-3">
           <button
             type="button"
@@ -218,7 +218,7 @@ export default function CrmInspector({
       </div>
 
       {/* Scrollable Inspector Body */}
-      <div className="flex-1 overflow-y-auto px-4 lg:px-5 py-4 space-y-5 text-[14px] lg:text-[13px] overscroll-y-contain">
+      <div className="flex-1 min-h-0 overflow-y-auto px-4 lg:px-5 pt-4 pb-[calc(5.5rem+env(safe-area-inset-bottom))] lg:py-4 space-y-5 text-[14px] lg:text-[13px] overscroll-y-contain">
         {/* Status Segmented Control */}
         <div>
           <p className="text-[12px] font-semibold text-[#6E6E73] mb-2">Trạng thái xử lý</p>
@@ -633,7 +633,7 @@ export default function CrmInspector({
       </div>
 
       {/* Sticky Bottom Thumb-Zone Bar on Mobile (< lg) */}
-      <div className="lg:hidden shrink-0 px-4 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-white/90 backdrop-blur-2xl border-t border-black/[0.08] flex items-center gap-2.5">
+      <div className="lg:hidden fixed bottom-0 inset-x-0 z-50 px-4 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-white/95 backdrop-blur-2xl border-t border-black/[0.08] flex items-center gap-2.5">
         <a
           href={`tel:${item.phone}`}
           className="flex-1 min-h-[46px] px-4 rounded-[12px] bg-[#0F2144] text-white text-[15px] font-semibold inline-flex items-center justify-center gap-2 active:scale-[0.98] transition-transform motion-reduce:transition-none"
