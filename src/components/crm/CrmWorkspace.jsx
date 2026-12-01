@@ -109,11 +109,33 @@ export default function CrmWorkspace({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [showManualSheet, selectedId]);
 
+  // Lock outer document scroll & bounce so iOS mobile shell and bottom tab bar stay fixed
+  useEffect(() => {
+    const html = document.documentElement;
+    const body = document.body;
+    const prevHtmlOverflow = html.style.overflow;
+    const prevBodyOverflow = body.style.overflow;
+    const prevHtmlOverscroll = html.style.overscrollBehavior;
+    const prevBodyOverscroll = body.style.overscrollBehavior;
+
+    html.style.overflow = 'hidden';
+    body.style.overflow = 'hidden';
+    html.style.overscrollBehavior = 'none';
+    body.style.overscrollBehavior = 'none';
+
+    return () => {
+      html.style.overflow = prevHtmlOverflow;
+      body.style.overflow = prevBodyOverflow;
+      html.style.overscrollBehavior = prevHtmlOverscroll;
+      body.style.overscrollBehavior = prevBodyOverscroll;
+    };
+  }, []);
+
   return (
     <div
       id="main-content"
       style={{ fontFamily: CRM_FONT_STACK }}
-      className="h-[100dvh] w-full flex overflow-hidden bg-[#F5F5F7] text-[#1D1D1F] text-[13px] text-left antialiased"
+      className="fixed inset-0 lg:static lg:h-[100dvh] w-full flex overflow-hidden overscroll-none bg-[#F5F5F7] text-[#1D1D1F] text-[13px] text-left antialiased"
     >
       {/* Dedicated iPhone 15 Pro iOS Mobile CRM (< lg) */}
       <CrmMobileShell

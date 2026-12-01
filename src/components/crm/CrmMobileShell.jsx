@@ -176,7 +176,7 @@ export default function CrmMobileShell({
   ];
 
   return (
-    <div className="lg:hidden h-[100dvh] w-full flex flex-col overflow-hidden bg-[#F5F5F7] text-[#1D1D1F] text-left antialiased">
+    <div className="lg:hidden fixed inset-0 w-full flex flex-col overflow-hidden overscroll-none bg-[#F5F5F7] text-[#1D1D1F] text-left antialiased">
       {/* iOS Top Navigation Bar (Dynamic Island Safe-Area Ready) */}
       <header className="shrink-0 bg-[#F5F5F7]/90 backdrop-blur-2xl border-b border-black/[0.08] px-4 pb-2.5 pt-[max(0.75rem,env(safe-area-inset-top))] space-y-2.5">
         <div className="flex items-center justify-between gap-3">
@@ -292,7 +292,7 @@ export default function CrmMobileShell({
       </header>
 
       {/* Scrollable iOS Inset Feed */}
-      <main id="main-content" className="flex-1 overflow-y-auto px-4 pt-3 pb-4 space-y-2.5 overscroll-y-contain">
+      <main className="flex-1 min-h-0 overflow-y-auto px-4 pt-3 pb-[calc(5.25rem+env(safe-area-inset-bottom))] space-y-2.5 overscroll-y-contain">
         {dataError && (
           <div
             role="alert"
@@ -568,7 +568,7 @@ export default function CrmMobileShell({
       {/* Native iOS Bottom Tab Bar (Home Indicator Safe-Area Ready) */}
       <nav
         aria-label="Thanh điều hướng chính"
-        className="shrink-0 bg-white/90 backdrop-blur-2xl border-t border-black/[0.08] px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] grid grid-cols-4"
+        className="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-2xl border-t border-black/[0.08] px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] grid grid-cols-4"
       >
         {tabItems.map((t) => {
           const active = tab === t.id;
