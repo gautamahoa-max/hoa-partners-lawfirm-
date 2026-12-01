@@ -284,3 +284,37 @@ export function findRelatedInquiries(item, inquiries = []) {
     (other) => other?.id !== item?.id && normalizePhone(other?.phone) === targetPhone
   );
 }
+
+/**
+ * Filter active scheduled cases and sort ascending from earliest/overdue to latest due date.
+ */
+export function sortScheduledInquiries(items = []) {
+  return (items || [])
+    .filter((item) => getStatus(item) !== 'completed' && toDate(item?.nextActionAt) !== null)
+    .sort((a, b) => toDate(a.nextActionAt).getTime() - toDate(b.nextActionAt).getTime());
+}
+
+/**
+ * Count attention-needed flags and unique cases matching at least one attention rule.
+ */
+export function countAttentionItems(inquiries = [], phoneCounts = new Map()) {
+  let highPriority = 0;
+  let duplicates = 0;
+  let missingConsent = 0;
+  let total = 0;
+
+  for (const item of inquiries || []) {
+    const p = getPriority(item);
+    const isHigh = p === 'urgent' || p === 'high';
+    const norm = normalizePhone(item?.phone);
+    const isDup = Boolean(norm && (phoneCounts.get(norm) || 0) > 1);
+    const isMissing = hasMissingConsent(item);
+
+    if (isHigh) highPriority += 1;
+    if (isDup) duplicates += 1;
+    if (isMissing) missingConsent += 1;
+    if (isHigh || isDup || isMissing) total += 1;
+  }
+
+  return { highPriority, duplicates, missingConsent, total };
+}

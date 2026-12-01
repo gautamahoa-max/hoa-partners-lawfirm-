@@ -251,6 +251,12 @@ export function buildPageHtml(templateHtml, page) {
   if (page.noindex) {
     headAdditions.push('    <meta name="robots" content="noindex, nofollow" />');
   }
+  if (page.pwaAdmin) {
+    headAdditions.push('    <link rel="manifest" href="/admin-manifest.webmanifest" />');
+    headAdditions.push('    <meta name="apple-mobile-web-app-capable" content="yes" />');
+    headAdditions.push('    <meta name="apple-mobile-web-app-status-bar-style" content="default" />');
+    headAdditions.push('    <meta name="apple-mobile-web-app-title" content="Hòa CRM" />');
+  }
   if (page.jsonLd) {
     headAdditions.push(`    <script type="application/ld+json">${escapeJsonLd(page.jsonLd)}</script>`);
   }
@@ -311,6 +317,7 @@ export function buildAllRoutes() {
       title: ROUTE_META.admin.vi.title,
       description: ROUTE_META.admin.vi.description,
       noindex: true,
+      pwaAdmin: true,
       bodyHtml: `${renderShellNav()}<main id="main-content" class="max-w-md mx-auto py-16 px-4"><h1>Cổng Quản Trị Nội Bộ</h1></main>`,
     },
   ];

@@ -92,3 +92,26 @@ test('buildPageHtml preserves literal $&, $$, and $1 sequences in title, descrip
   assert.ok(html.includes('<meta name="description" content="Mức phí $&amp; và $$ không đổi ($1)" />'));
   assert.ok(html.includes('<div id="root"><main><p>Số tiền $&amp; và $$ giữ nguyên $1</p></main></div>'));
 });
+
+test('/quan-tri route injects iOS PWA manifest and Apple web-app tags without affecting public routes', () => {
+  const manifest = JSON.parse(
+    fs.readFileSync(new URL('../public/admin-manifest.webmanifest', import.meta.url), 'utf8')
+  );
+  assert.equal(manifest.start_url, '/quan-tri');
+  assert.equal(manifest.display, 'standalone');
+
+  const routes = buildAllRoutes();
+  const adminRoute = routes.find((r) => r.path === '/quan-tri');
+  const homeRoute = routes.find((r) => r.path === '/');
+  assert.equal(adminRoute?.pwaAdmin, true);
+  assert.equal(Boolean(homeRoute?.pwaAdmin), false);
+
+  const adminHtml = buildPageHtml(TEMPLATE_HTML, adminRoute);
+  assert.ok(adminHtml.includes('<link rel="manifest" href="/admin-manifest.webmanifest" />'));
+  assert.ok(adminHtml.includes('<meta name="apple-mobile-web-app-capable" content="yes" />'));
+  assert.ok(adminHtml.includes('viewport-fit=cover'));
+
+  const homeHtml = buildPageHtml(TEMPLATE_HTML, homeRoute);
+  assert.equal(homeHtml.includes('admin-manifest.webmanifest'), false);
+  assert.equal(homeHtml.includes('apple-mobile-web-app-capable'), false);
+});

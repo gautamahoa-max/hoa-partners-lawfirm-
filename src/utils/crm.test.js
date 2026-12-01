@@ -21,6 +21,8 @@ import {
   buildActivityTimeline,
   formatRelativeTimeVi,
   findRelatedInquiries,
+  sortScheduledInquiries,
+  countAttentionItems,
 } from './crm.js';
 
 const SAMPLE_INQUIRIES = [
@@ -257,4 +259,36 @@ test('filterBySmartList supports high_priority and scheduled smart lists', () =>
     filterBySmartList(items, 'scheduled', counts).map((x) => x.id),
     ['a', 'c']
   );
+});
+
+test('sortScheduledInquiries keeps active scheduled items sorted ascending from earliest/overdue to latest', () => {
+  const items = [
+    { id: 'later', status: 'in_progress', nextActionAt: '2026-12-05T10:00:00.000Z' },
+    { id: 'done', status: 'completed', nextActionAt: '2026-12-01T08:00:00.000Z' },
+    { id: 'none', status: 'new', nextActionAt: '' },
+    { id: 'overdue', status: 'new', nextActionAt: '2026-12-01T08:00:00.000Z' },
+    { id: 'soon', status: 'contacted', nextActionAt: '2026-12-02T09:00:00.000Z' },
+  ];
+
+  assert.deepEqual(
+    sortScheduledInquiries(items).map((x) => x.id),
+    ['overdue', 'soon', 'later']
+  );
+});
+
+test('countAttentionItems counts highPriority, duplicates, missingConsent, and unique attention total', () => {
+  const items = [
+    { id: '1', phone: '0988886447', priority: 'urgent', source: 'web_contact_form', consentVersion: 'HP-PDPL-03/2026' }, // highPriority + duplicate -> 1 in total
+    { id: '2', phone: '+84988886447', priority: 'normal', source: 'zalo' }, // duplicate only -> 1 in total
+    { id: '3', phone: '0903123456', priority: 'low', source: 'web_contact_form' }, // missingConsent only -> 1 in total
+    { id: '4', phone: '0912345678', priority: 'normal', source: 'hotline' }, // clean
+  ];
+  const counts = buildPhoneCounts(items);
+
+  assert.deepEqual(countAttentionItems(items, counts), {
+    highPriority: 1,
+    duplicates: 2,
+    missingConsent: 1,
+    total: 3,
+  });
 });

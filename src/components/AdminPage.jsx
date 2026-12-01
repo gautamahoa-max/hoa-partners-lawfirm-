@@ -100,6 +100,10 @@ export default function AdminPage({ onBack }) {
       console.error('Lỗi đăng nhập Google:', err);
       if (err.code === 'auth/popup-closed-by-user') {
         setAuthError('Cửa sổ đăng nhập đã bị đóng trước khi hoàn tất.');
+      } else if (err.code === 'auth/popup-blocked') {
+        setAuthError(
+          'Trình duyệt iPhone đang chặn cửa sổ đăng nhập Google. Vui lòng bật Cho phép cửa sổ bật lên trong Cài đặt > Safari rồi thử lại.'
+        );
       } else if (err.code === 'auth/unauthorized-domain') {
         setAuthError(
           'Tên miền trang web chưa được thêm vào mục Authorized domains trên Firebase Console.'
@@ -216,7 +220,7 @@ export default function AdminPage({ onBack }) {
     return (
       <div
         style={{ fontFamily: CRM_FONT_STACK }}
-        className="min-h-screen bg-[#F5F5F7] text-[#1D1D1F] flex flex-col items-center justify-center p-6 text-[13px]"
+        className="min-h-[100dvh] bg-[#F5F5F7] text-[#1D1D1F] flex flex-col items-center justify-center px-4 sm:px-6 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] text-[13px]"
       >
         <div className="w-full max-w-md rounded-[16px] bg-white border border-black/[0.08] shadow-[0_12px_32px_rgba(0,0,0,0.06)] p-8 text-center space-y-3">
           <div className="w-11 h-11 rounded-[12px] bg-[#0F2144] p-2 mx-auto flex items-center justify-center">
@@ -240,11 +244,11 @@ export default function AdminPage({ onBack }) {
     return (
       <div
         style={{ fontFamily: CRM_FONT_STACK }}
-        className="min-h-screen bg-[#F5F5F7] text-[#1D1D1F] flex flex-col items-center justify-center p-6 text-[13px]"
+        className="min-h-[100dvh] bg-[#F5F5F7] text-[#1D1D1F] flex flex-col items-center justify-center px-4 sm:px-6 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] text-[13px]"
       >
         <main
           id="main-content"
-          className="w-full max-w-md rounded-[16px] bg-white border border-black/[0.08] shadow-[0_16px_40px_rgba(0,0,0,0.08)] p-8 text-center space-y-6"
+          className="w-full max-w-md rounded-[16px] bg-white border border-black/[0.08] shadow-[0_16px_40px_rgba(0,0,0,0.08)] p-6 sm:p-8 text-center space-y-6"
         >
           <div className="w-12 h-12 rounded-[12px] bg-[#0F2144] p-2 mx-auto flex items-center justify-center">
             <picture className="w-full h-full block">
@@ -281,7 +285,7 @@ export default function AdminPage({ onBack }) {
           <button
             type="button"
             onClick={handleGoogleLogin}
-            className="w-full py-2.5 px-4 rounded-[8px] border border-black/[0.14] bg-white hover:bg-[#F5F5F7] text-[#1D1D1F] font-medium text-[13px] flex items-center justify-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] transition-colors motion-reduce:transition-none"
+            className="w-full min-h-[48px] py-2.5 px-4 rounded-[10px] sm:rounded-[8px] border border-black/[0.14] bg-white hover:bg-[#F5F5F7] text-[#1D1D1F] font-medium text-[15px] sm:text-[13px] flex items-center justify-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] transition-colors motion-reduce:transition-none"
           >
             <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
               <path
@@ -309,7 +313,7 @@ export default function AdminPage({ onBack }) {
             <button
               type="button"
               onClick={onBack}
-              className="shrink-0 font-medium text-[#0F2144] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] rounded-[6px] px-1"
+              className="min-h-[40px] sm:min-h-0 shrink-0 font-medium text-[#0F2144] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] rounded-[6px] px-1"
             >
               Về trang chủ
             </button>
@@ -323,11 +327,11 @@ export default function AdminPage({ onBack }) {
     return (
       <div
         style={{ fontFamily: CRM_FONT_STACK }}
-        className="min-h-screen bg-[#F5F5F7] text-[#1D1D1F] flex flex-col items-center justify-center p-6 text-[13px]"
+        className="min-h-[100dvh] bg-[#F5F5F7] text-[#1D1D1F] flex flex-col items-center justify-center px-4 sm:px-6 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] text-[13px]"
       >
         <main
           id="main-content"
-          className="w-full max-w-md rounded-[16px] bg-white border border-[#FF3B30]/25 shadow-[0_16px_40px_rgba(0,0,0,0.08)] p-8 text-center space-y-4"
+          className="w-full max-w-md rounded-[16px] bg-white border border-[#FF3B30]/25 shadow-[0_16px_40px_rgba(0,0,0,0.08)] p-6 sm:p-8 text-center space-y-4"
         >
           <div className="w-11 h-11 rounded-full bg-[#FF3B30]/12 text-[#C93400] flex items-center justify-center mx-auto text-[18px] font-semibold">
             !
@@ -340,14 +344,14 @@ export default function AdminPage({ onBack }) {
             <button
               type="button"
               onClick={onBack}
-              className="px-4 py-2 rounded-[8px] border border-black/[0.12] bg-white hover:bg-[#F5F5F7] text-[#1D1D1F] text-[13px] font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
+              className="min-h-[44px] sm:min-h-0 px-4 py-2 rounded-[8px] border border-black/[0.12] bg-white hover:bg-[#F5F5F7] text-[#1D1D1F] text-[14px] sm:text-[13px] font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
             >
               Về trang chủ
             </button>
             <button
               type="button"
               onClick={handleLogout}
-              className="px-4 py-2 rounded-[8px] bg-[#0F2144] hover:bg-[#162A56] text-white text-[13px] font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
+              className="min-h-[44px] sm:min-h-0 px-4 py-2 rounded-[8px] bg-[#0F2144] hover:bg-[#162A56] text-white text-[14px] sm:text-[13px] font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
             >
               Đổi tài khoản
             </button>
