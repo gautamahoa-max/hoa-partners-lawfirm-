@@ -162,22 +162,22 @@ export function normalizePathname(pathname) {
  * Resolve any pathname (including GitHub Pages subpath prefixes or aliases) into a canonical app route.
  */
 export function resolveRoute(pathname) {
-  let clean = normalizePathname(pathname);
-  if (clean === '/hoa-partners-lawfirm-') clean = '/';
-  else if (clean.startsWith('/hoa-partners-lawfirm-/')) {
-    clean = clean.slice('/hoa-partners-lawfirm-'.length) || '/';
+  let lower = normalizePathname(pathname).toLowerCase();
+  if (lower === '/hoa-partners-lawfirm-') lower = '/';
+  else if (lower.startsWith('/hoa-partners-lawfirm-/')) {
+    lower = lower.slice('/hoa-partners-lawfirm-'.length) || '/';
   }
 
-  if (clean === '/') {
+  if (lower === '/') {
     return { key: 'home', canonicalPath: '/', articleId: null };
   }
 
-  const staticMatch = STATIC_ROUTE_ALIASES.get(clean);
+  const staticMatch = STATIC_ROUTE_ALIASES.get(lower);
   if (staticMatch) {
     return { key: staticMatch.key, canonicalPath: staticMatch.canonicalPath, articleId: null };
   }
 
-  const knowledgeMatch = clean.match(KNOWLEDGE_PATH_RE);
+  const knowledgeMatch = lower.match(KNOWLEDGE_PATH_RE);
   if (knowledgeMatch) {
     const articleId = knowledgeMatch[1] || null;
     return {
@@ -187,9 +187,9 @@ export function resolveRoute(pathname) {
     };
   }
 
-  const practiceMatch = clean.match(PRACTICE_PATH_RE);
+  const practiceMatch = lower.match(PRACTICE_PATH_RE);
   if (practiceMatch) {
-    const practiceSlug = PRACTICE_AREA_SLUG_MAP.get(practiceMatch[1].toLowerCase()) || null;
+    const practiceSlug = PRACTICE_AREA_SLUG_MAP.get(practiceMatch[1]) || null;
     if (practiceSlug) {
       return {
         key: 'practiceArea',

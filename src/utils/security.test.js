@@ -1,6 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { sanitizeInput, isValidPhone, normalizePhone, isValidEmail } from './security.js';
+import {
+  sanitizeInput,
+  isValidPhone,
+  normalizePhone,
+  isValidEmail,
+  checkRateLimit,
+  recordSubmissionTimestamp,
+} from './security.js';
 import {
   CONSULTATION_STATUSES,
   CONSENT_DOCUMENT_VERSION,
@@ -918,4 +925,70 @@ test('Practice Area detail pages resolve all 6 canonical slugs, bilingual LFG se
     new Date('2026-11-30T04:00:00.000Z')
   );
   assert.ok(tgAlert.includes('Lĩnh vực • Đất đai &amp; BĐS (VI)'));
+});
+
+test('resolveRoute resolves mixed-case and uppercase static, practice-area, and knowledge paths', () => {
+  assert.deepEqual(resolveRoute('/Bang-Gia'), {
+    key: 'feeSchedule',
+    canonicalPath: '/bang-gia',
+    articleId: null,
+  });
+  assert.deepEqual(resolveRoute('/LIEN-HE/'), {
+    key: 'contact',
+    canonicalPath: '/lien-he',
+    articleId: null,
+  });
+  assert.deepEqual(resolveRoute('/Linh-Vuc/Real-Estate'), {
+    key: 'practiceArea',
+    canonicalPath: '/linh-vuc/tranh-chap-dat-dai-bat-dong-san',
+    articleId: null,
+    practiceSlug: 'tranh-chap-dat-dai-bat-dong-san',
+  });
+  assert.deepEqual(resolveRoute('/Kien-Thuc-Phap-Luat/Lap-Di-Chuc-Hop-Phap-Phan-Chia-Di-San-Thua-Ke'), {
+    key: 'knowledge',
+    canonicalPath: '/kien-thuc-phap-luat/lap-di-chuc-hop-phap-phan-chia-di-san-thua-ke',
+    articleId: 'lap-di-chuc-hop-phap-phan-chia-di-san-thua-ke',
+  });
+});
+
+test('sanitizeInput defeats nested HTML tag and protocol obfuscation', () => {
+  assert.equal(/javascript:/i.test(sanitizeInput('jjavascript:avascript:alert(1)')), false);
+  assert.equal(/data:/i.test(sanitizeInput('ddata:ata:text/html,<script>')), false);
+  const nestedHtml = sanitizeInput('<scr<script>ipt>alert(1)</script>');
+  assert.equal(nestedHtml.includes('<'), false);
+  assert.equal(nestedHtml.includes('>'), false);
+});
+
+test('checkRateLimit and recordSubmissionTimestamp enforce 60s cooldown and 5-submission cap', () => {
+  const store = new Map();
+  const prevDescriptor = Object.getOwnPropertyDescriptor(globalThis, 'sessionStorage');
+  Object.defineProperty(globalThis, 'sessionStorage', {
+    configurable: true,
+    value: {
+      getItem: (k) => (store.has(k) ? store.get(k) : null),
+      setItem: (k, v) => store.set(k, String(v)),
+    },
+  });
+
+  try {
+    assert.deepEqual(checkRateLimit(), { allowed: true, reason: null, waitSeconds: 0 });
+
+    recordSubmissionTimestamp();
+    const duringCooldown = checkRateLimit();
+    assert.equal(duringCooldown.allowed, false);
+    assert.equal(duringCooldown.reason, 'cooldown');
+    assert.ok(duringCooldown.waitSeconds > 0 && duringCooldown.waitSeconds <= 60);
+
+    store.set('hp_rate_limit_ts', String(Date.now() - 61 * 1000));
+    assert.deepEqual(checkRateLimit(), { allowed: true, reason: null, waitSeconds: 0 });
+
+    store.set('hp_rate_limit_count', '5');
+    assert.deepEqual(checkRateLimit(), { allowed: false, reason: 'max_reached', waitSeconds: 0 });
+  } finally {
+    if (prevDescriptor) {
+      Object.defineProperty(globalThis, 'sessionStorage', prevDescriptor);
+    } else {
+      delete globalThis.sessionStorage;
+    }
+  }
 });

@@ -29,13 +29,17 @@ export function purgeLegacySensitiveStorage() {
  */
 export function sanitizeInput(value, maxLength = 2000) {
   if (typeof value !== 'string') return '';
-  return value
-    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '') // control chars
-    .replace(/<[^>]*>?/gm, '') // strip HTML tags
-    .replace(/javascript:/gi, '')
-    .replace(/data:/gi, '')
-    .replace(/vbscript:/gi, '')
-    .slice(0, maxLength);
+  let out = value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, ''); // control chars
+  let prev = '';
+  for (let i = 0; i < 5 && out !== prev; i++) {
+    prev = out;
+    out = out
+      .replace(/<[^>]*>?/gm, '') // strip HTML tags
+      .replace(/javascript:/gi, '')
+      .replace(/data:/gi, '')
+      .replace(/vbscript:/gi, '');
+  }
+  return out.replace(/[<>]/g, '').slice(0, maxLength);
 }
 
 /**

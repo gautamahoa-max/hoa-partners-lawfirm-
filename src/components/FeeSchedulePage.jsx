@@ -5,6 +5,7 @@ import FloatingContact from './FloatingContact';
 import FaqSection from './FaqSection';
 import { useLanguage } from '../context/LanguageContext';
 import { FEE_CATEGORIES, FEE_SCHEDULE_ITEMS } from '../i18n/feeSchedule';
+import { filterFeeItems, formatDisplayFee } from '../utils/feeFilter';
 import { navigate } from '../utils/router';
 
 const CATEGORY_BADGES = {
@@ -12,15 +13,6 @@ const CATEGORY_BADGES = {
   representation: { vi: 'Đại diện Ngoài tố tụng', en: 'Pre-Litigation' },
   litigation: { vi: 'Tranh tụng tại Tòa án', en: 'Court Litigation' },
 };
-
-function formatDisplayFee(feeText, locale, unit = '') {
-  const lower = String(feeText || '').toLowerCase();
-  if (!feeText || lower.includes('thỏa thuận') || lower.includes('agreement')) {
-    return feeText;
-  }
-  const currency = locale === 'vi' ? 'VNĐ' : 'VND';
-  return `${feeText} ${currency}${unit || ''}`;
-}
 
 export default function FeeSchedulePage() {
   const { lang } = useLanguage();
@@ -33,20 +25,15 @@ export default function FeeSchedulePage() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  const filteredItems = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    return FEE_SCHEDULE_ITEMS.filter((item) => {
-      if (activeCategory !== 'all' && item.category !== activeCategory) {
-        return false;
-      }
-      if (!q) return true;
-      const inService = item.service[locale].toLowerCase().includes(q);
-      const inFee = item.fee[locale].toLowerCase().includes(q);
-      const inNote = item.note[locale].toLowerCase().includes(q);
-      const inStt = String(item.stt).includes(q);
-      return inService || inFee || inNote || inStt;
-    });
-  }, [activeCategory, searchQuery, locale]);
+  const filteredItems = useMemo(
+    () =>
+      filterFeeItems(FEE_SCHEDULE_ITEMS, {
+        category: activeCategory,
+        query: searchQuery,
+        locale,
+      }),
+    [activeCategory, searchQuery, locale]
+  );
 
   const handleRequestQuote = (item) => {
     try {

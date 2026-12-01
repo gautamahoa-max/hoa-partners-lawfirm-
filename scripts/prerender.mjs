@@ -214,36 +214,36 @@ function renderPolicyBody(doc) {
   `;
 }
 
-function buildPageHtml(templateHtml, page) {
+export function buildPageHtml(templateHtml, page) {
   const canonicalUrl = page.path === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${page.path}`;
   let html = templateHtml;
 
-  html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(page.title)}</title>`);
+  html = html.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${esc(page.title)}</title>`);
   html = html.replace(
     /<meta name="description" content="[^"]*"\s*\/>/,
-    `<meta name="description" content="${esc(page.description)}" />`
+    () => `<meta name="description" content="${esc(page.description)}" />`
   );
   html = html.replace(
     /<link rel="canonical" href="[^"]*"\s*\/>/,
-    `<link rel="canonical" href="${esc(canonicalUrl)}" />`
+    () => `<link rel="canonical" href="${esc(canonicalUrl)}" />`
   );
   html = html.replace(
     /<meta property="og:title" content="[^"]*"\s*\/>/,
-    `<meta property="og:title" content="${esc(page.title)}" />`
+    () => `<meta property="og:title" content="${esc(page.title)}" />`
   );
   html = html.replace(
     /<meta property="og:description" content="[^"]*"\s*\/>/,
-    `<meta property="og:description" content="${esc(page.description)}" />`
+    () => `<meta property="og:description" content="${esc(page.description)}" />`
   );
   html = html.replace(
     /<meta property="og:url" content="[^"]*"\s*\/>/,
-    `<meta property="og:url" content="${esc(canonicalUrl)}" />`
+    () => `<meta property="og:url" content="${esc(canonicalUrl)}" />`
   );
 
   if (page.ogType) {
     html = html.replace(
       /<meta property="og:type" content="[^"]*"\s*\/>/,
-      `<meta property="og:type" content="${esc(page.ogType)}" />`
+      () => `<meta property="og:type" content="${esc(page.ogType)}" />`
     );
   }
 
@@ -255,10 +255,10 @@ function buildPageHtml(templateHtml, page) {
     headAdditions.push(`    <script type="application/ld+json">${escapeJsonLd(page.jsonLd)}</script>`);
   }
   if (headAdditions.length > 0) {
-    html = html.replace('  </head>', `${headAdditions.join('\n')}\n  </head>`);
+    html = html.replace('  </head>', () => `${headAdditions.join('\n')}\n  </head>`);
   }
 
-  html = html.replace('<div id="root"></div>', `<div id="root">${page.bodyHtml}</div>`);
+  html = html.replace('<div id="root"></div>', () => `<div id="root">${page.bodyHtml}</div>`);
   return html;
 }
 
