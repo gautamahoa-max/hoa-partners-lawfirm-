@@ -49,7 +49,6 @@ export default function PracticeAreaPage({ slug }) {
     return null;
   }
 
-  const Icon = ICON_MAP[area.id] || ScaleIcon;
   const articles = LEGAL_KNOWLEDGE[locale]?.articles || LEGAL_KNOWLEDGE.vi.articles;
   const relatedArticles = (area.relatedArticleIds || [])
     .map((id) => articles.find((article) => article.id === id))
@@ -107,64 +106,7 @@ export default function PracticeAreaPage({ slug }) {
               <span className="font-semibold text-[#0F2144]">{area.shortName}</span>
             </nav>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-              {/* Left Column: Apple Liquid Glass Practice Dossier Summary */}
-              <aside className="lg:col-span-5">
-                <div className="relative overflow-hidden rounded-[26px] bg-white/60 backdrop-blur-2xl backdrop-saturate-150 p-6 sm:p-8 border border-white/85 shadow-[0_18px_48px_rgba(15,33,68,0.08),inset_0_1px_1px_rgba(255,255,255,0.95),inset_0_-1px_2px_rgba(15,33,68,0.05)] text-left space-y-6">
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/65 via-white/15 to-sky-100/20"
-                  />
-
-                  <div className="relative z-10 flex items-center justify-between gap-3">
-                    <div className="w-12 h-12 rounded-2xl bg-white/80 backdrop-blur-md border border-white/95 shadow-[0_6px_18px_rgba(15,33,68,0.08)] text-[#0F2144] flex items-center justify-center shrink-0">
-                      <Icon className="w-6 h-6" />
-                    </div>
-                    <span className="inline-flex items-center px-3 py-1 rounded-full bg-white/75 backdrop-blur-md border border-white/95 shadow-sm tabular-nums text-xs font-bold uppercase tracking-wider text-[#0F2144]">
-                      {locale === 'en' ? `Practice ${area.num}` : `Lĩnh vực ${area.num}`}
-                    </span>
-                  </div>
-
-                  <div className="relative z-10">
-                    <div>
-                      <span className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                        {locale === 'en' ? 'Client Deliverable' : 'Giá trị bàn giao cam kết'}
-                      </span>
-                      <p className="text-sm text-slate-800 leading-relaxed">
-                        {area.deliverables}
-                      </p>
-                    </div>
-                  </div>
-
-                  <a
-                    href="/luat-su"
-                    onClick={(e) => handleSpaLink(e, '/luat-su')}
-                    className="relative z-10 flex items-center gap-3 p-3 rounded-2xl bg-white/75 hover:bg-white border border-white/90 shadow-sm transition-all group"
-                  >
-                    <picture className="shrink-0">
-                      <source srcSet="/lawyer-vo-van-hoa.webp" type="image/webp" />
-                      <img
-                        src="/lawyer-vo-van-hoa.jpg"
-                        alt={locale === 'en' ? 'Attorney Vo Van Hoa' : 'Luật sư Võ Văn Hoà'}
-                        width="44"
-                        height="44"
-                        className="w-11 h-11 rounded-xl object-cover object-top border border-slate-200"
-                      />
-                    </picture>
-                    <div className="min-w-0">
-                      <span className="block text-xs font-semibold text-slate-600">
-                        {locale === 'en' ? 'Lead Practice Partner' : 'Phụ trách chuyên môn'}
-                      </span>
-                      <span className="block text-sm font-bold text-[#0F2144] group-hover:text-amber-700 transition-colors truncate">
-                        {locale === 'en' ? 'Attorney Vo Van Hoa' : 'Luật sư Võ Văn Hoà'}
-                      </span>
-                    </div>
-                  </a>
-                </div>
-              </aside>
-
-              {/* Right Column: Title, Editorial Overview & Direct CTAs */}
-              <div className="lg:col-span-7 text-left">
+            <div className="max-w-3xl text-left">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-600 mb-3 ykvn-accent-block">
                   {locale === 'en' ? 'PRACTICE & DISPUTE ADVISORY' : 'LĨNH VỰC HOẠT ĐỘNG'}
                 </p>
@@ -198,7 +140,6 @@ export default function PracticeAreaPage({ slug }) {
                   </a>
                 </div>
               </div>
-            </div>
           </div>
         </section>
 
