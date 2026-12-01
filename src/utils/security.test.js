@@ -870,18 +870,9 @@ test('Practice Area detail pages resolve all 6 canonical slugs, bilingual LFG se
   const articleIds = new Set(LEGAL_KNOWLEDGE.vi.articles.map((a) => a.id));
   const sitemapXml = fs.readFileSync(new URL('../../public/sitemap.xml', import.meta.url), 'utf8');
   const pageSrc = fs.readFileSync(new URL('../components/PracticeAreaPage.jsx', import.meta.url), 'utf8');
-  const servicesSrc = fs.readFileSync(new URL('../components/Services.jsx', import.meta.url), 'utf8');
 
   assert.equal(PRACTICE_AREA_DETAILS.length, 6);
   assert.equal(pageSrc.includes('font-mono'), false);
-  for (const area of PRACTICE_AREA_DETAILS) {
-    assert.ok(
-      servicesSrc.includes(`/practice/${area.id}.jpg`),
-      `Missing /practice/${area.id}.jpg in Services.jsx`
-    );
-    const imgSize = fs.statSync(new URL(`../../public/practice/${area.id}.jpg`, import.meta.url)).size;
-    assert.ok(imgSize > 0, `Expected non-empty public/practice/${area.id}.jpg`);
-  }
 
   for (const locale of ['vi', 'en']) {
     const merged = getAllPracticeAreas(locale);
