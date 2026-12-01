@@ -1,7 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import {
   CRM_STATUSES,
+  CRM_PRIORITIES,
+  CRM_CONFLICT_STATES,
+  CRM_PRACTICE_AREAS,
   getStatus,
+  getPriority,
+  getConflictCheck,
+  isActionOverdue,
   toDate,
   buildActivityTimeline,
   findRelatedInquiries,
@@ -15,7 +21,19 @@ import {
 } from '../../utils/formatters';
 import { normalizePhone } from '../../utils/security';
 import { PhoneIcon } from '../Icons';
-import { STATUS_META } from './crmTheme';
+import {
+  STATUS_META,
+  PRIORITY_META,
+  CONFLICT_META,
+  PRACTICE_AREA_LABELS,
+} from './crmTheme';
+
+function toLocalDateTimeInputValue(ts) {
+  const d = toDate(ts);
+  if (!d) return '';
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
 
 export default function CrmInspector({
   item,
@@ -25,6 +43,7 @@ export default function CrmInspector({
   onSelect,
   onUpdateStatus,
   onSaveNotes,
+  onUpdateFields,
   onExportPdf,
   onDelete,
 }) {
@@ -33,15 +52,38 @@ export default function CrmInspector({
   const [isSavingNote, setIsSavingNote] = useState(false);
   const [copiedZalo, setCopiedZalo] = useState(false);
 
+  const [actionAtDraft, setActionAtDraft] = useState('');
+  const [actionNoteDraft, setActionNoteDraft] = useState('');
+  const [isSavingSchedule, setIsSavingSchedule] = useState(false);
+  const [scheduleSaved, setScheduleSaved] = useState(false);
+
+  const [conflictNotesDraft, setConflictNotesDraft] = useState('');
+  const [isSavingConflict, setIsSavingConflict] = useState(false);
+  const [conflictSaved, setConflictSaved] = useState(false);
+
   useEffect(() => {
     setIsEditingNote(false);
     setNoteDraft(item?.lawyerNotes || '');
     setCopiedZalo(false);
-  }, [item?.id, item?.lawyerNotes]);
+    setActionAtDraft(toLocalDateTimeInputValue(item?.nextActionAt));
+    setActionNoteDraft(item?.nextActionNote || '');
+    setScheduleSaved(false);
+    setConflictNotesDraft(item?.conflictNotes || '');
+    setConflictSaved(false);
+  }, [
+    item?.id,
+    item?.lawyerNotes,
+    item?.nextActionAt,
+    item?.nextActionNote,
+    item?.conflictNotes,
+  ]);
 
   if (!item) return null;
 
   const status = getStatus(item);
+  const priority = getPriority(item);
+  const conflictState = getConflictCheck(item);
+  const overdue = isActionOverdue(item);
   const consentNumber = deriveFallbackConsentNumber(item, allInquiries);
   const consentTime = toDate(item.consentAcceptedAt);
   const timeline = buildActivityTimeline(item);
@@ -60,6 +102,63 @@ export default function CrmInspector({
       }
     } finally {
       setIsSavingNote(false);
+    }
+  };
+
+  const handleSaveSchedule = async () => {
+    if (isSavingSchedule || !onUpdateFields) return;
+    setIsSavingSchedule(true);
+    setScheduleSaved(false);
+    try {
+      let nextActionAt = '';
+      if (actionAtDraft) {
+        const parsed = new Date(actionAtDraft);
+        nextActionAt = Number.isNaN(parsed.getTime()) ? actionAtDraft : parsed.toISOString();
+      }
+      const ok = await onUpdateFields(item.id, {
+        nextActionAt,
+        nextActionNote: actionNoteDraft.trim(),
+      });
+      if (ok) {
+        setScheduleSaved(true);
+        setTimeout(() => setScheduleSaved(false), 2000);
+      }
+    } finally {
+      setIsSavingSchedule(false);
+    }
+  };
+
+  const handleClearSchedule = async () => {
+    if (isSavingSchedule || !onUpdateFields) return;
+    setIsSavingSchedule(true);
+    try {
+      const ok = await onUpdateFields(item.id, {
+        nextActionAt: '',
+        nextActionNote: '',
+      });
+      if (ok) {
+        setActionAtDraft('');
+        setActionNoteDraft('');
+      }
+    } finally {
+      setIsSavingSchedule(false);
+    }
+  };
+
+  const handleSaveConflictNotes = async () => {
+    if (isSavingConflict || !onUpdateFields) return;
+    setIsSavingConflict(true);
+    setConflictSaved(false);
+    try {
+      const ok = await onUpdateFields(item.id, {
+        conflictNotes: conflictNotesDraft.trim(),
+      });
+      if (ok) {
+        setConflictSaved(true);
+        setTimeout(() => setConflictSaved(false), 2000);
+      }
+    } finally {
+      setIsSavingConflict(false);
     }
   };
 
@@ -183,6 +282,166 @@ export default function CrmInspector({
             <p className="text-[12px] text-[#6E6E73] break-all">{item.email}</p>
           )}
         </div>
+
+        {/* Classification & Priority */}
+        {onUpdateFields && (
+          <div className="pt-4 border-t border-black/[0.08] space-y-3">
+            <h3 className="text-[15px] font-semibold text-[#1D1D1F]">Phân loại &amp; Ưu tiên</h3>
+
+            <div>
+              <label htmlFor="inspector-practice-area" className="block text-[12px] font-medium text-[#6E6E73] mb-1">
+                Mảng hành nghề
+              </label>
+              <select
+                id="inspector-practice-area"
+                value={item.practiceArea || ''}
+                onChange={(e) => onUpdateFields(item.id, { practiceArea: e.target.value })}
+                className="w-full px-3 py-2 rounded-[8px] border border-black/[0.12] bg-white text-[13px] text-[#1D1D1F] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
+              >
+                <option value="">Chưa phân loại</option>
+                {CRM_PRACTICE_AREAS.map((areaId) => (
+                  <option key={areaId} value={areaId}>
+                    {PRACTICE_AREA_LABELS[areaId]}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <span className="block text-[12px] font-medium text-[#6E6E73] mb-1.5">Mức độ ưu tiên</span>
+              <div className="grid grid-cols-2 gap-1.5">
+                {CRM_PRIORITIES.map((p) => {
+                  const pMeta = PRIORITY_META[p];
+                  const active = priority === p;
+                  return (
+                    <button
+                      key={p}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => {
+                        if (!active) onUpdateFields(item.id, { priority: p });
+                      }}
+                      style={active ? { backgroundColor: pMeta.tintBg, color: pMeta.textColor } : undefined}
+                      className={`flex items-center gap-2 px-2.5 py-1.5 rounded-[8px] border text-[12px] font-medium transition-colors motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] ${
+                        active
+                          ? 'border-black/[0.12]'
+                          : 'border-black/[0.08] bg-white text-[#1D1D1F] hover:bg-[#F5F5F7]'
+                      }`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="w-2 h-2 rounded-full shrink-0"
+                        style={{ backgroundColor: pMeta.dotColor }}
+                      />
+                      <span className="truncate">{pMeta.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Next Action / Schedule */}
+        {onUpdateFields && (
+          <div className="pt-4 border-t border-black/[0.08] space-y-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-[15px] font-semibold text-[#1D1D1F]">Lịch hẹn &amp; hạn xử lý</h3>
+              {overdue && (
+                <span className="px-2 py-0.5 rounded-[6px] bg-[#FF3B30]/12 text-[#B42318] text-[11px] font-medium">
+                  Quá hạn
+                </span>
+              )}
+            </div>
+
+            <div className="space-y-2">
+              <input
+                type="datetime-local"
+                aria-label="Thời gian hẹn hoặc hạn xử lý"
+                value={actionAtDraft}
+                onChange={(e) => setActionAtDraft(e.target.value)}
+                className="w-full px-3 py-1.5 rounded-[8px] border border-black/[0.12] bg-white text-[13px] text-[#1D1D1F] tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
+              />
+              <input
+                type="text"
+                maxLength={300}
+                aria-label="Nội dung công việc tiếp theo"
+                value={actionNoteDraft}
+                onChange={(e) => setActionNoteDraft(e.target.value)}
+                placeholder="Gọi xác nhận hồ sơ, hẹn gặp tại VP..."
+                className="w-full px-3 py-1.5 rounded-[8px] border border-black/[0.12] bg-white text-[13px] text-[#1D1D1F] placeholder:text-[#6E6E73]/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
+              />
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  disabled={isSavingSchedule}
+                  onClick={handleSaveSchedule}
+                  className="px-3 py-1.5 rounded-[8px] bg-[#0F2144] hover:bg-[#162A56] disabled:opacity-50 text-white text-[12px] font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] transition-colors motion-reduce:transition-none"
+                >
+                  {isSavingSchedule ? 'Đang lưu...' : scheduleSaved ? 'Đã lưu lịch' : 'Lưu lịch hẹn'}
+                </button>
+                {(item.nextActionAt || item.nextActionNote) && (
+                  <button
+                    type="button"
+                    disabled={isSavingSchedule}
+                    onClick={handleClearSchedule}
+                    className="px-3 py-1.5 rounded-[8px] border border-black/[0.12] bg-white hover:bg-[#F5F5F7] text-[#6E6E73] text-[12px] font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] transition-colors motion-reduce:transition-none"
+                  >
+                    Xóa lịch
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Conflict of Interest Check */}
+        {onUpdateFields && (
+          <div className="pt-4 border-t border-black/[0.08] space-y-2.5">
+            <h3 className="text-[15px] font-semibold text-[#1D1D1F]">Kiểm tra xung đột lợi ích</h3>
+            <div className="grid grid-cols-3 gap-1.5">
+              {CRM_CONFLICT_STATES.map((cState) => {
+                const cMeta = CONFLICT_META[cState];
+                const active = conflictState === cState;
+                return (
+                  <button
+                    key={cState}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => {
+                      if (!active) onUpdateFields(item.id, { conflictCheck: cState });
+                    }}
+                    style={active ? { backgroundColor: cMeta.tintBg, color: cMeta.textColor } : undefined}
+                    className={`px-2 py-1.5 rounded-[8px] border text-[12px] font-medium transition-colors motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] ${
+                      active
+                        ? 'border-black/[0.12]'
+                        : 'border-black/[0.08] bg-white text-[#1D1D1F] hover:bg-[#F5F5F7]'
+                    }`}
+                  >
+                    {cMeta.label}
+                  </button>
+                );
+              })}
+            </div>
+            <textarea
+              rows={2}
+              maxLength={1000}
+              aria-label="Ghi chú kiểm tra xung đột lợi ích"
+              value={conflictNotesDraft}
+              onChange={(e) => setConflictNotesDraft(e.target.value)}
+              placeholder="Tên đối phương, bên liên quan đã đối chiếu..."
+              className="w-full p-2.5 rounded-[8px] border border-black/[0.12] bg-white text-[12px] text-[#1D1D1F] placeholder:text-[#6E6E73]/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
+            />
+            <button
+              type="button"
+              disabled={isSavingConflict}
+              onClick={handleSaveConflictNotes}
+              className="px-3 py-1.5 rounded-[8px] border border-black/[0.12] bg-white hover:bg-[#F5F5F7] disabled:opacity-50 text-[#1D1D1F] text-[12px] font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] transition-colors motion-reduce:transition-none"
+            >
+              {isSavingConflict ? 'Đang lưu...' : conflictSaved ? 'Đã lưu kiểm tra' : 'Lưu kiểm tra'}
+            </button>
+          </div>
+        )}
 
         {/* Case Summary */}
         <div className="pt-4 border-t border-black/[0.08]">

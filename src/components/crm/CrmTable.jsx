@@ -1,6 +1,9 @@
 import React from 'react';
 import {
   getStatus,
+  getPriority,
+  getConflictCheck,
+  isActionOverdue,
   toDate,
   formatRelativeTimeVi,
 } from '../../utils/crm';
@@ -9,7 +12,12 @@ import {
   deriveFallbackConsentNumber,
 } from '../../utils/formatters';
 import { normalizePhone } from '../../utils/security';
-import { STATUS_META } from './crmTheme';
+import {
+  STATUS_META,
+  PRIORITY_META,
+  CONFLICT_META,
+  PRACTICE_AREA_LABELS,
+} from './crmTheme';
 
 export default function CrmTable({
   items,
@@ -38,6 +46,7 @@ export default function CrmTable({
                 <th className="py-2.5 px-4 font-semibold text-left">Lĩnh vực</th>
                 <th className="py-2.5 px-4 font-semibold text-left">Nguồn</th>
                 <th className="py-2.5 px-4 font-semibold text-left">Trạng thái</th>
+                <th className="py-2.5 px-4 font-semibold text-left">Lịch hẹn</th>
                 <th className="py-2.5 px-4 font-semibold text-left">
                   <button
                     type="button"
@@ -55,11 +64,17 @@ export default function CrmTable({
               {sorted.map((item) => {
                 const status = getStatus(item);
                 const meta = STATUS_META[status];
+                const priority = getPriority(item);
+                const priorityMeta = PRIORITY_META[priority];
+                const conflictState = getConflictCheck(item);
+                const dueDate = toDate(item.nextActionAt);
+                const overdue = isActionOverdue(item);
                 const isSelected = selectedId === item.id;
                 const normPhone = normalizePhone(item.phone);
                 const isDuplicate = normPhone && (phoneCounts.get(normPhone) || 0) > 1;
                 const consentNumber = deriveFallbackConsentNumber(item, allInquiries);
-                const summary = item.service || item.notes || '';
+                const summary =
+                  PRACTICE_AREA_LABELS[item.practiceArea] || item.service || item.notes || '';
 
                 return (
                   <tr
@@ -77,8 +92,30 @@ export default function CrmTable({
                     }`}
                   >
                     <td className="py-3 px-4 font-medium text-[#1D1D1F] whitespace-nowrap">
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-1.5">
                         <span>{item.fullName}</span>
+                        {(priority === 'urgent' || priority === 'high') && (
+                          <span
+                            className="px-1.5 py-0.5 rounded-[6px] text-[11px] font-medium"
+                            style={{
+                              backgroundColor: priorityMeta.tintBg,
+                              color: priorityMeta.textColor,
+                            }}
+                          >
+                            {priorityMeta.label}
+                          </span>
+                        )}
+                        {conflictState === 'conflict' && (
+                          <span
+                            className="px-1.5 py-0.5 rounded-[6px] text-[11px] font-medium"
+                            style={{
+                              backgroundColor: CONFLICT_META.conflict.tintBg,
+                              color: CONFLICT_META.conflict.textColor,
+                            }}
+                          >
+                            Xung đột
+                          </span>
+                        )}
                         {isDuplicate && (
                           <span className="px-1.5 py-0.5 rounded-[6px] bg-[#FF9F0A]/15 text-[#C93400] text-[11px] font-medium">
                             Trùng SĐT
@@ -89,7 +126,7 @@ export default function CrmTable({
                     <td className="py-3 px-4 text-[#1D1D1F] tabular-nums whitespace-nowrap">
                       {item.phone}
                     </td>
-                    <td className="py-3 px-4 text-[#6E6E73] max-w-[240px]">
+                    <td className="py-3 px-4 text-[#6E6E73] max-w-[220px]">
                       <span className="block truncate">{summary}</span>
                     </td>
                     <td className="py-3 px-4 text-[#6E6E73] whitespace-nowrap">
@@ -107,6 +144,15 @@ export default function CrmTable({
                         />
                         {meta.label}
                       </span>
+                    </td>
+                    <td className="py-3 px-4 whitespace-nowrap tabular-nums text-[12px]">
+                      {dueDate ? (
+                        <span className={overdue ? 'font-medium text-[#B42318]' : 'text-[#1D1D1F]'}>
+                          {dueDate.toLocaleDateString('vi-VN')}
+                        </span>
+                      ) : (
+                        <span className="text-[#6E6E73]">—</span>
+                      )}
                     </td>
                     <td className="py-3 px-4 text-[#6E6E73] tabular-nums whitespace-nowrap">
                       {formatRelativeTimeVi(item.createdAt)}

@@ -2,6 +2,8 @@ import React from 'react';
 import {
   CRM_STATUSES,
   getStatus,
+  getPriority,
+  toDate,
   getSourceGroup,
   hasMissingConsent,
 } from '../../utils/crm';
@@ -23,14 +25,20 @@ function buildSmartCounts(inquiries = [], phoneCounts = new Map()) {
     'source:office': 0,
     duplicates: 0,
     missing_consent: 0,
+    high_priority: 0,
+    scheduled: 0,
   };
 
   for (const item of inquiries) {
-    counts[getStatus(item)] += 1;
+    const st = getStatus(item);
+    counts[st] += 1;
     counts[`source:${getSourceGroup(item?.source)}`] += 1;
     const norm = normalizePhone(item?.phone);
     if (norm && (phoneCounts.get(norm) || 0) > 1) counts.duplicates += 1;
     if (hasMissingConsent(item)) counts.missing_consent += 1;
+    const priority = getPriority(item);
+    if (priority === 'urgent' || priority === 'high') counts.high_priority += 1;
+    if (st !== 'completed' && toDate(item?.nextActionAt) !== null) counts.scheduled += 1;
   }
   return counts;
 }
@@ -77,6 +85,8 @@ export function CrmSmartListStrip({ inquiries, phoneCounts, activeList, onSelect
       label: STATUS_META[st].label,
       dotColor: STATUS_META[st].dotColor,
     })),
+    { id: 'high_priority', label: 'Ưu tiên cao', dotColor: '#FF3B30' },
+    { id: 'scheduled', label: 'Có lịch hẹn', dotColor: '#0A84FF' },
     { id: 'duplicates', label: 'Trùng SĐT' },
     { id: 'missing_consent', label: 'Thiếu chấp thuận' },
   ];
@@ -194,6 +204,20 @@ export default function CrmSidebar({
         <div>
           <p className="px-2.5 mb-1.5 text-[12px] font-semibold text-[#6E6E73]">Cần chú ý</p>
           <div className="space-y-0.5">
+            <SidebarRow
+              label="Ưu tiên cao"
+              count={counts.high_priority}
+              dotColor="#FF3B30"
+              selected={activeList === 'high_priority'}
+              onClick={() => onSelectList('high_priority')}
+            />
+            <SidebarRow
+              label="Có lịch hẹn"
+              count={counts.scheduled}
+              dotColor="#0A84FF"
+              selected={activeList === 'scheduled'}
+              onClick={() => onSelectList('scheduled')}
+            />
             <SidebarRow
               label="Trùng SĐT"
               count={counts.duplicates}

@@ -22,6 +22,8 @@ function resolveListTitle(listId) {
   }
   if (listId === 'duplicates') return 'Hồ sơ trùng SĐT';
   if (listId === 'missing_consent') return 'Thiếu thư chấp thuận';
+  if (listId === 'high_priority') return 'Ưu tiên cao';
+  if (listId === 'scheduled') return 'Lịch hẹn & hạn xử lý';
   return 'Tất cả hồ sơ';
 }
 
@@ -35,6 +37,7 @@ export default function CrmWorkspace({
   onLogout,
   onUpdateStatus,
   onSaveNotes,
+  onUpdateFields,
   onDelete,
   onExportPdf,
   exportingPdfId = null,
@@ -343,6 +346,7 @@ export default function CrmWorkspace({
               onSelect={setSelectedId}
               onUpdateStatus={onUpdateStatus}
               onSaveNotes={onSaveNotes}
+              onUpdateFields={onUpdateFields}
               onExportPdf={onExportPdf}
               onDelete={onDelete}
             />

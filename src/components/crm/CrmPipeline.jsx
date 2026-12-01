@@ -2,11 +2,20 @@ import React, { useState } from 'react';
 import {
   CRM_STATUSES,
   getStatus,
+  getPriority,
+  getConflictCheck,
+  isActionOverdue,
+  toDate,
   formatRelativeTimeVi,
 } from '../../utils/crm';
 import { formatConsultationSource } from '../../utils/formatters';
 import { normalizePhone } from '../../utils/security';
-import { STATUS_META } from './crmTheme';
+import {
+  STATUS_META,
+  PRIORITY_META,
+  CONFLICT_META,
+  PRACTICE_AREA_LABELS,
+} from './crmTheme';
 
 export default function CrmPipeline({
   grouped,
@@ -86,7 +95,14 @@ export default function CrmPipeline({
                   const isSelected = selectedId === item.id;
                   const normPhone = normalizePhone(item.phone);
                   const isDuplicate = normPhone && (phoneCounts.get(normPhone) || 0) > 1;
-                  const summary = item.service || item.notes || '';
+                  const priority = getPriority(item);
+                  const showPriority = priority === 'urgent' || priority === 'high';
+                  const priorityMeta = PRIORITY_META[priority];
+                  const conflictState = getConflictCheck(item);
+                  const dueDate = toDate(item.nextActionAt);
+                  const overdue = isActionOverdue(item);
+                  const summary =
+                    PRACTICE_AREA_LABELS[item.practiceArea] || item.service || item.notes || '';
 
                   return (
                     <article
@@ -131,6 +147,50 @@ export default function CrmPipeline({
                         <p className="mt-1 text-[13px] text-[#6E6E73] line-clamp-2 leading-snug">
                           {summary}
                         </p>
+                      )}
+
+                      {(showPriority || conflictState === 'conflict' || dueDate) && (
+                        <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px]">
+                          {showPriority && (
+                            <span
+                              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[6px] font-medium"
+                              style={{
+                                backgroundColor: priorityMeta.tintBg,
+                                color: priorityMeta.textColor,
+                              }}
+                            >
+                              <span
+                                aria-hidden="true"
+                                className="w-1.5 h-1.5 rounded-full"
+                                style={{ backgroundColor: priorityMeta.dotColor }}
+                              />
+                              {priorityMeta.label}
+                            </span>
+                          )}
+                          {conflictState === 'conflict' && (
+                            <span
+                              className="inline-flex items-center px-1.5 py-0.5 rounded-[6px] font-medium"
+                              style={{
+                                backgroundColor: CONFLICT_META.conflict.tintBg,
+                                color: CONFLICT_META.conflict.textColor,
+                              }}
+                            >
+                              {CONFLICT_META.conflict.label}
+                            </span>
+                          )}
+                          {dueDate && (
+                            <span
+                              className={`inline-flex items-center px-1.5 py-0.5 rounded-[6px] font-medium tabular-nums ${
+                                overdue
+                                  ? 'bg-[#FF3B30]/12 text-[#B42318]'
+                                  : 'bg-black/[0.05] text-[#1D1D1F]'
+                              }`}
+                            >
+                              {overdue ? 'Quá hạn ' : 'Hẹn '}
+                              {dueDate.toLocaleDateString('vi-VN')}
+                            </span>
+                          )}
+                        </div>
                       )}
 
                       <div className="mt-2.5 pt-2 border-t border-black/[0.06] flex items-center justify-between gap-2 text-[11px] text-[#6E6E73]">

@@ -17,6 +17,7 @@ import {
   exportConsultationsCsv,
   submitConsultation,
   createManualConsultation,
+  updateConsultation,
 } from '../services/consultations.js';
 import {
   formatConsentDateLabels,
@@ -564,6 +565,36 @@ test('P0 security hardening: admin email allowlist removed from firebase.js and 
   assert.ok(rules.includes('data.createdAt == request.time'));
   assert.ok(rules.includes("'consentVersion' in data"));
   assert.ok(rules.includes("'consentAcceptedAt' in data"));
+  for (const field of ['practiceArea', 'priority', 'nextActionAt', 'nextActionNote', 'conflictCheck', 'conflictNotes']) {
+    assert.ok(rules.includes(`'${field}'`), `Missing ${field} in firestore.rules`);
+  }
+});
+
+test('updateConsultation rejects invalid CRM Phase 2 patch fields', async () => {
+  await assert.rejects(
+    () => updateConsultation('doc-1', { priority: 'critical' }, 'gautamahoa@gmail.com'),
+    (err) => err?.code === 'validation/invalid-input'
+  );
+  await assert.rejects(
+    () => updateConsultation('doc-1', { conflictCheck: 'unknown' }, 'gautamahoa@gmail.com'),
+    (err) => err?.code === 'validation/invalid-input'
+  );
+  await assert.rejects(
+    () => updateConsultation('doc-1', { practiceArea: 'tax-fraud' }, 'gautamahoa@gmail.com'),
+    (err) => err?.code === 'validation/invalid-input'
+  );
+  await assert.rejects(
+    () => updateConsultation('doc-1', { nextActionNote: 'a'.repeat(301) }, 'gautamahoa@gmail.com'),
+    (err) => err?.code === 'validation/invalid-input'
+  );
+  await assert.rejects(
+    () => updateConsultation('doc-1', { conflictNotes: 'b'.repeat(1001) }, 'gautamahoa@gmail.com'),
+    (err) => err?.code === 'validation/invalid-input'
+  );
+  await assert.rejects(
+    () => updateConsultation('doc-1', { nextActionAt: 'not-a-date' }, 'gautamahoa@gmail.com'),
+    (err) => err?.code === 'validation/invalid-input'
+  );
 });
 
 test('P0 bilingual Hero, Legal Disclaimer, Privacy Policy, and Terms copy exist for VI & EN', () => {

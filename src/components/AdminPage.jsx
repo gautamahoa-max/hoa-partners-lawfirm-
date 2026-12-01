@@ -145,6 +145,20 @@ export default function AdminPage({ onBack }) {
     }
   };
 
+  const handleUpdateFields = async (id, patch) => {
+    try {
+      setDataError('');
+      await updateConsultation(id, patch, currentUser?.email || '');
+      return true;
+    } catch (err) {
+      console.error('Lỗi cập nhật thông tin hồ sơ:', err);
+      setDataError(
+        `Không thể cập nhật hồ sơ: ${err?.message || 'Vui lòng thử lại.'}`
+      );
+      return false;
+    }
+  };
+
   const handleDelete = async (id) => {
     if (!window.confirm('Bạn có chắc chắn muốn xóa yêu cầu tư vấn này khỏi hệ thống?')) return;
     try {
@@ -354,6 +368,7 @@ export default function AdminPage({ onBack }) {
       onLogout={handleLogout}
       onUpdateStatus={handleUpdateStatus}
       onSaveNotes={handleSaveNotes}
+      onUpdateFields={handleUpdateFields}
       onDelete={handleDelete}
       onExportPdf={handleExportConsentPdf}
       exportingPdfId={exportingPdfId}

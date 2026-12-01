@@ -8,8 +8,20 @@ import {
 } from './formatters.js';
 
 export const CRM_STATUSES = ['new', 'contacted', 'in_progress', 'completed'];
+export const CRM_PRIORITIES = ['urgent', 'high', 'normal', 'low'];
+export const CRM_CONFLICT_STATES = ['pending', 'clear', 'conflict'];
+export const CRM_PRACTICE_AREAS = [
+  'litigation',
+  'real-estate',
+  'inheritance',
+  'contract',
+  'family',
+  'tort',
+];
 
 const STATUS_SET = new Set(CRM_STATUSES);
+const PRIORITY_SET = new Set(CRM_PRIORITIES);
+const CONFLICT_SET = new Set(CRM_CONFLICT_STATES);
 const SEVEN_DAYS_MS = 7 * 86400000;
 
 /**
@@ -35,6 +47,33 @@ export function toDate(ts) {
 export function getStatus(item) {
   const status = item?.status;
   return STATUS_SET.has(status) ? status : 'new';
+}
+
+/**
+ * Resolve normalized consultation priority, defaulting unknown/empty values to 'normal'.
+ */
+export function getPriority(item) {
+  const priority = item?.priority;
+  return PRIORITY_SET.has(priority) ? priority : 'normal';
+}
+
+/**
+ * Resolve conflict-of-interest check state, defaulting unknown/empty values to 'pending'.
+ */
+export function getConflictCheck(item) {
+  const state = item?.conflictCheck;
+  return CONFLICT_SET.has(state) ? state : 'pending';
+}
+
+/**
+ * Return true when nextActionAt is scheduled in the past and the case is not yet completed.
+ */
+export function isActionOverdue(item, now = new Date()) {
+  if (getStatus(item) === 'completed') return false;
+  const due = toDate(item?.nextActionAt);
+  if (!due) return false;
+  const nowMs = now instanceof Date ? now.getTime() : new Date(now).getTime();
+  return due.getTime() < nowMs;
 }
 
 /**
@@ -66,7 +105,7 @@ export function hasMissingConsent(item) {
 }
 
 /**
- * Filter inquiries by smart sidebar list ('all', status, 'source:*', 'duplicates', 'missing_consent').
+ * Filter inquiries by smart sidebar list ('all', status, 'source:*', 'duplicates', 'missing_consent', 'high_priority', 'scheduled').
  */
 export function filterBySmartList(items = [], listId = 'all', phoneCounts = new Map()) {
   const list = items || [];
@@ -89,6 +128,15 @@ export function filterBySmartList(items = [], listId = 'all', phoneCounts = new 
   }
   if (listId === 'missing_consent') {
     return list.filter((item) => hasMissingConsent(item));
+  }
+  if (listId === 'high_priority') {
+    return list.filter((item) => {
+      const p = getPriority(item);
+      return p === 'urgent' || p === 'high';
+    });
+  }
+  if (listId === 'scheduled') {
+    return list.filter((item) => getStatus(item) !== 'completed' && toDate(item?.nextActionAt) !== null);
   }
   return list;
 }
@@ -113,8 +161,11 @@ export function matchesInquiry(item, query, allInquiries = []) {
     item?.fullName,
     item?.email,
     item?.service,
+    item?.practiceArea,
     item?.notes,
     item?.lawyerNotes,
+    item?.nextActionNote,
+    item?.conflictNotes,
     item?.consentVersion,
     formatConsultationSource(item?.source),
     deriveFallbackConsentNumber(item, allInquiries),

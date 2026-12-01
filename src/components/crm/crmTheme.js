@@ -28,6 +28,63 @@ export const STATUS_META = {
   },
 };
 
+export const PRIORITY_META = {
+  urgent: {
+    label: 'Khẩn cấp',
+    dotColor: '#FF3B30',
+    textColor: '#B42318',
+    tintBg: 'rgba(255, 59, 48, 0.12)',
+  },
+  high: {
+    label: 'Ưu tiên cao',
+    dotColor: '#FF9F0A',
+    textColor: '#C93400',
+    tintBg: 'rgba(255, 159, 10, 0.12)',
+  },
+  normal: {
+    label: 'Tiêu chuẩn',
+    dotColor: '#6E6E73',
+    textColor: '#1D1D1F',
+    tintBg: 'rgba(0, 0, 0, 0.05)',
+  },
+  low: {
+    label: 'Thấp',
+    dotColor: '#AEAEB2',
+    textColor: '#6E6E73',
+    tintBg: 'rgba(0, 0, 0, 0.04)',
+  },
+};
+
+export const CONFLICT_META = {
+  pending: {
+    label: 'Chưa kiểm tra',
+    dotColor: '#FF9F0A',
+    textColor: '#C93400',
+    tintBg: 'rgba(255, 159, 10, 0.12)',
+  },
+  clear: {
+    label: 'Không xung đột',
+    dotColor: '#30D158',
+    textColor: '#248A3D',
+    tintBg: 'rgba(48, 209, 88, 0.14)',
+  },
+  conflict: {
+    label: 'Có xung đột',
+    dotColor: '#FF3B30',
+    textColor: '#B42318',
+    tintBg: 'rgba(255, 59, 48, 0.12)',
+  },
+};
+
+export const PRACTICE_AREA_LABELS = {
+  litigation: 'Tranh tụng Dân sự',
+  'real-estate': 'Đất đai & Bất động sản',
+  inheritance: 'Thừa kế & Di sản',
+  contract: 'Hợp đồng & Công nợ',
+  family: 'Hôn nhân & Gia đình',
+  tort: 'Bồi thường thiệt hại',
+};
+
 export const SOURCE_GROUP_LABELS = {
   web: 'Website',
   zalo: 'Zalo',

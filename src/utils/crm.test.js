@@ -3,8 +3,14 @@ import assert from 'node:assert/strict';
 import { CONSULTATION_STATUSES } from '../services/consultations.js';
 import {
   CRM_STATUSES,
+  CRM_PRIORITIES,
+  CRM_CONFLICT_STATES,
+  CRM_PRACTICE_AREAS,
   toDate,
   getStatus,
+  getPriority,
+  getConflictCheck,
+  isActionOverdue,
   getSourceGroup,
   buildPhoneCounts,
   hasMissingConsent,
@@ -209,4 +215,46 @@ test('findRelatedInquiries returns other records with matching normalized phone 
   const related = findRelatedInquiries(SAMPLE_INQUIRIES[0], SAMPLE_INQUIRIES);
   assert.deepEqual(related.map((r) => r.id), ['2']);
   assert.deepEqual(findRelatedInquiries(SAMPLE_INQUIRIES[2], SAMPLE_INQUIRIES), []);
+});
+
+test('CRM_PRIORITIES, CRM_CONFLICT_STATES, and CRM_PRACTICE_AREAS expose expected enums and defaults', () => {
+  assert.deepEqual(CRM_PRIORITIES, ['urgent', 'high', 'normal', 'low']);
+  assert.deepEqual(CRM_CONFLICT_STATES, ['pending', 'clear', 'conflict']);
+  assert.equal(CRM_PRACTICE_AREAS.length, 6);
+  assert.ok(CRM_PRACTICE_AREAS.includes('real-estate'));
+
+  assert.equal(getPriority({}), 'normal');
+  assert.equal(getPriority({ priority: 'bogus' }), 'normal');
+  assert.equal(getPriority({ priority: 'urgent' }), 'urgent');
+
+  assert.equal(getConflictCheck({}), 'pending');
+  assert.equal(getConflictCheck({ conflictCheck: 'invalid' }), 'pending');
+  assert.equal(getConflictCheck({ conflictCheck: 'conflict' }), 'conflict');
+});
+
+test('isActionOverdue returns true only when nextActionAt is before now and case is not completed', () => {
+  const now = new Date('2026-12-01T10:00:00.000Z');
+  assert.equal(isActionOverdue({}, now), false);
+  assert.equal(isActionOverdue({ nextActionAt: '2026-12-01T12:00:00.000Z' }, now), false);
+  assert.equal(isActionOverdue({ nextActionAt: '2026-12-01T08:00:00.000Z', status: 'in_progress' }, now), true);
+  assert.equal(isActionOverdue({ nextActionAt: '2026-12-01T08:00:00.000Z', status: 'completed' }, now), false);
+});
+
+test('filterBySmartList supports high_priority and scheduled smart lists', () => {
+  const items = [
+    { id: 'a', status: 'new', priority: 'urgent', nextActionAt: '2026-12-02T09:00:00.000Z' },
+    { id: 'b', status: 'contacted', priority: 'high', nextActionAt: '' },
+    { id: 'c', status: 'in_progress', priority: 'normal', nextActionAt: '2026-12-03T14:00:00.000Z' },
+    { id: 'd', status: 'completed', priority: 'urgent', nextActionAt: '2026-12-01T08:00:00.000Z' },
+  ];
+  const counts = buildPhoneCounts(items);
+
+  assert.deepEqual(
+    filterBySmartList(items, 'high_priority', counts).map((x) => x.id),
+    ['a', 'b', 'd']
+  );
+  assert.deepEqual(
+    filterBySmartList(items, 'scheduled', counts).map((x) => x.id),
+    ['a', 'c']
+  );
 });

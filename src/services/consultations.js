@@ -354,6 +354,20 @@ export function subscribeConsultations(onData, onError, maxResults = 200) {
   }
 }
 
+const PRACTICE_AREA_VALUES = new Set([
+  '',
+  'litigation',
+  'real-estate',
+  'inheritance',
+  'contract',
+  'family',
+  'tort',
+]);
+const PRIORITY_VALUES = new Set(['low', 'normal', 'high', 'urgent']);
+const CONFLICT_CHECK_VALUES = new Set(['pending', 'clear', 'conflict']);
+const NEXT_ACTION_AT_RE =
+  /^20[2-9][0-9]-[0-1][0-9]-[0-3][0-9](?:T[0-2][0-9]:[0-5][0-9](?::[0-5][0-9](?:\.\d+)?)?(?:Z|[+-][0-2][0-9]:[0-5][0-9])?)?$/;
+
 /**
  * Update a consultation document with audit metadata (updatedAt, updatedBy).
  */
@@ -367,6 +381,44 @@ export async function updateConsultation(id, patch, adminEmail) {
   if (patch.status !== undefined && !CONSULTATION_STATUSES.includes(patch.status)) {
     throw createValidationError(`Invalid consultation status: ${patch.status}`);
   }
+  if (
+    patch.practiceArea !== undefined &&
+    (typeof patch.practiceArea !== 'string' || !PRACTICE_AREA_VALUES.has(patch.practiceArea))
+  ) {
+    throw createValidationError(`Invalid practice area: ${patch.practiceArea}`);
+  }
+  if (
+    patch.priority !== undefined &&
+    (typeof patch.priority !== 'string' || !PRIORITY_VALUES.has(patch.priority))
+  ) {
+    throw createValidationError(`Invalid priority: ${patch.priority}`);
+  }
+  if (
+    patch.conflictCheck !== undefined &&
+    (typeof patch.conflictCheck !== 'string' || !CONFLICT_CHECK_VALUES.has(patch.conflictCheck))
+  ) {
+    throw createValidationError(`Invalid conflict check status: ${patch.conflictCheck}`);
+  }
+  if (patch.conflictNotes !== undefined) {
+    if (typeof patch.conflictNotes !== 'string' || patch.conflictNotes.length > 1000) {
+      throw createValidationError('Conflict notes must be a string <= 1000 chars.');
+    }
+  }
+  if (patch.nextActionNote !== undefined) {
+    if (typeof patch.nextActionNote !== 'string' || patch.nextActionNote.length > 300) {
+      throw createValidationError('Next action note must be a string <= 300 chars.');
+    }
+  }
+  if (patch.nextActionAt !== undefined) {
+    const val = patch.nextActionAt;
+    const isValidString =
+      typeof val === 'string' &&
+      (val === '' || (val.length <= 50 && NEXT_ACTION_AT_RE.test(val)));
+    const isValidDate = val instanceof Date && !Number.isNaN(val.getTime());
+    if (!isValidString && !isValidDate) {
+      throw createValidationError('Invalid nextActionAt date format.');
+    }
+  }
 
   // Keep createdAt and consent evidence immutable per firestore.rules
   const {
@@ -377,6 +429,12 @@ export async function updateConsultation(id, patch, adminEmail) {
     consentNumber: _ignoredConsentNumber,
     ...safePatch
   } = patch;
+  if (typeof safePatch.conflictNotes === 'string') {
+    safePatch.conflictNotes = sanitizeInput(safePatch.conflictNotes, 1000).trim();
+  }
+  if (typeof safePatch.nextActionNote === 'string') {
+    safePatch.nextActionNote = sanitizeInput(safePatch.nextActionNote, 300).trim();
+  }
   return updateDoc(doc(db, COLLECTION_NAME, id), {
     ...safePatch,
     updatedAt: serverTimestamp(),

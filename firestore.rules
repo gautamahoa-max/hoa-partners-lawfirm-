@@ -25,6 +25,12 @@ rules_version = '2';
 //   - lawyerNotes: string (optional, admin update only, <= 5000 chars)
 //   - updatedAt: timestamp | string (optional, admin update only, <= 50 chars if string)
 //   - updatedBy: string (optional, admin update only, <= 150 chars)
+//   - practiceArea: string (optional, admin update only, '' | 'litigation' | 'real-estate' | 'inheritance' | 'contract' | 'family' | 'tort')
+//   - priority: string (optional, admin update only, 'low' | 'normal' | 'high' | 'urgent')
+//   - conflictCheck: string (optional, admin update only, 'pending' | 'clear' | 'conflict')
+//   - conflictNotes: string (optional, admin update only, <= 1000 chars)
+//   - nextActionAt: timestamp | string (optional, admin update only, '' or ISO 8601 date/datetime <= 50 chars if string)
+//   - nextActionNote: string (optional, admin update only, <= 300 chars)
 //
 // Collection: counters
 // Document ID: consent_YYYY (matches '^consent_20[2-9][0-9]$', e.g. 'consent_2026')
@@ -221,7 +227,13 @@ service cloud.firestore {
           'consentNumber',
           'lawyerNotes',
           'updatedAt',
-          'updatedBy'
+          'updatedBy',
+          'practiceArea',
+          'priority',
+          'conflictCheck',
+          'conflictNotes',
+          'nextActionAt',
+          'nextActionNote'
         ]) &&
 
         // 2. Creation timestamp is immutable once set
@@ -296,7 +308,26 @@ service cloud.firestore {
           data.updatedAt is timestamp ||
           (data.updatedAt is string && data.updatedAt.size() <= 50)
         ) &&
-        (!('updatedBy' in data) || (data.updatedBy is string && data.updatedBy.size() <= 150));
+        (!('updatedBy' in data) || (data.updatedBy is string && data.updatedBy.size() <= 150)) &&
+        (!('practiceArea' in data) || (data.practiceArea is string && data.practiceArea in ['', 'litigation', 'real-estate', 'inheritance', 'contract', 'family', 'tort'])) &&
+        (!('priority' in data) || (data.priority is string && data.priority in ['low', 'normal', 'high', 'urgent'])) &&
+        (!('conflictCheck' in data) || (data.conflictCheck is string && data.conflictCheck in ['pending', 'clear', 'conflict'])) &&
+        (!('conflictNotes' in data) || (data.conflictNotes is string && data.conflictNotes.size() <= 1000)) &&
+        (
+          !('nextActionAt' in data) ||
+          data.nextActionAt is timestamp ||
+          (
+            data.nextActionAt is string &&
+            (
+              data.nextActionAt == '' ||
+              (
+                data.nextActionAt.size() <= 50 &&
+                data.nextActionAt.matches('^20[2-9][0-9]-[0-1][0-9]-[0-3][0-9](T[0-2][0-9]:[0-5][0-9](:[0-5][0-9](\\.[0-9]+)?)?(Z|[+-][0-2][0-9]:[0-5][0-9])?)?$')
+              )
+            )
+          )
+        ) &&
+        (!('nextActionNote' in data) || (data.nextActionNote is string && data.nextActionNote.size() <= 300));
     }
 
     // Validates admin counter synchronization writes (allows partial { count: int } such as syncConsentCounterFloor)
