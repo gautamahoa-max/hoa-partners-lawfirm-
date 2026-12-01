@@ -12,7 +12,6 @@ import Footer from './Footer';
 import FloatingContact from './FloatingContact';
 import { useLanguage } from '../context/LanguageContext';
 import { getAllPracticeAreas, getPracticeAreaBySlug } from '../i18n/practiceAreas';
-import { LEGAL_KNOWLEDGE } from '../i18n/legalKnowledge';
 import { handleSpaLink, navigate, setDocumentMeta } from '../utils/router';
 
 const ICON_MAP = {
@@ -49,10 +48,6 @@ export default function PracticeAreaPage({ slug }) {
     return null;
   }
 
-  const articles = LEGAL_KNOWLEDGE[locale]?.articles || LEGAL_KNOWLEDGE.vi.articles;
-  const relatedArticles = (area.relatedArticleIds || [])
-    .map((id) => articles.find((article) => article.id === id))
-    .filter(Boolean);
   const otherAreas = allAreas.filter((item) => item.id !== area.id);
 
   const handleConsultClick = () => {
@@ -173,61 +168,7 @@ export default function PracticeAreaPage({ slug }) {
           </div>
         </section>
 
-        {/* 3. Related Legal Knowledge Articles */}
-        {relatedArticles.length > 0 && (
-          <section className="py-14 sm:py-16 bg-[#FAF9F6] border-b border-slate-200/80">
-            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="flex flex-wrap items-end justify-between gap-4 mb-8 text-left">
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-600 mb-2">
-                    {locale === 'en' ? 'FURTHER READING' : 'PHÂN TÍCH PHÁP LÝ LIÊN QUAN'}
-                  </p>
-                  <h2 className="text-xl sm:text-2xl font-bold text-[#0F2144] font-serif tracking-tight">
-                    {locale === 'en' ? 'Related Practice Insights' : 'Bài viết chuyên sâu cùng lĩnh vực'}
-                  </h2>
-                </div>
-                <a
-                  href="/kien-thuc-phap-luat"
-                  onClick={(e) => handleSpaLink(e, '/kien-thuc-phap-luat')}
-                  className="text-xs sm:text-sm font-semibold text-[#0F2144] hover:text-amber-700 transition-colors"
-                >
-                  {locale === 'en' ? 'View all articles →' : 'Xem toàn bộ bài viết →'}
-                </a>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                {relatedArticles.map((article) => (
-                  <a
-                    key={article.id}
-                    href={`/kien-thuc-phap-luat/${article.id}`}
-                    onClick={(e) => handleSpaLink(e, `/kien-thuc-phap-luat/${article.id}`)}
-                    className="group rounded-2xl bg-white hover:bg-white border border-slate-200/90 hover:border-[#0F2144]/35 hover:shadow-md p-6 text-left flex flex-col justify-between transition-all"
-                  >
-                    <div>
-                      <span className="inline-block text-xs font-bold uppercase tracking-wider text-amber-700 mb-2">
-                        {article.badge}
-                      </span>
-                      <h3 className="text-base sm:text-lg font-bold text-[#0F2144] group-hover:text-amber-700 leading-snug transition-colors">
-                        {article.displayTitle || article.title}
-                      </h3>
-                      <p className="mt-2.5 text-sm text-slate-600 leading-relaxed line-clamp-2">
-                        {article.summary}
-                      </p>
-                    </div>
-                    <span className="mt-4 text-xs font-bold text-[#0F2144] inline-flex items-center gap-1">
-                      <span>{locale === 'en' ? 'Read analysis' : 'Đọc phân tích'}</span>
-                      <span aria-hidden="true" className="group-hover:translate-x-1 transition-transform">
-                        →
-                      </span>
-                    </span>
-                  </a>
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* 5. Other 5 Practice Areas */}
+        {/* 3. Other 5 Practice Areas */}
         <section className="py-14 sm:py-16 bg-[#F5F5F7]">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-left">
