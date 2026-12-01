@@ -11,12 +11,12 @@ export const PRACTICE_AREA_DETAILS = [
     ],
     overview: {
       vi: [
-        'Công ty Luật TNHH Hoà và Cộng sự trực tiếp thụ lý các vụ án tranh chấp dân sự, tài sản và nghĩa vụ hợp đồng phức tạp có giá trị lớn. Với định hướng ưu tiên xử lý triệt để ngay từ giai đoạn tiền tố tụng, chúng tôi hỗ trợ thân chủ đánh giá chứng cứ, đàm phán và hòa giải có chiến lược nhằm tiết kiệm tối đa thời gian và chi phí.',
-        'Đối với các vụ việc buộc phải giải quyết tại Tòa án nhân dân hoặc Trọng tài, Luật sư Điều hành Võ Văn Hoà cùng cộng sự xây dựng phương án tranh tụng bài bản qua từng cấp xét xử (sơ thẩm, phúc thẩm đến giám đốc thẩm, tái thẩm) và cam kết bảo mật tuyệt đối mọi thông tin hồ sơ của thân chủ theo Điều 25 Luật Luật sư.',
+        'Công ty Luật TNHH Hoà Quyên trực tiếp thụ lý các vụ án tranh chấp dân sự, tài sản và nghĩa vụ hợp đồng phức tạp có giá trị lớn. Với định hướng ưu tiên xử lý triệt để ngay từ giai đoạn tiền tố tụng, chúng tôi hỗ trợ thân chủ đánh giá chứng cứ, đàm phán và hòa giải có chiến lược nhằm tiết kiệm tối đa thời gian và chi phí.',
+        'Đối với các vụ việc buộc phải giải quyết tại Tòa án nhân dân hoặc Trọng tài, Luật sư Điều hành Võ Văn Hoà cùng đội ngũ luật sư Hoà Quyên xây dựng phương án tranh tụng bài bản qua từng cấp xét xử (sơ thẩm, phúc thẩm đến giám đốc thẩm, tái thẩm) và cam kết bảo mật tuyệt đối mọi thông tin hồ sơ của thân chủ theo Điều 25 Luật Luật sư.',
       ],
       en: [
-        'Hoa & Associates Law Firm LLC handles complex civil, property, and contractual disputes involving significant stakes. Prioritizing early resolution before formal litigation, we assist clients with evidentiary audits, strategic negotiation, and pre-trial conciliation to save substantial time and legal expense.',
-        'When courtroom or arbitral proceedings are unavoidable, Managing Partner Vo Van Hoa and associates execute disciplined advocacy across First Instance, Appellate, and Cassation levels while safeguarding strict client confidentiality under Article 25 of the Vietnam Law on Lawyers.',
+        'Hoa Quyen Law Firm LLC handles complex civil, property, and contractual disputes involving significant stakes. Prioritizing early resolution before formal litigation, we assist clients with evidentiary audits, strategic negotiation, and pre-trial conciliation to save substantial time and legal expense.',
+        'When courtroom or arbitral proceedings are unavoidable, Managing Partner Vo Van Hoa and the legal team at Hoa Quyen Law Firm execute disciplined advocacy across First Instance, Appellate, and Cassation levels while safeguarding strict client confidentiality under Article 25 of the Vietnam Law on Lawyers.',
       ],
     },
     services: {
@@ -50,11 +50,11 @@ export const PRACTICE_AREA_DETAILS = [
     overview: {
       vi: [
         'Đất đai và bất động sản là nhóm tài sản có giá trị lớn nhưng quy định pháp luật qua nhiều thời kỳ (đặc biệt khi chuyển tiếp sang Luật Đất đai 2024) thường xuyên phát sinh vướng mắc về nguồn gốc sử dụng đất, ranh giới thực địa, hợp đồng đặt cọc – chuyển nhượng và cấp Giấy chứng nhận quyền sử dụng đất.',
-        'Công ty Luật TNHH Hoà và Cộng sự đồng hành cùng thân chủ tại TP. Hồ Chí Minh, Đắk Lắk và các địa phương từ khâu thẩm định pháp lý giao dịch nhà đất, làm việc với cơ quan địa chính – UBND các cấp cho tới trực tiếp bảo vệ quyền sử dụng đất hợp pháp tại Tòa án.',
+        'Công ty Luật TNHH Hoà Quyên đồng hành cùng thân chủ tại TP. Hồ Chí Minh, Đắk Lắk và các địa phương từ khâu thẩm định pháp lý giao dịch nhà đất, làm việc với cơ quan địa chính – UBND các cấp cho tới trực tiếp bảo vệ quyền sử dụng đất hợp pháp tại Tòa án.',
       ],
       en: [
         'Land and real estate represent high-value assets governed by evolving statutory regimes—particularly under the transition to the Land Law 2024—frequently giving rise to disputes over land origin, boundary encroachments, deposit and transfer agreements, and land-use certificate issuance.',
-        'Hoa & Associates Law Firm LLC supports clients across Ho Chi Minh City, Dak Lak, and nationwide from pre-transaction legal due diligence and administrative filings with cadastral authorities to assertive courtroom litigation defending lawful tenure.',
+        'Hoa Quyen Law Firm LLC supports clients across Ho Chi Minh City, Dak Lak, and nationwide from pre-transaction legal due diligence and administrative filings with cadastral authorities to assertive courtroom litigation defending lawful tenure.',
       ],
     },
     services: {
@@ -122,11 +122,11 @@ export const PRACTICE_AREA_DETAILS = [
     overview: {
       vi: [
         'Mọi giao dịch vay mượn, đặt cọc, hợp tác đầu tư hay chuyển nhượng tài sản đều tiềm ẩn rủi ro pháp lý nếu điều khoản hợp đồng sơ sài, mơ hồ về nghĩa vụ thanh toán hoặc biện pháp bảo đảm. Khi đối tác vi phạm, việc phản ứng đúng trình tự sẽ quyết định khả năng bảo toàn dòng tiền và tài sản.',
-        'Công ty Luật TNHH Hoà và Cộng sự cung cấp dịch vụ từ khâu soạn thảo, thẩm định hợp đồng phòng ngừa rủi ro cho đến đại diện thương lượng cơ cấu công nợ, phát hành thư yêu cầu pháp lý và khởi kiện thu hồi nợ, xử lý tài sản bảo đảm theo đúng quy định pháp luật.',
+        'Công ty Luật TNHH Hoà Quyên cung cấp dịch vụ từ khâu soạn thảo, thẩm định hợp đồng phòng ngừa rủi ro cho đến đại diện thương lượng cơ cấu công nợ, phát hành thư yêu cầu pháp lý và khởi kiện thu hồi nợ, xử lý tài sản bảo đảm theo đúng quy định pháp luật.',
       ],
       en: [
         'Every loan, deposit, investment cooperation, or asset transfer carries legal exposure when contractual covenants regarding payment schedules, security interests, or default remedies remain ambiguous. Timely procedural response determines real asset recovery.',
-        'Hoa & Associates Law Firm LLC supports clients from preventive contract drafting and vetting to debt-restructuring negotiations, formal legal Demand Letters, and court enforcement of debt obligations and collateral.',
+        'Hoa Quyen Law Firm LLC supports clients from preventive contract drafting and vetting to debt-restructuring negotiations, formal legal Demand Letters, and court enforcement of debt obligations and collateral.',
       ],
     },
     services: {
@@ -154,11 +154,11 @@ export const PRACTICE_AREA_DETAILS = [
     overview: {
       vi: [
         'Các vấn đề pháp lý trong quan hệ hôn nhân và gia đình đòi hỏi sự kết hợp giữa bản lĩnh chuyên môn sắc bén và sự tinh tế, kín đáo trong xử lý thông tin đời tư. Mục tiêu của chúng tôi là giúp thân chủ giải quyết dứt điểm thủ tục một cách nhẹ nhàng, minh bạch và bảo vệ trọn vẹn tương lai cho con cái.',
-        'Từ thuận tình ly hôn nhanh gọn đến các vụ án ly hôn đơn phương có tranh chấp tài sản lớn, phần vốn góp doanh nghiệp, quyền trực tiếp nuôi con hoặc yếu tố nước ngoài, đội ngũ luật sư của Hoà và Cộng sự luôn đồng hành bảo vệ tối đa quyền và lợi ích hợp pháp của thân chủ.',
+        'Từ thuận tình ly hôn nhanh gọn đến các vụ án ly hôn đơn phương có tranh chấp tài sản lớn, phần vốn góp doanh nghiệp, quyền trực tiếp nuôi con hoặc yếu tố nước ngoài, đội ngũ luật sư của Hoà Quyên luôn đồng hành bảo vệ tối đa quyền và lợi ích hợp pháp của thân chủ.',
       ],
       en: [
         'Matrimonial and family matters require a thoughtful balance of sharp legal advocacy and discreet handling of private family affairs. Our priority is to guide clients cleanly through procedures while safeguarding children’s well-being and long-term financial security.',
-        'From streamlined mutual-consent divorces to high-value contested divorces involving corporate equity, real estate, child custody, or cross-border elements, Hoa & Associates stands beside you at every stage.',
+        'From streamlined mutual-consent divorces to high-value contested divorces involving corporate equity, real estate, child custody, or cross-border elements, Hoa Quyen Law Firm stands beside you at every stage.',
       ],
     },
     services: {
@@ -186,11 +186,11 @@ export const PRACTICE_AREA_DETAILS = [
     overview: {
       vi: [
         'Khi tính mạng, sức khỏe, danh dự, nhân phẩm, uy tín hoặc tài sản bị hành vi trái pháp luật xâm phạm ngoài quan hệ hợp đồng, việc thu thập chứng cứ kịp thời và định lượng chính xác các khoản thiệt hại theo Bộ luật Dân sự 2015 và Nghị quyết 02/2022/NQ-HĐTP là yếu tố quyết định thành công.',
-        'Công ty Luật TNHH Hoà và Cộng sự đại diện thân chủ lập hồ sơ giám định thiệt hại, đàm phán bồi thường thiện chí hoặc khởi kiện yêu cầu Tòa án buộc bên gây thiệt hại bồi thường đầy đủ cả tổn thất vật chất và tổn thất tinh thần theo luật định.',
+        'Công ty Luật TNHH Hoà Quyên đại diện thân chủ lập hồ sơ giám định thiệt hại, đàm phán bồi thường thiện chí hoặc khởi kiện yêu cầu Tòa án buộc bên gây thiệt hại bồi thường đầy đủ cả tổn thất vật chất và tổn thất tinh thần theo luật định.',
       ],
       en: [
         'When bodily integrity, life, honor, dignity, reputation, or property suffer unlawful non-contractual harm, rapid evidence preservation and accurate damage quantification under Civil Code 2015 and Resolution 02/2022/NQ-HDTP are critical to full recovery.',
-        'Hoa & Associates Law Firm LLC represents injured parties—or defends against overstated claims—from forensic loss assembly and good-faith settlement demands to court litigation securing fair material and moral damages.',
+        'Hoa Quyen Law Firm LLC represents injured parties—or defends against overstated claims—from forensic loss assembly and good-faith settlement demands to court litigation securing fair material and moral damages.',
       ],
     },
     services: {

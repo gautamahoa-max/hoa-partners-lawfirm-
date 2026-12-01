@@ -1,6 +1,6 @@
 export const LEGAL_KNOWLEDGE = {
   vi: {
-    eyebrow: 'HOÀ & CỘNG SỰ • TÀI NGUYÊN PHÁP LÝ',
+    eyebrow: 'HQVN • HOÀ QUYÊN • TÀI NGUYÊN PHÁP LÝ',
     title: 'Cập Nhật Pháp Luật',
     pageTitle: 'Cập Nhật Pháp Luật',
     desc: 'Tổng hợp các bài phân tích pháp lý chuyên sâu, cập nhật chính sách mới và chiến lược tố tụng thực tiễn từ Luật sư Võ Văn Hoà và các luật sư cộng sự.',
@@ -22,7 +22,7 @@ export const LEGAL_KNOWLEDGE = {
     lawyerName: 'Võ Văn Hoà',
     lawyerRole: 'Luật Sư Điều Hành',
     lawyerLocation: 'TP. Hồ Chí Minh • Đắk Lắk',
-    moreInfoPrompt: 'Để biết thêm thông tin chi tiết, vui lòng liên hệ Bộ phận Tư vấn của Công ty Luật TNHH Hoà & Cộng sự:',
+    moreInfoPrompt: 'Để biết thêm thông tin chi tiết, vui lòng liên hệ Bộ phận Tư vấn của Công ty Luật TNHH Hoà Quyên:',
     firmPhone: 'T: 098.888.6447',
     firmContactLink: 'Gửi yêu cầu tư vấn trực tuyến →',
     printLabel: 'In bài viết',
@@ -50,7 +50,7 @@ export const LEGAL_KNOWLEDGE = {
     authors: [
       'Tác giả',
       'Luật sư Võ Văn Hoà',
-      'Ban Nghiên cứu Pháp lý Hoà & Cộng sự',
+      'Ban Nghiên cứu Pháp lý Hoà Quyên (HQVN)',
     ],
     dateOptions: [
       { label: 'Ngày', value: 'all' },
@@ -378,7 +378,7 @@ export const LEGAL_KNOWLEDGE = {
     ctaBtn2: 'Hotline 24/7: 098.888.6447',
   },
   en: {
-    eyebrow: 'HOA & ASSOCIATES • LEGAL RESOURCES',
+    eyebrow: 'HQVN • HOA QUYEN • LEGAL RESOURCES',
     title: 'Legal Updates',
     pageTitle: 'Legal Updates',
     desc: 'Authoritative legal analysis, policy updates, and practical courtroom litigation strategies from Attorney Vo Van Hoa and associate counsel.',
@@ -400,7 +400,7 @@ export const LEGAL_KNOWLEDGE = {
     lawyerName: 'Vo Van Hoa',
     lawyerRole: 'Managing Partner',
     lawyerLocation: 'Ho Chi Minh City • Dak Lak',
-    moreInfoPrompt: 'For more information, please contact the Legal Advisory Team of Hoa & Associates Law Firm LLC:',
+    moreInfoPrompt: 'For more information, please contact the Legal Advisory Team of Hoa Quyen Law Firm LLC:',
     firmPhone: 'T: +84 98.888.6447',
     firmContactLink: 'Submit an Online Consultation Request →',
     printLabel: 'Print',
@@ -428,7 +428,7 @@ export const LEGAL_KNOWLEDGE = {
     authors: [
       'Author',
       'Attorney Vo Van Hoa',
-      'Hoa & Associates Legal Research Team',
+      'Hoa Quyen (HQVN) Legal Research Team',
     ],
     dateOptions: [
       { label: 'Date', value: 'all' },

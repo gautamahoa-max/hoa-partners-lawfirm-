@@ -12,8 +12,8 @@ export const TRANSLATIONS = {
       locations: 'TP.HCM • Đắk Lắk',
       tagline: 'Hãng luật tranh tụng & tư vấn pháp luật Dân sự',
       hotline: 'Hotline: 098.888.6447',
-      firmName: 'HÒA & CỘNG SỰ',
-      firmSub: 'CÔNG TY LUẬT TNHH HOÀ VÀ CỘNG SỰ',
+      firmName: 'HQVN',
+      firmSub: 'CÔNG TY LUẬT TNHH HOÀ QUYÊN',
       nav: [
         { name: 'Giới thiệu', href: '/luat-su' },
         { name: 'Lĩnh vực hành nghề', href: '/#linh-vuc' },
@@ -27,7 +27,7 @@ export const TRANSLATIONS = {
     services: {
       eyebrow: 'Lĩnh vực hành nghề',
       title: 'Các lĩnh vực tư vấn và tranh tụng Dân sự cốt lõi',
-      desc: 'Mỗi lĩnh vực được phụ trách chuyên sâu bởi Luật sư Võ Văn Hoà và cộng sự, cam kết bảo vệ tối đa quyền tài sản, nhân thân và lợi ích hợp pháp cho thân chủ.',
+      desc: 'Mỗi lĩnh vực được phụ trách chuyên sâu bởi Luật sư Võ Văn Hoà cùng đội ngũ luật sư Hoà Quyên (HQVN), cam kết bảo vệ tối đa quyền tài sản, nhân thân và lợi ích hợp pháp cho thân chủ.',
       hubTag: 'TRỤ CỘT CHUYÊN MÔN',
       hubAction: 'Xem hồ sơ',
       modalTag: 'Lĩnh vực tư vấn & Tranh tụng',
@@ -253,7 +253,7 @@ export const TRANSLATIONS = {
         'Đại Diện Ngoài Tố Tụng',
       ],
       paragraphs: [
-        'Luật sư Võ Văn Hoà, Luật sư Sáng lập và Điều hành của Công ty Luật TNHH Hoà & Cộng sự, hoạt động chuyên sâu trong lĩnh vực tư vấn pháp luật và tranh tụng Dân sự, tập trung vào các tranh chấp Đất đai - Bất động sản, Thừa kế, Hợp đồng dân sự - tín dụng và Hôn nhân gia đình.',
+        'Luật sư Võ Văn Hoà, Luật sư Sáng lập và Điều hành của Công ty Luật TNHH Hoà Quyên (HQVN), hoạt động chuyên sâu trong lĩnh vực tư vấn pháp luật và tranh tụng Dân sự, tập trung vào các tranh chấp Đất đai - Bất động sản, Thừa kế, Hợp đồng dân sự - tín dụng và Hôn nhân gia đình.',
         'Luật sư Hoà đã trực tiếp tham gia tư vấn và bảo vệ quyền lợi hợp pháp cho nhiều thân chủ trong các vụ việc pháp lý phức tạp tại Tòa án nhân dân các cấp ở TP. Hồ Chí Minh, Đắk Lắk và các tỉnh thành phía Nam. Thân chủ của Luật sư Hoà bao gồm các cá nhân, hộ gia đình, chủ doanh nghiệp và các tổ chức kinh tế cần giải pháp pháp lý an toàn, minh bạch và bảo vệ tối đa quyền tài sản.',
         'Với nền tảng chuyên môn vững chắc về Luật Kinh tế cùng kinh nghiệm thực tiễn tích lũy trong thời gian công tác tại các ngân hàng thương mại lớn (OCB, VIB, Eximbank), Luật sư Hoà xây dựng chiến lược giải quyết tranh chấp sắc bén, đề cao tính cẩn trọng, chứng cứ xác thực và giải pháp hòa giải thực chất nhằm tối ưu thời gian và chi phí cho khách hàng.',
         'Bên cạnh hoạt động tranh tụng tại Tòa án, Luật sư Hoà thường xuyên hỗ trợ thân chủ trong đàm phán giải quyết tranh chấp ngoài tố tụng, rà soát cấu trúc giao dịch bất động sản, hợp đồng tín dụng - thế chấp và tư vấn hoạch định tài sản gia đình. Luật sư Hoà luôn tuân thủ chuẩn mực đạo đức nghề nghiệp nghiêm ngặt của Liên đoàn Luật sư Việt Nam và phương châm hành nghề: "Tận tâm - Bản lĩnh - Hiệu quả".',
@@ -281,7 +281,7 @@ export const TRANSLATIONS = {
       contactBtn: 'Liên hệ trực tiếp với Luật sư Hoà',
       principlesEyebrow: 'Tôn chỉ hành nghề • Văn hóa thực thi',
       principlesTitle: 'Tận tâm bảo vệ quyền lợi, định hình giải pháp pháp lý vững bền',
-      principlesBody: 'Hòa & Cộng sự được thành lập với mục tiêu trở thành điểm tựa pháp lý tin cậy và vững chắc cho thân chủ trong các quan hệ dân sự. Trong đời sống xã hội ngày càng phát sinh nhiều giao dịch và bất đồng phức tạp, một giải pháp pháp lý đúng thời điểm và chuẩn mực là lá chắn quan trọng nhất bảo vệ an toàn cho tài sản, danh dự và quyền lợi gia đình.',
+      principlesBody: 'Công ty Luật TNHH Hoà Quyên (HQVN) được thành lập với mục tiêu trở thành điểm tựa pháp lý tin cậy và vững chắc cho thân chủ trong các quan hệ dân sự. Trong đời sống xã hội ngày càng phát sinh nhiều giao dịch và bất đồng phức tạp, một giải pháp pháp lý đúng thời điểm và chuẩn mực là lá chắn quan trọng nhất bảo vệ an toàn cho tài sản, danh dự và quyền lợi gia đình.',
       p1Title: 'Tư duy pháp lý sắc bén và đánh giá xác suất trung thực',
       p1Desc: 'Chúng tôi phân tích hồ sơ dưới nhiều góc độ tố tụng và giải thích thẳng thắn điểm mạnh, điểm yếu của vụ việc, không hứa hẹn viển vông.',
       p2Title: 'Minh bạch chi phí và tiến độ',
@@ -290,8 +290,8 @@ export const TRANSLATIONS = {
       p3Desc: 'Luật sư chịu trách nhiệm cá nhân đối với từng vụ việc được giao, trực tiếp tham gia từ giai đoạn thương lượng, hòa giải cho tới khi thi hành xong phán quyết.',
     },
     footer: {
-      firmTitle: 'HÒA & CỘNG SỰ',
-      firmSubtitle: 'CÔNG TY LUẬT TNHH HOÀ VÀ CỘNG SỰ • LUẬT SƯ VÕ VĂN HOÀ',
+      firmTitle: 'HQVN',
+      firmSubtitle: 'CÔNG TY LUẬT TNHH HOÀ QUYÊN • LUẬT SƯ VÕ VĂN HOÀ',
       headquartersLabel: 'Trụ sở chính:',
       headquartersAddress: '9/12 Chu Huy Mân, phường Tân An, tỉnh Đắk Lắk',
       repOfficeLabel: 'Văn phòng đại diện:',
@@ -305,7 +305,7 @@ export const TRANSLATIONS = {
       privacyLink: 'CHÍNH SÁCH BẢO MẬT',
       termsLink: 'ĐIỀU KHOẢN & MIỄN TRỪ',
       disclaimer: 'Nội dung trên website chỉ nhằm mục đích thông tin tham khảo, không cấu thành ý kiến tư vấn pháp lý chính thức và không tự động thiết lập quan hệ Luật sư – Thân chủ.',
-      copyright: 'Thông tin hành nghề luật sư. © {year} Công ty Luật TNHH Hòa & Cộng sự.',
+      copyright: 'Thông tin hành nghề luật sư. © {year} Công ty Luật TNHH Hoà Quyên.',
     },
     articleDisclaimer: {
       title: 'Miễn trừ trách nhiệm pháp lý',
@@ -319,12 +319,12 @@ export const TRANSLATIONS = {
         eyebrow: 'BẢO VỆ DỮ LIỆU CÁ NHÂN • LUẬT 91/2025/QH15',
         title: 'Chính sách Bảo mật Dữ liệu Cá nhân',
         updated: 'Phiên bản áp dụng: HP-PDPL-03/2026 • Cập nhật: 28/11/2026',
-        intro: 'Công ty Luật TNHH Hoà và Cộng sự cam kết tôn trọng, bảo vệ dữ liệu cá nhân và bí mật thông tin thân chủ theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15, Nghị định 356/2025/NĐ-CP và Điều 25 Luật Luật sư.',
+        intro: 'Công ty Luật TNHH Hoà Quyên (HQVN) cam kết tôn trọng, bảo vệ dữ liệu cá nhân và bí mật thông tin thân chủ theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15, Nghị định 356/2025/NĐ-CP và Điều 25 Luật Luật sư.',
         sections: [
           {
             heading: '1. Bên Kiểm soát & Xử lý dữ liệu cá nhân',
             paragraphs: [
-              'Công ty Luật TNHH Hoà và Cộng sự (Trụ sở chính: 9/12 Chu Huy Mân, phường Tân An, tỉnh Đắk Lắk; Văn phòng đại diện: 2A đường 33, phường Bình Trưng, TP. Hồ Chí Minh; Điện thoại: 098.888.6447; Email: gautamahoa@gmail.com).',
+              'Công ty Luật TNHH Hoà Quyên (Trụ sở chính: 9/12 Chu Huy Mân, phường Tân An, tỉnh Đắk Lắk; Văn phòng đại diện: 2A đường 33, phường Bình Trưng, TP. Hồ Chí Minh; Điện thoại: 098.888.6447; Email: gautamahoa@gmail.com).',
             ],
           },
           {
@@ -353,7 +353,7 @@ export const TRANSLATIONS = {
         eyebrow: 'THÔNG CÁO PHÁP LÝ & CHUẨN MỰC HÀNH NGHỀ',
         title: 'Điều khoản Sử dụng & Miễn trừ Trách nhiệm',
         updated: 'Cập nhật: 28/11/2026',
-        intro: 'Vui lòng đọc kỹ các nguyên tắc dưới đây trước khi sử dụng thông tin hoặc gửi yêu cầu tư vấn qua website của Công ty Luật TNHH Hoà và Cộng sự.',
+        intro: 'Vui lòng đọc kỹ các nguyên tắc dưới đây trước khi sử dụng thông tin hoặc gửi yêu cầu tư vấn qua website của Công ty Luật TNHH Hoà Quyên (HQVN).',
         sections: [
           {
             heading: '1. Nội dung chỉ mang tính tham khảo (Không phải tư vấn pháp lý)',
@@ -382,7 +382,7 @@ export const TRANSLATIONS = {
           {
             heading: '5. Thông tin hành nghề & Sở hữu trí tuệ',
             paragraphs: [
-              'Website này là trang thông tin hành nghề luật sư của Công ty Luật TNHH Hoà và Cộng sự. Nội dung bài viết, cấu trúc dữ liệu và tài liệu trên website thuộc bản quyền của Công ty Luật TNHH Hoà và Cộng sự.',
+              'Website này là trang thông tin hành nghề luật sư của Công ty Luật TNHH Hoà Quyên (HQVN). Nội dung bài viết, cấu trúc dữ liệu và tài liệu trên website thuộc bản quyền của Công ty Luật TNHH Hoà Quyên.',
               'Tư liệu video toàn cảnh cầu Ba Son và sông Sài Gòn ở phần mở đầu (hero-saigon-life.mp4) được chuyển thể (cắt gọn, cân chỉnh sắc độ và lặp mượt) từ tác phẩm "Aerial View of Thu Thiem Bridge, Ho Chi Minh City" của tác giả Duy Nguyen trên Pexels, sử dụng theo giấy phép Pexels License.',
             ],
           },
@@ -427,11 +427,11 @@ export const TRANSLATIONS = {
         confidentialityText: 'Cam kết bảo mật tuyệt đối: Toàn bộ thông tin vụ việc, chứng cứ và bí mật đời tư của thân chủ được bảo vệ nghiêm ngặt theo quy định tại Điều 25 Luật Luật sư.',
         consentPrefix: 'Bằng việc đánh dấu vào ô này, Tôi tự nguyện xác nhận đã đọc, hiểu rõ và hoàn toàn đồng ý với toàn bộ nội dung tại ',
         consentLinkText: 'Thư chấp thuận về việc xử lý Dữ liệu cá nhân',
-        consentSuffix: ' của Công ty Luật TNHH Hoà và Cộng sự.',
+        consentSuffix: ' của Công ty Luật TNHH Hoà Quyên (HQVN).',
         errorConsent: 'Vui lòng đọc và đánh dấu đồng ý với Thư chấp thuận về việc xử lý Dữ liệu cá nhân trước khi gửi yêu cầu.',
         privacyModalTitle: 'THƯ CHẤP THUẬN',
         privacyModalSubtitle: 'V/v xử lý Dữ liệu cá nhân',
-        privacyWatermark: 'HOÀ & CỘNG SỰ • CHỈ XEM',
+        privacyWatermark: 'HQVN • HOÀ QUYÊN • CHỈ XEM',
         privacyFooterHint: 'Nhấp “Đóng” hoặc phím Esc để thoát trình xem tài liệu.',
         privacyModalClose: 'Đóng văn bản',
         privacyModalAgreeBtn: 'Tôi Chấp thuận & Đồng ý toàn bộ nội dung trên',
@@ -439,7 +439,7 @@ export const TRANSLATIONS = {
         submittingBtn: 'Đang gửi thông tin tiếp nhận...',
         errorEmpty: 'Vui lòng điền đầy đủ Họ và tên, Số điện thoại và Nội dung vụ việc.',
         successTitle: 'Đã tiếp nhận yêu cầu tư vấn',
-        successSubtitle: 'Luật sư Võ Văn Hoà và cộng sự sẽ rà soát thông tin và liên hệ lại trong vòng 24 giờ làm việc.',
+        successSubtitle: 'Luật sư Võ Văn Hoà cùng đội ngũ Công ty Luật TNHH Hoà Quyên sẽ rà soát thông tin và liên hệ lại trong vòng 24 giờ làm việc.',
         successDesc: '',
         successHotlineNote: 'Trường hợp khẩn cấp (24/7):',
         resetBtn: 'Gửi yêu cầu khác',
@@ -479,8 +479,8 @@ export const TRANSLATIONS = {
       locations: 'HCMC • Dak Lak',
       tagline: 'Civil Litigation & Legal Advisory Law Firm',
       hotline: 'Hotline: +84 98.888.6447',
-      firmName: 'HOA & ASSOCIATES',
-      firmSub: 'LAW FIRM LLC',
+      firmName: 'HQVN',
+      firmSub: 'HOA QUYEN LAW FIRM LLC',
       nav: [
         { name: 'About', href: '/luat-su' },
         { name: 'Practice Areas', href: '/#linh-vuc' },
@@ -494,7 +494,7 @@ export const TRANSLATIONS = {
     services: {
       eyebrow: 'Practice Areas',
       title: 'Core Civil Advisory & Dispute Resolution Practices',
-      desc: 'Each practice group is personally spearheaded by Attorney Vo Van Hoa and associates, dedicated to upholding the legitimate property, personal, and legal rights of clients.',
+      desc: 'Each practice group is personally spearheaded by Attorney Vo Van Hoa and the legal team at Hoa Quyen Law Firm (HQVN), dedicated to upholding the legitimate property, personal, and legal rights of clients.',
       hubTag: 'PRACTICE PILLAR',
       hubAction: 'View Profile',
       modalTag: 'Practice & Dispute Advisory',
@@ -720,7 +720,7 @@ export const TRANSLATIONS = {
         'Out-of-Court Representation & Dispute Resolution',
       ],
       paragraphs: [
-        'Attorney Vo Van Hoa, Founder and Managing Partner of Hoa & Associates Law Firm LLC, specializes in civil litigation and legal advisory, focusing on land and real estate disputes, inheritance, civil and credit contracts, and matrimonial property matters.',
+        'Attorney Vo Van Hoa, Founder and Managing Partner of Hoa Quyen Law Firm LLC (HQVN), specializes in civil litigation and legal advisory, focusing on land and real estate disputes, inheritance, civil and credit contracts, and matrimonial property matters.',
         'Attorney Hoa has directly advised and represented numerous clients in complex civil proceedings before People’s Courts at all levels in Ho Chi Minh City, Dak Lak, and southern provinces. His clientele includes individuals, families, business owners, and economic organizations seeking secure, transparent, and effective protection of their property rights.',
         'Combining a solid academic foundation in Economic Law with hands-on practical experience gained during his tenure at major Vietnamese commercial banks (OCB, VIB, Eximbank), Attorney Hoa formulates sharp, pragmatic dispute strategies grounded in verifiable evidence and substantive negotiation to optimize time and costs for clients.',
         'In addition to courtroom advocacy, Attorney Hoa counsels clients on out-of-court dispute settlement, real estate and mortgage-credit contract structuring, and family asset planning. He is a member of the Ho Chi Minh City Bar Association and the Vietnam Bar Federation (VBF), strictly upholding professional legal ethics under the firm’s guiding motto: "Dedicated • Resolute • Effective".',
@@ -748,7 +748,7 @@ export const TRANSLATIONS = {
       contactBtn: 'Contact Attorney Hoa Directly',
       principlesEyebrow: 'Practice Philosophy • Execution Culture',
       principlesTitle: 'Dedicated to Defending Rights, Architecting Sustainable Legal Solutions',
-      principlesBody: 'Hoa & Associates was founded with the mission of providing an unwavering standard of excellence, integrity, and protection for clients in civil matters. In an intricate social and economic environment, timely legal strategy is the foremost shield protecting personal assets, family property, and legitimate rights.',
+      principlesBody: 'Hoa Quyen Law Firm LLC (HQVN) was founded with the mission of providing an unwavering standard of excellence, integrity, and protection for clients in civil matters. In an intricate social and economic environment, timely legal strategy is the foremost shield protecting personal assets, family property, and legitimate rights.',
       p1Title: 'Sharp Legal Acumen & Honest Merits Assessment',
       p1Desc: 'We scrutinize every dossier from multiple procedural angles, setting forth the strengths and weaknesses of the case without empty assurances.',
       p2Title: 'Transparent Fees & Milestone Accountability',
@@ -757,8 +757,8 @@ export const TRANSLATIONS = {
       p3Desc: 'The Managing Partner retains personal oversight of every assigned matter, participating directly from conciliation through trial and enforcement.',
     },
     footer: {
-      firmTitle: 'HOA & ASSOCIATES',
-      firmSubtitle: 'HOA & ASSOCIATES LAW FIRM LLC • MANAGING PARTNER VO VAN HOA',
+      firmTitle: 'HQVN',
+      firmSubtitle: 'HOA QUYEN LAW FIRM LLC • MANAGING PARTNER VO VAN HOA',
       headquartersLabel: 'Headquarters:',
       headquartersAddress: '9/12 Chu Huy Man, Tan An Ward, Dak Lak Province',
       repOfficeLabel: 'Representative Office:',
@@ -772,7 +772,7 @@ export const TRANSLATIONS = {
       privacyLink: 'PRIVACY POLICY',
       termsLink: 'TERMS & DISCLAIMER',
       disclaimer: 'Materials on this website are provided for general informational purposes only, do not constitute formal legal advice, and do not create an attorney-client relationship.',
-      copyright: 'Attorney Advertising. © {year} Hoa & Associates Law Firm LLC.',
+      copyright: 'Attorney Advertising. © {year} Hoa Quyen Law Firm LLC.',
     },
     articleDisclaimer: {
       title: 'Legal Disclaimer',
@@ -786,12 +786,12 @@ export const TRANSLATIONS = {
         eyebrow: 'PERSONAL DATA PROTECTION • LAW 91/2025/QH15',
         title: 'Personal Data Privacy Policy',
         updated: 'Active Version: HP-PDPL-03/2026 • Last Updated: Nov 28, 2026',
-        intro: 'Hoa & Associates Law Firm LLC respects and safeguards personal data and client secrets pursuant to Vietnam Law No. 91/2025/QH15 on Personal Data Protection, Decree No. 356/2025/ND-CP, and Article 25 of the Law on Lawyers.',
+        intro: 'Hoa Quyen Law Firm LLC (HQVN) respects and safeguards personal data and client secrets pursuant to Vietnam Law No. 91/2025/QH15 on Personal Data Protection, Decree No. 356/2025/ND-CP, and Article 25 of the Law on Lawyers.',
         sections: [
           {
             heading: '1. Data Controller & Processor',
             paragraphs: [
-              'Hoa & Associates Law Firm LLC (Headquarters: 9/12 Chu Huy Man, Tan An Ward, Dak Lak Province; Representative Office: 2A 33rd Street, Binh Trung Ward, Ho Chi Minh City; Tel: +84 98.888.6447; Email: gautamahoa@gmail.com).',
+              'Hoa Quyen Law Firm LLC (Headquarters: 9/12 Chu Huy Man, Tan An Ward, Dak Lak Province; Representative Office: 2A 33rd Street, Binh Trung Ward, Ho Chi Minh City; Tel: +84 98.888.6447; Email: gautamahoa@gmail.com).',
             ],
           },
           {
@@ -820,7 +820,7 @@ export const TRANSLATIONS = {
         eyebrow: 'ATTORNEY ADVERTISING & PROFESSIONAL NOTICE',
         title: 'Terms of Use & Legal Disclaimer',
         updated: 'Last Updated: Nov 28, 2026',
-        intro: 'Please read these terms carefully before relying on materials or submitting a consultation request through the website of Hoa & Associates Law Firm LLC.',
+        intro: 'Please read these terms carefully before relying on materials or submitting a consultation request through the website of Hoa Quyen Law Firm LLC (HQVN).',
         sections: [
           {
             heading: '1. Informational Purposes Only (Not Legal Advice)',
@@ -849,7 +849,7 @@ export const TRANSLATIONS = {
           {
             heading: '5. Attorney Advertising & Intellectual Property',
             paragraphs: [
-              'This website constitutes attorney practice information of Hoa & Associates Law Firm LLC. All original articles, materials, and trademarks are owned by Hoa & Associates Law Firm LLC.',
+              'This website constitutes attorney practice information of Hoa Quyen Law Firm LLC (HQVN). All original articles, materials, and trademarks are owned by Hoa Quyen Law Firm LLC.',
               'The ambient Ho Chi Minh City skyline and Saigon River hero video (hero-saigon-life.mp4) is adapted (trimmed, color-graded, and seamlessly looped) from "Aerial View of Thu Thiem Bridge, Ho Chi Minh City" by Duy Nguyen via Pexels, used under the Pexels License.',
             ],
           },
@@ -894,11 +894,11 @@ export const TRANSLATIONS = {
         confidentialityText: 'Strict Confidentiality Guarantee: All case information, client identity, and documents are rigorously protected pursuant to Article 25 of the Vietnam Law on Lawyers.',
         consentPrefix: 'By checking this box, I voluntarily confirm that I have read, understood, and fully agree to all terms of the ',
         consentLinkText: 'Letter of Consent on Personal Data Processing',
-        consentSuffix: ' of Hoa & Associates Law Firm LLC.',
+        consentSuffix: ' of Hoa Quyen Law Firm LLC (HQVN).',
         errorConsent: 'Please review and check the box agreeing to the Letter of Consent on Personal Data Processing before submitting.',
         privacyModalTitle: 'LETTER OF CONSENT',
         privacyModalSubtitle: 'Re: Processing of Personal Data',
-        privacyWatermark: 'HOA & ASSOCIATES • VIEW ONLY',
+        privacyWatermark: 'HQVN • HOA QUYEN • VIEW ONLY',
         privacyFooterHint: 'Click Close or press Esc to exit the document viewer.',
         privacyModalClose: 'Close Document',
         privacyModalAgreeBtn: 'I Consent & Agree to All Terms Above',

@@ -1,6 +1,6 @@
 {
-  "name": "Hòa & Cộng sự — CRM Luật sư",
-  "short_name": "Hòa CRM",
+  "name": "Hoà Quyên (HQVN) — CRM Luật sư",
+  "short_name": "HQVN CRM",
   "start_url": "/quan-tri",
   "scope": "/quan-tri",
   "display": "standalone",
@@ -9,6 +9,6 @@
   "theme_color": "#F5F5F7",
   "icons": [
     { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
-    { "src": "/logo-emblem-navy.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "/logo-hqvn-emblem.png", "sizes": "512x512", "type": "image/png" }
   ]
 }

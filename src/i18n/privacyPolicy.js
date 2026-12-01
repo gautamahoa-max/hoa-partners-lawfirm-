@@ -1,6 +1,6 @@
 /**
  * Structured bilingual content for the Privacy & Data Protection Center (#/chinh-sach-bao-mat).
- * Grounded strictly in Hoa & Associates Law Firm LLC's official HP-PDPL-03/2026 document,
+ * Grounded strictly in Hoa Quyen Law Firm LLC's official HP-PDPL-03/2026 document,
  * Law No. 91/2025/QH15, Decree No. 356/2025/ND-CP, and Article 25 of the Law on Lawyers.
  */
 export const PRIVACY_POLICY_CONTENT = {
@@ -18,11 +18,11 @@ export const PRIVACY_POLICY_CONTENT = {
         shortTitle: 'Cam kết & Bên kiểm soát',
         heading: 'Điều 1. Cam kết Bảo mật & Bên Kiểm soát Dữ liệu Cá nhân',
         paragraphs: [
-          'Công ty Luật TNHH Hoà và Cộng sự xác định việc bảo vệ dữ liệu cá nhân và giữ gìn bí mật thông tin thân chủ là chuẩn mực hành nghề cốt lõi. Ban Giám đốc cùng toàn thể Luật sư thành viên, Luật sư cộng sự và chuyên viên pháp lý cam kết tuân thủ nghiêm ngặt quy trình thu thập, sử dụng, lưu giữ và bảo vệ dữ liệu không công khai theo đúng pháp luật Việt Nam.',
-          'Chính sách này công bố công khai cách thức Hoà và Cộng sự kiểm soát và xử lý dữ liệu khi Quý khách truy cập website, gửi biểu mẫu tư vấn trực tuyến hoặc giao kết Dịch vụ pháp lý chính thức.',
+          'Công ty Luật TNHH Hoà Quyên xác định việc bảo vệ dữ liệu cá nhân và giữ gìn bí mật thông tin thân chủ là chuẩn mực hành nghề cốt lõi. Ban Giám đốc cùng toàn thể Luật sư thành viên, Luật sư cộng sự và chuyên viên pháp lý cam kết tuân thủ nghiêm ngặt quy trình thu thập, sử dụng, lưu giữ và bảo vệ dữ liệu không công khai theo đúng pháp luật Việt Nam.',
+          'Chính sách này công bố công khai cách thức Hoà Quyên kiểm soát và xử lý dữ liệu khi Quý khách truy cập website, gửi biểu mẫu tư vấn trực tuyến hoặc giao kết Dịch vụ pháp lý chính thức.',
         ],
         controllerFacts: [
-          { label: 'Bên Kiểm soát & Xử lý', value: 'Công ty Luật TNHH Hoà và Cộng sự' },
+          { label: 'Bên Kiểm soát & Xử lý', value: 'Công ty Luật TNHH Hoà Quyên' },
           { label: 'Trụ sở chính', value: '9/12 Chu Huy Mân, phường Tân An, tỉnh Đắk Lắk' },
           { label: 'Văn phòng đại diện', value: '2A đường 33, phường Bình Trưng, TP. Hồ Chí Minh' },
           { label: 'Liên hệ chính thức', value: 'Hotline: 098.888.6447 • Email: gautamahoa@gmail.com' },
@@ -76,7 +76,7 @@ export const PRIVACY_POLICY_CONTENT = {
         shortTitle: 'Mục đích xử lý (Điều 9)',
         heading: 'Điều 3. Mục đích Xử lý & Nguyên tắc Không gộp Mục đích (Điều 9 Luật 91/2025/QH15)',
         intro:
-          'Tuân thủ Khoản 4 Điều 9 Luật 91/2025/QH15 về tách bạch mục đích và không kèm điều kiện ép buộc trái quy định, Hoà và Cộng sự phân tách rạch ròi hai nhóm mục đích sau:',
+          'Tuân thủ Khoản 4 Điều 9 Luật 91/2025/QH15 về tách bạch mục đích và không kèm điều kiện ép buộc trái quy định, Hoà Quyên phân tách rạch ròi hai nhóm mục đích sau:',
         purposeGroups: [
           {
             badge: 'NHÓM A',
@@ -109,7 +109,7 @@ export const PRIVACY_POLICY_CONTENT = {
         shortTitle: 'Chia sẻ & Xuyên biên giới',
         heading: 'Điều 4. Nguyên tắc Không Tiết lộ, Chủ thể Tiếp cận & Chuyển Dữ liệu Xuyên biên giới',
         intro:
-          'Giữ vững chuẩn mực bí mật thông tin thân chủ theo Điều 25 Luật Luật sư, Hoà và Cộng sự cam kết KHÔNG bán, KHÔNG trao đổi thương mại và KHÔNG tiết lộ dữ liệu cá nhân của Quý khách cho bất kỳ bên thứ ba nào, ngoại trừ 03 nhóm chủ thể giới hạn sau:',
+          'Giữ vững chuẩn mực bí mật thông tin thân chủ theo Điều 25 Luật Luật sư, Hoà Quyên cam kết KHÔNG bán, KHÔNG trao đổi thương mại và KHÔNG tiết lộ dữ liệu cá nhân của Quý khách cho bất kỳ bên thứ ba nào, ngoại trừ 03 nhóm chủ thể giới hạn sau:',
         recipientCards: [
           {
             number: '01',
@@ -129,7 +129,7 @@ export const PRIVACY_POLICY_CONTENT = {
         ],
         callout: {
           title: 'Cam kết không huấn luyện AI công cộng',
-          text: 'Hoà và Cộng sự cam kết tuyệt đối không đưa hồ sơ, chứng từ hay tình tiết vụ việc của Khách hàng vào huấn luyện các mô hình trí tuệ nhân tạo (AI) công cộng.',
+          text: 'Hoà Quyên cam kết tuyệt đối không đưa hồ sơ, chứng từ hay tình tiết vụ việc của Khách hàng vào huấn luyện các mô hình trí tuệ nhân tạo (AI) công cộng.',
         },
       },
       {
@@ -138,7 +138,7 @@ export const PRIVACY_POLICY_CONTENT = {
         shortTitle: 'Bảo mật & Khuyến cáo an toàn',
         heading: 'Điều 5. Biện pháp Bảo vệ Công nghệ & Khuyến cáo An toàn cho Khách hàng',
         intro:
-          'Bên cạnh quy trình nội bộ của hãng luật, Hoà và Cộng sự áp dụng đồng bộ các lớp bảo vệ kỹ thuật và đưa ra khuyến cáo giúp Quý khách chủ động phòng tránh rủi ro giả mạo trên không gian mạng:',
+          'Bên cạnh quy trình nội bộ của hãng luật, Hoà Quyên áp dụng đồng bộ các lớp bảo vệ kỹ thuật và đưa ra khuyến cáo giúp Quý khách chủ động phòng tránh rủi ro giả mạo trên không gian mạng:',
         securityControls: [
           {
             title: 'Mã hóa truyền tải & Lưu trữ phân quyền',
@@ -163,8 +163,8 @@ export const PRIVACY_POLICY_CONTENT = {
           items: [
             'Chỉ gửi thông tin qua địa chỉ website chính thức, Hotline 098.888.6447 hoặc Email gautamahoa@gmail.com đã công bố công khai.',
             'Trước khi hoàn tất kiểm tra xung đột lợi ích và ký Hợp đồng dịch vụ pháp lý, Quý khách chỉ mô tả khái quát sự việc trên biểu mẫu; không đính kèm mật khẩu, giấy tờ mật nhạy cảm hay bí mật của bên thứ ba.',
-            'Hoà và Cộng sự KHÔNG BAO GIỜ yêu cầu Quý khách cung cấp mật khẩu tài khoản ngân hàng, mã OTP hay chuyển khoản tạm ứng vào tài khoản cá nhân lạ chưa được xác nhận trong Hợp đồng dịch vụ pháp lý.',
-            'Lập tức thông báo tới Hotline 098.888.6447 nếu phát hiện dấu hiệu giả mạo danh nghĩa Hoà và Cộng sự hoặc nghi ngờ dữ liệu bị truy cập trái phép.',
+            'Hoà Quyên KHÔNG BAO GIỜ yêu cầu Quý khách cung cấp mật khẩu tài khoản ngân hàng, mã OTP hay chuyển khoản tạm ứng vào tài khoản cá nhân lạ chưa được xác nhận trong Hợp đồng dịch vụ pháp lý.',
+            'Lập tức thông báo tới Hotline 098.888.6447 nếu phát hiện dấu hiệu giả mạo danh nghĩa Hoà Quyên hoặc nghi ngờ dữ liệu bị truy cập trái phép.',
           ],
         },
       },
@@ -174,7 +174,7 @@ export const PRIVACY_POLICY_CONTENT = {
         shortTitle: 'Lưu trữ & Thời hạn SLA',
         heading: 'Điều 6. Thời hạn Lưu trữ, Giải quyết Yêu cầu & Thông báo Sự cố',
         intro:
-          'Hoà và Cộng sự tuân thủ đầy đủ các mốc thời hạn luật định theo Nghị định 356/2025/NĐ-CP và Luật 91/2025/QH15:',
+          'Hoà Quyên tuân thủ đầy đủ các mốc thời hạn luật định theo Nghị định 356/2025/NĐ-CP và Luật 91/2025/QH15:',
         slaTableHeaders: {
           metric: 'Hạng mục',
           timeline: 'Thời hạn áp dụng',
@@ -214,7 +214,7 @@ export const PRIVACY_POLICY_CONTENT = {
         shortTitle: 'Quyền & Nghĩa vụ (10 nhóm)',
         heading: 'Điều 7. 10 Nhóm Quyền & Nghĩa vụ của Chủ thể Dữ liệu',
         intro:
-          'Theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15, Quý khách có đầy đủ 10 nhóm quyền đối với dữ liệu cá nhân của mình khi giao dịch với Hoà và Cộng sự:',
+          'Theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15, Quý khách có đầy đủ 10 nhóm quyền đối với dữ liệu cá nhân của mình khi giao dịch với Hoà Quyên:',
         rightsList: [
           { num: '01', text: 'Quyền được biết về hoạt động xử lý dữ liệu cá nhân của mình.' },
           { num: '02', text: 'Quyền đồng ý hoặc không đồng ý cho phép xử lý dữ liệu cá nhân.' },
@@ -231,7 +231,7 @@ export const PRIVACY_POLICY_CONTENT = {
         obligations: [
           'Tự bảo vệ dữ liệu cá nhân của mình; tôn trọng và bảo vệ dữ liệu cá nhân của người khác.',
           'Cung cấp đầy đủ, trung thực và chính xác thông tin vụ việc; cập nhật kịp thời khi có thay đổi liên quan đến hồ sơ.',
-          'Thông báo ngay cho Hoà và Cộng sự nếu phát hiện hoặc nghi ngờ dữ liệu cá nhân của mình bị truy cập, sử dụng trái phép.',
+          'Thông báo ngay cho Hoà Quyên nếu phát hiện hoặc nghi ngờ dữ liệu cá nhân của mình bị truy cập, sử dụng trái phép.',
         ],
       },
       {
@@ -261,11 +261,11 @@ export const PRIVACY_POLICY_CONTENT = {
         shortTitle: 'Pledge & Data Controller',
         heading: 'Article 1. Confidentiality Commitment & Personal Data Controller',
         paragraphs: [
-          'Hoa & Associates Law Firm LLC treats the protection of personal data and preservation of client secrets as a foundational professional duty. Our Managing Partners, Attorneys, and Legal Specialists are committed to transparent, lawful collection, storage, and security of all non-public client information.',
-          'This Policy details how Hoa & Associates acts as Data Controller and Data Processor when you visit this website, submit an online consultation request, or retain our firm under a formal Legal Service Contract.',
+          'Hoa Quyen Law Firm LLC treats the protection of personal data and preservation of client secrets as a foundational professional duty. Our Managing Partners, Attorneys, and Legal Specialists are committed to transparent, lawful collection, storage, and security of all non-public client information.',
+          'This Policy details how Hoa Quyen Law Firm acts as Data Controller and Data Processor when you visit this website, submit an online consultation request, or retain our firm under a formal Legal Service Contract.',
         ],
         controllerFacts: [
-          { label: 'Data Controller & Processor', value: 'Hoa & Associates Law Firm LLC' },
+          { label: 'Data Controller & Processor', value: 'Hoa Quyen Law Firm LLC' },
           { label: 'Headquarters', value: '9/12 Chu Huy Man, Tan An Ward, Dak Lak Province' },
           { label: 'Representative Office', value: '2A 33rd Street, Binh Trung Ward, Ho Chi Minh City' },
           { label: 'Verified Contact', value: 'Hotline: +84 98.888.6447 • Email: gautamahoa@gmail.com' },
@@ -319,7 +319,7 @@ export const PRIVACY_POLICY_CONTENT = {
         shortTitle: 'Purposes & No Bundling',
         heading: 'Article 3. Processing Purposes & Prohibition on Bundled Consent (Art. 9, Law 91/2025/QH15)',
         intro:
-          'Pursuant to Clause 4, Article 9 of Law No. 91/2025/QH15 prohibiting bundled or coercive consent, Hoa & Associates strictly separates core legal representation from online platform operations:',
+          'Pursuant to Clause 4, Article 9 of Law No. 91/2025/QH15 prohibiting bundled or coercive consent, Hoa Quyen Law Firm strictly separates core legal representation from online platform operations:',
         purposeGroups: [
           {
             badge: 'GROUP A',
@@ -352,7 +352,7 @@ export const PRIVACY_POLICY_CONTENT = {
         shortTitle: 'Disclosures & Cross-Border',
         heading: 'Article 4. Non-Disclosure Principle, Authorized Recipients & Cross-Border Transfers',
         intro:
-          'In strict compliance with Article 25 of the Law on Lawyers, Hoa & Associates NEVER sells, trades, or discloses Client Personal Data to unauthorized third parties, subject strictly to the three limited channels below:',
+          'In strict compliance with Article 25 of the Law on Lawyers, Hoa Quyen Law Firm NEVER sells, trades, or discloses Client Personal Data to unauthorized third parties, subject strictly to the three limited channels below:',
         recipientCards: [
           {
             number: '01',
@@ -372,7 +372,7 @@ export const PRIVACY_POLICY_CONTENT = {
         ],
         callout: {
           title: 'Zero Public AI Model Training Commitment',
-          text: 'Hoa & Associates strictly undertakes never to feed or submit Client dossiers, evidence, or case narratives into training datasets for public artificial intelligence (AI) models.',
+          text: 'Hoa Quyen Law Firm strictly undertakes never to feed or submit Client dossiers, evidence, or case narratives into training datasets for public artificial intelligence (AI) models.',
         },
       },
       {
@@ -381,7 +381,7 @@ export const PRIVACY_POLICY_CONTENT = {
         shortTitle: 'Security & Safety Advisory',
         heading: 'Article 5. Technical Safeguards & Client Online Safety Advisory',
         intro:
-          'Alongside statutory legal secrecy, Hoa & Associates maintains layered technical safeguards and outlines clear precautions to help clients protect sensitive case information online:',
+          'Alongside statutory legal secrecy, Hoa Quyen Law Firm maintains layered technical safeguards and outlines clear precautions to help clients protect sensitive case information online:',
         securityControls: [
           {
             title: 'Encrypted Transit & Cloud Storage',
@@ -406,8 +406,8 @@ export const PRIVACY_POLICY_CONTENT = {
           items: [
             'Verify that you are communicating strictly through our official website, Hotline +84 98.888.6447, or Email gautamahoa@gmail.com.',
             'Prior to conflict-of-interest clearance and signing a written Legal Service Contract, share only a high-level summary online; refrain from sending passwords or third-party confidential secrets.',
-            'Hoa & Associates will NEVER request your online banking password, OTP codes, or fee transfers to unverified personal accounts outside an executed Legal Service Contract.',
-            'Notify Hotline +84 98.888.6447 immediately if you suspect impersonation of Hoa & Associates or unauthorized access to your submitted records.',
+            'Hoa Quyen Law Firm will NEVER request your online banking password, OTP codes, or fee transfers to unverified personal accounts outside an executed Legal Service Contract.',
+            'Notify Hotline +84 98.888.6447 immediately if you suspect impersonation of Hoa Quyen Law Firm or unauthorized access to your submitted records.',
           ],
         },
       },
@@ -417,7 +417,7 @@ export const PRIVACY_POLICY_CONTENT = {
         shortTitle: 'Retention & Statutory SLAs',
         heading: 'Article 6. Retention Periods, Request Timelines & Breach Notification',
         intro:
-          'Hoa & Associates strictly observes every statutory retention and response timeline established under Decree No. 356/2025/ND-CP and Law No. 91/2025/QH15:',
+          'Hoa Quyen Law Firm strictly observes every statutory retention and response timeline established under Decree No. 356/2025/ND-CP and Law No. 91/2025/QH15:',
         slaTableHeaders: {
           metric: 'Category',
           timeline: 'Statutory / Firm SLA',
@@ -457,7 +457,7 @@ export const PRIVACY_POLICY_CONTENT = {
         shortTitle: '10 Statutory Rights',
         heading: 'Article 7. Ten Statutory Data Subject Rights & Client Obligations',
         intro:
-          'Under Law No. 91/2025/QH15 on Personal Data Protection, you hold all ten statutory rights below regarding personal data processed by Hoa & Associates:',
+          'Under Law No. 91/2025/QH15 on Personal Data Protection, you hold all ten statutory rights below regarding personal data processed by Hoa Quyen Law Firm:',
         rightsList: [
           { num: '01', text: 'Right to be informed of personal data processing activities.' },
           { num: '02', text: 'Right to give or withhold consent to personal data processing.' },
@@ -474,7 +474,7 @@ export const PRIVACY_POLICY_CONTENT = {
         obligations: [
           'Safeguarding your own personal data while respecting the personal data of others.',
           'Providing truthful, complete, and accurate case information and promptly updating material changes.',
-          'Notifying Hoa & Associates immediately upon discovering or suspecting unauthorized data access.',
+          'Notifying Hoa Quyen Law Firm immediately upon discovering or suspecting unauthorized data access.',
         ],
       },
       {

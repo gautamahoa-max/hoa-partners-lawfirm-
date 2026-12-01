@@ -386,7 +386,7 @@ export default function CrmMobileShell({
             {/* Lawyer Profile Card */}
             <div className="rounded-[14px] bg-white border border-black/[0.06] p-4 flex items-center gap-3.5">
               <img
-                src={currentUser?.photoURL || '/logo-emblem-gold.png'}
+                src={currentUser?.photoURL || '/logo-hqvn-emblem.png'}
                 alt={currentUser?.displayName || 'Luật sư điều hành'}
                 className="w-12 h-12 rounded-full object-cover border border-black/[0.1] shrink-0"
               />

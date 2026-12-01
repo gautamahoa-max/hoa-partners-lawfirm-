@@ -1,5 +1,5 @@
 /**
- * Security utilities for Hoa & Associates Law Firm SPA
+ * Security utilities for Hoa Quyen Law Firm LLC (HQVN) SPA
  * Follows OWASP & Auth0 SPA security best practices:
  * - Never store sensitive PII or tokens in localStorage
  * - Strict input sanitization & length bounds

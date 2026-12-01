@@ -5,95 +5,95 @@ export const SITE_ORIGIN = 'https://hoabestrong.com';
 export const ROUTE_META = {
   home: {
     vi: {
-      title: 'Công ty Luật TNHH Hoà và Cộng sự | Hãng Luật Tranh Tụng & Tư Vấn Pháp Luật Dân Sự',
+      title: 'Công ty Luật TNHH Hoà Quyên (HQVN) | Hãng Luật Tranh Tụng & Tư Vấn Pháp Luật Dân Sự',
       description:
-        'Công ty Luật TNHH Hoà và Cộng sự - Luật sư Võ Văn Hoà. Chuyên sâu Tranh tụng Dân sự tại Tòa án các cấp, Đất đai & Bất động sản, Thừa kế di sản, Hợp đồng dân sự và Hôn nhân gia đình tại TP.HCM & Đắk Lắk.',
+        'Công ty Luật TNHH Hoà Quyên (HQVN) - Luật sư Võ Văn Hoà. Chuyên sâu Tranh tụng Dân sự tại Tòa án các cấp, Đất đai & Bất động sản, Thừa kế di sản, Hợp đồng dân sự và Hôn nhân gia đình tại TP.HCM & Đắk Lắk.',
     },
     en: {
-      title: 'Hoa & Associates Law Firm LLC | Civil Litigation & Legal Advisory Practice',
+      title: 'Hoa Quyen Law Firm LLC (HQVN) | Civil Litigation & Legal Advisory Practice',
       description:
-        'Hoa & Associates Law Firm LLC - Managing Partner Vo Van Hoa. Specialized in Civil Litigation, Land & Real Estate Disputes, Inheritance, Civil Contracts, and Matrimonial Property in Ho Chi Minh City & Dak Lak.',
+        'Hoa Quyen Law Firm LLC (HQVN) - Managing Partner Vo Van Hoa. Specialized in Civil Litigation, Land & Real Estate Disputes, Inheritance, Civil Contracts, and Matrimonial Property in Ho Chi Minh City & Dak Lak.',
     },
   },
   lawyer: {
     vi: {
-      title: 'Luật sư Điều hành Võ Văn Hoà | Công ty Luật TNHH Hoà và Cộng sự',
+      title: 'Luật sư Điều hành Võ Văn Hoà | Công ty Luật TNHH Hoà Quyên',
       description:
-        'Hồ sơ chuyên môn Luật sư Võ Văn Hoà — Luật sư Sáng lập & Điều hành Công ty Luật TNHH Hoà và Cộng sự, Đoàn Luật sư TP. Hồ Chí Minh.',
+        'Hồ sơ chuyên môn Luật sư Võ Văn Hoà — Luật sư Sáng lập & Điều hành Công ty Luật TNHH Hoà Quyên (HQVN), Đoàn Luật sư TP. Hồ Chí Minh.',
     },
     en: {
-      title: 'Managing Partner Vo Van Hoa | Hoa & Associates Law Firm LLC',
+      title: 'Managing Partner Vo Van Hoa | Hoa Quyen Law Firm LLC',
       description:
-        'Professional profile of Attorney Vo Van Hoa, Founder and Managing Partner of Hoa & Associates Law Firm LLC, Ho Chi Minh City Bar Association.',
+        'Professional profile of Attorney Vo Van Hoa, Founder and Managing Partner of Hoa Quyen Law Firm LLC (HQVN), Ho Chi Minh City Bar Association.',
     },
   },
   feeSchedule: {
     vi: {
-      title: 'Bảng giá dịch vụ luật sư | Công ty Luật TNHH Hoà và Cộng sự',
+      title: 'Bảng giá dịch vụ luật sư | Công ty Luật TNHH Hoà Quyên',
       description:
         'Biểu phí dịch vụ pháp lý minh bạch gồm 20 hạng mục tư vấn, soạn thảo, đại diện ngoài tố tụng và tranh tụng dân sự tại Tòa án các cấp.',
     },
     en: {
-      title: 'Legal Service Fee Schedule | Hoa & Associates Law Firm LLC',
+      title: 'Legal Service Fee Schedule | Hoa Quyen Law Firm LLC',
       description:
         'Transparent legal service fee schedule covering 20 advisory, drafting, pre-litigation representation, and courtroom civil litigation items.',
     },
   },
   contact: {
     vi: {
-      title: 'Đặt lịch tư vấn với Luật sư | Công ty Luật TNHH Hoà và Cộng sự',
+      title: 'Đặt lịch tư vấn với Luật sư | Công ty Luật TNHH Hoà Quyên',
       description:
         'Gửi yêu cầu đặt lịch tư vấn pháp lý sơ bộ hoặc liên hệ Hotline 24/7 (098.888.6447) tại TP. Hồ Chí Minh và Đắk Lắk.',
     },
     en: {
-      title: 'Schedule a Legal Consultation | Hoa & Associates Law Firm LLC',
+      title: 'Schedule a Legal Consultation | Hoa Quyen Law Firm LLC',
       description:
         'Submit a preliminary legal consultation request or call our 24/7 Hotline (+84 98.888.6447) in Ho Chi Minh City and Dak Lak.',
     },
   },
   knowledge: {
     vi: {
-      title: 'Cập Nhật Pháp Luật & Phân Tích Chuyên Sâu | Công ty Luật TNHH Hoà và Cộng sự',
+      title: 'Cập Nhật Pháp Luật & Phân Tích Chuyên Sâu | Công ty Luật TNHH Hoà Quyên',
       description:
         'Tổng hợp bài phân tích pháp lý chuyên sâu về Đất đai, Hợp đồng, Thừa kế, Hôn nhân và Bồi thường thiệt hại ngoài hợp đồng từ Luật sư Võ Văn Hoà.',
     },
     en: {
-      title: 'Legal Updates & Practice Insights | Hoa & Associates Law Firm LLC',
+      title: 'Legal Updates & Practice Insights | Hoa Quyen Law Firm LLC',
       description:
         'In-depth legal analysis on Real Estate, Contracts, Inheritance, Matrimonial Property, and Civil Litigation from Attorney Vo Van Hoa.',
     },
   },
   privacy: {
     vi: {
-      title: 'Chính sách Bảo mật Dữ liệu Cá nhân (HP-PDPL-03/2026) | Hoà và Cộng sự',
+      title: 'Chính sách Bảo mật Dữ liệu Cá nhân (HP-PDPL-03/2026) | Hoà Quyên',
       description:
         'Chính sách bảo vệ dữ liệu cá nhân theo Luật 91/2025/QH15, Nghị định 356/2025/NĐ-CP và Điều 25 Luật Luật sư.',
     },
     en: {
-      title: 'Personal Data Privacy Policy (HP-PDPL-03/2026) | Hoa & Associates Law Firm LLC',
+      title: 'Personal Data Privacy Policy (HP-PDPL-03/2026) | Hoa Quyen Law Firm LLC',
       description:
         'Personal data protection policy pursuant to Vietnam Law No. 91/2025/QH15, Decree No. 356/2025/ND-CP, and Article 25 of the Law on Lawyers.',
     },
   },
   terms: {
     vi: {
-      title: 'Điều khoản Sử dụng & Miễn trừ Trách nhiệm | Công ty Luật TNHH Hoà và Cộng sự',
+      title: 'Điều khoản Sử dụng & Miễn trừ Trách nhiệm | Công ty Luật TNHH Hoà Quyên',
       description:
         'Điều khoản sử dụng website, nguyên tắc chưa xác lập quan hệ Luật sư – Thân chủ và miễn trừ trách nhiệm nghề nghiệp.',
     },
     en: {
-      title: 'Terms of Use & Legal Disclaimer | Hoa & Associates Law Firm LLC',
+      title: 'Terms of Use & Legal Disclaimer | Hoa Quyen Law Firm LLC',
       description:
         'Website terms of use, non-establishment of attorney-client relationship prior to formal engagement, and professional disclaimers.',
     },
   },
   admin: {
     vi: {
-      title: 'Cổng Quản Trị Nội Bộ | Công ty Luật TNHH Hoà và Cộng sự',
+      title: 'Cổng Quản Trị Nội Bộ | Công ty Luật TNHH Hoà Quyên (HQVN)',
       description: 'Cổng quản trị tiếp nhận yêu cầu tư vấn dành riêng cho Luật sư Điều hành.',
     },
     en: {
-      title: 'Internal Admin Portal | Hoa & Associates Law Firm LLC',
+      title: 'Internal Admin Portal | Hoa Quyen Law Firm LLC (HQVN)',
       description: 'Restricted case intake portal for Managing Counsel.',
     },
   },

@@ -147,18 +147,18 @@ export default function CrmSidebar({
       className="hidden lg:flex lg:w-[232px] lg:shrink-0 flex-col border-r border-black/[0.08] bg-[#F5F5F7]/80 backdrop-blur-xl text-left select-none"
     >
       <div className="px-4 pt-4 pb-3 border-b border-black/[0.08] flex items-center gap-2.5">
-        <div className="w-7 h-7 rounded-[8px] bg-[#0F2144] p-1 flex items-center justify-center shrink-0">
+        <div className="w-8 h-8 rounded-[8px] bg-white p-0.5 border border-black/[0.06] flex items-center justify-center shrink-0">
           <img
-            src="/logo-emblem-gold.png"
-            alt="Công ty Luật TNHH Hoà và Cộng sự"
-            width="20"
-            height="20"
+            src="/logo-hqvn-emblem.png"
+            alt="Công ty Luật TNHH Hoà Quyên (HQVN)"
+            width="28"
+            height="28"
             className="w-full h-full object-contain"
           />
         </div>
         <div className="min-w-0">
-          <p className="text-[13px] font-semibold text-[#1D1D1F] truncate">Hòa &amp; Cộng sự</p>
-          <p className="text-[11px] text-[#6E6E73] truncate">Quản trị hồ sơ</p>
+          <p className="text-[13px] font-semibold text-[#1D1D1F] truncate">Hoà Quyên</p>
+          <p className="text-[11px] text-[#6E6E73] truncate">HQVN · Quản trị hồ sơ</p>
         </div>
       </div>
 
@@ -253,7 +253,7 @@ export default function CrmSidebar({
       <div className="p-3 border-t border-black/[0.08] space-y-2.5 bg-[#F5F5F7]/90">
         <div className="flex items-center gap-2.5 px-1">
           <img
-            src={currentUser?.photoURL || '/logo-emblem-gold.png'}
+            src={currentUser?.photoURL || '/logo-hqvn-emblem.png'}
             alt={currentUser?.displayName || 'Luật sư điều hành'}
             className="w-8 h-8 rounded-full object-cover border border-black/[0.1] shrink-0"
           />

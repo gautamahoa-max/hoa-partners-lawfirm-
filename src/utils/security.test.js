@@ -417,7 +417,7 @@ test('Offline manual sources, source labels, Zalo summary builder, and consent n
     notes: 'Boundary claim inquiry',
     lang: 'en',
   });
-  assert.ok(msgEn.includes('Hello Hoa & Associates Law Firm LLC (Jane Doe)'));
+  assert.ok(msgEn.includes('Hello Hoa Quyen Law Firm LLC (Jane Doe)'));
   assert.ok(msgEn.includes('Boundary claim inquiry'));
 
   const mixedInquiries = [

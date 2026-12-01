@@ -313,11 +313,11 @@ export function drawConfirmationCoverCanvas(canvas, inquiry = {}, archiveEntry =
   ctx.fillStyle = '#0F2144';
   ctx.textAlign = 'center';
   ctx.font = `bold 24px ${sans}`;
-  ctx.fillText('CÔNG TY LUẬT TNHH HOÀ VÀ CỘNG SỰ', COVER_WIDTH_PX / 2, 92);
+  ctx.fillText('CÔNG TY LUẬT TNHH HOÀ QUYÊN', COVER_WIDTH_PX / 2, 92);
 
   ctx.fillStyle = '#475569';
   ctx.font = `600 18px ${sans}`;
-  ctx.fillText('HOA & ASSOCIATES LAW FIRM LLC • ĐẮK LẮK — TP. HỒ CHÍ MINH', COVER_WIDTH_PX / 2, 124);
+  ctx.fillText('HOA QUYEN LAW FIRM LLC • ĐẮK LẮK — TP. HỒ CHÍ MINH', COVER_WIDTH_PX / 2, 124);
 
   ctx.strokeStyle = '#cbd5e1';
   ctx.lineWidth = 2;
@@ -465,7 +465,7 @@ export function drawConfirmationCoverCanvas(canvas, inquiry = {}, archiveEntry =
   ctx.fillStyle = '#64748b';
   ctx.font = `17px ${sans}`;
   ctx.fillText(
-    `Xuất từ Cổng Quản Trị Hoà & Cộng sự lúc ${formatGmt7DateTime(new Date().toISOString())}`,
+    `Xuất từ Cổng Quản Trị Hoà Quyên (HQVN) lúc ${formatGmt7DateTime(new Date().toISOString())}`,
     marginX,
     COVER_HEIGHT_PX - 54
   );

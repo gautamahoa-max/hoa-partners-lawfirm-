@@ -19,12 +19,12 @@ export default function Footer() {
           {/* Cột trái: Tên hãng luật sang trọng & Địa chỉ các văn phòng */}
           <div className="max-w-xl">
             <div className="flex items-center gap-3.5 mb-3">
-              <div className="w-12 h-12 rounded-lg bg-[#0F2144] p-2 flex items-center justify-center shrink-0 shadow-sm border border-slate-700/20">
+              <div className="w-12 h-12 rounded-lg bg-white p-0.5 flex items-center justify-center shrink-0 shadow-sm border border-slate-200/80">
                 <picture className="w-full h-full block">
-                  <source srcSet="/logo-emblem-gold.webp" type="image/webp" />
+                  <source srcSet="/logo-hqvn-emblem.webp" type="image/webp" />
                   <img
-                    src="/logo-emblem-gold.png"
-                    alt={lang === 'en' ? 'Hoa & Associates Law Firm LLC Emblem' : 'Biểu trưng Công ty Luật TNHH Hoà & Cộng sự'}
+                    src="/logo-hqvn-emblem.png"
+                    alt={lang === 'en' ? 'Hoa Quyen Law Firm LLC (HQVN) Emblem' : 'Biểu trưng Công ty Luật TNHH Hoà Quyên (HQVN)'}
                     width="44"
                     height="44"
                     loading="lazy"

@@ -91,12 +91,12 @@ export default function Navbar() {
             }}
             className="flex items-center gap-2 sm:gap-3 text-left group min-w-0 flex-1 pr-1"
           >
-            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-lg bg-[#0F2144] p-1.5 flex items-center justify-center shrink-0 shadow-sm border border-slate-700/20 transition-transform group-hover:scale-105">
+            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-lg bg-white p-0.5 flex items-center justify-center shrink-0 shadow-sm border border-slate-200/80 transition-transform group-hover:scale-105">
               <picture className="w-full h-full block">
-                <source srcSet="/logo-emblem-gold.webp" type="image/webp" />
+                <source srcSet="/logo-hqvn-emblem.webp" type="image/webp" />
                 <img
-                  src="/logo-emblem-gold.png"
-                  alt={lang === 'en' ? 'Hoa & Associates Law Firm LLC Logo' : 'Logo Công ty Luật TNHH Hoà & Cộng sự'}
+                  src="/logo-hqvn-emblem.png"
+                  alt={lang === 'en' ? 'Hoa Quyen Law Firm LLC (HQVN) Logo' : 'Logo Công ty Luật TNHH Hoà Quyên (HQVN)'}
                   width="44"
                   height="44"
                   decoding="async"

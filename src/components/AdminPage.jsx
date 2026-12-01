@@ -223,12 +223,12 @@ export default function AdminPage({ onBack }) {
         className="min-h-[100dvh] bg-[#F5F5F7] text-[#1D1D1F] flex flex-col items-center justify-center px-4 sm:px-6 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] text-[13px]"
       >
         <div className="w-full max-w-md rounded-[16px] bg-white border border-black/[0.08] shadow-[0_12px_32px_rgba(0,0,0,0.06)] p-8 text-center space-y-3">
-          <div className="w-11 h-11 rounded-[12px] bg-[#0F2144] p-2 mx-auto flex items-center justify-center">
+          <div className="w-11 h-11 rounded-[12px] bg-white p-0.5 border border-black/[0.06] mx-auto flex items-center justify-center">
             <img
-              src="/logo-emblem-gold.png"
-              alt="Công ty Luật TNHH Hoà và Cộng sự"
-              width="28"
-              height="28"
+              src="/logo-hqvn-emblem.png"
+              alt="Công ty Luật TNHH Hoà Quyên (HQVN)"
+              width="36"
+              height="36"
               className="w-full h-full object-contain"
             />
           </div>
@@ -250,14 +250,14 @@ export default function AdminPage({ onBack }) {
           id="main-content"
           className="w-full max-w-md rounded-[16px] bg-white border border-black/[0.08] shadow-[0_16px_40px_rgba(0,0,0,0.08)] p-6 sm:p-8 text-center space-y-6"
         >
-          <div className="w-12 h-12 rounded-[12px] bg-[#0F2144] p-2 mx-auto flex items-center justify-center">
+          <div className="w-12 h-12 rounded-[12px] bg-white p-0.5 border border-black/[0.06] mx-auto flex items-center justify-center">
             <picture className="w-full h-full block">
-              <source srcSet="/logo-emblem-gold.webp" type="image/webp" />
+              <source srcSet="/logo-hqvn-emblem.webp" type="image/webp" />
               <img
-                src="/logo-emblem-gold.png"
-                alt="Biểu trưng Công ty Luật TNHH Hoà và Cộng sự"
-                width="36"
-                height="36"
+                src="/logo-hqvn-emblem.png"
+                alt="Biểu trưng Công ty Luật TNHH Hoà Quyên (HQVN)"
+                width="40"
+                height="40"
                 decoding="async"
                 className="w-full h-full object-contain"
               />
@@ -269,7 +269,7 @@ export default function AdminPage({ onBack }) {
               Cổng luật sư
             </h1>
             <p className="text-[13px] text-[#6E6E73] mt-1.5 leading-relaxed">
-              Khu vực quản trị hồ sơ dành riêng cho Luật sư và Ban Quản trị Công ty Luật TNHH Hòa &amp; Cộng sự.
+              Khu vực quản trị hồ sơ dành riêng cho Luật sư và Ban Quản trị Công ty Luật TNHH Hoà Quyên (HQVN).
             </p>
           </div>
 
@@ -338,7 +338,7 @@ export default function AdminPage({ onBack }) {
           </div>
           <h1 className="text-[18px] font-semibold text-[#1D1D1F]">Truy cập bị từ chối</h1>
           <p className="text-[13px] text-[#6E6E73] leading-relaxed">
-            Tài khoản <strong className="text-[#1D1D1F]">{currentUser.email}</strong> chưa được phân quyền Quản trị viên tại Hãng luật Hoà &amp; Cộng sự.
+            Tài khoản <strong className="text-[#1D1D1F]">{currentUser.email}</strong> chưa được phân quyền Quản trị viên tại Hãng luật Hoà Quyên (HQVN).
           </p>
           <div className="pt-2 flex items-center justify-center gap-2">
             <button

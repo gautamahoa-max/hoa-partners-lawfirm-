@@ -33,7 +33,7 @@ export default function PracticeAreaPage({ slug }) {
   const area = getPracticeAreaBySlug(slug, locale);
   const allAreas = getAllPracticeAreas(locale);
   const firmName =
-    locale === 'en' ? 'Hoa & Associates Law Firm LLC' : 'Công ty Luật TNHH Hoà và Cộng sự';
+    locale === 'en' ? 'Hoa Quyen Law Firm LLC' : 'Công ty Luật TNHH Hoà Quyên';
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });

@@ -13,7 +13,7 @@ export const FAQ_ITEMS = {
       a: 'Chưa. Biểu phí công bố là thù lao dịch vụ luật sư (chưa bao gồm thuế GTGT/VAT); chưa gồm án phí, tạm ứng án phí theo Nghị quyết 326/2016/UBTVQH14, lệ phí trước bạ, phí công chứng, phí thừa phát lại, đo đạc địa chính, định giá tài sản hoặc công tác phí ngoại tỉnh ngoài TP.HCM và Đắk Lắk (nếu phát sinh).',
     },
     {
-      q: 'Công ty Luật TNHH Hoà và Cộng sự tiếp nhận vụ việc tại những khu vực nào?',
+      q: 'Công ty Luật TNHH Hoà Quyên (HQVN) tiếp nhận vụ việc tại những khu vực nào?',
       a: 'Công ty có Trụ sở chính tại 9/12 Chu Huy Mân, phường Tân An, tỉnh Đắk Lắk và Văn phòng đại diện tại 2A đường 33, phường Bình Trưng, TP. Hồ Chí Minh; tiếp nhận tư vấn và tranh tụng tại TP.HCM, Đắk Lắk và các tỉnh thành phía Nam.',
     },
     {
@@ -39,7 +39,7 @@ export const FAQ_ITEMS = {
       a: 'No. The published fee schedule covers attorney service fees only (excluding VAT); it excludes statutory court fees and advances under Resolution 326/2016/UBTVQH14, stamp duties, notarization charges, bailiff fees, cadastral survey or asset appraisal fees, and inter-provincial travel expenses outside HCMC and Dak Lak if applicable.',
     },
     {
-      q: 'Which regions does Hoa & Associates Law Firm LLC serve?',
+      q: 'Which regions does Hoa Quyen Law Firm LLC (HQVN) serve?',
       a: 'Our Head Office is at 9/12 Chu Huy Man, Tan An Ward, Dak Lak Province, and our Representative Office is at 2A Street 33, Binh Trung Ward, Ho Chi Minh City. We advise and litigate across Ho Chi Minh City, Dak Lak, and the southern provinces of Vietnam.',
     },
     {

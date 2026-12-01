@@ -11,7 +11,7 @@ import { TERMS_OF_USE_CONTENT } from '../src/i18n/termsOfUse.js';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
-const FIRM_NAME = 'Công ty Luật TNHH Hoà và Cộng sự';
+const FIRM_NAME = 'Công ty Luật TNHH Hoà Quyên';
 
 function esc(value) {
   return String(value ?? '')
@@ -29,7 +29,7 @@ function renderShellNav() {
   return `
     <header class="border-b border-slate-200 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-        <a href="/" class="font-extrabold text-[#0F2144]">HÒA &amp; CỘNG SỰ — CÔNG TY LUẬT TNHH HOÀ VÀ CỘNG SỰ</a>
+        <a href="/" class="font-extrabold text-[#0F2144]">HQVN — CÔNG TY LUẬT TNHH HOÀ QUYÊN</a>
         <nav class="hidden lg:flex items-center gap-5 text-sm text-slate-700">
           <a href="/luat-su">Giới thiệu</a>
           <a href="/#linh-vuc">Lĩnh vực hành nghề</a>
@@ -372,7 +372,7 @@ export function buildAllRoutes() {
           url: `${SITE_ORIGIN}/`,
           logo: {
             '@type': 'ImageObject',
-            url: `${SITE_ORIGIN}/logo-emblem-gold.png`,
+            url: `${SITE_ORIGIN}/logo-hqvn-emblem.png`,
           },
         },
         mainEntityOfPage: {
