@@ -69,12 +69,12 @@ export default function PracticeAreaPage({ slug }) {
 
       <main id="main-content" className="flex-grow">
         {/* 1. LFG-style 2-column Overview Band elevated with Apple Liquid Glass */}
-        <section className="relative bg-gradient-to-br from-[#ECF1F8] via-[#F6F8FC] to-[#E6EEF7] border-b border-slate-200/80 py-10 sm:py-16 lg:py-20 overflow-hidden">
+        <section className="relative bg-gradient-to-br from-[#ECF1F8] via-[#F6F8FC] to-[#E6EEF7] dark:from-[#0B1324] dark:via-[#0F1B33] dark:to-[#0C1629] border-b border-slate-200/80 dark:border-white/10 py-10 sm:py-16 lg:py-20 overflow-hidden">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-            <div className="absolute -top-24 -left-16 w-96 h-96 rounded-full bg-sky-300/35 blur-3xl" />
-            <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[36rem] h-80 rounded-full bg-indigo-200/35 blur-3xl" />
-            <div className="absolute -bottom-24 -right-12 w-96 h-96 rounded-full bg-blue-200/35 blur-3xl" />
-            <div className="absolute bottom-12 left-1/4 w-72 h-72 rounded-full bg-amber-100/40 blur-3xl" />
+            <div className="absolute -top-24 -left-16 w-96 h-96 rounded-full bg-sky-300/35 dark:bg-sky-500/15 blur-3xl" />
+            <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[36rem] h-80 rounded-full bg-indigo-200/35 dark:bg-indigo-500/15 blur-3xl" />
+            <div className="absolute -bottom-24 -right-12 w-96 h-96 rounded-full bg-blue-200/35 dark:bg-blue-500/15 blur-3xl" />
+            <div className="absolute bottom-12 left-1/4 w-72 h-72 rounded-full bg-amber-100/40 dark:bg-amber-400/10 blur-3xl" />
           </div>
 
           <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">

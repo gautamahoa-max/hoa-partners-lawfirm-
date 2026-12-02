@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { PhoneIcon } from './Icons';
+import BrandEmblem from './BrandEmblem';
 import { useLanguage } from '../context/LanguageContext';
 import { handleSpaLink, navigate } from '../utils/router';
 
@@ -27,16 +28,16 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-all">
+    <header className="sticky top-0 z-40 w-full bg-white/95 dark:bg-[#0F172A]/92 backdrop-blur-md border-b border-slate-200/80 dark:border-white/10 transition-all">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-[#0F2144] focus:text-white focus:text-xs focus:font-bold focus:shadow-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-[#0F2144] dark:focus:bg-[#2F649B] focus:text-white focus:text-xs focus:font-bold focus:shadow-lg"
       >
         {lang === 'en' ? 'Skip to main content' : 'Chuyển tới nội dung chính'}
       </a>
 
       {/* Top Bar tối giản */}
-      <div className="hidden lg:block bg-[#0F2144] text-slate-300 text-xs py-2 px-6">
+      <div className="hidden lg:block bg-[#0F2144] dark:bg-[#070E1B] dark:border-b dark:border-white/[0.06] text-slate-300 text-xs py-2 px-6">
         <div className="max-w-7xl mx-auto flex justify-between items-center">
           <div className="flex items-center space-x-6 text-slate-300">
             <span>{navContent.locations}</span>
@@ -91,24 +92,17 @@ export default function Navbar() {
             }}
             className="flex items-center gap-2 sm:gap-3 text-left group min-w-0 flex-1 pr-1"
           >
-            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-lg bg-white p-0.5 flex items-center justify-center shrink-0 shadow-sm border border-slate-200/80 transition-transform group-hover:scale-105">
-              <picture className="w-full h-full block">
-                <source srcSet="/logo-hqvn-emblem.webp" type="image/webp" />
-                <img
-                  src="/logo-hqvn-emblem.png"
-                  alt={lang === 'en' ? 'Hoa Quyen Law Firm LLC (HQVN) Logo' : 'Logo Công ty Luật TNHH Hoà Quyên (HQVN)'}
-                  width="44"
-                  height="44"
-                  decoding="async"
-                  className="w-full h-full object-contain"
-                />
-              </picture>
+            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-lg bg-white dark:bg-[#0F172A] p-0.5 flex items-center justify-center shrink-0 shadow-sm border border-slate-200/80 dark:border-white/[0.14] transition-transform group-hover:scale-105">
+              <BrandEmblem
+                alt={lang === 'en' ? 'Hoa Quyen Law Firm LLC (HQVN) Logo' : 'Logo Công ty Luật TNHH Hoà Quyên (HQVN)'}
+                size={44}
+              />
             </div>
             <div className="min-w-0">
-              <span className="text-[15px] sm:text-xl font-extrabold tracking-tight text-[#0F2144] block leading-tight truncate">
+              <span className="text-[15px] sm:text-xl font-extrabold tracking-tight text-[#0F2144] dark:text-white block leading-tight truncate">
                 {navContent.firmName}
               </span>
-              <span className="text-[10px] sm:text-xs uppercase font-semibold tracking-wider text-slate-600 mt-0.5 block truncate">
+              <span className="text-[10px] sm:text-xs uppercase font-semibold tracking-wider text-slate-600 dark:text-slate-400 mt-0.5 block truncate">
                 {navContent.firmSub}
               </span>
             </div>
@@ -124,7 +118,7 @@ export default function Navbar() {
                 key={link.name}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
-                className="px-2.5 xl:px-3.5 py-2 text-xs xl:text-sm font-medium text-slate-700 hover:text-[#0F2144] hover:bg-slate-50 rounded transition-colors whitespace-nowrap"
+                className="px-2.5 xl:px-3.5 py-2 text-xs xl:text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-[#0F2144] dark:hover:text-white hover:bg-slate-50 dark:hover:bg-white/[0.06] rounded transition-colors whitespace-nowrap"
               >
                 {link.name}
               </a>
@@ -133,26 +127,26 @@ export default function Navbar() {
 
           {/* Language switcher for mobile & Hamburger Menu (min 44x44 tap targets) */}
           <div className="flex items-center gap-1 sm:gap-2 shrink-0">
-            <div className="lg:hidden flex items-center bg-slate-100 rounded-lg p-0.5 text-xs font-semibold">
+            <div className="lg:hidden flex items-center bg-slate-100 dark:bg-white/[0.08] rounded-lg p-0.5 text-xs font-semibold">
               <button
                 type="button"
                 onClick={() => setLang('vi')}
                 aria-label="VI — Tiếng Việt"
                 aria-pressed={lang === 'vi'}
                 className={`min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-md transition-colors ${
-                  lang === 'vi' ? 'bg-white text-[#0F2144] font-bold shadow-sm' : 'text-slate-600 hover:text-slate-900'
+                  lang === 'vi' ? 'bg-white dark:bg-[#2F649B] text-[#0F2144] dark:text-white font-bold shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 VI
               </button>
-              <span aria-hidden="true" className="text-slate-400 px-0.5">/</span>
+              <span aria-hidden="true" className="text-slate-400 dark:text-slate-500 px-0.5">/</span>
               <button
                 type="button"
                 onClick={() => setLang('en')}
                 aria-label="EN — English"
                 aria-pressed={lang === 'en'}
                 className={`min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-md transition-colors ${
-                  lang === 'en' ? 'bg-white text-[#0F2144] font-bold shadow-sm' : 'text-slate-600 hover:text-slate-900'
+                  lang === 'en' ? 'bg-white dark:bg-[#2F649B] text-[#0F2144] dark:text-white font-bold shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 EN
@@ -164,7 +158,7 @@ export default function Navbar() {
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-expanded={mobileMenuOpen}
-              className="lg:hidden min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+              className="lg:hidden min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-colors"
               aria-label={
                 lang === 'en'
                   ? mobileMenuOpen
@@ -189,14 +183,14 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-6 shadow-lg">
+        <div className="lg:hidden border-t border-slate-200 dark:border-white/10 bg-white dark:bg-[#0F172A] px-4 pt-3 pb-6 shadow-lg">
           <nav aria-label={lang === 'en' ? 'Mobile navigation' : 'Menu di động'} className="space-y-1">
             {navContent.nav.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
-                className="block px-4 py-3 text-sm font-medium text-slate-700 hover:bg-slate-50 rounded"
+                className="block px-4 py-3 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.06] rounded"
               >
                 {link.name}
               </a>

@@ -41,7 +41,7 @@ export const DEFAULT_KPI_TARGETS = {
 
 const SOURCE_ORDER = ['web', 'zalo', 'hotline', 'office'];
 const SOURCE_COLORS = {
-  web: '#0F2144',
+  web: 'var(--crm-source-web, #0F2144)',
   zalo: '#0A84FF',
   hotline: '#30D158',
   office: '#FF9F0A',

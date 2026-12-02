@@ -92,7 +92,7 @@ function MainContent() {
 
   if (routeKey === 'feeSchedule') {
     return (
-      <React.Suspense fallback={<div className="min-h-screen bg-white" />}>
+      <React.Suspense fallback={<div className="min-h-screen bg-white dark:bg-[#0B1324]" />}>
         <FeeSchedulePage onBack={() => navigate('/')} />
       </React.Suspense>
     );
@@ -102,7 +102,7 @@ function MainContent() {
     return (
       <React.Suspense
         fallback={
-          <div className="min-h-screen bg-slate-50 flex items-center justify-center text-sm text-slate-500">
+          <div className="min-h-screen bg-slate-50 dark:bg-[#0B1324] flex items-center justify-center text-sm text-slate-500 dark:text-slate-300">
             Đang tải cổng quản trị...
           </div>
         }
@@ -114,7 +114,7 @@ function MainContent() {
 
   if (routeKey === 'lawyer') {
     return (
-      <React.Suspense fallback={<div className="min-h-screen bg-white" />}>
+      <React.Suspense fallback={<div className="min-h-screen bg-white dark:bg-[#0B1324]" />}>
         <LawyerBioPage onBack={() => navigate('/')} />
       </React.Suspense>
     );
@@ -122,7 +122,7 @@ function MainContent() {
 
   if (routeKey === 'contact') {
     return (
-      <React.Suspense fallback={<div className="min-h-screen bg-white" />}>
+      <React.Suspense fallback={<div className="min-h-screen bg-white dark:bg-[#0B1324]" />}>
         <ContactPage onBack={() => navigate('/')} />
       </React.Suspense>
     );
@@ -130,7 +130,7 @@ function MainContent() {
 
   if (routeKey === 'privacy') {
     return (
-      <React.Suspense fallback={<div className="min-h-screen bg-white" />}>
+      <React.Suspense fallback={<div className="min-h-screen bg-white dark:bg-[#0B1324]" />}>
         <LegalPolicyPage mode="privacy" onBack={() => navigate('/')} />
       </React.Suspense>
     );
@@ -138,7 +138,7 @@ function MainContent() {
 
   if (routeKey === 'terms') {
     return (
-      <React.Suspense fallback={<div className="min-h-screen bg-white" />}>
+      <React.Suspense fallback={<div className="min-h-screen bg-white dark:bg-[#0B1324]" />}>
         <LegalPolicyPage mode="terms" onBack={() => navigate('/')} />
       </React.Suspense>
     );
@@ -146,7 +146,7 @@ function MainContent() {
 
   if (routeKey === 'practiceArea' && practiceSlug) {
     return (
-      <React.Suspense fallback={<div className="min-h-screen bg-white" />}>
+      <React.Suspense fallback={<div className="min-h-screen bg-white dark:bg-[#0B1324]" />}>
         <PracticeAreaPage
           slug={practiceSlug}
           onBack={() => navigate('/#linh-vuc')}
@@ -157,7 +157,7 @@ function MainContent() {
 
   if (routeKey === 'knowledge') {
     return (
-      <React.Suspense fallback={<div className="min-h-screen bg-white" />}>
+      <React.Suspense fallback={<div className="min-h-screen bg-white dark:bg-[#0B1324]" />}>
         <LegalKnowledgePage
           articleId={articleId}
           onBack={() => navigate('/')}
@@ -167,7 +167,7 @@ function MainContent() {
   }
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 flex flex-col font-sans selection:bg-slate-200 selection:text-slate-900 overflow-x-hidden">
+    <div className="min-h-screen bg-white dark:bg-[#0B1324] text-slate-900 dark:text-slate-100 flex flex-col font-sans selection:bg-slate-200 selection:text-slate-900 dark:selection:bg-sky-900/60 dark:selection:text-sky-100 overflow-x-hidden">
       <Navbar />
 
       <main id="main-content" className="flex-grow">

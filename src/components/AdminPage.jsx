@@ -17,6 +17,7 @@ import {
 import { deriveFallbackConsentNumber } from '../utils/formatters';
 import { CRM_FONT_STACK } from './crm/crmTheme';
 import CrmWorkspace from './crm/CrmWorkspace';
+import BrandEmblem from './BrandEmblem';
 
 export default function AdminPage({ onBack }) {
   const [currentUser, setCurrentUser] = useState(null);
@@ -223,14 +224,8 @@ export default function AdminPage({ onBack }) {
         className="min-h-[100dvh] bg-[#F5F5F7] text-[#1D1D1F] flex flex-col items-center justify-center px-4 sm:px-6 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] text-[13px]"
       >
         <div className="w-full max-w-md rounded-[16px] bg-white border border-black/[0.08] shadow-[0_12px_32px_rgba(0,0,0,0.06)] p-8 text-center space-y-3">
-          <div className="w-11 h-11 rounded-[12px] bg-white p-0.5 border border-black/[0.06] mx-auto flex items-center justify-center">
-            <img
-              src="/logo-hqvn-emblem.png"
-              alt="Công ty Luật TNHH Hoà Quyên (HQVN)"
-              width="36"
-              height="36"
-              className="w-full h-full object-contain"
-            />
+          <div className="w-11 h-11 rounded-[12px] bg-white dark:bg-[#0F172A] p-0.5 border border-black/[0.06] dark:border-white/[0.14] mx-auto flex items-center justify-center">
+            <BrandEmblem alt="Công ty Luật TNHH Hoà Quyên (HQVN)" size={36} />
           </div>
           <p className="text-[14px] font-medium text-[#1D1D1F]">
             Đang xác thực tài khoản và quyền truy cập…
@@ -250,18 +245,8 @@ export default function AdminPage({ onBack }) {
           id="main-content"
           className="w-full max-w-md rounded-[16px] bg-white border border-black/[0.08] shadow-[0_16px_40px_rgba(0,0,0,0.08)] p-6 sm:p-8 text-center space-y-6"
         >
-          <div className="w-12 h-12 rounded-[12px] bg-white p-0.5 border border-black/[0.06] mx-auto flex items-center justify-center">
-            <picture className="w-full h-full block">
-              <source srcSet="/logo-hqvn-emblem.webp" type="image/webp" />
-              <img
-                src="/logo-hqvn-emblem.png"
-                alt="Biểu trưng Công ty Luật TNHH Hoà Quyên (HQVN)"
-                width="40"
-                height="40"
-                decoding="async"
-                className="w-full h-full object-contain"
-              />
-            </picture>
+          <div className="w-12 h-12 rounded-[12px] bg-white dark:bg-[#0F172A] p-0.5 border border-black/[0.06] dark:border-white/[0.14] mx-auto flex items-center justify-center">
+            <BrandEmblem alt="Biểu trưng Công ty Luật TNHH Hoà Quyên (HQVN)" size={40} />
           </div>
 
           <div>

@@ -1023,3 +1023,21 @@ test('checkRateLimit and recordSubmissionTimestamp enforce 60s cooldown and 5-su
     }
   }
 });
+
+test('Automatic system dark mode assets, color-scheme meta tags, BrandEmblem media source, and CSS variables are configured', async () => {
+  const fs = await import('node:fs');
+  const indexHtml = fs.readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
+  const indexCss = fs.readFileSync(new URL('../index.css', import.meta.url), 'utf8');
+  const brandEmblemSrc = fs.readFileSync(new URL('../components/BrandEmblem.jsx', import.meta.url), 'utf8');
+  const faviconSvg = fs.readFileSync(new URL('../../public/favicon.svg', import.meta.url), 'utf8');
+
+  assert.ok(indexHtml.includes('<meta name="color-scheme" content="light dark" />'));
+  assert.ok(indexHtml.includes('media="(prefers-color-scheme: dark)" content="#0B1324"'));
+  assert.ok(fs.existsSync(new URL('../../public/logo-hqvn-emblem-dark.png', import.meta.url)));
+  assert.ok(fs.existsSync(new URL('../../public/logo-hqvn-emblem-dark.webp', import.meta.url)));
+  assert.ok(brandEmblemSrc.includes('media="(prefers-color-scheme: dark)"'));
+  assert.ok(brandEmblemSrc.includes('/logo-hqvn-emblem-dark.png'));
+  assert.ok(faviconSvg.includes('@media (prefers-color-scheme: dark)'));
+  assert.ok(indexCss.includes('@media (prefers-color-scheme: dark)'));
+  assert.ok(indexCss.includes('#contact-agreement'));
+});

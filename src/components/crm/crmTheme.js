@@ -5,26 +5,26 @@ export const STATUS_META = {
   new: {
     label: 'Mới tiếp nhận',
     dotColor: '#FF9F0A',
-    textColor: '#C93400',
-    tintBg: 'rgba(255, 159, 10, 0.12)',
+    textColor: 'var(--crm-amber-text, #C93400)',
+    tintBg: 'var(--crm-tint-amber, rgba(255, 159, 10, 0.12))',
   },
   contacted: {
     label: 'Đã liên hệ',
     dotColor: '#0A84FF',
-    textColor: '#0040DD',
-    tintBg: 'rgba(10, 132, 255, 0.12)',
+    textColor: 'var(--crm-blue-text, #0040DD)',
+    tintBg: 'var(--crm-tint-blue, rgba(10, 132, 255, 0.12))',
   },
   in_progress: {
     label: 'Đang thụ lý',
     dotColor: '#5E5CE6',
-    textColor: '#3634A3',
-    tintBg: 'rgba(94, 92, 230, 0.12)',
+    textColor: 'var(--crm-indigo-text, #3634A3)',
+    tintBg: 'var(--crm-tint-indigo, rgba(94, 92, 230, 0.12))',
   },
   completed: {
     label: 'Đã hoàn tất',
     dotColor: '#30D158',
-    textColor: '#248A3D',
-    tintBg: 'rgba(48, 209, 88, 0.14)',
+    textColor: 'var(--crm-green-text, #248A3D)',
+    tintBg: 'var(--crm-tint-green, rgba(48, 209, 88, 0.14))',
   },
 };
 
@@ -32,26 +32,26 @@ export const PRIORITY_META = {
   urgent: {
     label: 'Khẩn cấp',
     dotColor: '#FF3B30',
-    textColor: '#B42318',
-    tintBg: 'rgba(255, 59, 48, 0.12)',
+    textColor: 'var(--crm-red-text, #B42318)',
+    tintBg: 'var(--crm-tint-red, rgba(255, 59, 48, 0.12))',
   },
   high: {
     label: 'Ưu tiên cao',
     dotColor: '#FF9F0A',
-    textColor: '#C93400',
-    tintBg: 'rgba(255, 159, 10, 0.12)',
+    textColor: 'var(--crm-amber-text, #C93400)',
+    tintBg: 'var(--crm-tint-amber, rgba(255, 159, 10, 0.12))',
   },
   normal: {
     label: 'Tiêu chuẩn',
     dotColor: '#6E6E73',
-    textColor: '#1D1D1F',
-    tintBg: 'rgba(0, 0, 0, 0.05)',
+    textColor: 'var(--crm-ink-primary, #1D1D1F)',
+    tintBg: 'var(--crm-tint-neutral, rgba(0, 0, 0, 0.05))',
   },
   low: {
     label: 'Thấp',
     dotColor: '#AEAEB2',
-    textColor: '#6E6E73',
-    tintBg: 'rgba(0, 0, 0, 0.04)',
+    textColor: 'var(--crm-ink-secondary, #6E6E73)',
+    tintBg: 'var(--crm-tint-subtle, rgba(0, 0, 0, 0.04))',
   },
 };
 
@@ -59,20 +59,20 @@ export const CONFLICT_META = {
   pending: {
     label: 'Chưa kiểm tra',
     dotColor: '#FF9F0A',
-    textColor: '#C93400',
-    tintBg: 'rgba(255, 159, 10, 0.12)',
+    textColor: 'var(--crm-amber-text, #C93400)',
+    tintBg: 'var(--crm-tint-amber, rgba(255, 159, 10, 0.12))',
   },
   clear: {
     label: 'Không xung đột',
     dotColor: '#30D158',
-    textColor: '#248A3D',
-    tintBg: 'rgba(48, 209, 88, 0.14)',
+    textColor: 'var(--crm-green-text, #248A3D)',
+    tintBg: 'var(--crm-tint-green, rgba(48, 209, 88, 0.14))',
   },
   conflict: {
     label: 'Có xung đột',
     dotColor: '#FF3B30',
-    textColor: '#B42318',
-    tintBg: 'rgba(255, 59, 48, 0.12)',
+    textColor: 'var(--crm-red-text, #B42318)',
+    tintBg: 'var(--crm-tint-red, rgba(255, 59, 48, 0.12))',
   },
 };
 

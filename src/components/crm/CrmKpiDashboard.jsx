@@ -11,26 +11,26 @@ import {
 
 const HEALTH_STYLE = {
   green: {
-    badgeBg: 'rgba(48, 209, 88, 0.14)',
-    badgeText: '#248A3D',
+    badgeBg: 'var(--crm-tint-green, rgba(48, 209, 88, 0.14))',
+    badgeText: 'var(--crm-green-text, #248A3D)',
     barColor: '#30D158',
     dotColor: '#30D158',
   },
   amber: {
-    badgeBg: 'rgba(255, 159, 10, 0.14)',
-    badgeText: '#C93400',
+    badgeBg: 'var(--crm-tint-amber, rgba(255, 159, 10, 0.14))',
+    badgeText: 'var(--crm-amber-text, #C93400)',
     barColor: '#FF9F0A',
     dotColor: '#FF9F0A',
   },
   red: {
-    badgeBg: 'rgba(255, 59, 48, 0.12)',
-    badgeText: '#B42318',
+    badgeBg: 'var(--crm-tint-red, rgba(255, 59, 48, 0.12))',
+    badgeText: 'var(--crm-red-text, #B42318)',
     barColor: '#FF3B30',
     dotColor: '#FF3B30',
   },
   neutral: {
-    badgeBg: 'rgba(0, 0, 0, 0.06)',
-    badgeText: '#6E6E73',
+    badgeBg: 'var(--crm-tint-neutral, rgba(0, 0, 0, 0.06))',
+    badgeText: 'var(--crm-ink-secondary, #6E6E73)',
     barColor: '#AEAEB2',
     dotColor: '#AEAEB2',
   },
@@ -198,8 +198,8 @@ function IntakeTrendChart({ trend, periodLabel }) {
       >
         <defs>
           <linearGradient id="crmIntakeGradient" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#0F2144" stopOpacity="0.18" />
-            <stop offset="100%" stopColor="#0F2144" stopOpacity="0.01" />
+            <stop offset="0%" stopColor="var(--crm-chart-line, #0F2144)" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="var(--crm-chart-line, #0F2144)" stopOpacity="0.01" />
           </linearGradient>
         </defs>
 
@@ -209,7 +209,7 @@ function IntakeTrendChart({ trend, periodLabel }) {
           y1={padTop + innerH}
           x2={width - padRight}
           y2={padTop + innerH}
-          stroke="rgba(0,0,0,0.08)"
+          stroke="var(--crm-chart-grid, rgba(0,0,0,0.08))"
           strokeWidth="1"
         />
         <line
@@ -217,7 +217,7 @@ function IntakeTrendChart({ trend, periodLabel }) {
           y1={padTop}
           x2={width - padRight}
           y2={padTop}
-          stroke="rgba(0,0,0,0.05)"
+          stroke="var(--crm-chart-grid, rgba(0,0,0,0.05))"
           strokeWidth="1"
         />
         {averagePerBucket > 0 && (
@@ -234,13 +234,13 @@ function IntakeTrendChart({ trend, periodLabel }) {
         )}
 
         {/* Y-axis scale bounds */}
-        <text x="4" y={padTop + 4} fill="#6E6E73" fontSize="10" style={{ fontVariantNumeric: 'tabular-nums' }}>
+        <text x="4" y={padTop + 4} fill="var(--crm-ink-secondary, #6E6E73)" fontSize="10" style={{ fontVariantNumeric: 'tabular-nums' }}>
           {maxVal}
         </text>
         <text
           x="4"
           y={padTop + innerH}
-          fill="#6E6E73"
+          fill="var(--crm-ink-secondary, #6E6E73)"
           fontSize="10"
           style={{ fontVariantNumeric: 'tabular-nums' }}
         >
@@ -252,7 +252,7 @@ function IntakeTrendChart({ trend, periodLabel }) {
           <path
             d={linePath}
             fill="none"
-            stroke="#0F2144"
+            stroke="var(--crm-chart-line, #0F2144)"
             strokeWidth="2.2"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -269,7 +269,7 @@ function IntakeTrendChart({ trend, periodLabel }) {
                   x={pt.x}
                   y={height - 8}
                   textAnchor="middle"
-                  fill="#6E6E73"
+                  fill="var(--crm-ink-secondary, #6E6E73)"
                   fontSize="10"
                   style={{ fontVariantNumeric: 'tabular-nums' }}
                 >
@@ -280,8 +280,8 @@ function IntakeTrendChart({ trend, periodLabel }) {
                 cx={pt.x}
                 cy={pt.y}
                 r={isSelected ? 4.5 : 3}
-                fill={isSelected ? '#0071E3' : '#0F2144'}
-                stroke="#FFFFFF"
+                fill={isSelected ? '#0A84FF' : 'var(--crm-chart-line, #0F2144)'}
+                stroke="var(--crm-point-stroke, #FFFFFF)"
                 strokeWidth="1.5"
               />
               <circle
@@ -391,7 +391,7 @@ function PracticeAreaCard({ practiceAreas, onDrillDown }) {
                   className="h-full rounded-full"
                   style={{
                     width: `${widthPct}%`,
-                    backgroundColor: row.id === 'unclassified' ? '#AEAEB2' : '#0F2144',
+                    backgroundColor: row.id === 'unclassified' ? '#AEAEB2' : 'var(--crm-chart-line, #0F2144)',
                   }}
                 />
               </div>
@@ -427,7 +427,7 @@ function SourceDonutCard({ sources, totalInPeriod, onDrillDown }) {
               cy="68"
               r={radius}
               fill="none"
-              stroke="rgba(0,0,0,0.06)"
+              stroke="var(--crm-chart-track, rgba(0,0,0,0.06))"
               strokeWidth={strokeWidth}
             />
             {totalInPeriod > 0 &&
@@ -536,8 +536,8 @@ function ExceptionAlertsSection({ alerts, onDrillDown }) {
                       <span
                         className="px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums"
                         style={{
-                          backgroundColor: isRed ? 'rgba(255,59,48,0.14)' : 'rgba(255,159,10,0.16)',
-                          color: isRed ? '#B42318' : '#C93400',
+                          backgroundColor: isRed ? 'var(--crm-tint-red, rgba(255,59,48,0.14))' : 'var(--crm-tint-amber, rgba(255,159,10,0.16))',
+                          color: isRed ? 'var(--crm-red-text, #B42318)' : 'var(--crm-amber-text, #C93400)',
                         }}
                       >
                         {alert.count} hồ sơ

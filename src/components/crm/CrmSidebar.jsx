@@ -9,6 +9,7 @@ import {
 } from '../../utils/crm';
 import { normalizePhone } from '../../utils/security';
 import { STATUS_META, SOURCE_GROUP_LABELS } from './crmTheme';
+import BrandEmblem from '../BrandEmblem';
 
 const SOURCE_IDS = ['web', 'zalo', 'hotline', 'office'];
 
@@ -147,14 +148,8 @@ export default function CrmSidebar({
       className="hidden lg:flex lg:w-[232px] lg:shrink-0 flex-col border-r border-black/[0.08] bg-[#F5F5F7]/80 backdrop-blur-xl text-left select-none"
     >
       <div className="px-4 pt-4 pb-3 border-b border-black/[0.08] flex items-center gap-2.5">
-        <div className="w-8 h-8 rounded-[8px] bg-white p-0.5 border border-black/[0.06] flex items-center justify-center shrink-0">
-          <img
-            src="/logo-hqvn-emblem.png"
-            alt="Công ty Luật TNHH Hoà Quyên (HQVN)"
-            width="28"
-            height="28"
-            className="w-full h-full object-contain"
-          />
+        <div className="w-8 h-8 rounded-[8px] bg-white dark:bg-[#0F172A] p-0.5 border border-black/[0.06] dark:border-white/[0.14] flex items-center justify-center shrink-0">
+          <BrandEmblem alt="Công ty Luật TNHH Hoà Quyên (HQVN)" size={28} />
         </div>
         <div className="min-w-0">
           <p className="text-[13px] font-semibold text-[#1D1D1F] truncate">Hoà Quyên</p>

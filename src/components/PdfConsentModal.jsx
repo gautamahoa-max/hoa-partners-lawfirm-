@@ -66,6 +66,7 @@ function PdfPageCanvas({ pdfDoc, pageNumber, zoom, baseWidth, watermarkLabel, ov
 
   return (
     <div
+      data-preserve-light="true"
       className="relative mx-auto bg-white shadow-[0_6px_28px_rgba(15,23,42,0.22)] border border-slate-200 overflow-hidden select-none"
       style={{ width: `${targetCssWidth}px`, WebkitTouchCallout: 'none', WebkitUserSelect: 'none' }}
       onContextMenu={(e) => e.preventDefault()}
