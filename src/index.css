@@ -139,6 +139,9 @@
   .bg-white:not([class*="dark:bg-"]):not([data-preserve-light]):not([data-preserve-light] *) {
     background-color: #0F172A;
   }
+  .bg-\[\#FFFFFF\]:not([class*="dark:bg-"]):not([data-preserve-light]):not([data-preserve-light] *) {
+    background-color: #0B1324;
+  }
   .bg-white\/95:not([class*="dark:bg-"]) {
     background-color: rgba(15, 23, 42, 0.94);
   }
@@ -160,6 +163,9 @@
   .bg-\[\#FAF9F6\]:not([class*="dark:bg-"]) {
     background-color: #111C33;
   }
+  .bg-\[\#F8FAFC\]:not([class*="dark:bg-"]) {
+    background-color: #131F36;
+  }
   .bg-\[\#F5F5F7\]:not([class*="dark:bg-"]) {
     background-color: #0B1324;
   }
@@ -169,14 +175,40 @@
   .bg-\[\#F5F5F7\]\/80:not([class*="dark:bg-"]) {
     background-color: rgba(11, 19, 36, 0.84);
   }
+  .bg-\[\#EFEFF3\]:not([class*="dark:bg-"]) {
+    background-color: #16223A;
+  }
+  .bg-\[\#E8F1F7\]:not([class*="dark:bg-"]) {
+    background-color: #14233C;
+  }
   .bg-slate-50:not([class*="dark:bg-"]) {
     background-color: #131F36;
   }
+  .bg-slate-50\/70:not([class*="dark:bg-"]) {
+    background-color: rgba(19, 31, 54, 0.8);
+  }
   .bg-slate-100:not([class*="dark:bg-"]),
   .bg-slate-200:not([class*="dark:bg-"]),
+  .bg-slate-200\/70:not([class*="dark:bg-"]),
+  .bg-\[\#E6E6E6\]:not([class*="dark:bg-"]),
   .bg-\[\#EEF3FA\]:not([class*="dark:bg-"]),
   .bg-\[\#EBEBF0\]:not([class*="dark:bg-"]) {
     background-color: #1A2942;
+  }
+  .bg-emerald-50:not([class*="dark:bg-"]) {
+    background-color: rgba(16, 185, 129, 0.14);
+  }
+  .bg-red-50:not([class*="dark:bg-"]) {
+    background-color: rgba(239, 68, 68, 0.15);
+  }
+  .bg-amber-100:not([class*="dark:bg-"]) {
+    background-color: rgba(245, 158, 11, 0.2);
+  }
+  .odd\:bg-white:nth-child(odd):not([class*="dark:odd:bg-"]) {
+    background-color: #0F172A;
+  }
+  .even\:bg-\[\#E6E6E6\]:nth-child(even):not([class*="dark:even:bg-"]) {
+    background-color: #16223A;
   }
   .bg-\[\#0F2144\]:not([class*="dark:bg-"]) {
     background-color: #2F649B;
@@ -204,29 +236,41 @@
   .bg-\[\#30D158\]\/10:not([class*="dark:bg-"]) {
     background-color: rgba(48, 209, 88, 0.16);
   }
+  .hover\:bg-white:hover:not([class*="dark:hover:bg-"]),
+  .hover\:bg-white\/80:hover:not([class*="dark:hover:bg-"]) {
+    background-color: rgba(255, 255, 255, 0.14);
+  }
   .hover\:bg-slate-50:hover:not([class*="dark:hover:bg-"]),
+  .hover\:bg-slate-100:hover:not([class*="dark:hover:bg-"]),
+  .hover\:bg-slate-200:hover:not([class*="dark:hover:bg-"]),
+  .hover\:bg-slate-200\/80:hover:not([class*="dark:hover:bg-"]),
   .hover\:bg-\[\#F5F5F7\]:hover:not([class*="dark:hover:bg-"]),
   .hover\:bg-\[\#EBEBF0\]:hover:not([class*="dark:hover:bg-"]),
   .hover\:bg-black\/\[0\.03\]:hover:not([class*="dark:hover:bg-"]),
   .hover\:bg-black\/\[0\.04\]:hover:not([class*="dark:hover:bg-"]),
   .hover\:bg-black\/\[0\.05\]:hover:not([class*="dark:hover:bg-"]),
   .hover\:bg-black\/\[0\.08\]:hover:not([class*="dark:hover:bg-"]) {
-    background-color: rgba(255, 255, 255, 0.08);
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+  .focus\:bg-white:focus:not([class*="dark:focus:bg-"]) {
+    background-color: #1B2B48;
   }
 
   /* Typography */
   .text-\[\#0F2144\]:not([class*="dark:text-"]):not([data-preserve-light]):not([data-preserve-light] *),
   .text-\[\#1E345B\]:not([class*="dark:text-"]):not([data-preserve-light]):not([data-preserve-light] *),
   .text-\[\#1D1D1F\]:not([class*="dark:text-"]):not([data-preserve-light]):not([data-preserve-light] *),
+  .text-\[\#222222\]:not([class*="dark:text-"]):not([data-preserve-light]):not([data-preserve-light] *),
   .text-slate-900:not([class*="dark:text-"]):not([data-preserve-light]):not([data-preserve-light] *) {
     color: #F8FAFC;
   }
-  a.text-\[\#0F2144\]:not([class*="dark:text-"]),
-  button.text-\[\#0F2144\]:not([class*="dark:text-"]) {
+  a.text-\[\#0F2144\]:not([class*="dark:text-"]):not([data-preserve-light]):not([data-preserve-light] *),
+  button.text-\[\#0F2144\]:not([class*="dark:text-"]):not([data-preserve-light]):not([data-preserve-light] *) {
     color: #7EB0E6;
   }
   .text-slate-800:not([class*="dark:text-"]):not([data-preserve-light]):not([data-preserve-light] *),
-  .text-\[\#333333\]:not([class*="dark:text-"]):not([data-preserve-light]):not([data-preserve-light] *) {
+  .text-\[\#333333\]:not([class*="dark:text-"]):not([data-preserve-light]):not([data-preserve-light] *),
+  .text-\[\#555555\]:not([class*="dark:text-"]):not([data-preserve-light]):not([data-preserve-light] *) {
     color: #E2E8F0;
   }
   .text-slate-700:not([class*="dark:text-"]):not([data-preserve-light]):not([data-preserve-light] *) {
@@ -238,11 +282,20 @@
     color: #94A3B8;
   }
   .hover\:text-\[\#0F2144\]:hover:not([class*="dark:hover:text-"]),
-  .hover\:text-\[\#1D1D1F\]:hover:not([class*="dark:hover:text-"]) {
+  .hover\:text-\[\#1E345B\]:hover:not([class*="dark:hover:text-"]),
+  .hover\:text-\[\#1D1D1F\]:hover:not([class*="dark:hover:text-"]),
+  .hover\:text-slate-900:hover:not([class*="dark:hover:text-"]),
+  .hover\:text-slate-950:hover:not([class*="dark:hover:text-"]) {
     color: #FFFFFF;
   }
   .text-amber-700:not([class*="dark:text-"]) {
     color: #FBBF24;
+  }
+  .text-amber-900:not([class*="dark:text-"]) {
+    color: #FDE68A;
+  }
+  .text-emerald-600:not([class*="dark:text-"]) {
+    color: #34D399;
   }
   .text-\[\#C93400\]:not([class*="dark:text-"]) {
     color: #FFB340;
@@ -258,13 +311,21 @@
   }
   .text-rose-700:not([class*="dark:text-"]),
   .text-red-600:not([class*="dark:text-"]),
-  .text-red-700:not([class*="dark:text-"]) {
+  .text-red-700:not([class*="dark:text-"]),
+  .text-red-900:not([class*="dark:text-"]) {
     color: #FDA4AF;
   }
 
   /* Hairline Borders & Dividers */
+  .border-white\/95:not([class*="dark:border-"]) {
+    border-color: rgba(255, 255, 255, 0.22);
+  }
+  .border-red-200:not([class*="dark:border-"]) {
+    border-color: rgba(248, 113, 113, 0.35);
+  }
   .border-slate-100:not([class*="dark:border-"]),
   .border-slate-200:not([class*="dark:border-"]),
+  .border-slate-200\/50:not([class*="dark:border-"]),
   .border-slate-200\/70:not([class*="dark:border-"]),
   .border-slate-200\/80:not([class*="dark:border-"]),
   .border-slate-200\/90:not([class*="dark:border-"]),

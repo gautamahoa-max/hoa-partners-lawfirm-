@@ -126,7 +126,7 @@ export default function PracticeAreaPage({ slug }) {
                   <a
                     href="/bang-gia"
                     onClick={(e) => handleSpaLink(e, '/bang-gia')}
-                    className="min-h-[46px] px-6 py-3 rounded-full bg-white/80 hover:bg-white border border-white/95 shadow-sm text-sm font-semibold text-[#0F2144] inline-flex items-center justify-center gap-2 transition-all"
+                    className="min-h-[46px] px-6 py-3 rounded-full bg-white/80 hover:bg-white dark:bg-white/[0.1] dark:hover:bg-white/[0.18] border border-white/95 dark:border-white/25 dark:hover:border-white/40 shadow-sm text-sm font-semibold text-[#0F2144] dark:text-white inline-flex items-center justify-center gap-2 transition-all"
                   >
                     <span>
                       {locale === 'en' ? 'View Reference Fee Schedule' : 'Xem bảng giá tham khảo'}
@@ -183,16 +183,16 @@ export default function PracticeAreaPage({ slug }) {
                       key={other.id}
                       href={`/linh-vuc/${other.slug}`}
                       onClick={(e) => handleSpaLink(e, `/linh-vuc/${other.slug}`)}
-                      className="group rounded-2xl bg-white hover:bg-[#0F2144] border border-slate-200/80 hover:border-[#0F2144] p-4 flex items-center gap-3.5 shadow-sm transition-all"
+                      className="group rounded-2xl bg-white hover:bg-[#0F2144] dark:bg-[#132038] dark:hover:bg-[#2F649B] border border-slate-200/80 hover:border-[#0F2144] dark:border-white/10 dark:hover:border-[#3A75B3] p-4 flex items-center gap-3.5 shadow-sm transition-all"
                     >
-                      <div className="w-10 h-10 rounded-xl bg-[#0F2144]/5 group-hover:bg-white/10 text-[#0F2144] group-hover:text-amber-300 flex items-center justify-center shrink-0 transition-colors">
+                      <div className="w-10 h-10 rounded-xl bg-[#0F2144]/5 group-hover:bg-white/10 dark:bg-white/[0.08] dark:group-hover:bg-white/15 text-[#0F2144] dark:text-[#7EB0E6] group-hover:text-amber-300 flex items-center justify-center shrink-0 transition-colors">
                         <OtherIcon className="w-5 h-5" />
                       </div>
                       <div className="min-w-0">
-                        <span className="block tabular-nums text-xs font-bold text-slate-600 group-hover:text-slate-300">
+                        <span className="block tabular-nums text-xs font-bold text-slate-600 dark:text-slate-400 group-hover:text-slate-300">
                           {other.num}
                         </span>
-                        <span className="block text-sm font-bold text-[#0F2144] group-hover:text-white truncate transition-colors">
+                        <span className="block text-sm font-bold text-[#0F2144] dark:text-white group-hover:text-white truncate transition-colors">
                           {other.shortName}
                         </span>
                       </div>

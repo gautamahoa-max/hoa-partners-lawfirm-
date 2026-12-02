@@ -62,7 +62,7 @@ export default function Hero() {
       />
       <div
         aria-hidden="true"
-        className="lg:hidden pointer-events-none absolute inset-0 bg-gradient-to-b from-[#FAF9F6]/94 via-[#FAF9F6]/88 to-[#EEF3FA]/30 dark:from-[#0B1324]/95 dark:via-[#0B1324]/88 dark:to-[#0F172A]/45"
+        className="lg:hidden pointer-events-none absolute inset-0 bg-gradient-to-b from-[#FAF9F6]/94 via-[#FAF9F6]/88 to-[#EEF3FA]/30 dark:from-[#0B1324]/95 dark:via-[#0B1324]/90 dark:to-[#0F172A]/45"
       />
       <div
         aria-hidden="true"

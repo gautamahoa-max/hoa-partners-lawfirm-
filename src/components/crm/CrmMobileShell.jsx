@@ -35,7 +35,7 @@ const STATUS_PILLS = [
 ];
 
 function MobileTabIcon({ id, active }) {
-  const stroke = active ? '#0F2144' : '#6E6E73';
+  const stroke = active ? 'var(--crm-chart-line, #0F2144)' : 'var(--crm-ink-secondary, #6E6E73)';
   if (id === 'dashboard') {
     return (
       <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke={stroke} strokeWidth={1.75} aria-hidden="true">
@@ -257,7 +257,7 @@ export default function CrmMobileShell({
               value={query}
               onChange={(e) => onQueryChange(e.target.value)}
               placeholder="Tìm tên, SĐT, nội dung vụ việc..."
-              className="w-full min-h-[40px] px-3.5 pr-14 rounded-[10px] bg-black/[0.06] text-[16px] text-[#1D1D1F] placeholder:text-[#6E6E73] focus:outline-none focus:bg-white focus-visible:ring-2 focus-visible:ring-[#0071E3]"
+              className="w-full min-h-[40px] px-3.5 pr-14 rounded-[10px] bg-black/[0.06] text-[16px] text-[#1D1D1F] placeholder:text-[#6E6E73] focus:outline-none focus:bg-white dark:focus:bg-[#1E2E4D] focus-visible:ring-2 focus-visible:ring-[#0071E3]"
             />
             {query && (
               <button

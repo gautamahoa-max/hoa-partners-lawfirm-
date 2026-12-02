@@ -159,16 +159,16 @@ export default function LawyerBioPage({ onBack }) {
               </div>
 
               {/* Nửa phải (Nền xanh nhạt Ice Blue ~32% width): Lĩnh Vực Tư Vấn */}
-              <div className="lg:col-span-4 bg-[#E8F1F7] p-6 sm:p-8 lg:p-10 flex flex-col justify-center border-t lg:border-t-0 lg:border-l border-slate-200/80 text-left">
-                <h2 className="text-base sm:text-lg font-bold text-[#0F2144] mb-3 sm:mb-4 tracking-tight">
+              <div className="lg:col-span-4 bg-[#E8F1F7] dark:bg-[#14233C] p-6 sm:p-8 lg:p-10 flex flex-col justify-center border-t lg:border-t-0 lg:border-l border-slate-200/80 dark:border-white/10 text-left">
+                <h2 className="text-base sm:text-lg font-bold text-[#0F2144] dark:text-white mb-3 sm:mb-4 tracking-tight">
                   {bio.practiceTitle || (lang === 'vi' ? 'Lĩnh Vực Tư Vấn' : 'Practice Areas')}
                 </h2>
 
-                <ul className="space-y-2 text-xs sm:text-sm text-slate-700 leading-snug">
+                <ul className="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-snug">
                   {(bio.practiceAreas || []).map((area, idx) => (
                     <li
                       key={idx}
-                      className="font-normal text-slate-700 hover:text-[#0F2144] transition-colors"
+                      className="font-normal text-slate-700 dark:text-slate-200 hover:text-[#0F2144] dark:hover:text-[#7EB0E6] transition-colors"
                     >
                       {area}
                     </li>

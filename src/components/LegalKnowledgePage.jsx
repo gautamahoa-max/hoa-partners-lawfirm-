@@ -149,7 +149,7 @@ export default function LegalKnowledgePage({ articleId, onBack }) {
   // ============================================================================
   if (activeArticle) {
     return (
-      <div className="min-h-screen bg-[#FFFFFF] text-slate-900 flex flex-col font-sans selection:bg-slate-200 selection:text-slate-900">
+      <div className="min-h-screen bg-[#FFFFFF] dark:bg-[#0B1324] text-slate-900 dark:text-slate-100 flex flex-col font-sans selection:bg-slate-200 selection:text-slate-900">
         <Navbar />
 
         <main id="main-content" className="flex-grow pt-6 sm:pt-8 pb-20">
@@ -200,12 +200,12 @@ export default function LegalKnowledgePage({ articleId, onBack }) {
                   </button>
 
                   {showShareMenu && (
-                    <div className="absolute right-0 mt-2 w-44 bg-white border border-slate-200 rounded-lg shadow-lg py-1.5 z-30 text-xs text-slate-700">
+                    <div className="absolute right-0 mt-2 w-44 bg-white dark:bg-[#132038] border border-slate-200 dark:border-white/15 rounded-lg shadow-lg py-1.5 z-30 text-xs text-slate-700 dark:text-slate-200">
                       <a
                         href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="block px-3.5 py-2 hover:bg-slate-50 hover:text-[#1E345B] font-medium"
+                        className="block px-3.5 py-2 hover:bg-slate-50 dark:hover:bg-white/[0.08] hover:text-[#1E345B] dark:hover:text-white font-medium"
                       >
                         Facebook
                       </a>
@@ -213,14 +213,14 @@ export default function LegalKnowledgePage({ articleId, onBack }) {
                         href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="block px-3.5 py-2 hover:bg-slate-50 hover:text-[#1E345B] font-medium"
+                        className="block px-3.5 py-2 hover:bg-slate-50 dark:hover:bg-white/[0.08] hover:text-[#1E345B] dark:hover:text-white font-medium"
                       >
                         LinkedIn
                       </a>
                       <button
                         type="button"
                         onClick={handleCopyLink}
-                        className="w-full text-left px-3.5 py-2 hover:bg-slate-50 hover:text-[#1E345B] font-medium"
+                        className="w-full text-left px-3.5 py-2 hover:bg-slate-50 dark:hover:bg-white/[0.08] hover:text-[#1E345B] dark:hover:text-white font-medium"
                       >
                         {copiedLink ? `✓ ${knowledge.copiedLabel}` : 'Copy Link'}
                       </button>
@@ -232,9 +232,9 @@ export default function LegalKnowledgePage({ articleId, onBack }) {
 
             {/* Editorial Metadata: Badge & Read Time */}
             {(activeArticle.badge || activeArticle.readTime) && (
-              <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1E345B] mb-3">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1E345B] dark:text-[#7EB0E6] mb-3">
                 {activeArticle.badge && (
-                  <span className="px-2.5 py-1 rounded bg-[#EEF3FA] border border-[#0F2144]/15">
+                  <span className="px-2.5 py-1 rounded bg-[#EEF3FA] dark:bg-[#1A2942] border border-[#0F2144]/15 dark:border-white/15 dark:text-[#7EB0E6]">
                     {activeArticle.badge}
                   </span>
                 )}
@@ -247,7 +247,7 @@ export default function LegalKnowledgePage({ articleId, onBack }) {
             )}
 
             {/* Article Heading (Title Case, Editorial Serif, Bold Navy #1E345B) */}
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#1E345B] font-serif tracking-tight leading-snug mb-4">
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#1E345B] dark:text-white font-serif tracking-tight leading-snug mb-4">
               {activeArticle.displayTitle || activeArticle.title}
             </h1>
 
@@ -264,7 +264,7 @@ export default function LegalKnowledgePage({ articleId, onBack }) {
 
             {/* Opening Editorial Paragraphs */}
             {activeArticle.introParagraphs && (
-              <div className="space-y-5 text-[14px] sm:text-[15px] text-[#666666] leading-[1.8] mb-8">
+              <div className="space-y-5 text-[14px] sm:text-[15px] text-[#666666] dark:text-slate-300 leading-[1.8] mb-8">
                 {activeArticle.introParagraphs.map((para, idx) => (
                   <p key={idx}>{para}</p>
                 ))}
@@ -281,7 +281,7 @@ export default function LegalKnowledgePage({ articleId, onBack }) {
                         {activeArticle.table.headers.map((header, hIdx) => (
                           <th
                             key={hIdx}
-                            className="py-4 px-4 font-bold text-[#555555] text-[13.5px] sm:text-[14.5px] align-middle"
+                            className="py-4 px-4 font-bold text-[#555555] dark:text-slate-100 text-[13.5px] sm:text-[14.5px] align-middle"
                           >
                             {header}
                           </th>
@@ -294,7 +294,7 @@ export default function LegalKnowledgePage({ articleId, onBack }) {
                           {row.map((cell, cIdx) => (
                             <td
                               key={cIdx}
-                              className="py-5 px-4 text-[#666666] text-[13.5px] sm:text-[14.5px] align-middle leading-relaxed"
+                              className="py-5 px-4 text-[#666666] dark:text-slate-300 text-[13.5px] sm:text-[14.5px] align-middle leading-relaxed"
                             >
                               {cell}
                             </td>
@@ -307,7 +307,7 @@ export default function LegalKnowledgePage({ articleId, onBack }) {
 
                 {/* Table Footnote */}
                 {activeArticle.table.footnote && (
-                  <p className="text-[13.5px] sm:text-[14.5px] text-[#666666] mt-6 leading-[1.8]">
+                  <p className="text-[13.5px] sm:text-[14.5px] text-[#666666] dark:text-slate-300 mt-6 leading-[1.8]">
                     {activeArticle.table.footnote}
                   </p>
                 )}
@@ -316,7 +316,7 @@ export default function LegalKnowledgePage({ articleId, onBack }) {
 
             {/* Closing Editorial Paragraphs */}
             {activeArticle.closingParagraphs && (
-              <div className="space-y-5 text-[14px] sm:text-[15px] text-[#666666] leading-[1.8] mb-8">
+              <div className="space-y-5 text-[14px] sm:text-[15px] text-[#666666] dark:text-slate-300 leading-[1.8] mb-8">
                 {activeArticle.closingParagraphs.map((para, idx) => (
                   <p key={idx}>{para}</p>
                 ))}
@@ -325,7 +325,7 @@ export default function LegalKnowledgePage({ articleId, onBack }) {
 
             {/* Lawyer Representative Card */}
             <div className="mt-10 pt-4">
-              <p className="text-[14px] sm:text-[15px] text-[#666666] leading-[1.8] mb-8">
+              <p className="text-[14px] sm:text-[15px] text-[#666666] dark:text-slate-300 leading-[1.8] mb-8">
                 {knowledge.contactPrompt}
               </p>
 
@@ -350,7 +350,7 @@ export default function LegalKnowledgePage({ articleId, onBack }) {
                       />
                     </picture>
                   </div>
-                  <span className="block text-[14px] font-bold text-[#222222] group-hover:text-[#1E345B] transition-colors">
+                  <span className="block text-[14px] font-bold text-[#222222] dark:text-white group-hover:text-[#1E345B] dark:group-hover:text-[#7EB0E6] transition-colors">
                     {knowledge.lawyerName}
                   </span>
                   <span className="block text-[13px] text-slate-600 mt-0.5">
@@ -376,7 +376,7 @@ export default function LegalKnowledgePage({ articleId, onBack }) {
   // VIEW 2: LEGAL UPDATES LISTING PAGE (YKVN Cập Nhật Pháp Luật Grid + Sidebar)
   // ============================================================================
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-slate-900 flex flex-col font-sans selection:bg-slate-200 selection:text-slate-900">
+    <div className="min-h-screen bg-[#FFFFFF] dark:bg-[#0B1324] text-slate-900 dark:text-slate-100 flex flex-col font-sans selection:bg-slate-200 selection:text-slate-900">
       <Navbar />
 
       {/* Editorial News Banner (YKVN Style) */}
@@ -402,7 +402,7 @@ export default function LegalKnowledgePage({ articleId, onBack }) {
           
           {/* Tiêu đề trang Cập Nhật Pháp Luật */}
           <div className="mb-6 sm:mb-8">
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0F2144] font-serif tracking-tight">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0F2144] dark:text-white font-serif tracking-tight">
               {knowledge.pageTitle}
             </h1>
           </div>
@@ -413,7 +413,7 @@ export default function LegalKnowledgePage({ articleId, onBack }) {
             {/* Cột trái: Danh sách bài viết */}
             <div className="lg:col-span-8 order-2 lg:order-1">
               {filteredArticles.length === 0 ? (
-                <div className="bg-[#F8FAFC] rounded-lg p-10 text-center border border-slate-200/90 my-8">
+                <div className="bg-[#F8FAFC] dark:bg-[#131F36] rounded-lg p-10 text-center border border-slate-200/90 dark:border-white/10 my-8">
                   <p className="text-slate-600 text-sm mb-4">
                     {knowledge.noResults}
                   </p>
@@ -437,7 +437,7 @@ export default function LegalKnowledgePage({ articleId, onBack }) {
                         {(article.badge || article.readTime) && (
                           <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
                             {article.badge && (
-                              <span className="text-[#0F2144]">{article.badge}</span>
+                              <span className="text-[#0F2144] dark:text-[#7EB0E6]">{article.badge}</span>
                             )}
                             {article.readTime && (
                               <span className="font-medium normal-case tracking-normal">
@@ -449,7 +449,7 @@ export default function LegalKnowledgePage({ articleId, onBack }) {
 
                         {/* Tiêu đề bài viết: in hoa, đậm, màu navy #0F2144 */}
                         <h2
-                          className="text-sm sm:text-base font-extrabold text-[#0F2144] uppercase tracking-wide leading-snug group-hover:text-blue-900 group-hover:underline transition-colors mb-2"
+                          className="text-sm sm:text-base font-extrabold text-[#0F2144] dark:text-white uppercase tracking-wide leading-snug group-hover:text-blue-900 dark:group-hover:text-[#7EB0E6] group-hover:underline transition-colors mb-2"
                         >
                           <a
                             href={`/kien-thuc-phap-luat/${article.id}`}
@@ -476,7 +476,7 @@ export default function LegalKnowledgePage({ articleId, onBack }) {
                         </div>
 
                         {/* Trích dẫn nội dung */}
-                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
                           {article.summary}
                         </p>
                       </div>
@@ -488,10 +488,10 @@ export default function LegalKnowledgePage({ articleId, onBack }) {
 
             {/* Cột phải: Hộp Tìm Kiếm & Bộ Lọc (YKVN Boxed Filter Widget) */}
             <aside className="lg:col-span-4 order-1 lg:order-2">
-              <div className="bg-[#F8FAFC] border border-slate-200/90 rounded-lg p-6 shadow-[0_2px_10px_rgba(0,0,0,0.02)] sticky top-24 self-start">
+              <div className="bg-[#F8FAFC] dark:bg-[#131F36] border border-slate-200/90 dark:border-white/10 rounded-lg p-6 shadow-[0_2px_10px_rgba(0,0,0,0.02)] sticky top-24 self-start">
                 
                 {/* Header widget: Tìm kiếm */}
-                <h3 className="text-base sm:text-lg font-bold text-[#0F2144] mb-4">
+                <h3 className="text-base sm:text-lg font-bold text-[#0F2144] dark:text-white mb-4">
                   {knowledge.filterSearchTitle}
                 </h3>
 
@@ -541,16 +541,16 @@ export default function LegalKnowledgePage({ articleId, onBack }) {
                     <select
                       value={selectedIndustry}
                       onChange={(e) => setSelectedIndustry(e.target.value)}
-                      className="w-full bg-transparent text-xs sm:text-sm text-slate-700 font-medium appearance-none cursor-pointer focus:outline-none pr-6 hover:text-slate-900"
+                      className="w-full bg-transparent dark:bg-transparent text-xs sm:text-sm text-slate-700 dark:text-slate-200 font-medium appearance-none cursor-pointer focus:outline-none pr-6 hover:text-slate-900 dark:hover:text-white"
                       aria-label={knowledge.filterIndustry}
                     >
                       {knowledge.industries.map((ind, idx) => (
-                        <option key={idx} value={ind} className="bg-white text-slate-800 py-1">
+                        <option key={idx} value={ind} className="bg-white dark:bg-[#0F172A] text-slate-800 dark:text-slate-100 py-1">
                           {ind}
                         </option>
                       ))}
                     </select>
-                    <span className="absolute right-1 text-rose-700 text-[10px] pointer-events-none select-none">
+                    <span className="absolute right-1 text-rose-700 dark:text-rose-400 text-[10px] pointer-events-none select-none">
                       ▼
                     </span>
                   </div>
@@ -560,16 +560,16 @@ export default function LegalKnowledgePage({ articleId, onBack }) {
                     <select
                       value={selectedPractice}
                       onChange={(e) => setSelectedPractice(e.target.value)}
-                      className="w-full bg-transparent text-xs sm:text-sm text-slate-700 font-medium appearance-none cursor-pointer focus:outline-none pr-6 hover:text-slate-900"
+                      className="w-full bg-transparent dark:bg-transparent text-xs sm:text-sm text-slate-700 dark:text-slate-200 font-medium appearance-none cursor-pointer focus:outline-none pr-6 hover:text-slate-900 dark:hover:text-white"
                       aria-label={knowledge.filterPractice}
                     >
                       {knowledge.practices.map((pra, idx) => (
-                        <option key={idx} value={pra} className="bg-white text-slate-800 py-1">
+                        <option key={idx} value={pra} className="bg-white dark:bg-[#0F172A] text-slate-800 dark:text-slate-100 py-1">
                           {pra}
                         </option>
                       ))}
                     </select>
-                    <span className="absolute right-1 text-rose-700 text-[10px] pointer-events-none select-none">
+                    <span className="absolute right-1 text-rose-700 dark:text-rose-400 text-[10px] pointer-events-none select-none">
                       ▼
                     </span>
                   </div>
@@ -579,16 +579,16 @@ export default function LegalKnowledgePage({ articleId, onBack }) {
                     <select
                       value={selectedAuthor}
                       onChange={(e) => setSelectedAuthor(e.target.value)}
-                      className="w-full bg-transparent text-xs sm:text-sm text-slate-700 font-medium appearance-none cursor-pointer focus:outline-none pr-6 hover:text-slate-900"
+                      className="w-full bg-transparent dark:bg-transparent text-xs sm:text-sm text-slate-700 dark:text-slate-200 font-medium appearance-none cursor-pointer focus:outline-none pr-6 hover:text-slate-900 dark:hover:text-white"
                       aria-label={knowledge.filterAuthor}
                     >
                       {knowledge.authors.map((auth, idx) => (
-                        <option key={idx} value={auth} className="bg-white text-slate-800 py-1">
+                        <option key={idx} value={auth} className="bg-white dark:bg-[#0F172A] text-slate-800 dark:text-slate-100 py-1">
                           {auth}
                         </option>
                       ))}
                     </select>
-                    <span className="absolute right-1 text-rose-700 text-[10px] pointer-events-none select-none">
+                    <span className="absolute right-1 text-rose-700 dark:text-rose-400 text-[10px] pointer-events-none select-none">
                       ▼
                     </span>
                   </div>
@@ -598,16 +598,16 @@ export default function LegalKnowledgePage({ articleId, onBack }) {
                     <select
                       value={selectedDate}
                       onChange={(e) => setSelectedDate(e.target.value)}
-                      className="w-full bg-transparent text-xs sm:text-sm text-slate-700 font-medium appearance-none cursor-pointer focus:outline-none pr-6 hover:text-slate-900"
+                      className="w-full bg-transparent dark:bg-transparent text-xs sm:text-sm text-slate-700 dark:text-slate-200 font-medium appearance-none cursor-pointer focus:outline-none pr-6 hover:text-slate-900 dark:hover:text-white"
                       aria-label={knowledge.filterDate}
                     >
                       {knowledge.dateOptions.map((opt, idx) => (
-                        <option key={idx} value={opt.value} className="bg-white text-slate-800 py-1">
+                        <option key={idx} value={opt.value} className="bg-white dark:bg-[#0F172A] text-slate-800 dark:text-slate-100 py-1">
                           {opt.label}
                         </option>
                       ))}
                     </select>
-                    <span className="absolute right-1 text-rose-700 text-[10px] pointer-events-none select-none">
+                    <span className="absolute right-1 text-rose-700 dark:text-rose-400 text-[10px] pointer-events-none select-none">
                       ▼
                     </span>
                   </div>

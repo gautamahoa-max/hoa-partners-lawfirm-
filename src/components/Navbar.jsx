@@ -28,7 +28,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white/95 dark:bg-[#0F172A]/92 backdrop-blur-md border-b border-slate-200/80 dark:border-white/10 transition-all">
+    <header className="sticky top-0 z-40 w-full bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-white/10 transition-all">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-[#0F2144] dark:focus:bg-[#2F649B] focus:text-white focus:text-xs focus:font-bold focus:shadow-lg"

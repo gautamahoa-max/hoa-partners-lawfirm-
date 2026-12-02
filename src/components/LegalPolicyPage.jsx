@@ -45,7 +45,7 @@ function KirklandArticle({ article, locale, isFirst }) {
   return (
     <section id={article.id} className={isFirst ? '' : 'pt-5'}>
       <h2
-        className={`text-base sm:text-lg font-bold text-[#222222] leading-[1.67] mb-5 ${
+        className={`text-base sm:text-lg font-bold text-[#222222] dark:text-slate-100 leading-[1.67] mb-5 ${
           isFirst ? 'mt-0' : 'mt-5'
         }`}
       >
@@ -98,7 +98,7 @@ function KirklandArticle({ article, locale, isFirst }) {
             </thead>
             <tbody>
               {article.purposeGroups.map((group) => (
-                <tr key={group.title} className="odd:bg-white even:bg-[#E6E6E6] border-t border-[#CCCCCC]">
+                <tr key={group.title} className="odd:bg-white dark:odd:bg-[#0F172A] even:bg-[#E6E6E6] dark:even:bg-[#16223A] border-t border-[#CCCCCC] dark:border-white/15">
                   <td className="w-1/2 py-3 px-3.5 align-top text-base font-normal text-[#333333] leading-[1.65]">
                     {group.title}
                   </td>
@@ -168,7 +168,7 @@ function KirklandArticle({ article, locale, isFirst }) {
             </thead>
             <tbody>
               {article.slaRows.map((row) => (
-                <tr key={row.metric} className="odd:bg-white even:bg-[#E6E6E6] border-t border-[#CCCCCC]">
+                <tr key={row.metric} className="odd:bg-white dark:odd:bg-[#0F172A] even:bg-[#E6E6E6] dark:even:bg-[#16223A] border-t border-[#CCCCCC] dark:border-white/15">
                   <td className="py-3 px-3.5 align-top text-base font-normal text-[#333333] leading-[1.65]">
                     {row.metric}
                   </td>
