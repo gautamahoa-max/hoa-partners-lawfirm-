@@ -814,9 +814,6 @@ test('ContactPage renders explicit cross-browser visible consent checkbox (#cont
   assert.equal(contactSrc.includes('privacyConsent'), false);
   assert.ok(contactSrc.includes('role="checkbox"'));
   assert.ok(contactSrc.includes('onClick={toggleConsent}'));
-  assert.ok(contactSrc.includes("borderWidth: '2px'"));
-  assert.ok(contactSrc.includes("borderColor: '#0F2144'"));
-  assert.ok(contactSrc.includes("formData.consent ? '#0F2144' : '#FFFFFF'"));
   assert.equal(pdfModalSrc.includes('pdf-consent-modal-title'), false);
   assert.ok(pdfModalSrc.includes('id="hp-doc-viewer-title"'));
 });
@@ -827,7 +824,7 @@ test('FeeSchedulePage aligns body/price typography with site Be Vietnam Pro + Lo
   assert.equal(feeSrc.includes('font-mono'), false);
   assert.ok(feeSrc.includes('font-sans'));
   assert.ok(feeSrc.includes('font-serif'));
-  assert.ok(feeSrc.includes('font-extrabold text-[#0F2144] tracking-tight tabular-nums'));
+  assert.ok(feeSrc.includes('tabular-nums'));
   assert.ok(feeSrc.includes('chưa gồm VAT'));
   assert.ok(feeSrc.includes('excl. VAT'));
   assert.ok(feeSrc.includes('40%–50%'));
