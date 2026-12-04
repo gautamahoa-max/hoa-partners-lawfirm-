@@ -297,12 +297,16 @@ export async function verifyAppCheckJwt(
   }
 }
 
-async function getCachedJwks(forceRefresh = false) {
-  const now = Date.now();
-  if (!forceRefresh && cachedJwks && now - cachedJwksFetchedAt < JWKS_CACHE_TTL_MS) {
-    return { jwks: cachedJwks, ageMs: now - cachedJwksFetchedAt };
+export function resetJwksCache() {
+  cachedJwks = null;
+  cachedJwksFetchedAt = 0;
+}
+
+async function getCachedJwks(forceRefresh = false, { fetchImpl = fetch, nowMs = Date.now() } = {}) {
+  if (!forceRefresh && cachedJwks && nowMs - cachedJwksFetchedAt < JWKS_CACHE_TTL_MS) {
+    return { jwks: cachedJwks, ageMs: nowMs - cachedJwksFetchedAt };
   }
-  const response = await fetch(APP_CHECK_JWKS_URL, {
+  const response = await fetchImpl(APP_CHECK_JWKS_URL, {
     signal: AbortSignal.timeout(5000),
   });
   if (!response.ok) {
@@ -313,23 +317,27 @@ async function getCachedJwks(forceRefresh = false) {
     throw new Error('Invalid JWKS payload');
   }
   cachedJwks = data;
-  cachedJwksFetchedAt = Date.now();
+  cachedJwksFetchedAt = nowMs;
   return { jwks: cachedJwks, ageMs: 0 };
 }
 
 /**
  * Verify an X-Firebase-AppCheck JWT header against cached Firebase JWKS (with 1 kid-miss refresh).
  */
-export async function verifyAppCheckRequestToken(appCheckToken) {
+export async function verifyAppCheckRequestToken(
+  appCheckToken,
+  { fetchImpl = fetch, nowMs = Date.now() } = {}
+) {
   if (typeof appCheckToken !== 'string' || !appCheckToken.trim()) {
     return { valid: false, status: 401, error: 'Missing App Check token' };
   }
   try {
-    let { jwks, ageMs } = await getCachedJwks(false);
-    let check = await verifyAppCheckJwt(appCheckToken, { jwks });
+    let { jwks, ageMs } = await getCachedJwks(false, { fetchImpl, nowMs });
+    const nowSeconds = Math.floor(nowMs / 1000);
+    let check = await verifyAppCheckJwt(appCheckToken, { jwks, nowSeconds });
     if (!check.valid && check.reason === 'unknown-kid' && ageMs > JWKS_REFRESH_COOLDOWN_MS) {
-      ({ jwks } = await getCachedJwks(true));
-      check = await verifyAppCheckJwt(appCheckToken, { jwks });
+      ({ jwks } = await getCachedJwks(true, { fetchImpl, nowMs }));
+      check = await verifyAppCheckJwt(appCheckToken, { jwks, nowSeconds });
     }
     if (!check.valid) {
       return { valid: false, status: 401, error: 'Invalid App Check token' };
@@ -343,7 +351,7 @@ export async function verifyAppCheckRequestToken(appCheckToken) {
 /**
  * Deliver a sanitized HTML Telegram operational alert when bot credentials are configured.
  */
-export async function sendTelegramNotification(data, env) {
+export async function sendTelegramNotification(data, env, { fetchImpl = fetch } = {}) {
   const botToken = String(env?.TELEGRAM_BOT_TOKEN || '').trim();
   const chatId = String(env?.TELEGRAM_CHAT_ID || '').trim();
   if (!botToken || !chatId) {
@@ -352,7 +360,7 @@ export async function sendTelegramNotification(data, env) {
 
   const text = formatTelegramAlert(data);
   try {
-    const tgRes = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+    const tgRes = await fetchImpl(`https://api.telegram.org/bot${botToken}/sendMessage`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       signal: AbortSignal.timeout(8000),
@@ -379,7 +387,12 @@ export async function sendTelegramNotification(data, env) {
  * Cloudflare Pages Function entry point for POST /api/notify-telegram.
  */
 export async function onRequest(context) {
-  const { request, env } = context || {};
+  const {
+    request,
+    env,
+    verifyAppCheck = verifyAppCheckRequestToken,
+    fetchImpl = fetch,
+  } = context || {};
 
   if (!request || request.method !== 'POST') {
     return jsonResponse(
@@ -396,7 +409,7 @@ export async function onRequest(context) {
 
   const appCheckToken = request.headers.get('X-Firebase-AppCheck') || '';
   // shortcut: relies on Origin + Firebase App Check RS256 verification; add Cloudflare WAF rate-limit rule if valid-token abuse occurs.
-  const appCheckResult = await verifyAppCheckRequestToken(appCheckToken);
+  const appCheckResult = await verifyAppCheck(appCheckToken, { fetchImpl });
   if (!appCheckResult.valid) {
     return jsonResponse({ ok: false, error: appCheckResult.error }, appCheckResult.status);
   }
@@ -424,7 +437,7 @@ export async function onRequest(context) {
     return jsonResponse({ ok: false, error: validated.error }, 400);
   }
 
-  const delivery = await sendTelegramNotification(validated.data, env);
+  const delivery = await sendTelegramNotification(validated.data, env, { fetchImpl });
   if (!delivery.configured) {
     return jsonResponse({ ok: false, configured: false }, 200);
   }

@@ -144,7 +144,7 @@ export async function submitConsultation({
   consentVersion,
   consentAcceptedAt,
 } = {}) {
-  if (consent === false) {
+  if (consent !== true) {
     throw createValidationError('Consent to personal data processing is required.');
   }
 

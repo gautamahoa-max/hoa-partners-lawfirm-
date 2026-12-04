@@ -205,7 +205,11 @@ export async function createGoogleJwt({
   return `${signingInput}.${toBase64Url(signature)}`;
 }
 
-async function getGoogleAccessToken(env, fetchImpl = fetch) {
+export function clearGoogleTokenCache() {
+  cachedGoogleToken = null;
+}
+
+export async function getGoogleAccessToken(env, fetchImpl = fetch) {
   const clientEmail = String(env?.FIREBASE_SERVICE_ACCOUNT_EMAIL || '').trim();
   const privateKeyPem = String(env?.FIREBASE_PRIVATE_KEY || '').trim();
   if (!clientEmail || !privateKeyPem) {
@@ -245,19 +249,16 @@ async function getGoogleAccessToken(env, fetchImpl = fetch) {
   return cachedGoogleToken.accessToken;
 }
 
-/**
- * Execute an atomic Firestore REST API transaction updating counters/consent_YYYY and inserting consultations/{docId}.
- */
-export async function writeConsultationRestTransaction(
-  data,
-  accessToken,
-  { fetchImpl = fetch, docIdGenerator = randomFirestoreDocId } = {}
-) {
-  const authHeaders = {
-    Authorization: `Bearer ${accessToken}`,
-    'Content-Type': 'application/json',
-  };
+async function rollbackTransaction(transaction, authHeaders, fetchImpl) {
+  await fetchImpl(`${FIRESTORE_DOC_BASE}:rollback`, {
+    method: 'POST',
+    headers: authHeaders,
+    signal: AbortSignal.timeout(3000),
+    body: JSON.stringify({ transaction }),
+  }).catch(() => {});
+}
 
+async function runSingleFirestoreTransaction(data, authHeaders, accessToken, fetchImpl, docIdGenerator) {
   const beginRes = await fetchImpl(`${FIRESTORE_DOC_BASE}:beginTransaction`, {
     method: 'POST',
     headers: authHeaders,
@@ -268,95 +269,149 @@ export async function writeConsultationRestTransaction(
   if (!beginRes.ok || !beginJson?.transaction) {
     throw new Error(`beginTransaction failed (${beginRes.status})`);
   }
+
   const transaction = beginJson.transaction;
-  const year = getConsentYearGmt7(data.consentAcceptedAt);
-  const counterDocPath = `projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/counters/consent_${year}`;
-  const docId = docIdGenerator();
-  const consultationDocPath = `projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/consultations/${docId}`;
+  let committed = false;
+  try {
+    const year = getConsentYearGmt7(data.consentAcceptedAt);
+    const counterDocPath = `projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/counters/consent_${year}`;
+    const docId = docIdGenerator();
+    const consultationDocPath = `projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/consultations/${docId}`;
 
-  const counterRes = await fetchImpl(
-    `${FIRESTORE_DOC_BASE}/counters/consent_${year}?transaction=${encodeURIComponent(transaction)}`,
-    {
-      method: 'GET',
-      headers: { Authorization: `Bearer ${accessToken}` },
-      signal: AbortSignal.timeout(5000),
+    const counterRes = await fetchImpl(
+      `${FIRESTORE_DOC_BASE}/counters/consent_${year}?transaction=${encodeURIComponent(transaction)}`,
+      {
+        method: 'GET',
+        headers: { Authorization: `Bearer ${accessToken}` },
+        signal: AbortSignal.timeout(5000),
+      }
+    );
+
+    let prevCount = 0;
+    if (counterRes.ok) {
+      const counterJson = await counterRes.json().catch(() => null);
+      const parsed = Number.parseInt(counterJson?.fields?.count?.integerValue || '0', 10);
+      if (Number.isInteger(parsed) && parsed >= 0) prevCount = parsed;
+    } else if (counterRes.status !== 404) {
+      throw new Error(`Counter read failed (${counterRes.status})`);
     }
-  );
 
-  let prevCount = 0;
-  if (counterRes.ok) {
-    const counterJson = await counterRes.json().catch(() => null);
-    const parsed = Number.parseInt(counterJson?.fields?.count?.integerValue || '0', 10);
-    if (Number.isInteger(parsed) && parsed >= 0) prevCount = parsed;
-  } else if (counterRes.status !== 404) {
-    throw new Error(`Counter read failed (${counterRes.status})`);
-  }
+    const nextSeq = prevCount + 1;
+    const consentNumber = `${String(nextSeq).padStart(2, '0')}/${year}/TCT-HCS`;
 
-  const nextSeq = prevCount + 1;
-  const consentNumber = `${String(nextSeq).padStart(2, '0')}/${year}/TCT-HCS`;
+    const fields = {
+      fullName: { stringValue: data.fullName },
+      phone: { stringValue: data.phone },
+      notes: { stringValue: data.notes },
+      status: { stringValue: 'new' },
+      source: { stringValue: data.source },
+      lang: { stringValue: data.lang },
+      consentVersion: { stringValue: data.consentVersion },
+      consentAcceptedAt: { stringValue: data.consentAcceptedAt },
+      consentSeq: { integerValue: String(nextSeq) },
+      consentNumber: { stringValue: consentNumber },
+    };
+    if (data.email) fields.email = { stringValue: data.email };
+    if (data.service) fields.service = { stringValue: data.service };
 
-  const fields = {
-    fullName: { stringValue: data.fullName },
-    phone: { stringValue: data.phone },
-    notes: { stringValue: data.notes },
-    status: { stringValue: 'new' },
-    source: { stringValue: data.source },
-    lang: { stringValue: data.lang },
-    consentVersion: { stringValue: data.consentVersion },
-    consentAcceptedAt: { stringValue: data.consentAcceptedAt },
-    consentSeq: { integerValue: String(nextSeq) },
-    consentNumber: { stringValue: consentNumber },
-  };
-  if (data.email) fields.email = { stringValue: data.email };
-  if (data.service) fields.service = { stringValue: data.service };
-
-  const commitRes = await fetchImpl(`${FIRESTORE_DOC_BASE}:commit`, {
-    method: 'POST',
-    headers: authHeaders,
-    signal: AbortSignal.timeout(7000),
-    body: JSON.stringify({
-      transaction,
-      writes: [
-        {
-          update: {
-            name: counterDocPath,
-            fields: {
-              count: { integerValue: String(nextSeq) },
-              lastConsultationId: { stringValue: docId },
+    const commitRes = await fetchImpl(`${FIRESTORE_DOC_BASE}:commit`, {
+      method: 'POST',
+      headers: authHeaders,
+      signal: AbortSignal.timeout(7000),
+      body: JSON.stringify({
+        transaction,
+        writes: [
+          {
+            update: {
+              name: counterDocPath,
+              fields: {
+                count: { integerValue: String(nextSeq) },
+                lastConsultationId: { stringValue: docId },
+              },
             },
           },
-        },
-        {
-          update: {
-            name: consultationDocPath,
-            fields,
+          {
+            update: {
+              name: consultationDocPath,
+              fields,
+            },
+            currentDocument: { exists: false },
+            updateTransforms: [
+              { fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' },
+            ],
           },
-          currentDocument: { exists: false },
-          updateTransforms: [
-            { fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' },
-          ],
-        },
-      ],
-    }),
-  });
+        ],
+      }),
+    });
 
-  if (!commitRes.ok) {
-    const errText = await commitRes.text().catch(() => '');
-    throw new Error(`Firestore commit failed (${commitRes.status}): ${errText.slice(0, 200)}`);
+    if (!commitRes.ok) {
+      const errText = await commitRes.text().catch(() => '');
+      const err = new Error(`Firestore commit failed (${commitRes.status}): ${errText.slice(0, 200)}`);
+      err.retryable = commitRes.status === 409;
+      committed = commitRes.status === 409; // 409 aborts server-side; skip redundant rollback
+      throw err;
+    }
+
+    committed = true;
+    return {
+      id: docId,
+      consentSeq: nextSeq,
+      consentNumber,
+    };
+  } finally {
+    if (!committed) {
+      await rollbackTransaction(transaction, authHeaders, fetchImpl);
+    }
   }
+}
 
-  return {
-    id: docId,
-    consentSeq: nextSeq,
-    consentNumber,
+/**
+ * Execute an atomic Firestore REST API transaction updating counters/consent_YYYY and inserting consultations/{docId}.
+ */
+export async function writeConsultationRestTransaction(
+  data,
+  accessToken,
+  { fetchImpl = fetch, docIdGenerator = randomFirestoreDocId, maxAttempts = 3, retryDelayMs = 50 } = {}
+) {
+  const authHeaders = {
+    Authorization: `Bearer ${accessToken}`,
+    'Content-Type': 'application/json',
   };
+
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+    try {
+      return await runSingleFirestoreTransaction(
+        data,
+        authHeaders,
+        accessToken,
+        fetchImpl,
+        docIdGenerator
+      );
+    } catch (err) {
+      if (!err?.retryable || attempt >= maxAttempts) {
+        throw err;
+      }
+      if (retryDelayMs > 0) {
+        await new Promise((resolve) => setTimeout(resolve, retryDelayMs * attempt));
+      }
+    }
+  }
 }
 
 /**
  * Cloudflare Pages Function entry point for POST /api/submit-consultation.
  */
 export async function onRequest(context) {
-  const { request, env, waitUntil } = context || {};
+  const {
+    request,
+    env,
+    waitUntil,
+    verifyAppCheck = verifyAppCheckRequestToken,
+    fetchImpl = fetch,
+    notifyTelegram = sendTelegramNotification,
+    docIdGenerator,
+    retryDelayMs,
+  } = context || {};
 
   if (!request || request.method !== 'POST') {
     return jsonResponse(
@@ -372,7 +427,7 @@ export async function onRequest(context) {
   }
 
   const appCheckToken = request.headers.get('X-Firebase-AppCheck') || '';
-  const appCheckResult = await verifyAppCheckRequestToken(appCheckToken);
+  const appCheckResult = await verifyAppCheck(appCheckToken, { fetchImpl });
   if (!appCheckResult.valid) {
     return jsonResponse({ ok: false, error: appCheckResult.error }, appCheckResult.status);
   }
@@ -405,7 +460,7 @@ export async function onRequest(context) {
 
   let accessToken;
   try {
-    accessToken = await getGoogleAccessToken(env);
+    accessToken = await getGoogleAccessToken(env, fetchImpl);
   } catch (err) {
     console.error('Service account auth failed:', err?.message || '');
     return jsonResponse({ ok: false, error: 'Server auth failed' }, 502);
@@ -419,8 +474,12 @@ export async function onRequest(context) {
   }
 
   try {
-    const result = await writeConsultationRestTransaction(validated.data, accessToken);
-    const notifyPromise = sendTelegramNotification(
+    const result = await writeConsultationRestTransaction(validated.data, accessToken, {
+      fetchImpl,
+      ...(docIdGenerator ? { docIdGenerator } : {}),
+      ...(retryDelayMs !== undefined ? { retryDelayMs } : {}),
+    });
+    const notifyPromise = notifyTelegram(
       {
         fullName: validated.data.fullName,
         phone: validated.data.phone,
@@ -430,7 +489,8 @@ export async function onRequest(context) {
         lang: validated.data.lang,
         consentNumber: result.consentNumber,
       },
-      env
+      env,
+      { fetchImpl }
     ).catch(() => {});
 
     if (typeof waitUntil === 'function') {
