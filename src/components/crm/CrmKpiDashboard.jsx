@@ -570,11 +570,72 @@ export default function CrmKpiDashboard({ inquiries = [], onDrillDown, compact =
   const [copiedReport, setCopiedReport] = useState(false);
   const [showTargetsModal, setShowTargetsModal] = useState(false);
   const [draftTargets, setDraftTargets] = useState(() => loadKpiTargets());
+  const [showDetails, setShowDetails] = useState(false);
 
   const dashboard = useMemo(
     () => computeKpiDashboard(inquiries, { period, targets }),
     [inquiries, period, targets]
   );
+
+  const cardsById = useMemo(
+    () => Object.fromEntries(dashboard.cards.map((card) => [card.id, card])),
+    [dashboard.cards]
+  );
+
+  const alertCount = dashboard.alerts.reduce((sum, item) => sum + item.count, 0);
+  const hasRedAlert = dashboard.alerts.some((item) => item.severity === 'red');
+  const paidTotal = dashboard.billing?.paidTotal || 0;
+  const balanceTotal = dashboard.billing?.balanceTotal || 0;
+  const unpaidCount = dashboard.billing?.unpaidCount || 0;
+  const contractedCount = dashboard.billing?.contractedCount || 0;
+
+  const summaryCards = [
+    {
+      id: 'summary-intake',
+      label: 'Hồ sơ trong kỳ',
+      value: String(dashboard.totalInPeriod),
+      valueColor: '#1D1D1F',
+      subline:
+        dashboard.totalInPeriod > 0
+          ? `Phản hồi ${cardsById.response_rate?.displayValue || '—'}`
+          : `Chỉ tiêu ${cardsById.intake?.targetValue || 20} hồ sơ`,
+      subColor: '#6E6E73',
+      drillListId: 'all',
+    },
+    {
+      id: 'summary-billing',
+      label: 'Đã thu',
+      value: formatCurrency(paidTotal),
+      valueColor: paidTotal > 0 ? '#248A3D' : '#1D1D1F',
+      subline:
+        balanceTotal > 0
+          ? `Còn thu ${formatCurrency(balanceTotal)}`
+          : `${contractedCount} HĐ đã ký`,
+      subColor: balanceTotal > 0 ? '#C93400' : '#6E6E73',
+      drillListId: unpaidCount > 0 ? 'unpaid_balance' : 'all',
+    },
+    {
+      id: 'summary-completion',
+      label: 'Tỷ lệ hoàn tất',
+      value: cardsById.completion_rate?.displayValue || '—',
+      valueColor: '#1D1D1F',
+      subline: `Đúng hạn SLA ${cardsById.sla_ontime?.displayValue || '—'}`,
+      subColor: '#6E6E73',
+      drillListId: 'completed',
+    },
+    {
+      id: 'summary-alerts',
+      label: 'Cần xử lý',
+      value: String(alertCount),
+      valueColor: hasRedAlert ? '#B42318' : alertCount > 0 ? '#C93400' : '#248A3D',
+      subline:
+        dashboard.alerts.length > 0
+          ? dashboard.alerts[0].title
+          : 'Ổn định · Không có cảnh báo',
+      subColor: '#6E6E73',
+      drillListId: dashboard.alerts[0]?.drillListId || 'all',
+    },
+  ];
 
   const handleToggleFormula = (id) => {
     setOpenFormulaId((prev) => (prev === id ? null : id));
@@ -655,93 +716,162 @@ export default function CrmKpiDashboard({ inquiries = [], onDrillDown, compact =
         </div>
       </div>
 
-      {/* Tier 1: 6 Headline KPI Cards */}
+      {/* Tier 1: Executive 4-Card Summary */}
       <div
         className={
           compact
-            ? 'grid grid-cols-1 gap-2.5'
-            : 'grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3'
+            ? 'grid grid-cols-2 gap-2.5'
+            : 'grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3'
         }
       >
-        {dashboard.cards.map((card) => (
-          <KpiMetricCard
-            key={card.id}
-            card={card}
-            isFormulaOpen={openFormulaId === card.id}
-            onToggleFormula={handleToggleFormula}
-            onDrillDown={onDrillDown}
-          />
+        {summaryCards.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => onDrillDown(item.drillListId)}
+            className="min-w-0 text-left rounded-[14px] bg-white border border-black/[0.08] p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:border-black/[0.16] transition-colors motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
+          >
+            <p className="text-[12px] font-medium text-[#6E6E73] truncate">{item.label}</p>
+            <p
+              className="mt-1.5 text-[24px] sm:text-[26px] leading-tight font-bold tracking-tight tabular-nums truncate"
+              style={{ color: item.valueColor }}
+            >
+              {item.value}
+            </p>
+            <p
+              className="mt-1 text-[12px] font-medium tabular-nums truncate"
+              style={{ color: item.subColor }}
+            >
+              {item.subline}
+            </p>
+          </button>
         ))}
       </div>
 
-      {/* Billing & Receivables Strip */}
-      {dashboard.billing && (
-        <section
-          aria-label="Tổng hợp thù lao và công nợ"
-          className="rounded-[14px] bg-white border border-black/[0.08] p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div>
-              <h3 className="text-[14px] font-semibold text-[#1D1D1F]">Tài chính &amp; Công nợ hồ sơ</h3>
-              <p className="text-[12px] text-[#6E6E73] tabular-nums">
-                {dashboard.billing.contractedCount} hồ sơ đã ký Hợp đồng dịch vụ
-              </p>
-            </div>
-            {dashboard.billing.unpaidCount > 0 && (
-              <button
-                type="button"
-                onClick={() => onDrillDown('unpaid_balance')}
-                className="min-h-[34px] sm:min-h-0 px-3 py-1 rounded-[8px] bg-[#FF9F0A]/15 text-[#C93400] text-[12px] font-medium hover:bg-black/[0.05] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
-              >
-                {dashboard.billing.unpaidCount} hồ sơ còn công nợ
-              </button>
-            )}
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <div className="rounded-[10px] bg-[#F5F5F7] px-3.5 py-2.5">
-              <p className="text-[12px] text-[#6E6E73]">Tổng giá trị báo giá / HĐ</p>
-              <p className="mt-0.5 text-[18px] font-semibold text-[#1D1D1F] tabular-nums">
-                {formatCurrency(dashboard.billing.quotedTotal)}
-              </p>
-            </div>
-            <div className="rounded-[10px] bg-[#F5F5F7] px-3.5 py-2.5">
-              <p className="text-[12px] text-[#6E6E73]">Đã thu</p>
-              <p className="mt-0.5 text-[18px] font-semibold text-[#248A3D] tabular-nums">
-                {formatCurrency(dashboard.billing.paidTotal)}
-              </p>
-            </div>
-            <div className="rounded-[10px] bg-[#F5F5F7] px-3.5 py-2.5">
-              <p className="text-[12px] text-[#6E6E73]">Còn phải thu</p>
-              <p
-                className={`mt-0.5 text-[18px] font-semibold tabular-nums ${
-                  dashboard.billing.balanceTotal > 0 ? 'text-[#C93400]' : 'text-[#1D1D1F]'
-                }`}
-              >
-                {formatCurrency(dashboard.billing.balanceTotal)}
-              </p>
-            </div>
-          </div>
-        </section>
+      {/* Tier 2: Immediate Alerts / Clean Status */}
+      {dashboard.alerts.length === 0 ? (
+        <div className="rounded-[12px] bg-[#30D158]/10 border border-[#30D158]/25 px-3.5 py-2.5 flex items-center gap-2 text-[12px] text-[#248A3D] font-medium">
+          <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#30D158] shrink-0" />
+          <span>Không có cảnh báo quá hạn, thiếu PDPL hay xung đột lợi ích.</span>
+        </div>
+      ) : (
+        <ExceptionAlertsSection alerts={dashboard.alerts} onDrillDown={onDrillDown} />
       )}
 
-      {/* Tier 2: 4 Analytical Charts */}
-      <div className={compact ? 'grid grid-cols-1 gap-3' : 'grid grid-cols-1 xl:grid-cols-2 gap-3.5'}>
-        <IntakeTrendChart trend={dashboard.trend} periodLabel={dashboard.periodLabel} />
-        <FunnelCard
-          funnel={dashboard.funnel}
-          totalInPeriod={dashboard.totalInPeriod}
-          onDrillDown={onDrillDown}
-        />
-        <PracticeAreaCard practiceAreas={dashboard.practiceAreas} onDrillDown={onDrillDown} />
-        <SourceDonutCard
-          sources={dashboard.sources}
-          totalInPeriod={dashboard.totalInPeriod}
-          onDrillDown={onDrillDown}
-        />
-      </div>
+      {/* Progressive Disclosure Toggle for Full KPI Cards, Billing Breakdown & Charts */}
+      <button
+        type="button"
+        aria-expanded={showDetails}
+        onClick={() => setShowDetails((prev) => !prev)}
+        className="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-[12px] bg-white border border-black/[0.08] hover:border-black/[0.16] text-[13px] font-medium text-[#1D1D1F] transition-colors motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
+      >
+        <span>
+          {showDetails
+            ? 'Thu gọn chi tiết KPI & biểu đồ'
+            : 'Xem chi tiết 6 chỉ số KPI & 4 biểu đồ phân tích'}
+        </span>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          className={`w-4 h-4 shrink-0 text-[#6E6E73] transition-transform duration-200 motion-reduce:transition-none ${
+            showDetails ? 'rotate-180' : ''
+          }`}
+        >
+          <path strokeLinecap="round" strokeLinejoin="round" d="M5 7.5 10 12.5 15 7.5" />
+        </svg>
+      </button>
 
-      {/* Tier 3: Exception Alerts & Drill-down */}
-      <ExceptionAlertsSection alerts={dashboard.alerts} onDrillDown={onDrillDown} />
+      {showDetails && (
+        <div className="space-y-4">
+          {/* 6 Detailed KPI Cards */}
+          <div
+            className={
+              compact
+                ? 'grid grid-cols-1 gap-2.5'
+                : 'grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3'
+            }
+          >
+            {dashboard.cards.map((card) => (
+              <KpiMetricCard
+                key={card.id}
+                card={card}
+                isFormulaOpen={openFormulaId === card.id}
+                onToggleFormula={handleToggleFormula}
+                onDrillDown={onDrillDown}
+              />
+            ))}
+          </div>
+
+          {/* Billing & Receivables Strip */}
+          {dashboard.billing && (
+            <section
+              aria-label="Tổng hợp thù lao và công nợ"
+              className="rounded-[14px] bg-white border border-black/[0.08] p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div>
+                  <h3 className="text-[14px] font-semibold text-[#1D1D1F]">Tài chính &amp; Công nợ hồ sơ</h3>
+                  <p className="text-[12px] text-[#6E6E73] tabular-nums">
+                    {contractedCount} hồ sơ đã ký Hợp đồng dịch vụ
+                  </p>
+                </div>
+                {unpaidCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => onDrillDown('unpaid_balance')}
+                    className="min-h-[34px] sm:min-h-0 px-3 py-1 rounded-[8px] bg-[#FF9F0A]/15 text-[#C93400] text-[12px] font-medium hover:bg-black/[0.05] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
+                  >
+                    {unpaidCount} hồ sơ còn công nợ
+                  </button>
+                )}
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div className="rounded-[10px] bg-[#F5F5F7] px-3.5 py-2.5">
+                  <p className="text-[12px] text-[#6E6E73]">Tổng giá trị báo giá / HĐ</p>
+                  <p className="mt-0.5 text-[18px] font-semibold text-[#1D1D1F] tabular-nums">
+                    {formatCurrency(dashboard.billing.quotedTotal)}
+                  </p>
+                </div>
+                <div className="rounded-[10px] bg-[#F5F5F7] px-3.5 py-2.5">
+                  <p className="text-[12px] text-[#6E6E73]">Đã thu</p>
+                  <p className="mt-0.5 text-[18px] font-semibold text-[#248A3D] tabular-nums">
+                    {formatCurrency(paidTotal)}
+                  </p>
+                </div>
+                <div className="rounded-[10px] bg-[#F5F5F7] px-3.5 py-2.5">
+                  <p className="text-[12px] text-[#6E6E73]">Còn phải thu</p>
+                  <p
+                    className={`mt-0.5 text-[18px] font-semibold tabular-nums ${
+                      balanceTotal > 0 ? 'text-[#C93400]' : 'text-[#1D1D1F]'
+                    }`}
+                  >
+                    {formatCurrency(balanceTotal)}
+                  </p>
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* 4 Analytical Charts */}
+          <div className={compact ? 'grid grid-cols-1 gap-3' : 'grid grid-cols-1 xl:grid-cols-2 gap-3.5'}>
+            <IntakeTrendChart trend={dashboard.trend} periodLabel={dashboard.periodLabel} />
+            <FunnelCard
+              funnel={dashboard.funnel}
+              totalInPeriod={dashboard.totalInPeriod}
+              onDrillDown={onDrillDown}
+            />
+            <PracticeAreaCard practiceAreas={dashboard.practiceAreas} onDrillDown={onDrillDown} />
+            <SourceDonutCard
+              sources={dashboard.sources}
+              totalInPeriod={dashboard.totalInPeriod}
+              onDrillDown={onDrillDown}
+            />
+          </div>
+        </div>
+      )}
 
       {/* Target Editor Modal */}
       {showTargetsModal && (
