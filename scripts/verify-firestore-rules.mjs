@@ -1,0 +1,656 @@
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const PROJECT_ID = 'hoa-partners';
+const RULES_PATH = join(dirname(fileURLToPath(import.meta.url)), '..', 'firestore.rules');
+const TS = '2026-12-04T09:00:00Z';
+const ADMIN_AUTH = {
+  uid: 'admin-hoa',
+  token: { email: 'gautamahoa@gmail.com', email_verified: true },
+};
+const CLAIM_ADMIN_AUTH = {
+  uid: 'admin-claim',
+  token: { admin: true, email: 'partner@hoabestrong.com', email_verified: true },
+};
+const NON_ADMIN_AUTH = {
+  uid: 'user-other',
+  token: { email: 'stranger@example.com', email_verified: true },
+};
+
+function getAccessToken() {
+  if (process.env.GOOGLE_OAUTH_ACCESS_TOKEN) {
+    return process.env.GOOGLE_OAUTH_ACCESS_TOKEN.trim();
+  }
+  const home = process.env.HOME || '';
+  const extraPath = [
+    `${home}/google-cloud-sdk/bin`,
+    '/opt/homebrew/bin',
+    '/usr/local/bin',
+    '/usr/bin',
+    '/bin',
+    process.env.PATH || '',
+  ]
+    .filter(Boolean)
+    .join(':');
+
+  return execFileSync('gcloud', ['auth', 'print-access-token', '--quiet'], {
+    encoding: 'utf8',
+    env: { ...process.env, PATH: extraPath },
+    stdio: ['ignore', 'pipe', 'pipe'],
+  }).trim();
+}
+
+function baseVisitorCreate(overrides = {}) {
+  return {
+    fullName: 'Nguyen Van A',
+    phone: '0988886447',
+    notes: 'Tu van tranh chap dat dai',
+    createdAt: TS,
+    status: 'new',
+    source: 'web_contact_form',
+    lang: 'vi',
+    consentVersion: 'HP-PDPL-03/2026',
+    consentAcceptedAt: '2026-12-04T09:00:00.000Z',
+    consentSeq: 1,
+    consentNumber: '01/2026/TCT-HCS',
+    ...overrides,
+  };
+}
+
+function baseExistingConsultation(overrides = {}) {
+  return {
+    fullName: 'Nguyen Van A',
+    phone: '0988886447',
+    notes: 'Tu van dat coc',
+    createdAt: TS,
+    status: 'new',
+    source: 'web_contact_form',
+    consentVersion: 'HP-PDPL-03/2026',
+    consentAcceptedAt: '2026-12-04T09:00:00.000Z',
+    consentSeq: 1,
+    consentNumber: '01/2026/TCT-HCS',
+    ...overrides,
+  };
+}
+
+const TEST_CASES = [
+  // --- Access Control & Default Deny ---
+  {
+    name: 'Access: denies unauthenticated get on consultations',
+    testCase: {
+      expectation: 'DENY',
+      request: { method: 'get', path: '/databases/(default)/documents/consultations/doc1', auth: null },
+    },
+  },
+  {
+    name: 'Access: denies unauthenticated list on consultations',
+    testCase: {
+      expectation: 'DENY',
+      request: { method: 'list', path: '/databases/(default)/documents/consultations', auth: null },
+    },
+  },
+  {
+    name: 'Access: denies verified non-admin get on consultations',
+    testCase: {
+      expectation: 'DENY',
+      request: { method: 'get', path: '/databases/(default)/documents/consultations/doc1', auth: NON_ADMIN_AUTH },
+    },
+  },
+  {
+    name: 'Access: denies allowlisted email when email_verified is false',
+    testCase: {
+      expectation: 'DENY',
+      request: {
+        method: 'get',
+        path: '/databases/(default)/documents/consultations/doc1',
+        auth: { uid: 'spoof', token: { email: 'gautamahoa@gmail.com', email_verified: false } },
+      },
+    },
+  },
+  {
+    name: 'Access: allows verified allowlisted admin get on consultations',
+    testCase: {
+      expectation: 'ALLOW',
+      request: { method: 'get', path: '/databases/(default)/documents/consultations/doc1', auth: ADMIN_AUTH },
+    },
+  },
+  {
+    name: 'Access: allows custom-claim admin get on consultations',
+    testCase: {
+      expectation: 'ALLOW',
+      request: { method: 'get', path: '/databases/(default)/documents/consultations/doc1', auth: CLAIM_ADMIN_AUTH },
+    },
+  },
+  {
+    name: 'Access: denies verified admin read on unknown collections (default deny)',
+    testCase: {
+      expectation: 'DENY',
+      request: { method: 'get', path: '/databases/(default)/documents/unknown_col/doc1', auth: ADMIN_AUTH },
+    },
+  },
+
+  // --- Consultation Create (Visitor & Admin) ---
+  {
+    name: 'Create: allows visitor create with PDPL consent and matching atomic counter',
+    testCase: {
+      expectation: 'ALLOW',
+      request: {
+        method: 'create',
+        path: '/databases/(default)/documents/consultations/doc1',
+        time: TS,
+        auth: null,
+        resource: { data: baseVisitorCreate() },
+      },
+      functionMocks: [
+        { function: 'existsAfter', args: [{ anyValue: {} }], result: { value: true } },
+        { function: 'getAfter', args: [{ anyValue: {} }], result: { value: { data: { count: 1, lastConsultationId: 'doc1' } } } },
+      ],
+    },
+  },
+  {
+    name: 'Create: denies visitor create missing PDPL consent proof',
+    testCase: {
+      expectation: 'DENY',
+      request: {
+        method: 'create',
+        path: '/databases/(default)/documents/consultations/doc1',
+        time: TS,
+        auth: null,
+        resource: {
+          data: {
+            fullName: 'Nguyen Van A',
+            phone: '0988886447',
+            notes: 'No consent',
+            createdAt: TS,
+            source: 'web_contact_form',
+          },
+        },
+      },
+    },
+  },
+  {
+    name: 'Create: denies visitor create spoofing offline zalo source',
+    testCase: {
+      expectation: 'DENY',
+      request: {
+        method: 'create',
+        path: '/databases/(default)/documents/consultations/doc1',
+        time: TS,
+        auth: null,
+        resource: { data: baseVisitorCreate({ source: 'zalo' }) },
+      },
+      functionMocks: [
+        { function: 'existsAfter', args: [{ anyValue: {} }], result: { value: true } },
+        { function: 'getAfter', args: [{ anyValue: {} }], result: { value: { data: { count: 1, lastConsultationId: 'doc1' } } } },
+      ],
+    },
+  },
+  {
+    name: 'Create: denies visitor create with backdated createdAt != request.time',
+    testCase: {
+      expectation: 'DENY',
+      request: {
+        method: 'create',
+        path: '/databases/(default)/documents/consultations/doc1',
+        time: TS,
+        auth: null,
+        resource: { data: baseVisitorCreate({ createdAt: '2026-12-01T00:00:00Z' }) },
+      },
+      functionMocks: [
+        { function: 'existsAfter', args: [{ anyValue: {} }], result: { value: true } },
+        { function: 'getAfter', args: [{ anyValue: {} }], result: { value: { data: { count: 1, lastConsultationId: 'doc1' } } } },
+      ],
+    },
+  },
+  {
+    name: 'Create: denies visitor create forging consentSeq out of sync with counter',
+    testCase: {
+      expectation: 'DENY',
+      request: {
+        method: 'create',
+        path: '/databases/(default)/documents/consultations/doc1',
+        time: TS,
+        auth: null,
+        resource: { data: baseVisitorCreate({ consentSeq: 99, consentNumber: '99/2026/TCT-HCS' }) },
+      },
+      functionMocks: [
+        { function: 'existsAfter', args: [{ anyValue: {} }], result: { value: true } },
+        { function: 'getAfter', args: [{ anyValue: {} }], result: { value: { data: { count: 1, lastConsultationId: 'doc1' } } } },
+      ],
+    },
+  },
+  {
+    name: 'Create: denies visitor injecting admin-only billing field feeQuoted',
+    testCase: {
+      expectation: 'DENY',
+      request: {
+        method: 'create',
+        path: '/databases/(default)/documents/consultations/doc1',
+        time: TS,
+        auth: null,
+        resource: { data: baseVisitorCreate({ feeQuoted: 1000 }) },
+      },
+      functionMocks: [
+        { function: 'existsAfter', args: [{ anyValue: {} }], result: { value: true } },
+        { function: 'getAfter', args: [{ anyValue: {} }], result: { value: { data: { count: 1, lastConsultationId: 'doc1' } } } },
+      ],
+    },
+  },
+  {
+    name: 'Create: allows verified admin creating offline manual zalo lead without consent fields',
+    testCase: {
+      expectation: 'ALLOW',
+      request: {
+        method: 'create',
+        path: '/databases/(default)/documents/consultations/manual1',
+        time: TS,
+        auth: ADMIN_AUTH,
+        resource: {
+          data: {
+            fullName: 'Khach Zalo',
+            phone: '0988886447',
+            notes: 'Lien he truc tiep Zalo',
+            createdAt: TS,
+            status: 'new',
+            source: 'zalo',
+            lang: 'vi',
+          },
+        },
+      },
+    },
+  },
+  {
+    name: 'Create: denies verified admin creating partial consent fields without consentNumber',
+    testCase: {
+      expectation: 'DENY',
+      request: {
+        method: 'create',
+        path: '/databases/(default)/documents/consultations/manual2',
+        time: TS,
+        auth: ADMIN_AUTH,
+        resource: {
+          data: {
+            fullName: 'Khach Le',
+            phone: '0988886447',
+            notes: 'Thieu so TCT',
+            createdAt: TS,
+            consentVersion: 'HP-PDPL-03/2026',
+          },
+        },
+      },
+    },
+  },
+
+  // --- Consultation Update (Growth CRM, Immutability) & Delete ---
+  {
+    name: 'Update: denies non-admin update on consultations',
+    testCase: {
+      expectation: 'DENY',
+      resource: { data: baseExistingConsultation() },
+      request: {
+        method: 'update',
+        path: '/databases/(default)/documents/consultations/doc1',
+        auth: NON_ADMIN_AUTH,
+        resource: { data: baseExistingConsultation({ status: 'contacted' }) },
+      },
+    },
+  },
+  {
+    name: 'Update: allows verified admin updating all 7 Growth CRM fields with valid drive.google.com URL',
+    testCase: {
+      expectation: 'ALLOW',
+      resource: { data: baseExistingConsultation() },
+      request: {
+        method: 'update',
+        path: '/databases/(default)/documents/consultations/doc1',
+        auth: ADMIN_AUTH,
+        resource: {
+          data: baseExistingConsultation({
+            matterCode: '2026-DD-001',
+            assignedLawyer: 'LS. Vo Van Hoa',
+            contractSigned: true,
+            feeQuoted: 15000000,
+            feePaid: 5000000,
+            billingStatus: 'partial',
+            driveUrl: 'https://drive.google.com/drive/folders/abc123',
+          }),
+        },
+      },
+    },
+  },
+  {
+    name: 'Update: allows verified admin setting docs.google.com driveUrl',
+    testCase: {
+      expectation: 'ALLOW',
+      resource: { data: baseExistingConsultation() },
+      request: {
+        method: 'update',
+        path: '/databases/(default)/documents/consultations/doc1',
+        auth: ADMIN_AUTH,
+        resource: {
+          data: baseExistingConsultation({ driveUrl: 'https://docs.google.com/document/d/123/edit' }),
+        },
+      },
+    },
+  },
+  {
+    name: 'Update: allows verified admin clearing driveUrl to empty string',
+    testCase: {
+      expectation: 'ALLOW',
+      resource: { data: baseExistingConsultation({ driveUrl: 'https://drive.google.com/drive/folders/old' }) },
+      request: {
+        method: 'update',
+        path: '/databases/(default)/documents/consultations/doc1',
+        auth: ADMIN_AUTH,
+        resource: { data: baseExistingConsultation({ driveUrl: '' }) },
+      },
+    },
+  },
+  {
+    name: 'Update: denies untrusted non-Google driveUrl',
+    testCase: {
+      expectation: 'DENY',
+      resource: { data: baseExistingConsultation() },
+      request: {
+        method: 'update',
+        path: '/databases/(default)/documents/consultations/doc1',
+        auth: ADMIN_AUTH,
+        resource: { data: baseExistingConsultation({ driveUrl: 'https://evil.example/phish' }) },
+      },
+    },
+  },
+  {
+    name: 'Update: denies negative feeQuoted',
+    testCase: {
+      expectation: 'DENY',
+      resource: { data: baseExistingConsultation() },
+      request: {
+        method: 'update',
+        path: '/databases/(default)/documents/consultations/doc1',
+        auth: ADMIN_AUTH,
+        resource: { data: baseExistingConsultation({ feeQuoted: -1 }) },
+      },
+    },
+  },
+  {
+    name: 'Update: denies feePaid exceeding 100 billion VND cap',
+    testCase: {
+      expectation: 'DENY',
+      resource: { data: baseExistingConsultation() },
+      request: {
+        method: 'update',
+        path: '/databases/(default)/documents/consultations/doc1',
+        auth: ADMIN_AUTH,
+        resource: { data: baseExistingConsultation({ feePaid: 100000000001 }) },
+      },
+    },
+  },
+  {
+    name: 'Update: denies unrecognized billingStatus',
+    testCase: {
+      expectation: 'DENY',
+      resource: { data: baseExistingConsultation() },
+      request: {
+        method: 'update',
+        path: '/databases/(default)/documents/consultations/doc1',
+        auth: ADMIN_AUTH,
+        resource: { data: baseExistingConsultation({ billingStatus: 'overdue_bad' }) },
+      },
+    },
+  },
+  {
+    name: 'Update: denies non-boolean contractSigned',
+    testCase: {
+      expectation: 'DENY',
+      resource: { data: baseExistingConsultation() },
+      request: {
+        method: 'update',
+        path: '/databases/(default)/documents/consultations/doc1',
+        auth: ADMIN_AUTH,
+        resource: { data: baseExistingConsultation({ contractSigned: 'yes' }) },
+      },
+    },
+  },
+  {
+    name: 'Update: denies matterCode longer than 40 characters',
+    testCase: {
+      expectation: 'DENY',
+      resource: { data: baseExistingConsultation() },
+      request: {
+        method: 'update',
+        path: '/databases/(default)/documents/consultations/doc1',
+        auth: ADMIN_AUTH,
+        resource: { data: baseExistingConsultation({ matterCode: 'M'.repeat(41) }) },
+      },
+    },
+  },
+  {
+    name: 'Update: denies mutating immutable createdAt even by admin',
+    testCase: {
+      expectation: 'DENY',
+      resource: { data: baseExistingConsultation() },
+      request: {
+        method: 'update',
+        path: '/databases/(default)/documents/consultations/doc1',
+        auth: ADMIN_AUTH,
+        resource: { data: baseExistingConsultation({ createdAt: '2026-12-05T00:00:00Z' }) },
+      },
+    },
+  },
+  {
+    name: 'Update: denies mutating immutable PDPL consentNumber even by admin',
+    testCase: {
+      expectation: 'DENY',
+      resource: { data: baseExistingConsultation() },
+      request: {
+        method: 'update',
+        path: '/databases/(default)/documents/consultations/doc1',
+        auth: ADMIN_AUTH,
+        resource: { data: baseExistingConsultation({ consentNumber: '99/2026/TCT-HCS' }) },
+      },
+    },
+  },
+  {
+    name: 'Update: denies extraneous unknown fields on consultation update',
+    testCase: {
+      expectation: 'DENY',
+      resource: { data: baseExistingConsultation() },
+      request: {
+        method: 'update',
+        path: '/databases/(default)/documents/consultations/doc1',
+        auth: ADMIN_AUTH,
+        resource: { data: baseExistingConsultation({ extraHack: true }) },
+      },
+    },
+  },
+  {
+    name: 'Delete: allows verified admin delete and denies non-admin delete',
+    testCase: {
+      expectation: 'ALLOW',
+      resource: { data: baseExistingConsultation() },
+      request: { method: 'delete', path: '/databases/(default)/documents/consultations/doc1', auth: ADMIN_AUTH },
+    },
+  },
+  {
+    name: 'Delete: denies non-admin delete on consultations',
+    testCase: {
+      expectation: 'DENY',
+      resource: { data: baseExistingConsultation() },
+      request: { method: 'delete', path: '/databases/(default)/documents/consultations/doc1', auth: NON_ADMIN_AUTH },
+    },
+  },
+
+  // --- Yearly Consent Counters ---
+  {
+    name: 'Counters: allows public visitor get on valid consent_YYYY counter',
+    testCase: {
+      expectation: 'ALLOW',
+      request: { method: 'get', path: '/databases/(default)/documents/counters/consent_2026', auth: null },
+    },
+  },
+  {
+    name: 'Counters: denies public visitor get on invalid counter ID consent_1999',
+    testCase: {
+      expectation: 'DENY',
+      request: { method: 'get', path: '/databases/(default)/documents/counters/consent_1999', auth: null },
+    },
+  },
+  {
+    name: 'Counters: denies public visitor list query on counters',
+    testCase: {
+      expectation: 'DENY',
+      request: { method: 'list', path: '/databases/(default)/documents/counters', auth: null },
+    },
+  },
+  {
+    name: 'Counters: allows visitor atomic create at count == 1 with new consultation',
+    testCase: {
+      expectation: 'ALLOW',
+      request: {
+        method: 'create',
+        path: '/databases/(default)/documents/counters/consent_2026',
+        auth: null,
+        resource: { data: { count: 1, lastConsultationId: 'doc-new-1' } },
+      },
+      functionMocks: [
+        { function: 'exists', args: [{ exactValue: '/databases/(default)/documents/consultations/doc-new-1' }], result: { value: false } },
+        { function: 'existsAfter', args: [{ exactValue: '/databases/(default)/documents/consultations/doc-new-1' }], result: { value: true } },
+      ],
+    },
+  },
+  {
+    name: 'Counters: denies visitor create skipping count to 5',
+    testCase: {
+      expectation: 'DENY',
+      request: {
+        method: 'create',
+        path: '/databases/(default)/documents/counters/consent_2026',
+        auth: null,
+        resource: { data: { count: 5, lastConsultationId: 'doc-new-5' } },
+      },
+      functionMocks: [
+        { function: 'exists', args: [{ anyValue: {} }], result: { value: false } },
+        { function: 'existsAfter', args: [{ anyValue: {} }], result: { value: true } },
+      ],
+    },
+  },
+  {
+    name: 'Counters: allows visitor atomic update incrementing count + 1',
+    testCase: {
+      expectation: 'ALLOW',
+      resource: { data: { count: 4, lastConsultationId: 'doc-old' } },
+      request: {
+        method: 'update',
+        path: '/databases/(default)/documents/counters/consent_2026',
+        auth: null,
+        resource: { data: { count: 5, lastConsultationId: 'doc-new-5' } },
+      },
+      functionMocks: [
+        { function: 'exists', args: [{ exactValue: '/databases/(default)/documents/consultations/doc-new-5' }], result: { value: false } },
+        { function: 'existsAfter', args: [{ exactValue: '/databases/(default)/documents/consultations/doc-new-5' }], result: { value: true } },
+      ],
+    },
+  },
+  {
+    name: 'Counters: denies visitor update jumping count from 4 to 6',
+    testCase: {
+      expectation: 'DENY',
+      resource: { data: { count: 4, lastConsultationId: 'doc-old' } },
+      request: {
+        method: 'update',
+        path: '/databases/(default)/documents/counters/consent_2026',
+        auth: null,
+        resource: { data: { count: 6, lastConsultationId: 'doc-new-6' } },
+      },
+      functionMocks: [
+        { function: 'exists', args: [{ anyValue: {} }], result: { value: false } },
+        { function: 'existsAfter', args: [{ anyValue: {} }], result: { value: true } },
+      ],
+    },
+  },
+  {
+    name: 'Counters: allows verified admin partial floor sync { count: 12 }',
+    testCase: {
+      expectation: 'ALLOW',
+      resource: { data: { count: 4, lastConsultationId: 'doc-old' } },
+      request: {
+        method: 'update',
+        path: '/databases/(default)/documents/counters/consent_2026',
+        auth: ADMIN_AUTH,
+        resource: { data: { count: 12 } },
+      },
+    },
+  },
+  {
+    name: 'Counters: denies deleting consent counters even by admin',
+    testCase: {
+      expectation: 'DENY',
+      resource: { data: { count: 4, lastConsultationId: 'doc-old' } },
+      request: {
+        method: 'delete',
+        path: '/databases/(default)/documents/counters/consent_2026',
+        auth: ADMIN_AUTH,
+      },
+    },
+  },
+];
+
+async function main() {
+  const rulesContent = fs.readFileSync(RULES_PATH, 'utf8');
+  const token = getAccessToken();
+
+  const res = await fetch(`https://firebaserules.googleapis.com/v1/projects/${PROJECT_ID}:test`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      'X-Goog-User-Project': PROJECT_ID,
+      'Content-Type': 'application/json',
+    },
+    signal: AbortSignal.timeout(15000),
+    body: JSON.stringify({
+      source: { files: [{ name: 'firestore.rules', content: rulesContent }] },
+      testSuite: { testCases: TEST_CASES.map((entry) => entry.testCase) },
+    }),
+  });
+
+  const payload = await res.json().catch(() => null);
+  if (!res.ok) {
+    console.error(`Firebase Rules :test API error (${res.status}):`, JSON.stringify(payload));
+    process.exit(1);
+  }
+
+  const issues = payload?.issues || [];
+  if (issues.length > 0) {
+    console.error('Rules compilation issues:', JSON.stringify(issues, null, 2));
+    process.exit(1);
+  }
+
+  const results = payload?.testResults || [];
+  let passed = 0;
+  let failed = 0;
+
+  TEST_CASES.forEach((entry, idx) => {
+    const r = results[idx];
+    const ok = r?.state === 'SUCCESS';
+    if (ok) {
+      passed += 1;
+      console.log(`✔ ${entry.name}`);
+    } else {
+      failed += 1;
+      console.error(`✖ ${entry.name}`);
+      console.error(`  Expected ${entry.testCase.expectation}, got ${r?.state || 'UNKNOWN'}: ${r?.error?.message || ''}`);
+    }
+  });
+
+  console.log(`\nFirestore Rules Behavioral Suite: ${passed}/${TEST_CASES.length} passed, ${failed} failed.`);
+  if (failed > 0 || passed !== TEST_CASES.length) {
+    process.exit(1);
+  }
+}
+
+main().catch((err) => {
+  console.error('test:rules failed:', err?.message || err);
+  process.exit(1);
+});
