@@ -806,6 +806,50 @@ test('Clean URL router resolves canonical paths, legacy hash redirects, and Clou
   assert.ok(redirects.includes('/admin /quan-tri 301'));
 });
 
+test('index.html meta CSP stays synchronized with public/_headers shared directives', async () => {
+  const fs = await import('node:fs');
+  const indexHtml = fs.readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
+  const headers = fs.readFileSync(new URL('../../public/_headers', import.meta.url), 'utf8');
+
+  const metaMatch = indexHtml.match(/http-equiv="Content-Security-Policy"[^>]*content="([^"]+)"/i);
+  const headerMatch = headers.match(/^\s*Content-Security-Policy:\s*(.+)$/m);
+  assert.ok(metaMatch && headerMatch, 'Expected CSP in both index.html and public/_headers');
+
+  const parseCsp = (raw) => {
+    const map = {};
+    for (const part of raw.split(';')) {
+      const tokens = part.trim().split(/\s+/).filter(Boolean);
+      if (tokens.length > 0) {
+        map[tokens[0].toLowerCase()] = tokens.slice(1).sort();
+      }
+    }
+    return map;
+  };
+
+  const metaCsp = parseCsp(metaMatch[1]);
+  const headerCsp = parseCsp(headerMatch[1]);
+  for (const directive of [
+    'default-src',
+    'script-src',
+    'connect-src',
+    'style-src',
+    'font-src',
+    'img-src',
+    'media-src',
+    'worker-src',
+    'frame-src',
+    'object-src',
+    'base-uri',
+    'form-action',
+  ]) {
+    assert.deepEqual(
+      metaCsp[directive],
+      headerCsp[directive],
+      `CSP mismatch on ${directive}: index.html meta vs public/_headers`
+    );
+  }
+});
+
 test('ContactPage renders explicit cross-browser visible consent checkbox (#contact-agreement) without adblock-filtered IDs', async () => {
   const fs = await import('node:fs');
   const contactSrc = fs.readFileSync(new URL('../components/ContactPage.jsx', import.meta.url), 'utf8');
