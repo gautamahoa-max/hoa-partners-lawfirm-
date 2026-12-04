@@ -5,6 +5,8 @@ import {
   getConflictCheck,
   isActionOverdue,
   toDate,
+  isRetentionExpired,
+  hasUnpaidBalance,
   formatRelativeTimeVi,
 } from '../../utils/crm';
 import {
@@ -121,7 +123,22 @@ export default function CrmTable({
                             Trùng SĐT
                           </span>
                         )}
+                        {isRetentionExpired(item) && (
+                          <span className="px-1.5 py-0.5 rounded-[6px] bg-[#FF3B30]/12 text-[#B42318] text-[11px] font-medium">
+                            Quá hạn 24T
+                          </span>
+                        )}
+                        {hasUnpaidBalance(item) && (
+                          <span className="px-1.5 py-0.5 rounded-[6px] bg-[#FF9F0A]/15 text-[#C93400] text-[11px] font-medium">
+                            Còn nợ
+                          </span>
+                        )}
                       </div>
+                      {(item.matterCode || item.assignedLawyer) && (
+                        <p className="mt-0.5 text-[11px] font-normal text-[#6E6E73] truncate">
+                          {[item.matterCode, item.assignedLawyer].filter(Boolean).join(' · ')}
+                        </p>
+                      )}
                     </td>
                     <td className="py-3 px-4 text-[#1D1D1F] tabular-nums whitespace-nowrap">
                       {item.phone}

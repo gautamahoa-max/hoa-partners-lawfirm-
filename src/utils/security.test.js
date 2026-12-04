@@ -16,6 +16,7 @@ import {
   buildConsultationsCsv,
   exportConsultationsCsv,
   submitConsultation,
+  submitConsultationViaApi,
   createManualConsultation,
   updateConsultation,
 } from '../services/consultations.js';
@@ -55,6 +56,11 @@ import {
   verifyAppCheckJwt,
   onRequest as notifyTelegramHandler,
 } from '../../functions/api/notify-telegram.js';
+import {
+  validateSubmissionPayload,
+  writeConsultationRestTransaction,
+  onRequest as submitConsultationHandler,
+} from '../../functions/api/submit-consultation.js';
 
 test('sanitizeInput strips HTML, control characters, dangerous protocols, and enforces maxLength', () => {
   assert.equal(sanitizeInput('<script>alert(1)</script>Hello'), 'alert(1)Hello');
@@ -1040,4 +1046,131 @@ test('Automatic system dark mode assets, color-scheme meta tags, BrandEmblem med
   assert.ok(faviconSvg.includes('@media (prefers-color-scheme: dark)'));
   assert.ok(indexCss.includes('@media (prefers-color-scheme: dark)'));
   assert.ok(indexCss.includes('#contact-agreement'));
+});
+
+test('updateConsultation validates Growth CRM billing, matterCode, contractSigned, and Drive URL bounds', async () => {
+  await assert.rejects(
+    () => updateConsultation('doc-1', { matterCode: 'm'.repeat(41) }, 'gautamahoa@gmail.com'),
+    (err) => err?.code === 'validation/invalid-input'
+  );
+  await assert.rejects(
+    () => updateConsultation('doc-1', { assignedLawyer: 'l'.repeat(121) }, 'gautamahoa@gmail.com'),
+    (err) => err?.code === 'validation/invalid-input'
+  );
+  await assert.rejects(
+    () => updateConsultation('doc-1', { contractSigned: 'yes' }, 'gautamahoa@gmail.com'),
+    (err) => err?.code === 'validation/invalid-input'
+  );
+  await assert.rejects(
+    () => updateConsultation('doc-1', { feeQuoted: -1000 }, 'gautamahoa@gmail.com'),
+    (err) => err?.code === 'validation/invalid-input'
+  );
+  await assert.rejects(
+    () => updateConsultation('doc-1', { feePaid: 10.5 }, 'gautamahoa@gmail.com'),
+    (err) => err?.code === 'validation/invalid-input'
+  );
+  await assert.rejects(
+    () => updateConsultation('doc-1', { billingStatus: 'overdue_bad' }, 'gautamahoa@gmail.com'),
+    (err) => err?.code === 'validation/invalid-input'
+  );
+  await assert.rejects(
+    () => updateConsultation('doc-1', { driveUrl: 'https://evil.example/folder' }, 'gautamahoa@gmail.com'),
+    (err) => err?.code === 'validation/invalid-input'
+  );
+});
+
+test('Server-side /api/submit-consultation validates requests, handles honeypot, and executes atomic Firestore REST transaction', async () => {
+  const getRes = await submitConsultationHandler({
+    request: new Request('https://hoabestrong.com/api/submit-consultation', { method: 'GET' }),
+    env: {},
+  });
+  assert.equal(getRes.status, 405);
+
+  const badOriginRes = await submitConsultationHandler({
+    request: new Request('https://hoabestrong.com/api/submit-consultation', {
+      method: 'POST',
+      headers: { Origin: 'https://evil.example' },
+    }),
+    env: {},
+  });
+  assert.equal(badOriginRes.status, 403);
+
+  const noTokenRes = await submitConsultationHandler({
+    request: new Request('https://hoabestrong.com/api/submit-consultation', {
+      method: 'POST',
+      headers: { Origin: 'https://hoabestrong.com' },
+    }),
+    env: {},
+  });
+  assert.equal(noTokenRes.status, 401);
+
+  assert.deepEqual(
+    validateSubmissionPayload({
+      fullName: 'Bot',
+      phone: '0988886447',
+      notes: 'Spam',
+      consent: true,
+      botField: 'http://spam.example',
+    }),
+    { ok: true, honeypot: true }
+  );
+
+  assert.equal(
+    validateSubmissionPayload({
+      fullName: 'Khách thật',
+      phone: '0988886447',
+      notes: 'Tư vấn đất đai',
+      consent: true,
+      source: 'zalo',
+    }).ok,
+    false
+  );
+
+  const validSub = validateSubmissionPayload({
+    fullName: '<b>Nguyễn Văn A</b>',
+    phone: '+84 988.886.447',
+    email: 'a@example.com',
+    notes: 'Tranh chấp đặt cọc',
+    consent: true,
+    consentAcceptedAt: '2026-12-04T09:00:00.000Z',
+  });
+  assert.equal(validSub.ok, true);
+  assert.equal(validSub.data.fullName, 'Nguyễn Văn A');
+  assert.equal(validSub.data.phone, '0988886447');
+
+  const calls = [];
+  const mockFetch = async (url, init) => {
+    calls.push({ url: String(url), method: init?.method || 'GET', body: init?.body });
+    if (String(url).includes(':beginTransaction')) {
+      return new Response(JSON.stringify({ transaction: 'tx-abc' }), { status: 200 });
+    }
+    if (String(url).includes('/counters/consent_2026')) {
+      return new Response(JSON.stringify({ fields: { count: { integerValue: '14' } } }), { status: 200 });
+    }
+    if (String(url).includes(':commit')) {
+      return new Response(JSON.stringify({ commitTime: '2026-12-04T09:00:01Z' }), { status: 200 });
+    }
+    return new Response('{}', { status: 404 });
+  };
+
+  const txResult = await writeConsultationRestTransaction(validSub.data, 'oauth-token', {
+    fetchImpl: mockFetch,
+    docIdGenerator: () => 'docXYZ123',
+  });
+  assert.deepEqual(txResult, {
+    id: 'docXYZ123',
+    consentSeq: 15,
+    consentNumber: '15/2026/TCT-HCS',
+  });
+  assert.equal(calls.length, 3);
+  const commitPayload = JSON.parse(calls[2].body);
+  assert.equal(commitPayload.writes[0].update.fields.count.integerValue, '15');
+  assert.equal(commitPayload.writes[1].update.fields.consentNumber.stringValue, '15/2026/TCT-HCS');
+
+  const fallbackRes = await submitConsultationViaApi(
+    { fullName: 'Test', phone: '0988886447', notes: 'Case', consent: true },
+    { appCheckTokenProvider: async () => '' }
+  );
+  assert.equal(fallbackRes.ok, false);
+  assert.equal(fallbackRes.fallback, true);
 });

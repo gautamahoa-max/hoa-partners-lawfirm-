@@ -31,6 +31,13 @@ rules_version = '2';
 //   - conflictNotes: string (optional, admin update only, <= 1000 chars)
 //   - nextActionAt: timestamp | string (optional, admin update only, '' or ISO 8601 date/datetime <= 50 chars if string)
 //   - nextActionNote: string (optional, admin update only, <= 300 chars)
+//   - matterCode: string (optional, admin update only, <= 40 chars)
+//   - assignedLawyer: string (optional, admin update only, <= 120 chars)
+//   - contractSigned: bool (optional, admin update only)
+//   - feeQuoted: int (optional, admin update only, 0..100000000000)
+//   - feePaid: int (optional, admin update only, 0..100000000000)
+//   - billingStatus: string (optional, admin update only, 'unquoted' | 'quoted' | 'partial' | 'paid')
+//   - driveUrl: string (optional, admin update only, '' or <= 300 chars matching '^https://(drive|docs)\\.google\\.com/.*$')
 //
 // Collection: counters
 // Document ID: consent_YYYY (matches '^consent_20[2-9][0-9]$', e.g. 'consent_2026')
@@ -233,7 +240,14 @@ service cloud.firestore {
           'conflictCheck',
           'conflictNotes',
           'nextActionAt',
-          'nextActionNote'
+          'nextActionNote',
+          'matterCode',
+          'assignedLawyer',
+          'contractSigned',
+          'feeQuoted',
+          'feePaid',
+          'billingStatus',
+          'driveUrl'
         ]) &&
 
         // 2. Creation timestamp is immutable once set
@@ -327,7 +341,23 @@ service cloud.firestore {
             )
           )
         ) &&
-        (!('nextActionNote' in data) || (data.nextActionNote is string && data.nextActionNote.size() <= 300));
+        (!('nextActionNote' in data) || (data.nextActionNote is string && data.nextActionNote.size() <= 300)) &&
+        (!('matterCode' in data) || (data.matterCode is string && data.matterCode.size() <= 40)) &&
+        (!('assignedLawyer' in data) || (data.assignedLawyer is string && data.assignedLawyer.size() <= 120)) &&
+        (!('contractSigned' in data) || (data.contractSigned is bool)) &&
+        (!('feeQuoted' in data) || (data.feeQuoted is int && data.feeQuoted >= 0 && data.feeQuoted <= 100000000000)) &&
+        (!('feePaid' in data) || (data.feePaid is int && data.feePaid >= 0 && data.feePaid <= 100000000000)) &&
+        (!('billingStatus' in data) || (data.billingStatus is string && data.billingStatus in ['unquoted', 'quoted', 'partial', 'paid'])) &&
+        (
+          !('driveUrl' in data) ||
+          (
+            data.driveUrl is string &&
+            (
+              data.driveUrl.size() == 0 ||
+              (data.driveUrl.size() <= 300 && data.driveUrl.matches('^https://(drive|docs)\\.google\\.com/.*$'))
+            )
+          )
+        );
     }
 
     // Validates admin counter synchronization writes (allows partial { count: int } such as syncConsentCounterFloor)
@@ -401,6 +431,7 @@ service cloud.firestore {
     // Consultations collection (Legal consultation inquiries from website visitors)
     match /consultations/{consultationId} {
       // Public visitors can submit inquiries subject to strict payload validation
+      // Once /api/submit-consultation has Service Account secrets configured on Cloudflare Pages, tighten consultations allow create and counters get/create/update to if isAdmin();
       allow create: if isValidConsultationCreate(request.resource.data, consultationId);
 
       // Only authenticated admin lawyers can read (list & get inquiries)

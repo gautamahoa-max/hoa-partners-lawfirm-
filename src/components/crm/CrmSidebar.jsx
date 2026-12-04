@@ -6,6 +6,8 @@ import {
   toDate,
   getSourceGroup,
   hasMissingConsent,
+  isRetentionExpired,
+  hasUnpaidBalance,
 } from '../../utils/crm';
 import { normalizePhone } from '../../utils/security';
 import { STATUS_META, SOURCE_GROUP_LABELS } from './crmTheme';
@@ -26,6 +28,8 @@ function buildSmartCounts(inquiries = [], phoneCounts = new Map()) {
     'source:office': 0,
     duplicates: 0,
     missing_consent: 0,
+    retention_expired: 0,
+    unpaid_balance: 0,
     high_priority: 0,
     scheduled: 0,
   };
@@ -37,6 +41,8 @@ function buildSmartCounts(inquiries = [], phoneCounts = new Map()) {
     const norm = normalizePhone(item?.phone);
     if (norm && (phoneCounts.get(norm) || 0) > 1) counts.duplicates += 1;
     if (hasMissingConsent(item)) counts.missing_consent += 1;
+    if (isRetentionExpired(item)) counts.retention_expired += 1;
+    if (hasUnpaidBalance(item)) counts.unpaid_balance += 1;
     const priority = getPriority(item);
     if (priority === 'urgent' || priority === 'high') counts.high_priority += 1;
     if (st !== 'completed' && toDate(item?.nextActionAt) !== null) counts.scheduled += 1;
@@ -88,6 +94,8 @@ export function CrmSmartListStrip({ inquiries, phoneCounts, activeList, onSelect
     })),
     { id: 'high_priority', label: 'Ưu tiên cao', dotColor: '#FF3B30' },
     { id: 'scheduled', label: 'Có lịch hẹn', dotColor: '#0A84FF' },
+    { id: 'unpaid_balance', label: 'Còn công nợ', dotColor: '#FF9F0A' },
+    { id: 'retention_expired', label: 'Quá hạn 24 tháng', dotColor: '#FF3B30' },
     { id: 'duplicates', label: 'Trùng SĐT' },
     { id: 'missing_consent', label: 'Thiếu chấp thuận' },
   ];
@@ -226,6 +234,20 @@ export default function CrmSidebar({
               dotColor="#0A84FF"
               selected={!isDashboard && activeList === 'scheduled'}
               onClick={() => onSelectList('scheduled')}
+            />
+            <SidebarRow
+              label="Còn công nợ"
+              count={counts.unpaid_balance}
+              dotColor="#FF9F0A"
+              selected={!isDashboard && activeList === 'unpaid_balance'}
+              onClick={() => onSelectList('unpaid_balance')}
+            />
+            <SidebarRow
+              label="Quá hạn 24 tháng"
+              count={counts.retention_expired}
+              dotColor="#FF3B30"
+              selected={!isDashboard && activeList === 'retention_expired'}
+              onClick={() => onSelectList('retention_expired')}
             />
             <SidebarRow
               label="Trùng SĐT"

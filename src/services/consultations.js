@@ -329,6 +329,85 @@ export async function notifyTelegramConsultation({
 }
 
 /**
+ * Attempt server-side intake via /api/submit-consultation (App Check + Firestore REST transaction).
+ * Falls back cleanly when Service Account secrets are not yet configured or App Check is unavailable.
+ */
+export async function submitConsultationViaApi(
+  {
+    fullName,
+    phone,
+    email,
+    service,
+    notes,
+    lang,
+    source,
+    consent,
+    consentVersion,
+    consentAcceptedAt,
+    botField,
+  } = {},
+  { fetchImpl = typeof fetch === 'function' ? fetch : null, appCheckTokenProvider = getAppCheckToken } = {}
+) {
+  if (typeof window === 'undefined' || typeof fetchImpl !== 'function') {
+    return { ok: false, fallback: true, reason: 'non-browser' };
+  }
+  try {
+    const token = await appCheckTokenProvider();
+    if (!token) {
+      return { ok: false, fallback: true, reason: 'no-appcheck-token' };
+    }
+
+    const controller = typeof AbortController === 'function' ? new AbortController() : null;
+    const timerId = controller ? setTimeout(() => controller.abort(), SUBMIT_TIMEOUT_MS) : null;
+    try {
+      const response = await fetchImpl('/api/submit-consultation', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Firebase-AppCheck': token,
+        },
+        ...(controller ? { signal: controller.signal } : {}),
+        body: JSON.stringify({
+          fullName: sanitizeInput(fullName || '', 120).trim(),
+          phone: sanitizeInput(phone || '', 25).trim(),
+          email: sanitizeInput(email || '', 150).trim(),
+          service: sanitizeInput(service || '', 100).trim(),
+          notes: sanitizeInput(notes || '', 2000).trim(),
+          lang: lang === 'en' ? 'en' : 'vi',
+          source: sanitizeInput(source || 'web_contact_form', 100).trim() || 'web_contact_form',
+          consent: Boolean(consent),
+          consentVersion: sanitizeInput(consentVersion || CONSENT_DOCUMENT_VERSION, 50).trim() || CONSENT_DOCUMENT_VERSION,
+          consentAcceptedAt: typeof consentAcceptedAt === 'string' ? consentAcceptedAt.trim() : '',
+          botField: typeof botField === 'string' ? botField : '',
+        }),
+      });
+      const json = await response.json().catch(() => null);
+      if (response.ok && json?.ok) {
+        return {
+          ok: true,
+          mode: json.mode || 'server',
+          id: json.id || '',
+          consentSeq: json.consentSeq ?? null,
+          consentNumber: json.consentNumber || '',
+        };
+      }
+      if (response.status === 400) {
+        throw createValidationError(json?.error || 'Invalid consultation submission.');
+      }
+      if (response.status === 404 || response.status === 405 || response.status === 502 || response.status === 503 || json?.configured === false) {
+        return { ok: false, fallback: true, status: response.status };
+      }
+      return { ok: false, fallback: true, status: response.status };
+    } finally {
+      if (timerId) clearTimeout(timerId);
+    }
+  } catch (err) {
+    if (err?.code === 'validation/invalid-input') throw err;
+    return { ok: false, fallback: true, reason: 'network-error' };
+  }
+}
+
+/**
  * Subscribe to real-time consultation inquiries ordered by newest first.
  */
 export function subscribeConsultations(onData, onError, maxResults = 200) {
@@ -365,6 +444,9 @@ const PRACTICE_AREA_VALUES = new Set([
 ]);
 const PRIORITY_VALUES = new Set(['low', 'normal', 'high', 'urgent']);
 const CONFLICT_CHECK_VALUES = new Set(['pending', 'clear', 'conflict']);
+const BILLING_STATUS_VALUES = new Set(['unquoted', 'quoted', 'partial', 'paid']);
+const MAX_FEE_VND = 100000000000;
+const DRIVE_URL_RE = /^https:\/\/(?:drive|docs)\.google\.com\/.+$/;
 const NEXT_ACTION_AT_RE =
   /^20[2-9][0-9]-[0-1][0-9]-[0-3][0-9](?:T[0-2][0-9]:[0-5][0-9](?::[0-5][0-9](?:\.\d+)?)?(?:Z|[+-][0-2][0-9]:[0-5][0-9])?)?$/;
 
@@ -419,6 +501,42 @@ export async function updateConsultation(id, patch, adminEmail) {
       throw createValidationError('Invalid nextActionAt date format.');
     }
   }
+  if (patch.matterCode !== undefined) {
+    if (typeof patch.matterCode !== 'string' || patch.matterCode.length > 40) {
+      throw createValidationError('Matter code must be a string <= 40 chars.');
+    }
+  }
+  if (patch.assignedLawyer !== undefined) {
+    if (typeof patch.assignedLawyer !== 'string' || patch.assignedLawyer.length > 120) {
+      throw createValidationError('Assigned lawyer must be a string <= 120 chars.');
+    }
+  }
+  if (patch.contractSigned !== undefined && typeof patch.contractSigned !== 'boolean') {
+    throw createValidationError('contractSigned must be a boolean.');
+  }
+  for (const feeField of ['feeQuoted', 'feePaid']) {
+    if (patch[feeField] !== undefined) {
+      const val = patch[feeField];
+      if (!Number.isInteger(val) || val < 0 || val > MAX_FEE_VND) {
+        throw createValidationError(`${feeField} must be an integer between 0 and ${MAX_FEE_VND}.`);
+      }
+    }
+  }
+  if (
+    patch.billingStatus !== undefined &&
+    (typeof patch.billingStatus !== 'string' || !BILLING_STATUS_VALUES.has(patch.billingStatus))
+  ) {
+    throw createValidationError(`Invalid billing status: ${patch.billingStatus}`);
+  }
+  if (patch.driveUrl !== undefined) {
+    if (typeof patch.driveUrl !== 'string') {
+      throw createValidationError('driveUrl must be a string.');
+    }
+    const trimmedUrl = patch.driveUrl.trim();
+    if (trimmedUrl && (trimmedUrl.length > 300 || !DRIVE_URL_RE.test(trimmedUrl))) {
+      throw createValidationError('driveUrl must be empty or a valid Google Drive/Docs HTTPS link (<= 300 chars).');
+    }
+  }
 
   // Keep createdAt and consent evidence immutable per firestore.rules
   const {
@@ -434,6 +552,15 @@ export async function updateConsultation(id, patch, adminEmail) {
   }
   if (typeof safePatch.nextActionNote === 'string') {
     safePatch.nextActionNote = sanitizeInput(safePatch.nextActionNote, 300).trim();
+  }
+  if (typeof safePatch.matterCode === 'string') {
+    safePatch.matterCode = sanitizeInput(safePatch.matterCode, 40).trim();
+  }
+  if (typeof safePatch.assignedLawyer === 'string') {
+    safePatch.assignedLawyer = sanitizeInput(safePatch.assignedLawyer, 120).trim();
+  }
+  if (typeof safePatch.driveUrl === 'string') {
+    safePatch.driveUrl = safePatch.driveUrl.trim();
   }
   return updateDoc(doc(db, COLLECTION_NAME, id), {
     ...safePatch,
@@ -493,29 +620,53 @@ export function buildConsultationsCsv(inquiries = []) {
     'Thời gian gửi',
     'Cập nhật lần cuối',
     'Người cập nhật',
+    'Mã vụ việc',
+    'Luật sư phụ trách',
+    'Đã ký HĐ',
+    'Thù lao báo giá',
+    'Đã thu',
+    'Còn phải thu',
+    'Trạng thái thu phí',
+    'Liên kết Drive',
     'Số Thư chấp thuận',
     'Phiên bản chấp thuận',
     'Thời điểm chấp thuận',
   ];
 
-  const rows = inquiries.map((item = {}) => [
-    item.id || '',
-    item.fullName || '',
-    item.phone || '',
-    item.email || '',
-    item.service || '',
-    item.status || 'new',
-    item.notes || '',
-    item.lawyerNotes || '',
-    item.lang || '',
-    item.source || '',
-    formatTimestampForCsv(item.createdAt),
-    formatTimestampForCsv(item.updatedAt),
-    item.updatedBy || '',
-    item.consentNumber || '',
-    item.consentVersion || '',
-    formatTimestampForCsv(item.consentAcceptedAt),
-  ]);
+  const rows = inquiries.map((item = {}) => {
+    const quoted = Number.isFinite(Number(item.feeQuoted)) ? Math.max(0, Math.round(Number(item.feeQuoted))) : '';
+    const paid = Number.isFinite(Number(item.feePaid)) ? Math.max(0, Math.round(Number(item.feePaid))) : '';
+    const balance =
+      quoted !== '' || paid !== ''
+        ? Math.max(0, (Number(quoted) || 0) - (Number(paid) || 0))
+        : '';
+    return [
+      item.id || '',
+      item.fullName || '',
+      item.phone || '',
+      item.email || '',
+      item.service || '',
+      item.status || 'new',
+      item.notes || '',
+      item.lawyerNotes || '',
+      item.lang || '',
+      item.source || '',
+      formatTimestampForCsv(item.createdAt),
+      formatTimestampForCsv(item.updatedAt),
+      item.updatedBy || '',
+      item.matterCode || '',
+      item.assignedLawyer || '',
+      item.contractSigned === true ? 'Có' : item.contractSigned === false ? 'Chưa' : '',
+      quoted,
+      paid,
+      balance,
+      item.billingStatus || '',
+      item.driveUrl || '',
+      item.consentNumber || '',
+      item.consentVersion || '',
+      formatTimestampForCsv(item.consentAcceptedAt),
+    ];
+  });
 
   return [headers, ...rows]
     .map((row) => row.map(escapeCsvField).join(','))

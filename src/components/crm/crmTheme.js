@@ -85,6 +85,42 @@ export const PRACTICE_AREA_LABELS = {
   tort: 'Bồi thường thiệt hại',
 };
 
+export const PRACTICE_AREA_CODES = {
+  litigation: 'DS',
+  'real-estate': 'DD',
+  inheritance: 'TK',
+  contract: 'HD',
+  family: 'HN',
+  tort: 'BT',
+};
+
+export const BILLING_META = {
+  unquoted: {
+    label: 'Chưa báo phí',
+    dotColor: '#AEAEB2',
+    textColor: 'var(--crm-ink-secondary, #6E6E73)',
+    tintBg: 'var(--crm-tint-subtle, rgba(0, 0, 0, 0.04))',
+  },
+  quoted: {
+    label: 'Đã báo phí',
+    dotColor: '#0A84FF',
+    textColor: 'var(--crm-blue-text, #0040DD)',
+    tintBg: 'var(--crm-tint-blue, rgba(10, 132, 255, 0.12))',
+  },
+  partial: {
+    label: 'Thu một phần',
+    dotColor: '#FF9F0A',
+    textColor: 'var(--crm-amber-text, #C93400)',
+    tintBg: 'var(--crm-tint-amber, rgba(255, 159, 10, 0.12))',
+  },
+  paid: {
+    label: 'Đã thu đủ',
+    dotColor: '#30D158',
+    textColor: 'var(--crm-green-text, #248A3D)',
+    tintBg: 'var(--crm-tint-green, rgba(48, 209, 88, 0.14))',
+  },
+};
+
 export const SOURCE_GROUP_LABELS = {
   web: 'Website',
   zalo: 'Zalo',

@@ -28,6 +28,8 @@ const SIDEBAR_NATIVE_LISTS = new Set([
   'source:office',
   'duplicates',
   'missing_consent',
+  'retention_expired',
+  'unpaid_balance',
   'high_priority',
   'scheduled',
 ]);

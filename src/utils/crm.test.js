@@ -1,15 +1,26 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CONSULTATION_STATUSES } from '../services/consultations.js';
+import {
+  CONSULTATION_STATUSES,
+} from '../services/consultations.js';
 import {
   CRM_STATUSES,
   CRM_PRIORITIES,
   CRM_CONFLICT_STATES,
+  CRM_BILLING_STATUSES,
   CRM_PRACTICE_AREAS,
   toDate,
   getStatus,
   getPriority,
   getConflictCheck,
+  getBillingStatus,
+  getOutstandingBalance,
+  hasUnpaidBalance,
+  suggestMatterCode,
+  getRetentionStatus,
+  isRetentionExpired,
+  isValidDriveUrl,
+  collectAssignedLawyers,
   isActionOverdue,
   getSourceGroup,
   buildPhoneCounts,
@@ -300,6 +311,7 @@ test('countAttentionItems counts highPriority, duplicates, missingConsent, and u
     highPriority: 1,
     duplicates: 2,
     missingConsent: 1,
+    retentionExpired: 0,
     total: 3,
   });
 });
@@ -508,4 +520,69 @@ test('computeKpiDashboard computes cards, period comparison, funnel, sources, al
   const reportText = formatKpiSummaryText(dash, { now });
   assert.match(reportText, /BÁO CÁO KPI HỒ SƠ PHÁP LÝ/);
   assert.equal(reportText.includes('→'), false);
+});
+
+test('Growth CRM helpers handle matter codes, billing balances, Drive URLs, and 24-month PDPL retention', () => {
+  const now = new Date('2026-12-04T09:00:00.000Z');
+  assert.deepEqual(CRM_BILLING_STATUSES, ['unquoted', 'quoted', 'partial', 'paid']);
+
+  const code1 = suggestMatterCode(
+    { practiceArea: 'real-estate', createdAt: '2026-05-01T00:00:00Z' },
+    [{ matterCode: '2026-DD-001' }, { matterCode: '2026-DD-004' }],
+    now
+  );
+  assert.equal(code1, '2026-DD-005');
+  assert.equal(suggestMatterCode({ practiceArea: '' }, [], now), '2026-HS-001');
+
+  assert.equal(getBillingStatus({ feeQuoted: 20000000, feePaid: 5000000 }), 'partial');
+  assert.equal(getBillingStatus({ feeQuoted: 20000000, feePaid: 20000000 }), 'paid');
+  assert.equal(getOutstandingBalance({ feeQuoted: 20000000, feePaid: 5000000 }), 15000000);
+  assert.equal(hasUnpaidBalance({ feeQuoted: 20000000, feePaid: 5000000 }), true);
+  assert.equal(hasUnpaidBalance({ feeQuoted: 20000000, feePaid: 20000000, billingStatus: 'paid' }), false);
+
+  assert.equal(isValidDriveUrl(''), true);
+  assert.equal(isValidDriveUrl('https://drive.google.com/drive/folders/abc123'), true);
+  assert.equal(isValidDriveUrl('https://docs.google.com/document/d/xyz/edit'), true);
+  assert.equal(isValidDriveUrl('https://evil.example/drive'), false);
+  assert.equal(isValidDriveUrl('javascript:alert(1)'), false);
+
+  assert.deepEqual(
+    collectAssignedLawyers([{ assignedLawyer: 'LS. Trần B' }, { assignedLawyer: 'LS. Võ Văn Hoà' }]),
+    ['LS. Võ Văn Hoà', 'LS. Trần B']
+  );
+
+  // Retention: uncontracted older than 24 months -> expired; contracted -> contracted
+  const expiredCase = {
+    id: 'old-1',
+    matterCode: '2024-HD-001',
+    contractSigned: false,
+    createdAt: '2024-11-01T00:00:00.000Z',
+    updatedAt: '2024-12-01T00:00:00.000Z',
+  };
+  const contractedOld = {
+    id: 'old-2',
+    contractSigned: true,
+    createdAt: '2023-01-01T00:00:00.000Z',
+  };
+  assert.equal(isRetentionExpired(expiredCase, now), true);
+  assert.equal(getRetentionStatus(contractedOld, now).state, 'contracted');
+  assert.equal(isRetentionExpired(contractedOld, now), false);
+
+  const list = [
+    expiredCase,
+    { id: 'paid-case', feeQuoted: 10000000, feePaid: 10000000, billingStatus: 'paid', contractSigned: true },
+    { id: 'debt-case', feeQuoted: 15000000, feePaid: 5000000, billingStatus: 'partial', contractSigned: true },
+  ];
+  assert.deepEqual(filterBySmartList(list, 'retention_expired', new Map(), now).map((x) => x.id), ['old-1']);
+  assert.deepEqual(filterBySmartList(list, 'unpaid_balance', new Map(), now).map((x) => x.id), ['debt-case']);
+  assert.equal(matchesInquiry(expiredCase, '2024-HD-001', list), true);
+
+  const dash = computeKpiDashboard(list, { period: 'all', now });
+  assert.equal(dash.billing.quotedTotal, 25000000);
+  assert.equal(dash.billing.paidTotal, 15000000);
+  assert.equal(dash.billing.balanceTotal, 10000000);
+  assert.equal(dash.billing.unpaidCount, 1);
+  assert.equal(dash.billing.contractedCount, 2);
+  assert.equal(dash.alerts.some((a) => a.id === 'retention_expired' && a.count === 1), true);
+  assert.equal(dash.alerts.some((a) => a.id === 'unpaid_balance' && a.count === 1), true);
 });

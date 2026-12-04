@@ -318,6 +318,64 @@ async function getCachedJwks(forceRefresh = false) {
 }
 
 /**
+ * Verify an X-Firebase-AppCheck JWT header against cached Firebase JWKS (with 1 kid-miss refresh).
+ */
+export async function verifyAppCheckRequestToken(appCheckToken) {
+  if (typeof appCheckToken !== 'string' || !appCheckToken.trim()) {
+    return { valid: false, status: 401, error: 'Missing App Check token' };
+  }
+  try {
+    let { jwks, ageMs } = await getCachedJwks(false);
+    let check = await verifyAppCheckJwt(appCheckToken, { jwks });
+    if (!check.valid && check.reason === 'unknown-kid' && ageMs > JWKS_REFRESH_COOLDOWN_MS) {
+      ({ jwks } = await getCachedJwks(true));
+      check = await verifyAppCheckJwt(appCheckToken, { jwks });
+    }
+    if (!check.valid) {
+      return { valid: false, status: 401, error: 'Invalid App Check token' };
+    }
+    return { valid: true, payload: check.payload };
+  } catch {
+    return { valid: false, status: 503, error: 'App Check verification unavailable' };
+  }
+}
+
+/**
+ * Deliver a sanitized HTML Telegram operational alert when bot credentials are configured.
+ */
+export async function sendTelegramNotification(data, env) {
+  const botToken = String(env?.TELEGRAM_BOT_TOKEN || '').trim();
+  const chatId = String(env?.TELEGRAM_CHAT_ID || '').trim();
+  if (!botToken || !chatId) {
+    return { ok: false, configured: false, status: 200 };
+  }
+
+  const text = formatTelegramAlert(data);
+  try {
+    const tgRes = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(8000),
+      body: JSON.stringify({
+        chat_id: chatId,
+        text,
+        parse_mode: 'HTML',
+        disable_web_page_preview: true,
+      }),
+    });
+    const tgData = await tgRes.json().catch(() => null);
+    if (!tgRes.ok || tgData?.ok !== true) {
+      console.error('Telegram API error', tgRes.status, tgData?.description || '');
+      return { ok: false, configured: true, status: 502, error: 'Telegram delivery failed' };
+    }
+    return { ok: true, configured: true, status: 200 };
+  } catch {
+    console.error('Telegram API request failed');
+    return { ok: false, configured: true, status: 502, error: 'Telegram delivery failed' };
+  }
+}
+
+/**
  * Cloudflare Pages Function entry point for POST /api/notify-telegram.
  */
 export async function onRequest(context) {
@@ -337,23 +395,10 @@ export async function onRequest(context) {
   }
 
   const appCheckToken = request.headers.get('X-Firebase-AppCheck') || '';
-  if (!appCheckToken.trim()) {
-    return jsonResponse({ ok: false, error: 'Missing App Check token' }, 401);
-  }
-
   // shortcut: relies on Origin + Firebase App Check RS256 verification; add Cloudflare WAF rate-limit rule if valid-token abuse occurs.
-  try {
-    let { jwks, ageMs } = await getCachedJwks(false);
-    let check = await verifyAppCheckJwt(appCheckToken, { jwks });
-    if (!check.valid && check.reason === 'unknown-kid' && ageMs > JWKS_REFRESH_COOLDOWN_MS) {
-      ({ jwks } = await getCachedJwks(true));
-      check = await verifyAppCheckJwt(appCheckToken, { jwks });
-    }
-    if (!check.valid) {
-      return jsonResponse({ ok: false, error: 'Invalid App Check token' }, 401);
-    }
-  } catch {
-    return jsonResponse({ ok: false, error: 'App Check verification unavailable' }, 503);
+  const appCheckResult = await verifyAppCheckRequestToken(appCheckToken);
+  if (!appCheckResult.valid) {
+    return jsonResponse({ ok: false, error: appCheckResult.error }, appCheckResult.status);
   }
 
   let rawText = '';
@@ -379,33 +424,12 @@ export async function onRequest(context) {
     return jsonResponse({ ok: false, error: validated.error }, 400);
   }
 
-  const botToken = String(env?.TELEGRAM_BOT_TOKEN || '').trim();
-  const chatId = String(env?.TELEGRAM_CHAT_ID || '').trim();
-  if (!botToken || !chatId) {
+  const delivery = await sendTelegramNotification(validated.data, env);
+  if (!delivery.configured) {
     return jsonResponse({ ok: false, configured: false }, 200);
   }
-
-  const text = formatTelegramAlert(validated.data);
-  try {
-    const tgRes = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      signal: AbortSignal.timeout(8000),
-      body: JSON.stringify({
-        chat_id: chatId,
-        text,
-        parse_mode: 'HTML',
-        disable_web_page_preview: true,
-      }),
-    });
-    const tgData = await tgRes.json().catch(() => null);
-    if (!tgRes.ok || tgData?.ok !== true) {
-      console.error('Telegram API error', tgRes.status, tgData?.description || '');
-      return jsonResponse({ ok: false, error: 'Telegram delivery failed' }, 502);
-    }
-    return jsonResponse({ ok: true }, 200);
-  } catch {
-    console.error('Telegram API request failed');
-    return jsonResponse({ ok: false, error: 'Telegram delivery failed' }, 502);
+  if (!delivery.ok) {
+    return jsonResponse({ ok: false, error: delivery.error }, delivery.status || 502);
   }
+  return jsonResponse({ ok: true }, 200);
 }

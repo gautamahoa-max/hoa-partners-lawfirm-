@@ -8,6 +8,7 @@ import {
   computeKpiDashboard,
   formatKpiSummaryText,
 } from '../../utils/crmKpi';
+import { formatCurrency } from '../../utils/formatters';
 
 const HEALTH_STYLE = {
   green: {
@@ -672,6 +673,56 @@ export default function CrmKpiDashboard({ inquiries = [], onDrillDown, compact =
           />
         ))}
       </div>
+
+      {/* Billing & Receivables Strip */}
+      {dashboard.billing && (
+        <section
+          aria-label="Tổng hợp thù lao và công nợ"
+          className="rounded-[14px] bg-white border border-black/[0.08] p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 className="text-[14px] font-semibold text-[#1D1D1F]">Tài chính &amp; Công nợ hồ sơ</h3>
+              <p className="text-[12px] text-[#6E6E73] tabular-nums">
+                {dashboard.billing.contractedCount} hồ sơ đã ký Hợp đồng dịch vụ
+              </p>
+            </div>
+            {dashboard.billing.unpaidCount > 0 && (
+              <button
+                type="button"
+                onClick={() => onDrillDown('unpaid_balance')}
+                className="min-h-[34px] sm:min-h-0 px-3 py-1 rounded-[8px] bg-[#FF9F0A]/15 text-[#C93400] text-[12px] font-medium hover:bg-black/[0.05] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
+              >
+                {dashboard.billing.unpaidCount} hồ sơ còn công nợ
+              </button>
+            )}
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div className="rounded-[10px] bg-[#F5F5F7] px-3.5 py-2.5">
+              <p className="text-[12px] text-[#6E6E73]">Tổng giá trị báo giá / HĐ</p>
+              <p className="mt-0.5 text-[18px] font-semibold text-[#1D1D1F] tabular-nums">
+                {formatCurrency(dashboard.billing.quotedTotal)}
+              </p>
+            </div>
+            <div className="rounded-[10px] bg-[#F5F5F7] px-3.5 py-2.5">
+              <p className="text-[12px] text-[#6E6E73]">Đã thu</p>
+              <p className="mt-0.5 text-[18px] font-semibold text-[#248A3D] tabular-nums">
+                {formatCurrency(dashboard.billing.paidTotal)}
+              </p>
+            </div>
+            <div className="rounded-[10px] bg-[#F5F5F7] px-3.5 py-2.5">
+              <p className="text-[12px] text-[#6E6E73]">Còn phải thu</p>
+              <p
+                className={`mt-0.5 text-[18px] font-semibold tabular-nums ${
+                  dashboard.billing.balanceTotal > 0 ? 'text-[#C93400]' : 'text-[#1D1D1F]'
+                }`}
+              >
+                {formatCurrency(dashboard.billing.balanceTotal)}
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Tier 2: 4 Analytical Charts */}
       <div className={compact ? 'grid grid-cols-1 gap-3' : 'grid grid-cols-1 xl:grid-cols-2 gap-3.5'}>

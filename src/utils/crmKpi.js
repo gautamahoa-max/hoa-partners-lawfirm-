@@ -10,6 +10,9 @@ import {
   buildPhoneCounts,
   hasMissingConsent,
   sortScheduledInquiries,
+  isRetentionExpired,
+  getOutstandingBalance,
+  hasUnpaidBalance,
 } from './crm.js';
 import { isOfflineManualSource } from './formatters.js';
 import { normalizePhone } from './security.js';
@@ -159,6 +162,8 @@ export function resolveDrillListLabel(listId) {
   if (listId === 'conflict_pending') return 'Chưa kiểm tra xung đột';
   if (listId === 'urgent_uncontacted') return 'Khẩn cấp / ưu tiên chưa liên hệ';
   if (listId === 'responded') return 'Hồ sơ đã phản hồi';
+  if (listId === 'retention_expired') return 'Quá hạn lưu 24 tháng (PDPL)';
+  if (listId === 'unpaid_balance') return 'Còn công nợ chưa thu đủ';
   return 'Tất cả hồ sơ';
 }
 
@@ -399,7 +404,9 @@ function buildLiveAlerts(inquiries, phoneCounts, nowDate) {
   let overdueCount = 0;
   let conflictIssueCount = 0;
   let urgentUncontactedCount = 0;
+  let retentionExpiredCount = 0;
   let missingConsentCount = 0;
+  let unpaidBalanceCount = 0;
   let conflictPendingCount = 0;
   let duplicateCount = 0;
   let unclassifiedCount = 0;
@@ -413,13 +420,23 @@ function buildLiveAlerts(inquiries, phoneCounts, nowDate) {
     if (isActionOverdue(item, nowDate)) overdueCount += 1;
     if (conflict === 'conflict') conflictIssueCount += 1;
     if (st === 'new' && (priority === 'urgent' || priority === 'high')) urgentUncontactedCount += 1;
+    if (isRetentionExpired(item, nowDate)) retentionExpiredCount += 1;
     if (hasMissingConsent(item)) missingConsentCount += 1;
+    if (hasUnpaidBalance(item)) unpaidBalanceCount += 1;
     if (st !== 'new' && conflict === 'pending') conflictPendingCount += 1;
     if (norm && (phoneCounts.get(norm) || 0) > 1) duplicateCount += 1;
     if (!CRM_PRACTICE_AREAS.includes(item?.practiceArea)) unclassifiedCount += 1;
   }
 
   const rawAlerts = [
+    {
+      id: 'retention_expired',
+      severity: 'red',
+      title: 'Quá hạn lưu trữ 24 tháng (PDPL)',
+      description: 'Yêu cầu sơ bộ chưa ký hợp đồng đã quá 24 tháng từ lần liên hệ cuối — cần rà soát xóa hoặc gia hạn.',
+      count: retentionExpiredCount,
+      drillListId: 'retention_expired',
+    },
     {
       id: 'overdue',
       severity: 'red',
@@ -443,6 +460,14 @@ function buildLiveAlerts(inquiries, phoneCounts, nowDate) {
       description: 'Hồ sơ Khẩn cấp hoặc Ưu tiên cao vẫn đang ở trạng thái Mới tiếp nhận.',
       count: urgentUncontactedCount,
       drillListId: 'urgent_uncontacted',
+    },
+    {
+      id: 'unpaid_balance',
+      severity: 'amber',
+      title: 'Hồ sơ còn công nợ chưa thu đủ',
+      description: 'Đã báo phí hoặc thu một phần nhưng vẫn còn số dư cần theo dõi.',
+      count: unpaidBalanceCount,
+      drillListId: 'unpaid_balance',
     },
     {
       id: 'missing_consent',
@@ -761,6 +786,22 @@ export function computeKpiDashboard(
     conflictCard.highlightNote = `Cảnh báo đạo đức nghề nghiệp: ${conflictIssuesCount} hồ sơ có xung đột lợi ích`;
   }
 
+  let quotedTotal = 0;
+  let paidTotal = 0;
+  let balanceTotal = 0;
+  let unpaidCount = 0;
+  let contractedCount = 0;
+  for (const item of safeList) {
+    const q = Math.max(0, Math.round(Number(item?.feeQuoted) || 0));
+    const p = Math.max(0, Math.round(Number(item?.feePaid) || 0));
+    const bal = getOutstandingBalance(item);
+    quotedTotal += q;
+    paidTotal += p;
+    balanceTotal += bal;
+    if (hasUnpaidBalance(item)) unpaidCount += 1;
+    if (item?.contractSigned === true) contractedCount += 1;
+  }
+
   return {
     period: safePeriod,
     periodLabel: KPI_PERIOD_LABELS[safePeriod],
@@ -782,6 +823,13 @@ export function computeKpiDashboard(
     practiceAreas: buildPracticeBreakdown(currentItems),
     sources: buildSourceBreakdown(currentItems),
     alerts: buildLiveAlerts(safeList, phoneCounts, nowDate),
+    billing: {
+      quotedTotal,
+      paidTotal,
+      balanceTotal,
+      unpaidCount,
+      contractedCount,
+    },
   };
 }
 

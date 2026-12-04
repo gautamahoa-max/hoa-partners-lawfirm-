@@ -6,6 +6,8 @@ import {
   getConflictCheck,
   isActionOverdue,
   toDate,
+  isRetentionExpired,
+  hasUnpaidBalance,
   formatRelativeTimeVi,
 } from '../../utils/crm';
 import { formatConsultationSource } from '../../utils/formatters';
@@ -149,7 +151,17 @@ export default function CrmPipeline({
                         </p>
                       )}
 
-                      {(showPriority || conflictState === 'conflict' || dueDate) && (
+                      {(item.matterCode || item.assignedLawyer) && (
+                        <p className="mt-1 text-[11px] font-medium text-[#0F2144] truncate">
+                          {[item.matterCode, item.assignedLawyer].filter(Boolean).join(' · ')}
+                        </p>
+                      )}
+
+                      {(showPriority ||
+                        conflictState === 'conflict' ||
+                        dueDate ||
+                        isRetentionExpired(item) ||
+                        hasUnpaidBalance(item)) && (
                         <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px]">
                           {showPriority && (
                             <span
@@ -188,6 +200,16 @@ export default function CrmPipeline({
                             >
                               {overdue ? 'Quá hạn ' : 'Hẹn '}
                               {dueDate.toLocaleDateString('vi-VN')}
+                            </span>
+                          )}
+                          {isRetentionExpired(item) && (
+                            <span className="inline-flex items-center px-1.5 py-0.5 rounded-[6px] bg-[#FF3B30]/12 text-[#B42318] font-medium">
+                              Quá hạn 24T
+                            </span>
+                          )}
+                          {hasUnpaidBalance(item) && (
+                            <span className="inline-flex items-center px-1.5 py-0.5 rounded-[6px] bg-[#FF9F0A]/15 text-[#C93400] font-medium">
+                              Còn nợ
                             </span>
                           )}
                         </div>

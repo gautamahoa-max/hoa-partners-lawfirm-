@@ -17,7 +17,12 @@ import {
   recordSubmissionTimestamp,
 } from '../utils/security';
 import { buildZaloContextMessage } from '../utils/formatters';
-import { submitConsultation, notifyTelegramConsultation, CONSENT_DOCUMENT_VERSION } from '../services/consultations';
+import {
+  submitConsultation,
+  submitConsultationViaApi,
+  notifyTelegramConsultation,
+  CONSENT_DOCUMENT_VERSION,
+} from '../services/consultations';
 
 const PdfConsentModal = React.lazy(() => import('./PdfConsentModal'));
 
@@ -198,7 +203,7 @@ export default function ContactPage({ onBack }) {
     setSubmitFailed(false);
 
     try {
-      const submissionResult = await submitConsultation({
+      const payload = {
         fullName: cleanName,
         phone: cleanPhone,
         email: cleanEmail,
@@ -209,21 +214,34 @@ export default function ContactPage({ onBack }) {
         consent: Boolean(formData.consent),
         consentVersion: CONSENT_DOCUMENT_VERSION,
         consentAcceptedAt: formData.consentAcceptedAt || new Date().toISOString(),
-      });
+        botField: formData.botField || '',
+      };
+
+      const apiResult = await submitConsultationViaApi(payload);
+      let submissionResult = apiResult;
+      const usedServerMode = Boolean(apiResult?.ok && apiResult?.mode === 'server');
+
+      if (!usedServerMode) {
+        submissionResult = await submitConsultation(payload);
+      }
+
       setSubmittedConsentNumber(submissionResult?.consentNumber || '');
       setSubmittedSummary({ fullName: cleanName, notes: cleanNotes });
       setZaloCopied(false);
       recordSubmissionTimestamp();
       setIsSubmitted(true);
-      void notifyTelegramConsultation({
-        fullName: cleanName,
-        phone: cleanPhone,
-        email: cleanEmail,
-        service: selectedService ? selectedService.label : '',
-        source: leadSource,
-        lang,
-        consentNumber: submissionResult?.consentNumber || '',
-      });
+
+      if (!usedServerMode) {
+        void notifyTelegramConsultation({
+          fullName: cleanName,
+          phone: cleanPhone,
+          email: cleanEmail,
+          service: selectedService ? selectedService.label : '',
+          source: leadSource,
+          lang,
+          consentNumber: submissionResult?.consentNumber || '',
+        });
+      }
     } catch (err) {
       console.error('Lỗi gửi yêu cầu tư vấn:', err);
       setSubmitFailed(true);

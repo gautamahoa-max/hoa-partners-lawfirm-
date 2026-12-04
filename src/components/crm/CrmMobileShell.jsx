@@ -11,6 +11,8 @@ import {
   matchesInquiry,
   sortScheduledInquiries,
   countAttentionItems,
+  isRetentionExpired,
+  hasUnpaidBalance,
   formatRelativeTimeVi,
 } from '../../utils/crm';
 import { formatConsultationSource } from '../../utils/formatters';
@@ -137,7 +139,9 @@ export default function CrmMobileShell({
             p === 'urgent' ||
             p === 'high' ||
             (norm && (phoneCounts.get(norm) || 0) > 1) ||
-            hasMissingConsent(item)
+            hasMissingConsent(item) ||
+            isRetentionExpired(item) ||
+            hasUnpaidBalance(item)
           );
         });
       } else {
@@ -172,7 +176,13 @@ export default function CrmMobileShell({
       setTab('schedule');
       return;
     }
-    if (listId === 'high_priority' || listId === 'duplicates' || listId === 'missing_consent') {
+    if (
+      listId === 'high_priority' ||
+      listId === 'duplicates' ||
+      listId === 'missing_consent' ||
+      listId === 'retention_expired' ||
+      listId === 'unpaid_balance'
+    ) {
       setAttentionFilter(listId);
       setKpiDrillFilter(null);
       setTab('attention');
@@ -312,6 +322,8 @@ export default function CrmMobileShell({
             {[
               { id: 'all', label: 'Tất cả', count: attentionCounts.total },
               { id: 'high_priority', label: 'Ưu tiên cao', count: attentionCounts.highPriority, dotColor: '#FF3B30' },
+              { id: 'retention_expired', label: 'Quá hạn 24 tháng', count: attentionCounts.retentionExpired, dotColor: '#FF3B30' },
+              { id: 'unpaid_balance', label: 'Còn công nợ', count: inquiries.filter((row) => hasUnpaidBalance(row)).length, dotColor: '#FF9F0A' },
               { id: 'duplicates', label: 'Trùng SĐT', count: attentionCounts.duplicates, dotColor: '#FF9F0A' },
               { id: 'missing_consent', label: 'Thiếu chấp thuận', count: attentionCounts.missingConsent, dotColor: '#C93400' },
             ].map((pill) => {
@@ -555,6 +567,12 @@ export default function CrmMobileShell({
                   </span>
                 </div>
 
+                {(item.matterCode || item.assignedLawyer) && (
+                  <p className="mt-1 text-[12px] text-[#0F2144] font-medium truncate">
+                    {[item.matterCode, item.assignedLawyer].filter(Boolean).join(' · ')}
+                  </p>
+                )}
+
                 {summary && (
                   <p className="mt-1.5 text-[14px] text-[#6E6E73] line-clamp-2 leading-snug">
                     {summary}
@@ -602,6 +620,16 @@ export default function CrmMobileShell({
                   {isDup && (
                     <span className="inline-flex items-center px-2 py-0.5 rounded-[6px] bg-[#FF9F0A]/15 text-[#C93400] font-medium">
                       Trùng SĐT
+                    </span>
+                  )}
+                  {isRetentionExpired(item) && (
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-[6px] bg-[#FF3B30]/12 text-[#B42318] font-medium">
+                      Quá hạn 24 tháng
+                    </span>
+                  )}
+                  {hasUnpaidBalance(item) && (
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-[6px] bg-[#FF9F0A]/15 text-[#C93400] font-medium">
+                      Còn công nợ
                     </span>
                   )}
                   <span className="inline-flex items-center px-2 py-0.5 rounded-[6px] bg-black/[0.05] text-[#6E6E73]">

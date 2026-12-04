@@ -5,11 +5,14 @@ import {
   isOfflineManualSource,
   formatConsultationSource,
   deriveFallbackConsentNumber,
+  getConsentYear,
 } from './formatters.js';
 
 export const CRM_STATUSES = ['new', 'contacted', 'in_progress', 'completed'];
 export const CRM_PRIORITIES = ['urgent', 'high', 'normal', 'low'];
 export const CRM_CONFLICT_STATES = ['pending', 'clear', 'conflict'];
+export const CRM_BILLING_STATUSES = ['unquoted', 'quoted', 'partial', 'paid'];
+export const RETENTION_MONTHS = 24;
 export const CRM_PRACTICE_AREAS = [
   'litigation',
   'real-estate',
@@ -22,8 +25,18 @@ export const CRM_PRACTICE_AREAS = [
 const STATUS_SET = new Set(CRM_STATUSES);
 const PRIORITY_SET = new Set(CRM_PRIORITIES);
 const CONFLICT_SET = new Set(CRM_CONFLICT_STATES);
+const BILLING_SET = new Set(CRM_BILLING_STATUSES);
 const PRACTICE_AREA_SET = new Set(CRM_PRACTICE_AREAS);
 const SEVEN_DAYS_MS = 7 * 86400000;
+const DAY_MS = 86400000;
+const PRACTICE_AREA_CODE_MAP = {
+  litigation: 'DS',
+  'real-estate': 'DD',
+  inheritance: 'TK',
+  contract: 'HD',
+  family: 'HN',
+  tort: 'BT',
+};
 
 /**
  * Convert a Firestore Timestamp, seconds object, ISO string, or Date into a valid Date or null.
@@ -106,6 +119,122 @@ export function hasMissingConsent(item) {
 }
 
 /**
+ * Derive or normalize consultation billing status ('unquoted' | 'quoted' | 'partial' | 'paid').
+ */
+export function getBillingStatus(item) {
+  if (BILLING_SET.has(item?.billingStatus)) return item.billingStatus;
+  const quoted = Math.max(0, Math.round(Number(item?.feeQuoted) || 0));
+  const paid = Math.max(0, Math.round(Number(item?.feePaid) || 0));
+  if (quoted > 0 && paid >= quoted) return 'paid';
+  if (paid > 0) return 'partial';
+  if (quoted > 0) return 'quoted';
+  return 'unquoted';
+}
+
+/**
+ * Compute remaining receivable balance (feeQuoted - feePaid, clamped >= 0).
+ */
+export function getOutstandingBalance(item) {
+  const quoted = Math.max(0, Math.round(Number(item?.feeQuoted) || 0));
+  const paid = Math.max(0, Math.round(Number(item?.feePaid) || 0));
+  return Math.max(0, quoted - paid);
+}
+
+/**
+ * Return true when an inquiry has an unpaid balance or partial payment status.
+ */
+export function hasUnpaidBalance(item) {
+  return getOutstandingBalance(item) > 0 || getBillingStatus(item) === 'partial';
+}
+
+/**
+ * Suggest the next unique internal matter code (YYYY-<CODE>-NNN, e.g., 2026-DD-001).
+ */
+export function suggestMatterCode(item = {}, allInquiries = [], now = new Date()) {
+  const created = toDate(item?.createdAt) || toDate(now) || new Date();
+  const year = getConsentYear(created);
+  const code = PRACTICE_AREA_CODE_MAP[item?.practiceArea] || 'HS';
+  const prefix = `${year}-${code}-`;
+
+  let maxSeq = 0;
+  for (const row of allInquiries || []) {
+    const existing = String(row?.matterCode || '').trim().toUpperCase();
+    if (!existing.startsWith(prefix)) continue;
+    const tail = Number.parseInt(existing.slice(prefix.length), 10);
+    if (Number.isInteger(tail) && tail > maxSeq) maxSeq = tail;
+  }
+  return `${prefix}${String(maxSeq + 1).padStart(3, '0')}`;
+}
+
+/**
+ * Evaluate the 24-month PDPL retention deadline for uncontracted inquiries (DPIA/CTIA Section II.3).
+ */
+export function getRetentionStatus(item, now = new Date()) {
+  const lastActivityDate = toDate(item?.updatedAt) || toDate(item?.createdAt);
+  if (item?.contractSigned === true) {
+    return {
+      state: 'contracted',
+      lastActivityDate,
+      deadlineDate: null,
+      daysRemaining: null,
+    };
+  }
+  if (!lastActivityDate) {
+    return {
+      state: 'ok',
+      lastActivityDate: null,
+      deadlineDate: null,
+      daysRemaining: null,
+    };
+  }
+
+  const deadlineDate = new Date(lastActivityDate.getTime());
+  deadlineDate.setMonth(deadlineDate.getMonth() + RETENTION_MONTHS);
+  const nowMs = (toDate(now) || new Date()).getTime();
+  const daysRemaining = Math.ceil((deadlineDate.getTime() - nowMs) / DAY_MS);
+
+  const state = daysRemaining <= 0 ? 'expired' : daysRemaining <= 60 ? 'expiring_soon' : 'ok';
+  return {
+    state,
+    lastActivityDate,
+    deadlineDate,
+    daysRemaining,
+  };
+}
+
+/**
+ * Return true when an uncontracted inquiry exceeds the 24-month PDPL retention window.
+ */
+export function isRetentionExpired(item, now = new Date()) {
+  return getRetentionStatus(item, now).state === 'expired';
+}
+
+/**
+ * Validate Google Drive / Docs folder or file HTTPS links allowed on matter records.
+ */
+export function isValidDriveUrl(url) {
+  if (url === undefined || url === null) return true;
+  if (typeof url !== 'string') return false;
+  const trimmed = url.trim();
+  if (!trimmed) return true;
+  if (trimmed.length > 300) return false;
+  return /^https:\/\/(?:drive|docs)\.google\.com\/.+$/.test(trimmed);
+}
+
+/**
+ * Collect deduplicated assigned lawyer options, always keeping Managing Partner first.
+ */
+export function collectAssignedLawyers(inquiries = []) {
+  const defaultLead = 'LS. Võ Văn Hoà';
+  const extras = new Set();
+  for (const row of inquiries || []) {
+    const name = String(row?.assignedLawyer || '').trim();
+    if (name && name !== defaultLead) extras.add(name);
+  }
+  return [defaultLead, ...Array.from(extras).sort((a, b) => a.localeCompare(b, 'vi'))];
+}
+
+/**
  * Filter inquiries by smart sidebar list or KPI drill-down ID.
  */
 export function filterBySmartList(items = [], listId = 'all', phoneCounts = new Map(), now = new Date()) {
@@ -167,6 +296,12 @@ export function filterBySmartList(items = [], listId = 'all', phoneCounts = new 
   if (listId === 'responded') {
     return list.filter((item) => getStatus(item) !== 'new');
   }
+  if (listId === 'retention_expired') {
+    return list.filter((item) => isRetentionExpired(item, now));
+  }
+  if (listId === 'unpaid_balance') {
+    return list.filter((item) => hasUnpaidBalance(item));
+  }
   return list;
 }
 
@@ -191,6 +326,8 @@ export function matchesInquiry(item, query, allInquiries = []) {
     item?.email,
     item?.service,
     item?.practiceArea,
+    item?.matterCode,
+    item?.assignedLawyer,
     item?.notes,
     item?.lawyerNotes,
     item?.nextActionNote,
@@ -326,10 +463,11 @@ export function sortScheduledInquiries(items = []) {
 /**
  * Count attention-needed flags and unique cases matching at least one attention rule.
  */
-export function countAttentionItems(inquiries = [], phoneCounts = new Map()) {
+export function countAttentionItems(inquiries = [], phoneCounts = new Map(), now = new Date()) {
   let highPriority = 0;
   let duplicates = 0;
   let missingConsent = 0;
+  let retentionExpired = 0;
   let total = 0;
 
   for (const item of inquiries || []) {
@@ -338,12 +476,14 @@ export function countAttentionItems(inquiries = [], phoneCounts = new Map()) {
     const norm = normalizePhone(item?.phone);
     const isDup = Boolean(norm && (phoneCounts.get(norm) || 0) > 1);
     const isMissing = hasMissingConsent(item);
+    const isExpired = isRetentionExpired(item, now);
 
     if (isHigh) highPriority += 1;
     if (isDup) duplicates += 1;
     if (isMissing) missingConsent += 1;
-    if (isHigh || isDup || isMissing) total += 1;
+    if (isExpired) retentionExpired += 1;
+    if (isHigh || isDup || isMissing || isExpired) total += 1;
   }
 
-  return { highPriority, duplicates, missingConsent, total };
+  return { highPriority, duplicates, missingConsent, retentionExpired, total };
 }
