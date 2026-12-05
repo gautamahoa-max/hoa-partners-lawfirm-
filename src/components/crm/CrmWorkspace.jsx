@@ -13,6 +13,7 @@ import ClioSidebar from './ClioSidebar';
 import ClioMattersView from './ClioMattersView';
 import ClioContactsView from './ClioContactsView';
 import ClioCalendarView from './ClioCalendarView';
+import ClioBillingView from './ClioBillingView';
 import { getUpcomingHearingsAndDeadlines } from '../../utils/crmClio';
 import CrmMobileShell from './CrmMobileShell';
 import CrmKpiDashboard from './CrmKpiDashboard';
@@ -47,6 +48,7 @@ export default function CrmWorkspace({
   matters = [],
   activities = [],
   tasks = [],
+  payments = [],
   isDataLoading = false,
   dataError = '',
   onDismissError,
@@ -72,6 +74,9 @@ export default function CrmWorkspace({
   onCreateTask,
   onUpdateTask,
   onDeleteTask,
+  onCreatePayment,
+  onUpdatePayment,
+  onDeletePayment,
 }) {
   const [section, setSection] = useState('overview'); // 'overview' | 'leads' | 'matters' | 'contacts' | 'calendar' | 'billing'
   const [activeList, setActiveList] = useState('all');
@@ -98,6 +103,10 @@ export default function CrmWorkspace({
   const urgentTasksCount = useMemo(
     () => getUpcomingHearingsAndDeadlines(tasks, new Date(), 7).items.length,
     [tasks]
+  );
+  const unpaidPaymentsCount = useMemo(
+    () => (payments || []).filter((p) => p.status !== 'paid').length,
+    [payments]
   );
 
   const filteredLeads = useMemo(() => {
@@ -216,6 +225,7 @@ export default function CrmWorkspace({
         currentUser={currentUser}
         inquiries={inquiries}
         tasks={tasks}
+        payments={payments}
         phoneCounts={phoneCounts}
         metrics={metrics}
         query={query}
@@ -239,6 +249,7 @@ export default function CrmWorkspace({
           openMattersCount={openMattersCount}
           contactsCount={contacts.length}
           urgentTasksCount={urgentTasksCount}
+          unpaidPaymentsCount={unpaidPaymentsCount}
           onSelectSection={(nextSection) => {
             setSection(nextSection);
             setSelectedLeadId(null);
@@ -407,7 +418,9 @@ export default function CrmWorkspace({
                   <CrmKpiDashboard
                     inquiries={inquiries}
                     tasks={tasks}
+                    payments={payments}
                     onOpenCalendar={() => setSection('calendar')}
+                    onOpenBilling={() => setSection('billing')}
                     onOpenMatter={handleOpenMatter}
                     onDrillDown={(drillListId) => {
                       setActiveList(drillListId || 'all');
@@ -423,6 +436,7 @@ export default function CrmWorkspace({
                   contacts={contacts}
                   activities={activities}
                   tasks={tasks}
+                  payments={payments}
                   selectedMatterId={activeMatterId}
                   onSelectMatter={setActiveMatterId}
                   onCreateMatter={onCreateMatter}
@@ -433,6 +447,9 @@ export default function CrmWorkspace({
                   onCreateTask={onCreateTask}
                   onUpdateTask={onUpdateTask}
                   onDeleteTask={onDeleteTask}
+                  onCreatePayment={onCreatePayment}
+                  onUpdatePayment={onUpdatePayment}
+                  onDeletePayment={onDeletePayment}
                 />
               ) : section === 'contacts' ? (
                 <ClioContactsView
@@ -454,19 +471,14 @@ export default function CrmWorkspace({
                   onOpenMatter={handleOpenMatter}
                 />
               ) : section === 'billing' ? (
-                <div className="p-6 max-w-2xl">
-                  <div className="rounded-[14px] bg-white border border-black/[0.08] p-6 space-y-3">
-                    <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#0F2144]/10 text-[#0F2144] text-[11px] font-semibold">
-                      Đợt 3 theo Spec đã duyệt
-                    </span>
-                    <h2 className="text-[17px] font-semibold text-[#1D1D1F]">
-                      Thu phí nhiều đợt &amp; Giấy đề nghị thanh toán
-                    </h2>
-                    <p className="text-[13px] text-[#6E6E73] leading-relaxed">
-                      Phân hệ này sẽ chia nhiều đợt thanh toán, theo dõi chi phí tạm ứng/tố tụng và in mẫu Giấy đề nghị thanh toán chuẩn HQVN.
-                    </p>
-                  </div>
-                </div>
+                <ClioBillingView
+                  payments={payments}
+                  matters={matters}
+                  onCreatePayment={onCreatePayment}
+                  onUpdatePayment={onUpdatePayment}
+                  onDeletePayment={onDeletePayment}
+                  onOpenMatter={handleOpenMatter}
+                />
               ) : filteredLeads.length === 0 ? (
                 <div className="h-full flex flex-col items-center justify-center px-6 text-center space-y-3">
                   <p className="text-[15px] font-medium text-[#1D1D1F]">Chưa có Lead khớp bộ lọc.</p>

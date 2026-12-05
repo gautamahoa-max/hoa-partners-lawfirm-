@@ -19,6 +19,7 @@ import {
   subscribeMatters,
   subscribeActivities,
   subscribeTasks,
+  subscribePayments,
   createContact,
   updateContact,
   deleteContact,
@@ -30,6 +31,9 @@ import {
   createTask,
   updateTask,
   deleteTask,
+  createPayment,
+  updatePayment,
+  deletePayment,
   convertLeadToMatter,
 } from '../services/crmEntities';
 import { deriveFallbackConsentNumber } from '../utils/formatters';
@@ -47,6 +51,7 @@ export default function AdminPage({ onBack }) {
   const [matters, setMatters] = useState([]);
   const [activities, setActivities] = useState([]);
   const [tasks, setTasks] = useState([]);
+  const [payments, setPayments] = useState([]);
   const [isDataLoading, setIsDataLoading] = useState(false);
   const [dataError, setDataError] = useState('');
   const [exportingPdfId, setExportingPdfId] = useState(null);
@@ -72,6 +77,7 @@ export default function AdminPage({ onBack }) {
       setMatters([]);
       setActivities([]);
       setTasks([]);
+      setPayments([]);
       setDataError('');
       return;
     }
@@ -122,6 +128,7 @@ export default function AdminPage({ onBack }) {
     const unsubMatters = subscribeMatters((list) => !cancelled && setMatters(list), onEntityError);
     const unsubActivities = subscribeActivities((list) => !cancelled && setActivities(list), onEntityError);
     const unsubTasks = subscribeTasks((list) => !cancelled && setTasks(list), onEntityError);
+    const unsubPayments = subscribePayments((list) => !cancelled && setPayments(list), onEntityError);
 
     return () => {
       cancelled = true;
@@ -130,6 +137,7 @@ export default function AdminPage({ onBack }) {
       unsubMatters();
       unsubActivities();
       unsubTasks();
+      unsubPayments();
     };
   }, [currentUser]);
 
@@ -318,6 +326,15 @@ export default function AdminPage({ onBack }) {
   const handleDeleteTask = (id) =>
     runEntityAction(() => deleteTask(id), 'Không thể xóa công việc.');
 
+  const handleCreatePayment = (payload) =>
+    runEntityAction(() => createPayment(payload, currentUser?.email || ''), 'Không thể tạo khoản thu.');
+
+  const handleUpdatePayment = (id, patch) =>
+    runEntityAction(() => updatePayment(id, patch, currentUser?.email || ''), 'Không thể cập nhật khoản thu.');
+
+  const handleDeletePayment = (id) =>
+    runEntityAction(() => deletePayment(id), 'Không thể xóa khoản thu.');
+
   if (isAuthLoading || (currentUser && adminStatus === 'checking')) {
     return (
       <div
@@ -455,6 +472,7 @@ export default function AdminPage({ onBack }) {
       matters={matters}
       activities={activities}
       tasks={tasks}
+      payments={payments}
       isDataLoading={isDataLoading}
       dataError={dataError}
       onDismissError={() => setDataError('')}
@@ -480,6 +498,9 @@ export default function AdminPage({ onBack }) {
       onCreateTask={handleCreateTask}
       onUpdateTask={handleUpdateTask}
       onDeleteTask={handleDeleteTask}
+      onCreatePayment={handleCreatePayment}
+      onUpdatePayment={handleUpdatePayment}
+      onDeletePayment={handleDeletePayment}
     />
   );
 }

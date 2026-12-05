@@ -21,11 +21,13 @@ import {
   validateTaskPatch,
   deriveMatterFromLead,
 } from '../utils/crmClio.js';
+import { validatePaymentPayload, validatePaymentPatch } from '../utils/crmBilling.js';
 
 const CONTACTS_COLLECTION = 'contacts';
 const MATTERS_COLLECTION = 'matters';
 const ACTIVITIES_COLLECTION = 'activities';
 const TASKS_COLLECTION = 'tasks';
+const PAYMENTS_COLLECTION = 'payments';
 const CONSULTATIONS_COLLECTION = 'consultations';
 
 function subscribeOrderedCollection(name, orderField, onData, onError, maxResults) {
@@ -60,6 +62,10 @@ export function subscribeActivities(onData, onError, maxResults = 500) {
 
 export function subscribeTasks(onData, onError, maxResults = 400) {
   return subscribeOrderedCollection(TASKS_COLLECTION, 'createdAt', onData, onError, maxResults);
+}
+
+export function subscribePayments(onData, onError, maxResults = 500) {
+  return subscribeOrderedCollection(PAYMENTS_COLLECTION, 'createdAt', onData, onError, maxResults);
 }
 
 /**
@@ -279,4 +285,44 @@ export async function deleteTask(id) {
     throw new Error('Task ID is required.');
   }
   return deleteDoc(doc(db, TASKS_COLLECTION, id));
+}
+
+/**
+ * Create a new fee installment or disbursement Payment record in Firestore.
+ */
+export async function createPayment(payload, adminEmail = '') {
+  const clean = validatePaymentPayload(payload);
+  const actor = typeof adminEmail === 'string' ? adminEmail.trim() : '';
+  const ref = await addDoc(collection(db, PAYMENTS_COLLECTION), {
+    ...clean,
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+    updatedBy: actor,
+  });
+  return { id: ref.id, ...clean };
+}
+
+/**
+ * Update an existing Payment record in Firestore.
+ */
+export async function updatePayment(id, patch, adminEmail = '') {
+  if (typeof id !== 'string' || !id.trim()) {
+    throw new Error('Payment ID is required.');
+  }
+  const cleanPatch = validatePaymentPatch(patch);
+  return updateDoc(doc(db, PAYMENTS_COLLECTION, id), {
+    ...cleanPatch,
+    updatedAt: serverTimestamp(),
+    updatedBy: typeof adminEmail === 'string' ? adminEmail.trim() : '',
+  });
+}
+
+/**
+ * Delete a Payment record by ID.
+ */
+export async function deletePayment(id) {
+  if (typeof id !== 'string' || !id.trim()) {
+    throw new Error('Payment ID is required.');
+  }
+  return deleteDoc(doc(db, PAYMENTS_COLLECTION, id));
 }

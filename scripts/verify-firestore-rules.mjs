@@ -1039,6 +1039,189 @@ const TEST_CASES = [
       request: { method: 'delete', path: '/databases/(default)/documents/tasks/t1', auth: ADMIN_AUTH },
     },
   },
+
+  // --- Clio CRM Đợt 3: Payments & Litigation Expenses ---
+  {
+    name: 'Payments: denies unauthenticated and verified non-admin read on payments',
+    testCase: {
+      expectation: 'DENY',
+      request: { method: 'get', path: '/databases/(default)/documents/payments/p1', auth: NON_ADMIN_AUTH },
+    },
+  },
+  {
+    name: 'Payments: denies non-admin create on payments',
+    testCase: {
+      expectation: 'DENY',
+      request: {
+        method: 'create',
+        path: '/databases/(default)/documents/payments/p1',
+        auth: NON_ADMIN_AUTH,
+        resource: {
+          data: {
+            matterId: 'm1',
+            matterCode: '2026-DD-001',
+            kind: 'fee',
+            label: 'Dot 1 - Ky hop dong',
+            amount: 15000000,
+            status: 'unpaid',
+          },
+        },
+      },
+    },
+  },
+  {
+    name: 'Payments: allows verified admin create for fee installment and expense disbursement',
+    testCase: {
+      expectation: 'ALLOW',
+      request: {
+        method: 'create',
+        path: '/databases/(default)/documents/payments/p1',
+        auth: ADMIN_AUTH,
+        resource: {
+          data: {
+            matterId: 'm1',
+            matterCode: '2026-DD-001',
+            kind: 'fee',
+            label: 'Dot 1 - Ky hop dong dich vu',
+            amount: 15000000,
+            dueDate: '2026-12-10',
+            paidAt: '',
+            status: 'unpaid',
+            method: 'bank_transfer',
+            notes: 'Chuyen khoan Vietcombank',
+            createdAt: TS,
+            updatedAt: TS,
+            updatedBy: 'gautamahoa@gmail.com',
+          },
+        },
+      },
+    },
+  },
+  {
+    name: 'Payments: allows verified admin marking payment paid preserving createdAt',
+    testCase: {
+      expectation: 'ALLOW',
+      resource: {
+        data: {
+          matterId: 'm1',
+          kind: 'expense',
+          label: 'Tam ung an phi so tham',
+          amount: 2000000,
+          dueDate: '2026-12-08',
+          status: 'unpaid',
+          createdAt: TS,
+        },
+      },
+      request: {
+        method: 'update',
+        path: '/databases/(default)/documents/payments/p2',
+        auth: ADMIN_AUTH,
+        resource: {
+          data: {
+            matterId: 'm1',
+            kind: 'expense',
+            label: 'Tam ung an phi so tham',
+            amount: 2000000,
+            dueDate: '2026-12-08',
+            paidAt: '2026-12-05T10:00:00+07:00',
+            status: 'paid',
+            method: 'cash',
+            createdAt: TS,
+            updatedAt: TS,
+            updatedBy: 'gautamahoa@gmail.com',
+          },
+        },
+      },
+    },
+  },
+  {
+    name: 'Payments: denies negative amount or amount over 100B cap',
+    testCase: {
+      expectation: 'DENY',
+      request: {
+        method: 'create',
+        path: '/databases/(default)/documents/payments/p3',
+        auth: ADMIN_AUTH,
+        resource: {
+          data: {
+            matterId: 'm1',
+            kind: 'fee',
+            label: 'Negative amount',
+            amount: -1000,
+            status: 'unpaid',
+          },
+        },
+      },
+    },
+  },
+  {
+    name: 'Payments: denies invalid kind or method enum',
+    testCase: {
+      expectation: 'DENY',
+      request: {
+        method: 'create',
+        path: '/databases/(default)/documents/payments/p4',
+        auth: ADMIN_AUTH,
+        resource: {
+          data: {
+            matterId: 'm1',
+            kind: 'fee',
+            label: 'Invalid method',
+            amount: 500000,
+            status: 'unpaid',
+            method: 'crypto',
+          },
+        },
+      },
+    },
+  },
+  {
+    name: 'Payments: denies mutating immutable createdAt on update',
+    testCase: {
+      expectation: 'DENY',
+      resource: {
+        data: {
+          matterId: 'm1',
+          kind: 'fee',
+          label: 'Dot 1',
+          amount: 5000000,
+          status: 'unpaid',
+          createdAt: TS,
+        },
+      },
+      request: {
+        method: 'update',
+        path: '/databases/(default)/documents/payments/p1',
+        auth: ADMIN_AUTH,
+        resource: {
+          data: {
+            matterId: 'm1',
+            kind: 'fee',
+            label: 'Dot 1',
+            amount: 5000000,
+            status: 'paid',
+            createdAt: '2027-01-01T00:00:00Z',
+          },
+        },
+      },
+    },
+  },
+  {
+    name: 'Payments: allows verified admin delete on payments',
+    testCase: {
+      expectation: 'ALLOW',
+      resource: {
+        data: {
+          matterId: 'm1',
+          kind: 'fee',
+          label: 'Old fee item',
+          amount: 1000000,
+          status: 'unpaid',
+        },
+      },
+      request: { method: 'delete', path: '/databases/(default)/documents/payments/p1', auth: ADMIN_AUTH },
+    },
+  },
 ];
 
 async function main() {

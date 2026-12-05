@@ -15,6 +15,7 @@ import {
 } from '../../utils/crmClio';
 import { buildTaskIcs, downloadIcsFile } from '../../utils/ics';
 import { formatVnDueDateTime } from './ClioCalendarView';
+import { computeFirmBillingSummary } from '../../utils/crmBilling';
 import { formatCurrency } from '../../utils/formatters';
 
 const HEALTH_STYLE = {
@@ -573,8 +574,10 @@ function ExceptionAlertsSection({ alerts, onDrillDown }) {
 export default function CrmKpiDashboard({
   inquiries = [],
   tasks = [],
+  payments = [],
   onDrillDown,
   onOpenCalendar,
+  onOpenBilling,
   onOpenMatter,
   compact = false,
 }) {
@@ -590,6 +593,10 @@ export default function CrmKpiDashboard({
     () => getUpcomingHearingsAndDeadlines(tasks, new Date(), 7),
     [tasks]
   );
+  const firmPaymentsSummary = useMemo(
+    () => (payments.length > 0 ? computeFirmBillingSummary([], payments) : null),
+    [payments]
+  );
 
   const dashboard = useMemo(
     () => computeKpiDashboard(inquiries, { period, targets }),
@@ -603,9 +610,9 @@ export default function CrmKpiDashboard({
 
   const alertCount = dashboard.alerts.reduce((sum, item) => sum + item.count, 0);
   const hasRedAlert = dashboard.alerts.some((item) => item.severity === 'red');
-  const paidTotal = dashboard.billing?.paidTotal || 0;
-  const balanceTotal = dashboard.billing?.balanceTotal || 0;
-  const unpaidCount = dashboard.billing?.unpaidCount || 0;
+  const paidTotal = firmPaymentsSummary ? firmPaymentsSummary.totalPaid : dashboard.billing?.paidTotal || 0;
+  const balanceTotal = firmPaymentsSummary ? firmPaymentsSummary.totalUnpaid : dashboard.billing?.balanceTotal || 0;
+  const unpaidCount = firmPaymentsSummary ? firmPaymentsSummary.unpaidCount : dashboard.billing?.unpaidCount || 0;
   const contractedCount = dashboard.billing?.contractedCount || 0;
 
   const summaryCards = [
@@ -747,7 +754,13 @@ export default function CrmKpiDashboard({
           <button
             key={item.id}
             type="button"
-            onClick={() => onDrillDown(item.drillListId)}
+            onClick={() => {
+              if (item.id === 'summary-billing' && onOpenBilling && payments.length > 0) {
+                onOpenBilling();
+              } else {
+                onDrillDown(item.drillListId);
+              }
+            }}
             className="min-w-0 text-left rounded-[14px] bg-white border border-black/[0.08] p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:border-black/[0.16] transition-colors motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
           >
             <p className="text-[12px] font-medium text-[#6E6E73] truncate">{item.label}</p>

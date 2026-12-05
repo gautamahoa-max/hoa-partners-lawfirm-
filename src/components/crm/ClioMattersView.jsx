@@ -14,6 +14,7 @@ import { CRM_PRACTICE_AREAS, CRM_CONFLICT_STATES, suggestMatterCode, toDate } fr
 import { formatCurrency } from '../../utils/formatters';
 import { PRACTICE_AREA_LABELS, CONFLICT_META } from './crmTheme';
 import { MatterTasksPanel } from './ClioCalendarView';
+import { MatterBillingPanel } from './ClioBillingView';
 
 const DETAIL_TABS = [
   { id: 'overview', label: 'Tổng quan' },
@@ -33,6 +34,7 @@ function ClioMatterDetail({
   matter,
   activities = [],
   tasks = [],
+  payments = [],
   onBackToList,
   onUpdateMatter,
   onDeleteMatter,
@@ -41,6 +43,9 @@ function ClioMatterDetail({
   onCreateTask,
   onUpdateTask,
   onDeleteTask,
+  onCreatePayment,
+  onUpdatePayment,
+  onDeletePayment,
 }) {
   const [activeTab, setActiveTab] = useState('overview');
   const [draft, setDraft] = useState({});
@@ -89,6 +94,10 @@ function ClioMatterDetail({
   const openMatterTasksCount = useMemo(
     () => (tasks || []).filter((t) => t.matterId === matter.id && t.status !== 'done').length,
     [tasks, matter.id]
+  );
+  const unpaidMatterPaymentsCount = useMemo(
+    () => (payments || []).filter((p) => p.matterId === matter.id && p.status !== 'paid').length,
+    [payments, matter.id]
   );
 
   const handleSaveOverview = async (e) => {
@@ -235,7 +244,9 @@ function ClioMatterDetail({
               >
                 {tab.id === 'calendar' && openMatterTasksCount > 0
                   ? `${tab.label} (${openMatterTasksCount})`
-                  : tab.label}
+                  : tab.id === 'billing' && unpaidMatterPaymentsCount > 0
+                    ? `${tab.label} (${unpaidMatterPaymentsCount})`
+                    : tab.label}
               </button>
             );
           })}
@@ -604,26 +615,13 @@ function ClioMatterDetail({
         )}
 
         {activeTab === 'billing' && (
-          <div className="max-w-2xl rounded-[14px] bg-white border border-black/[0.08] p-5 space-y-3">
-            <h3 className="text-[15px] font-semibold text-[#1D1D1F]">Thù lao &amp; Đợt thanh toán (Đợt 3)</h3>
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-[10px] bg-[#F5F5F7] p-3">
-                <p className="text-[12px] text-[#6E6E73]">Giá trị báo giá / HĐ</p>
-                <p className="text-[18px] font-semibold text-[#1D1D1F] tabular-nums">
-                  {formatCurrency(matter.feeQuoted || 0)}
-                </p>
-              </div>
-              <div className="rounded-[10px] bg-[#F5F5F7] p-3">
-                <p className="text-[12px] text-[#6E6E73]">Hợp đồng dịch vụ</p>
-                <p className="text-[15px] font-semibold text-[#1D1D1F]">
-                  {matter.contractSigned ? 'Đã ký HĐ' : 'Chưa ký HĐ'}
-                </p>
-              </div>
-            </div>
-            <p className="text-[12px] text-[#6E6E73]">
-              Bảng chia nhiều đợt thu phí, chi phí tạm ứng tố tụng và mẫu in <strong>Giấy đề nghị thanh toán HQVN</strong> sẽ kích hoạt ở <strong>Đợt 3</strong>.
-            </p>
-          </div>
+          <MatterBillingPanel
+            matter={matter}
+            payments={payments}
+            onCreatePayment={onCreatePayment}
+            onUpdatePayment={onUpdatePayment}
+            onDeletePayment={onDeletePayment}
+          />
         )}
       </div>
     </div>
@@ -635,6 +633,7 @@ export default function ClioMattersView({
   contacts = [],
   activities = [],
   tasks = [],
+  payments = [],
   selectedMatterId = null,
   onSelectMatter,
   onCreateMatter,
@@ -645,6 +644,9 @@ export default function ClioMattersView({
   onCreateTask,
   onUpdateTask,
   onDeleteTask,
+  onCreatePayment,
+  onUpdatePayment,
+  onDeletePayment,
 }) {
   const [statusFilter, setStatusFilter] = useState('all');
   const [stageFilter, setStageFilter] = useState('all');
@@ -681,6 +683,7 @@ export default function ClioMattersView({
         matter={selectedMatter}
         activities={activities}
         tasks={tasks}
+        payments={payments}
         onBackToList={() => onSelectMatter(null)}
         onUpdateMatter={onUpdateMatter}
         onDeleteMatter={async (id) => {
@@ -692,6 +695,9 @@ export default function ClioMattersView({
         onCreateTask={onCreateTask}
         onUpdateTask={onUpdateTask}
         onDeleteTask={onDeleteTask}
+        onCreatePayment={onCreatePayment}
+        onUpdatePayment={onUpdatePayment}
+        onDeletePayment={onDeletePayment}
       />
     );
   }

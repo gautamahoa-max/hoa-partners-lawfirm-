@@ -89,6 +89,7 @@ export default function CrmMobileShell({
   currentUser,
   inquiries = [],
   tasks = [],
+  payments = [],
   phoneCounts,
   metrics,
   query,
@@ -395,6 +396,7 @@ export default function CrmMobileShell({
             <CrmKpiDashboard
               inquiries={inquiries}
               tasks={tasks}
+              payments={payments}
               onOpenCalendar={() => setTab('schedule')}
               onDrillDown={handleMobileDrillDown}
               compact

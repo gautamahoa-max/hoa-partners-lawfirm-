@@ -111,6 +111,23 @@ rules_version = '2';
 //   - updatedAt: timestamp | string (optional, <= 50 chars if string)
 //   - updatedBy: string (optional, <= 150 chars)
 //
+// Collection: payments
+// Document ID: auto-generated (admin-only)
+// Fields:
+//   - matterId: string (required, 1..128 chars) - linked Matter ID
+//   - matterCode: string (optional, <= 40 chars) - denormalized Matter code
+//   - kind: string (required, 'fee' | 'expense') - legal fee installment or litigation expense
+//   - label: string (required, 1..150 chars) - installment/disbursement label (e.g. 'Đợt 1 - Ký HĐ')
+//   - amount: int (required, 0..100000000000) - amount in VND
+//   - dueDate: timestamp | string (optional, '' or ISO 8601 date/datetime <= 50 chars)
+//   - paidAt: timestamp | string (optional, '' or ISO 8601 date/datetime <= 50 chars)
+//   - status: string (required, 'unpaid' | 'paid')
+//   - method: string (optional, 'bank_transfer' | 'cash' | 'other')
+//   - notes: string (optional, <= 500 chars)
+//   - createdAt: timestamp | string (optional, <= 50 chars if string, immutable once set)
+//   - updatedAt: timestamp | string (optional, <= 50 chars if string)
+//   - updatedBy: string (optional, <= 150 chars)
+//
 // Collection: counters
 // Document ID: consent_YYYY (matches '^consent_20[2-9][0-9]$', e.g. 'consent_2026')
 // Fields:
@@ -443,7 +460,7 @@ service cloud.firestore {
     }
 
     // =========================================================================
-    // CLIO CRM DOMAIN VALIDATORS (CONTACTS, MATTERS, ACTIVITIES, TASKS)
+    // CLIO CRM DOMAIN VALIDATORS (CONTACTS, MATTERS, ACTIVITIES, TASKS, PAYMENTS)
     // =========================================================================
 
     // Verify optional timestamp-or-string field (timestamp or string <= 50 chars)
@@ -451,6 +468,22 @@ service cloud.firestore {
       return !(field in data) ||
         data[field] is timestamp ||
         (data[field] is string && data[field].size() <= 50);
+    }
+
+    // Verify optional ISO 8601 date/datetime string (or '' / timestamp)
+    function isValidOptionalIsoDateOrTimestamp(data, field) {
+      return !(field in data) ||
+        data[field] is timestamp ||
+        (
+          data[field] is string &&
+          (
+            data[field] == '' ||
+            (
+              data[field].size() <= 50 &&
+              data[field].matches('^20[2-9][0-9]-[0-1][0-9]-[0-3][0-9](T[0-2][0-9]:[0-5][0-9](:[0-5][0-9](\\.[0-9]+)?)?(Z|[+-][0-2][0-9]:[0-5][0-9])?)?$')
+            )
+          )
+        );
     }
 
     // Ensure createdAt remains immutable on update once set
@@ -662,6 +695,55 @@ service cloud.firestore {
         (!('updatedBy' in data) || (data.updatedBy is string && data.updatedBy.size() <= 150));
     }
 
+    // Validates Clio CRM Wave 3 payment & litigation expense entries (strictly admin-only)
+    function isValidPayment(data) {
+      return data.keys().hasAll(['matterId', 'kind', 'label', 'amount', 'status']) &&
+        data.keys().hasOnly([
+          'matterId',
+          'matterCode',
+          'kind',
+          'label',
+          'amount',
+          'dueDate',
+          'paidAt',
+          'status',
+          'method',
+          'notes',
+          'createdAt',
+          'updatedAt',
+          'updatedBy'
+        ]) &&
+        data.matterId is string &&
+        data.matterId.size() >= 1 &&
+        data.matterId.size() <= 128 &&
+
+        (!('matterCode' in data) || (data.matterCode is string && data.matterCode.size() <= 40)) &&
+
+        data.kind is string &&
+        data.kind in ['fee', 'expense'] &&
+
+        data.label is string &&
+        data.label.size() >= 1 &&
+        data.label.size() <= 150 &&
+
+        data.amount is int &&
+        data.amount >= 0 &&
+        data.amount <= 100000000000 &&
+
+        isValidOptionalIsoDateOrTimestamp(data, 'dueDate') &&
+        isValidOptionalIsoDateOrTimestamp(data, 'paidAt') &&
+
+        data.status is string &&
+        data.status in ['unpaid', 'paid'] &&
+
+        (!('method' in data) || (data.method is string && data.method in ['bank_transfer', 'cash', 'other'])) &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 500)) &&
+
+        isValidOptionalTimestampOrString(data, 'createdAt') &&
+        isValidOptionalTimestampOrString(data, 'updatedAt') &&
+        (!('updatedBy' in data) || (data.updatedBy is string && data.updatedBy.size() <= 150));
+    }
+
     // Validates admin counter synchronization writes (allows partial { count: int } such as syncConsentCounterFloor)
     function isValidAdminCounterWrite(data) {
       return data.keys().hasAll(['count']) &&
@@ -791,6 +873,13 @@ service cloud.firestore {
       allow read, delete: if isAdmin();
       allow create: if isAdmin() && isValidTask(request.resource.data);
       allow update: if isAdmin() && isValidTask(request.resource.data) && isImmutableCreatedAt(request.resource.data, resource.data);
+    }
+
+    // Payments collection (Clio CRM Wave 3 legal fee installments & litigation expenses — strictly admin-only)
+    match /payments/{paymentId} {
+      allow read, delete: if isAdmin();
+      allow create: if isAdmin() && isValidPayment(request.resource.data);
+      allow update: if isAdmin() && isValidPayment(request.resource.data) && isImmutableCreatedAt(request.resource.data, resource.data);
     }
 
     // =========================================================================

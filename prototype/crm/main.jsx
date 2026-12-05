@@ -12,6 +12,10 @@ import {
   validateTaskPatch,
   deriveMatterFromLead,
 } from '../../src/utils/crmClio';
+import {
+  validatePaymentPayload,
+  validatePaymentPatch,
+} from '../../src/utils/crmBilling';
 
 const daysOffset = (days, hour = 9) => {
   const d = new Date();
@@ -488,12 +492,55 @@ const INITIAL_MOCK_TASKS = [
   },
 ];
 
+const INITIAL_MOCK_PAYMENTS = [
+  {
+    id: 'pay-01',
+    matterId: 'matter-01',
+    matterCode: '2026-TK-001',
+    kind: 'fee',
+    label: 'Đợt 1 - Ký Hợp đồng dịch vụ pháp lý',
+    amount: 25000000,
+    dueDate: daysOffset(-10).toISOString().slice(0, 10),
+    paidAt: daysOffset(-9).toISOString(),
+    status: 'paid',
+    method: 'bank_transfer',
+    notes: 'Đã nhận chuyển khoản VCB',
+  },
+  {
+    id: 'pay-02',
+    matterId: 'matter-01',
+    matterCode: '2026-TK-001',
+    kind: 'fee',
+    label: 'Đợt 2 - Nộp đơn & Tham dự hòa giải sơ thẩm',
+    amount: 25000000,
+    dueDate: daysOffset(-1).toISOString().slice(0, 10), // overdue demo
+    paidAt: '',
+    status: 'unpaid',
+    method: 'bank_transfer',
+    notes: 'Gửi ĐNTT nhắc thanh toán trước phiên tòa',
+  },
+  {
+    id: 'pay-03',
+    matterId: 'matter-01',
+    matterCode: '2026-TK-001',
+    kind: 'expense',
+    label: 'Tạm ứng lệ phí trích lục & định giá tài sản',
+    amount: 3500000,
+    dueDate: daysOffset(5).toISOString().slice(0, 10),
+    paidAt: '',
+    status: 'unpaid',
+    method: 'cash',
+    notes: 'Nộp tại TAND Quận 3',
+  },
+];
+
 function PrototypeApp() {
   const [inquiries, setInquiries] = useState(INITIAL_MOCK_INQUIRIES);
   const [contacts, setContacts] = useState(INITIAL_MOCK_CONTACTS);
   const [matters, setMatters] = useState(INITIAL_MOCK_MATTERS);
   const [activities, setActivities] = useState(INITIAL_MOCK_ACTIVITIES);
   const [tasks, setTasks] = useState(INITIAL_MOCK_TASKS);
+  const [payments, setPayments] = useState(INITIAL_MOCK_PAYMENTS);
   const [notice, setNotice] = useState('');
 
   const handleUpdateFields = async (id, patch) => {
@@ -658,6 +705,28 @@ function PrototypeApp() {
 
   const handleDeleteTask = (id) => setTasks((prev) => prev.filter((t) => t.id !== id));
 
+  const handleCreatePayment = async (payload) => {
+    try {
+      const clean = validatePaymentPayload(payload);
+      setPayments((prev) => [{ id: `pay-${Date.now()}`, ...clean }, ...prev]);
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, error: err?.message };
+    }
+  };
+
+  const handleUpdatePayment = async (id, patch) => {
+    try {
+      const clean = validatePaymentPatch(patch);
+      setPayments((prev) => prev.map((p) => (p.id === id ? { ...p, ...clean } : p)));
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, error: err?.message };
+    }
+  };
+
+  const handleDeletePayment = (id) => setPayments((prev) => prev.filter((p) => p.id !== id));
+
   return (
     <CrmWorkspace
       currentUser={MOCK_USER}
@@ -666,6 +735,7 @@ function PrototypeApp() {
       matters={matters}
       activities={activities}
       tasks={tasks}
+      payments={payments}
       isDataLoading={false}
       dataError={notice}
       onDismissError={() => setNotice('')}
@@ -691,6 +761,9 @@ function PrototypeApp() {
       onCreateTask={handleCreateTask}
       onUpdateTask={handleUpdateTask}
       onDeleteTask={handleDeleteTask}
+      onCreatePayment={handleCreatePayment}
+      onUpdatePayment={handleUpdatePayment}
+      onDeletePayment={handleDeletePayment}
     />
   );
 }
