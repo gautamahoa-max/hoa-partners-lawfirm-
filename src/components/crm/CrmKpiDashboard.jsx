@@ -587,7 +587,6 @@ export default function CrmKpiDashboard({
   const [copiedReport, setCopiedReport] = useState(false);
   const [showTargetsModal, setShowTargetsModal] = useState(false);
   const [draftTargets, setDraftTargets] = useState(() => loadKpiTargets());
-  const [showDetails, setShowDetails] = useState(false);
 
   const upcomingSchedule = useMemo(
     () => getUpcomingHearingsAndDeadlines(tasks, new Date(), 7),
@@ -875,34 +874,8 @@ export default function CrmKpiDashboard({
         )}
       </section>
 
-      {/* Progressive Disclosure Toggle for Full KPI Cards, Billing Breakdown & Charts */}
-      <button
-        type="button"
-        aria-expanded={showDetails}
-        onClick={() => setShowDetails((prev) => !prev)}
-        className="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-[12px] bg-white border border-black/[0.08] hover:border-black/[0.16] text-[13px] font-medium text-[#1D1D1F] transition-colors motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
-      >
-        <span>
-          {showDetails
-            ? 'Thu gọn chi tiết KPI & biểu đồ'
-            : 'Xem chi tiết 6 chỉ số KPI & 4 biểu đồ phân tích'}
-        </span>
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 20 20"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          className={`w-4 h-4 shrink-0 text-[#6E6E73] transition-transform duration-200 motion-reduce:transition-none ${
-            showDetails ? 'rotate-180' : ''
-          }`}
-        >
-          <path strokeLinecap="round" strokeLinejoin="round" d="M5 7.5 10 12.5 15 7.5" />
-        </svg>
-      </button>
-
-      {showDetails && (
-        <div className="space-y-4">
+      {/* Full KPI Cards, Billing Breakdown & Charts */}
+      <div className="space-y-4">
           {/* 6 Detailed KPI Cards */}
           <div
             className={
@@ -987,8 +960,7 @@ export default function CrmKpiDashboard({
               onDrillDown={onDrillDown}
             />
           </div>
-        </div>
-      )}
+      </div>
 
       {/* Target Editor Modal */}
       {showTargetsModal && (
