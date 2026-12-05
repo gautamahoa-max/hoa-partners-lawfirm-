@@ -862,6 +862,183 @@ const TEST_CASES = [
       },
     },
   },
+
+  // --- Clio CRM Đợt 2: Tasks & Court Hearings ---
+  {
+    name: 'Tasks: denies unauthenticated and verified non-admin read on tasks',
+    testCase: {
+      expectation: 'DENY',
+      request: { method: 'get', path: '/databases/(default)/documents/tasks/t1', auth: NON_ADMIN_AUTH },
+    },
+  },
+  {
+    name: 'Tasks: denies non-admin create on tasks',
+    testCase: {
+      expectation: 'DENY',
+      request: {
+        method: 'create',
+        path: '/databases/(default)/documents/tasks/t1',
+        auth: NON_ADMIN_AUTH,
+        resource: {
+          data: {
+            matterId: 'm1',
+            matterCode: '2026-DD-001',
+            title: 'Phien toa so tham',
+            kind: 'hearing',
+            dueAt: '2026-12-15T08:30:00+07:00',
+            status: 'todo',
+            priority: 'urgent',
+          },
+        },
+      },
+    },
+  },
+  {
+    name: 'Tasks: allows verified admin create for court hearing with valid fields',
+    testCase: {
+      expectation: 'ALLOW',
+      request: {
+        method: 'create',
+        path: '/databases/(default)/documents/tasks/t1',
+        auth: ADMIN_AUTH,
+        resource: {
+          data: {
+            matterId: 'm1',
+            matterCode: '2026-DD-001',
+            title: 'Phien toa so tham tranh chap dat',
+            kind: 'hearing',
+            dueAt: '2026-12-15T08:30:00+07:00',
+            location: 'TAND TP. Thu Duc',
+            assignee: 'LS. Vo Van Hoa',
+            status: 'todo',
+            priority: 'urgent',
+            notes: 'Mang theo ho so goc',
+            createdAt: TS,
+            updatedAt: TS,
+            updatedBy: 'gautamahoa@gmail.com',
+          },
+        },
+      },
+    },
+  },
+  {
+    name: 'Tasks: allows verified admin updating status from todo to done preserving createdAt',
+    testCase: {
+      expectation: 'ALLOW',
+      resource: {
+        data: {
+          matterId: 'm1',
+          title: 'Nop ban tu khai',
+          kind: 'deadline',
+          dueAt: '2026-12-12T16:30:00+07:00',
+          status: 'todo',
+          priority: 'high',
+          createdAt: TS,
+        },
+      },
+      request: {
+        method: 'update',
+        path: '/databases/(default)/documents/tasks/t1',
+        auth: ADMIN_AUTH,
+        resource: {
+          data: {
+            matterId: 'm1',
+            title: 'Nop ban tu khai',
+            kind: 'deadline',
+            dueAt: '2026-12-12T16:30:00+07:00',
+            status: 'done',
+            priority: 'high',
+            createdAt: TS,
+            updatedAt: TS,
+            updatedBy: 'gautamahoa@gmail.com',
+          },
+        },
+      },
+    },
+  },
+  {
+    name: 'Tasks: denies invalid task kind even by admin',
+    testCase: {
+      expectation: 'DENY',
+      request: {
+        method: 'create',
+        path: '/databases/(default)/documents/tasks/t2',
+        auth: ADMIN_AUTH,
+        resource: {
+          data: {
+            title: 'Invalid kind task',
+            kind: 'vacation',
+            status: 'todo',
+            priority: 'normal',
+          },
+        },
+      },
+    },
+  },
+  {
+    name: 'Tasks: denies extraneous unknown field on tasks create',
+    testCase: {
+      expectation: 'DENY',
+      request: {
+        method: 'create',
+        path: '/databases/(default)/documents/tasks/t3',
+        auth: ADMIN_AUTH,
+        resource: {
+          data: {
+            title: 'Task with unexpected key',
+            kind: 'task',
+            status: 'todo',
+            priority: 'normal',
+            rogueFlag: true,
+          },
+        },
+      },
+    },
+  },
+  {
+    name: 'Tasks: denies mutating immutable createdAt on tasks update',
+    testCase: {
+      expectation: 'DENY',
+      resource: {
+        data: {
+          title: 'Hoa giai lan 1',
+          kind: 'hearing',
+          status: 'todo',
+          priority: 'high',
+          createdAt: TS,
+        },
+      },
+      request: {
+        method: 'update',
+        path: '/databases/(default)/documents/tasks/t1',
+        auth: ADMIN_AUTH,
+        resource: {
+          data: {
+            title: 'Hoa giai lan 1',
+            kind: 'hearing',
+            status: 'done',
+            priority: 'high',
+            createdAt: '2027-01-01T00:00:00Z',
+          },
+        },
+      },
+    },
+  },
+  {
+    name: 'Tasks: allows verified admin delete on tasks',
+    testCase: {
+      expectation: 'ALLOW',
+      resource: {
+        data: {
+          title: 'Old task',
+          kind: 'task',
+          status: 'done',
+          priority: 'normal',
+        },
+      },
+      request: { method: 'delete', path: '/databases/(default)/documents/tasks/t1', auth: ADMIN_AUTH },
+    },
+  },
 ];
 
 async function main() {

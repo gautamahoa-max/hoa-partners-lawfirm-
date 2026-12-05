@@ -94,6 +94,23 @@ rules_version = '2';
 //   - actor: string (optional, <= 150 chars)
 //   - createdAt: timestamp | string (optional, <= 50 chars if string)
 //
+// Collection: tasks
+// Document ID: auto-generated (admin-only)
+// Fields:
+//   - matterId: string (optional, <= 128 chars) - linked Matter ID
+//   - matterCode: string (optional, <= 40 chars) - linked Matter code
+//   - title: string (required, 1..200 chars) - task or deadline title
+//   - kind: string (required, 'task' | 'hearing' | 'deadline' | 'meeting')
+//   - dueAt: timestamp | string (optional, '' or ISO 8601 date/datetime <= 50 chars)
+//   - location: string (optional, <= 200 chars)
+//   - assignee: string (optional, <= 120 chars)
+//   - status: string (required, 'todo' | 'done')
+//   - priority: string (required, 'normal' | 'high' | 'urgent')
+//   - notes: string (optional, <= 2000 chars)
+//   - createdAt: timestamp | string (optional, <= 50 chars if string, immutable once set)
+//   - updatedAt: timestamp | string (optional, <= 50 chars if string)
+//   - updatedBy: string (optional, <= 150 chars)
+//
 // Collection: counters
 // Document ID: consent_YYYY (matches '^consent_20[2-9][0-9]$', e.g. 'consent_2026')
 // Fields:
@@ -426,7 +443,7 @@ service cloud.firestore {
     }
 
     // =========================================================================
-    // CLIO CRM DOMAIN VALIDATORS (CONTACTS, MATTERS, ACTIVITIES)
+    // CLIO CRM DOMAIN VALIDATORS (CONTACTS, MATTERS, ACTIVITIES, TASKS)
     // =========================================================================
 
     // Verify optional timestamp-or-string field (timestamp or string <= 50 chars)
@@ -587,6 +604,64 @@ service cloud.firestore {
         isValidOptionalTimestampOrString(data, 'createdAt');
     }
 
+    // Validates Clio CRM Wave 2 task, hearing, and deadline entries (strictly admin-only)
+    function isValidTask(data) {
+      return data.keys().hasAll(['title', 'kind', 'status', 'priority']) &&
+        data.keys().hasOnly([
+          'matterId',
+          'matterCode',
+          'title',
+          'kind',
+          'dueAt',
+          'location',
+          'assignee',
+          'status',
+          'priority',
+          'notes',
+          'createdAt',
+          'updatedAt',
+          'updatedBy'
+        ]) &&
+        (!('matterId' in data) || (data.matterId is string && data.matterId.size() <= 128)) &&
+        (!('matterCode' in data) || (data.matterCode is string && data.matterCode.size() <= 40)) &&
+
+        data.title is string &&
+        data.title.size() >= 1 &&
+        data.title.size() <= 200 &&
+
+        data.kind is string &&
+        data.kind in ['task', 'hearing', 'deadline', 'meeting'] &&
+
+        (
+          !('dueAt' in data) ||
+          data.dueAt is timestamp ||
+          (
+            data.dueAt is string &&
+            (
+              data.dueAt == '' ||
+              (
+                data.dueAt.size() <= 50 &&
+                data.dueAt.matches('^20[2-9][0-9]-[0-1][0-9]-[0-3][0-9](T[0-2][0-9]:[0-5][0-9](:[0-5][0-9](\\.[0-9]+)?)?(Z|[+-][0-2][0-9]:[0-5][0-9])?)?$')
+              )
+            )
+          )
+        ) &&
+        (!('location' in data) || (data.location is string && data.location.size() <= 200)) &&
+        (!('assignee' in data) || (data.assignee is string && data.assignee.size() <= 120)) &&
+
+        data.status is string &&
+        data.status in ['todo', 'done'] &&
+
+        data.priority is string &&
+        data.priority in ['normal', 'high', 'urgent'] &&
+
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 2000)) &&
+
+        isValidOptionalTimestampOrString(data, 'createdAt') &&
+        isValidOptionalTimestampOrString(data, 'updatedAt') &&
+        (!('updatedBy' in data) || (data.updatedBy is string && data.updatedBy.size() <= 150));
+    }
+
     // Validates admin counter synchronization writes (allows partial { count: int } such as syncConsentCounterFloor)
     function isValidAdminCounterWrite(data) {
       return data.keys().hasAll(['count']) &&
@@ -709,6 +784,13 @@ service cloud.firestore {
       allow read, delete: if isAdmin();
       allow create: if isAdmin() && isValidActivity(request.resource.data);
       allow update: if false;
+    }
+
+    // Tasks collection (Clio CRM Wave 2 tasks, hearings & deadlines — strictly admin-only)
+    match /tasks/{taskId} {
+      allow read, delete: if isAdmin();
+      allow create: if isAdmin() && isValidTask(request.resource.data);
+      allow update: if isAdmin() && isValidTask(request.resource.data) && isImmutableCreatedAt(request.resource.data, resource.data);
     }
 
     // =========================================================================

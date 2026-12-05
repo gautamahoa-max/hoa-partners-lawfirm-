@@ -8,6 +8,13 @@ import {
   computeKpiDashboard,
   formatKpiSummaryText,
 } from '../../utils/crmKpi';
+import {
+  TASK_KIND_LABELS,
+  classifyTaskBucket,
+  getUpcomingHearingsAndDeadlines,
+} from '../../utils/crmClio';
+import { buildTaskIcs, downloadIcsFile } from '../../utils/ics';
+import { formatVnDueDateTime } from './ClioCalendarView';
 import { formatCurrency } from '../../utils/formatters';
 
 const HEALTH_STYLE = {
@@ -563,7 +570,14 @@ function ExceptionAlertsSection({ alerts, onDrillDown }) {
   );
 }
 
-export default function CrmKpiDashboard({ inquiries = [], onDrillDown, compact = false }) {
+export default function CrmKpiDashboard({
+  inquiries = [],
+  tasks = [],
+  onDrillDown,
+  onOpenCalendar,
+  onOpenMatter,
+  compact = false,
+}) {
   const [period, setPeriod] = useState('30d');
   const [targets, setTargets] = useState(() => loadKpiTargets());
   const [openFormulaId, setOpenFormulaId] = useState(null);
@@ -571,6 +585,11 @@ export default function CrmKpiDashboard({ inquiries = [], onDrillDown, compact =
   const [showTargetsModal, setShowTargetsModal] = useState(false);
   const [draftTargets, setDraftTargets] = useState(() => loadKpiTargets());
   const [showDetails, setShowDetails] = useState(false);
+
+  const upcomingSchedule = useMemo(
+    () => getUpcomingHearingsAndDeadlines(tasks, new Date(), 7),
+    [tasks]
+  );
 
   const dashboard = useMemo(
     () => computeKpiDashboard(inquiries, { period, targets }),
@@ -757,6 +776,91 @@ export default function CrmKpiDashboard({ inquiries = [], onDrillDown, compact =
       ) : (
         <ExceptionAlertsSection alerts={dashboard.alerts} onDrillDown={onDrillDown} />
       )}
+
+      {/* Tier 2.5: 7-Day Court Schedule & Deadline Reminder */}
+      <section
+        aria-label="Lịch phiên tòa và hạn chót 7 ngày tới"
+        className="rounded-[14px] bg-white border border-black/[0.08] p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] space-y-2.5"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <h3 className="text-[14px] font-semibold text-[#1D1D1F]">
+              Lịch phiên tòa &amp; Hạn chót 7 ngày tới
+            </h3>
+            {upcomingSchedule.overdueCount > 0 && (
+              <span className="px-2 py-0.5 rounded-full bg-[#FF3B30]/12 text-[#B42318] text-[11px] font-semibold tabular-nums">
+                {upcomingSchedule.overdueCount} quá hạn
+              </span>
+            )}
+          </div>
+          {onOpenCalendar && (
+            <button
+              type="button"
+              onClick={onOpenCalendar}
+              className="text-[12px] font-medium text-[#0071E3] hover:underline"
+            >
+              Mở Lịch &amp; Việc →
+            </button>
+          )}
+        </div>
+
+        {upcomingSchedule.items.length === 0 ? (
+          <p className="text-[12px] text-[#6E6E73]">
+            Không có phiên tòa hoặc hạn chót nào trong 7 ngày tới.
+          </p>
+        ) : (
+          <ul className="divide-y divide-black/[0.06]">
+            {upcomingSchedule.items.slice(0, 4).map((task) => {
+              const isOverdue = classifyTaskBucket(task) === 'overdue';
+              return (
+                <li key={task.id} className="py-2 flex items-center justify-between gap-3 text-[12px]">
+                  <div className="min-w-0 flex flex-wrap items-center gap-1.5">
+                    <span
+                      className={`px-1.5 py-0.5 rounded-[5px] text-[11px] font-semibold ${
+                        isOverdue ? 'bg-[#FF3B30]/12 text-[#B42318]' : 'bg-[#0F2144]/10 text-[#0F2144]'
+                      }`}
+                    >
+                      {TASK_KIND_LABELS[task.kind] || task.kind}
+                    </span>
+                    <span className="font-semibold text-[#1D1D1F] tabular-nums">
+                      {formatVnDueDateTime(task.dueAt)}
+                    </span>
+                    {task.matterCode &&
+                      (onOpenMatter && task.matterId ? (
+                        <button
+                          type="button"
+                          onClick={() => onOpenMatter(task.matterId)}
+                          className="font-semibold text-[#0071E3] hover:underline tabular-nums"
+                        >
+                          {task.matterCode}
+                        </button>
+                      ) : (
+                        <span className="font-semibold text-[#0F2144] tabular-nums">
+                          {task.matterCode}
+                        </span>
+                      ))}
+                    <span className="text-[#1D1D1F] truncate">{task.title}</span>
+                    {task.location && <span className="text-[#6E6E73]">· {task.location}</span>}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      try {
+                        downloadIcsFile(buildTaskIcs(task), `${task.matterCode || task.id || 'lich'}.ics`);
+                      } catch {
+                        // Ignore invalid date
+                      }
+                    }}
+                    className="shrink-0 px-2 py-0.5 rounded-[6px] border border-black/[0.12] bg-white hover:bg-[#F5F5F7] text-[#0F2144] text-[11px] font-semibold"
+                  >
+                    .ics
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </section>
 
       {/* Progressive Disclosure Toggle for Full KPI Cards, Billing Breakdown & Charts */}
       <button

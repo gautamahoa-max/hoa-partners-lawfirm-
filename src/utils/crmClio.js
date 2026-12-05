@@ -10,7 +10,9 @@ import {
   CRM_CONFLICT_STATES,
   suggestMatterCode,
   isValidDriveUrl,
+  toDate,
 } from './crm.js';
+import { parseVnDateTime } from './ics.js';
 
 export const CONTACT_TYPES = ['client', 'opposing', 'witness', 'other'];
 export const CONTACT_TYPE_LABELS = {
@@ -523,4 +525,320 @@ export function filterContacts(contacts = [], { type = 'all', query = '' } = {})
     if (qDigits && String(c?.normalizedPhone || c?.phone || '').replace(/\D/g, '').includes(qDigits)) return true;
     return false;
   });
+}
+
+// =========================================================================
+// TASKS & COURT CALENDAR HELPERS (Đợt 2)
+// =========================================================================
+
+export const TASK_KINDS = ['task', 'hearing', 'deadline', 'meeting'];
+export const TASK_KIND_LABELS = {
+  task: 'Công việc',
+  hearing: 'Phiên tòa / Làm việc',
+  deadline: 'Hạn chót / Thời hiệu',
+  meeting: 'Họp khách hàng',
+};
+
+export const TASK_STATUSES = ['todo', 'done'];
+export const TASK_STATUS_LABELS = {
+  todo: 'Chưa xong',
+  done: 'Đã hoàn tất',
+};
+
+export const TASK_PRIORITIES = ['normal', 'high', 'urgent'];
+export const TASK_PRIORITY_LABELS = {
+  normal: 'Bình thường',
+  high: 'Cao',
+  urgent: 'Khẩn',
+};
+
+const TASK_KIND_SET = new Set(TASK_KINDS);
+const TASK_STATUS_SET = new Set(TASK_STATUSES);
+const TASK_PRIORITY_SET = new Set(TASK_PRIORITIES);
+const TASK_PATCH_ALLOWED_KEYS = new Set([
+  'matterId',
+  'matterCode',
+  'title',
+  'kind',
+  'dueAt',
+  'location',
+  'assignee',
+  'status',
+  'priority',
+  'notes',
+]);
+const VN_OFFSET_MS = 7 * 60 * 60 * 1000;
+const ISO_RULE_YEAR_REGEX = /^20[2-9][0-9]-[0-1][0-9]-[0-3][0-9](T[0-2][0-9]:[0-5][0-9](:[0-5][0-9](\.[0-9]+)?)?(Z|[+-][0-2][0-9]:[0-5][0-9])?)?$/;
+
+function pad2(n) {
+  return String(n).padStart(2, '0');
+}
+
+function formatIsoVn(date) {
+  const vn = new Date(date.getTime() + VN_OFFSET_MS);
+  const year = vn.getUTCFullYear();
+  if (year < 2020 || year > 2099) {
+    throw validationError('Năm của lịch hẹn phải nằm trong khoảng 2020–2099.');
+  }
+  return (
+    `${year}-${pad2(vn.getUTCMonth() + 1)}-${pad2(vn.getUTCDate())}` +
+    `T${pad2(vn.getUTCHours())}:${pad2(vn.getUTCMinutes())}:${pad2(vn.getUTCSeconds())}+07:00`
+  );
+}
+
+function normalizeTaskDueAt(rawDueAt, kind, requireDateForScheduledKinds) {
+  if (rawDueAt === undefined || rawDueAt === null || String(rawDueAt).trim() === '') {
+    if (requireDateForScheduledKinds && kind && kind !== 'task') {
+      throw validationError('Phiên tòa, hạn chót hoặc cuộc họp cần có ngày giờ cụ thể.');
+    }
+    return '';
+  }
+
+  if (typeof rawDueAt === 'string') {
+    const trimmed = rawDueAt.trim();
+    if (trimmed.length > 50) {
+      throw validationError('Định dạng ngày giờ không hợp lệ.');
+    }
+    const parsed = parseVnDateTime(trimmed);
+    if (!parsed) {
+      throw validationError('Ngày giờ đến hạn không hợp lệ.');
+    }
+    const formatted = formatIsoVn(parsed);
+    if (!ISO_RULE_YEAR_REGEX.test(formatted)) {
+      throw validationError('Ngày giờ đến hạn không hợp lệ.');
+    }
+    return formatted;
+  }
+
+  const parsed = toDate(rawDueAt);
+  if (!parsed) {
+    throw validationError('Ngày giờ đến hạn không hợp lệ.');
+  }
+  return formatIsoVn(parsed);
+}
+
+function validateTaskFieldSubset(raw = {}, { requireAll = true } = {}) {
+  const out = {};
+
+  if (raw.matterId !== undefined) {
+    out.matterId = sanitizeInput(raw.matterId || '', 128).trim();
+  } else if (requireAll) {
+    out.matterId = '';
+  }
+
+  if (raw.matterCode !== undefined) {
+    out.matterCode = sanitizeInput(raw.matterCode || '', 40).trim();
+  } else if (requireAll) {
+    out.matterCode = '';
+  }
+
+  if (requireAll || raw.title !== undefined) {
+    const title = sanitizeInput(raw.title || '', 200).trim();
+    if (title.length < 1 || title.length > 200) {
+      throw validationError('Tiêu đề công việc / lịch tòa phải từ 1 đến 200 ký tự.');
+    }
+    out.title = title;
+  }
+
+  let resolvedKind = undefined;
+  if (requireAll || raw.kind !== undefined) {
+    const kind = String(raw.kind || (requireAll ? 'task' : '')).trim();
+    if (!TASK_KIND_SET.has(kind)) {
+      throw validationError(`Phân loại công việc không hợp lệ: ${kind}`);
+    }
+    out.kind = kind;
+    resolvedKind = kind;
+  }
+
+  if (requireAll || raw.dueAt !== undefined) {
+    out.dueAt = normalizeTaskDueAt(raw.dueAt, resolvedKind, requireAll || resolvedKind !== undefined);
+  }
+
+  if (raw.location !== undefined) {
+    out.location = sanitizeInput(raw.location || '', 200).trim();
+  } else if (requireAll) {
+    out.location = '';
+  }
+
+  if (raw.assignee !== undefined) {
+    out.assignee = sanitizeInput(raw.assignee || '', 120).trim();
+  } else if (requireAll) {
+    out.assignee = '';
+  }
+
+  if (requireAll || raw.status !== undefined) {
+    const status = String(raw.status || (requireAll ? 'todo' : '')).trim();
+    if (!TASK_STATUS_SET.has(status)) {
+      throw validationError(`Trạng thái công việc không hợp lệ: ${status}`);
+    }
+    out.status = status;
+  }
+
+  if (requireAll || raw.priority !== undefined) {
+    const priority = String(raw.priority || (requireAll ? 'normal' : '')).trim();
+    if (!TASK_PRIORITY_SET.has(priority)) {
+      throw validationError(`Mức độ ưu tiên không hợp lệ: ${priority}`);
+    }
+    out.priority = priority;
+  }
+
+  if (raw.notes !== undefined) {
+    out.notes = sanitizeInput(raw.notes || '', 2000).trim();
+  } else if (requireAll) {
+    out.notes = '';
+  }
+
+  return out;
+}
+
+/**
+ * Validate and sanitize a full Task / Court Hearing creation payload.
+ */
+export function validateTaskPayload(raw = {}) {
+  return validateTaskFieldSubset(raw, { requireAll: true });
+}
+
+/**
+ * Validate a partial Task / Court Hearing patch, discarding non-editable fields.
+ */
+export function validateTaskPatch(patch = {}) {
+  const filtered = {};
+  for (const [key, val] of Object.entries(patch || {})) {
+    if (TASK_PATCH_ALLOWED_KEYS.has(key) && val !== undefined) {
+      filtered[key] = val;
+    }
+  }
+  const validated = validateTaskFieldSubset(filtered, { requireAll: false });
+  if (Object.keys(validated).length === 0) {
+    throw validationError('Không có trường hợp lệ để cập nhật công việc.');
+  }
+  return validated;
+}
+
+/**
+ * Convert a timestamp or string to a Vietnam GMT+7 calendar day key (`YYYY-MM-DD`).
+ */
+export function toVnDateKey(value) {
+  const parsed = parseVnDateTime(value);
+  if (!parsed) return '';
+  const vn = new Date(parsed.getTime() + VN_OFFSET_MS);
+  return `${vn.getUTCFullYear()}-${pad2(vn.getUTCMonth() + 1)}-${pad2(vn.getUTCDate())}`;
+}
+
+/**
+ * Classify a task into one of: 'overdue' | 'today' | 'next7days' | 'later' | 'done'.
+ */
+export function classifyTaskBucket(task, now = new Date()) {
+  if (!task || task.status === 'done') return 'done';
+  const due = parseVnDateTime(task.dueAt);
+  if (!due) return 'later';
+
+  const nowDate = parseVnDateTime(now) || new Date();
+  const dueKey = toVnDateKey(due);
+  const todayKey = toVnDateKey(nowDate);
+  if (due.getTime() < nowDate.getTime() || dueKey < todayKey) {
+    return 'overdue';
+  }
+  if (dueKey === todayKey) {
+    return 'today';
+  }
+  const end7Key = toVnDateKey(new Date(nowDate.getTime() + 7 * 24 * 60 * 60 * 1000));
+  if (dueKey <= end7Key) {
+    return 'next7days';
+  }
+  return 'later';
+}
+
+function compareTasksAsc(a, b) {
+  const da = parseVnDateTime(a?.dueAt);
+  const db = parseVnDateTime(b?.dueAt);
+  if (da && db) return da.getTime() - db.getTime();
+  if (da) return -1;
+  if (db) return 1;
+  return String(a?.title || '').localeCompare(String(b?.title || ''), 'vi');
+}
+
+/**
+ * Partition tasks into overdue, today, next7days, later, and done buckets (GMT+7 aware).
+ */
+export function partitionTasksForCalendar(tasks = [], now = new Date()) {
+  const buckets = { overdue: [], today: [], next7days: [], later: [], done: [] };
+  for (const task of tasks || []) {
+    const key = classifyTaskBucket(task, now);
+    buckets[key].push(task);
+  }
+  buckets.overdue.sort(compareTasksAsc);
+  buckets.today.sort(compareTasksAsc);
+  buckets.next7days.sort(compareTasksAsc);
+  buckets.later.sort(compareTasksAsc);
+  buckets.done.sort((a, b) => {
+    const da = toDate(a?.updatedAt) || parseVnDateTime(a?.dueAt) || toDate(a?.createdAt);
+    const db = toDate(b?.updatedAt) || parseVnDateTime(b?.dueAt) || toDate(b?.createdAt);
+    return (db?.getTime() || 0) - (da?.getTime() || 0);
+  });
+  return buckets;
+}
+
+/**
+ * Return overdue + upcoming N-day open tasks/hearings/deadlines sorted earliest first.
+ */
+export function getUpcomingHearingsAndDeadlines(tasks = [], now = new Date(), days = 7) {
+  const partitioned = partitionTasksForCalendar(tasks, now);
+  if (days === 7) {
+    return {
+      overdueCount: partitioned.overdue.length,
+      todayCount: partitioned.today.length,
+      next7Count: partitioned.next7days.length,
+      items: [...partitioned.overdue, ...partitioned.today, ...partitioned.next7days],
+    };
+  }
+  const nowDate = parseVnDateTime(now) || new Date();
+  const cutoffKey = toVnDateKey(new Date(nowDate.getTime() + Math.max(0, days) * 24 * 60 * 60 * 1000));
+  const extraLater = partitioned.later.filter((t) => {
+    const k = toVnDateKey(t?.dueAt);
+    return Boolean(k && k <= cutoffKey);
+  });
+  return {
+    overdueCount: partitioned.overdue.length,
+    todayCount: partitioned.today.length,
+    next7Count: partitioned.next7days.length,
+    items: [...partitioned.overdue, ...partitioned.today, ...extraLater],
+  };
+}
+
+/**
+ * Build a Monday-first monthly calendar grid (35 or 42 cells) with tasks grouped by GMT+7 day.
+ */
+export function buildMonthCalendarGrid(tasks = [], year, month) {
+  const byDay = new Map();
+  for (const task of tasks || []) {
+    const key = toVnDateKey(task?.dueAt);
+    if (!key) continue;
+    if (!byDay.has(key)) byDay.set(key, []);
+    byDay.get(key).push(task);
+  }
+  for (const list of byDay.values()) {
+    list.sort(compareTasksAsc);
+  }
+
+  const firstUtc = new Date(Date.UTC(year, month - 1, 1));
+  const startOffset = (firstUtc.getUTCDay() + 6) % 7; // Monday = 0 .. Sunday = 6
+  const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  const totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
+
+  const cells = [];
+  for (let i = 0; i < totalCells; i += 1) {
+    const cellDate = new Date(Date.UTC(year, month - 1, 1 - startOffset + i));
+    const cYear = cellDate.getUTCFullYear();
+    const cMonth = cellDate.getUTCMonth() + 1;
+    const cDay = cellDate.getUTCDate();
+    const dateKey = `${cYear}-${pad2(cMonth)}-${pad2(cDay)}`;
+    cells.push({
+      dateKey,
+      dayOfMonth: cDay,
+      inMonth: cYear === year && cMonth === month,
+      tasks: byDay.get(dateKey) || [],
+    });
+  }
+  return cells;
 }

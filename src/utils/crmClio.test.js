@@ -15,6 +15,16 @@ import {
   searchConflictMatches,
   filterMatters,
   filterContacts,
+  TASK_KINDS,
+  TASK_STATUSES,
+  TASK_PRIORITIES,
+  validateTaskPayload,
+  validateTaskPatch,
+  toVnDateKey,
+  classifyTaskBucket,
+  partitionTasksForCalendar,
+  buildMonthCalendarGrid,
+  getUpcomingHearingsAndDeadlines,
 } from './crmClio.js';
 
 describe('crmClio validators (Contact, Matter, DocLink, Activity)', () => {
@@ -297,5 +307,107 @@ describe('searchConflictMatches & directory filters', () => {
       { id: 'c2', fullName: 'Nguyễn Hùng', phone: '0903111222', type: 'opposing' },
     ];
     assert.deepEqual(filterContacts(contacts, { type: 'opposing', query: 'hung' }).map((c) => c.id), ['c2']);
+  });
+});
+
+describe('tasks & calendar helpers (Đợt 2)', () => {
+  it('validates and sanitizes task creation and partial patches', () => {
+    assert.deepEqual(TASK_KINDS, ['task', 'hearing', 'deadline', 'meeting']);
+    assert.deepEqual(TASK_STATUSES, ['todo', 'done']);
+    assert.deepEqual(TASK_PRIORITIES, ['normal', 'high', 'urgent']);
+
+    const hearing = validateTaskPayload({
+      matterId: 'm1',
+      matterCode: '2026-DD-001',
+      title: '<b>Phiên hòa giải lần 1</b>',
+      kind: 'hearing',
+      dueAt: '2026-12-10T09:00',
+      location: 'TAND TP. Thủ Đức',
+      assignee: 'LS. Võ Văn Hoà',
+      status: 'todo',
+      priority: 'urgent',
+      notes: 'Chuẩn bị bản đồ hiện trạng',
+    });
+    assert.equal(hearing.title, 'Phiên hòa giải lần 1');
+    assert.equal(hearing.kind, 'hearing');
+    assert.equal(hearing.dueAt, '2026-12-10T09:00:00+07:00');
+
+    // Plain task allows empty dueAt, while hearing/deadline/meeting require dueAt
+    const plainTask = validateTaskPayload({
+      title: 'Soạn thảo thư yêu cầu bồi thường',
+      kind: 'task',
+      status: 'todo',
+      priority: 'normal',
+      dueAt: '',
+    });
+    assert.equal(plainTask.dueAt, '');
+
+    assert.throws(
+      () =>
+        validateTaskPayload({
+          title: 'Phiên tòa',
+          kind: 'hearing',
+          status: 'todo',
+          priority: 'high',
+          dueAt: '',
+        }),
+      { code: 'validation/invalid-input' }
+    );
+    assert.throws(
+      () => validateTaskPayload({ title: '  ', kind: 'task', status: 'todo', priority: 'normal' }),
+      { code: 'validation/invalid-input' }
+    );
+    assert.throws(
+      () => validateTaskPayload({ title: 'Test', kind: 'bad_kind', status: 'todo', priority: 'normal' }),
+      { code: 'validation/invalid-input' }
+    );
+
+    const patch = validateTaskPatch({ status: 'done', ignoredField: 'nope' });
+    assert.deepEqual(patch, { status: 'done' });
+    assert.throws(() => validateTaskPatch({ ignoredField: 'nope' }), { code: 'validation/invalid-input' });
+  });
+
+  it('partitions tasks into overdue, today, next7days, later, and done using GMT+7 calendar days', () => {
+    // now = 2026-12-05T10:00:00+07:00
+    const now = new Date('2026-12-05T03:00:00.000Z');
+    assert.equal(toVnDateKey(now), '2026-12-05');
+    // Boundary: 2026-12-05T18:00:00Z is 2026-12-06T01:00+07:00
+    assert.equal(toVnDateKey('2026-12-05T18:00:00Z'), '2026-12-06');
+
+    const tasks = [
+      { id: 't-over', title: 'Quá hạn hôm qua', kind: 'deadline', status: 'todo', priority: 'urgent', dueAt: '2026-12-04T17:00:00+07:00' },
+      { id: 't-over-time', title: 'Quá hạn lúc 8h sáng nay', kind: 'hearing', status: 'todo', priority: 'urgent', dueAt: '2026-12-05T08:00:00+07:00' },
+      { id: 't-today', title: 'Chiều nay họp', kind: 'meeting', status: 'todo', priority: 'high', dueAt: '2026-12-05T14:30:00+07:00' },
+      { id: 't-7d', title: 'Xử ngày 10/12', kind: 'hearing', status: 'todo', priority: 'high', dueAt: '2026-12-10T08:30:00+07:00' },
+      { id: 't-later', title: 'Cuối tháng', kind: 'task', status: 'todo', priority: 'normal', dueAt: '2026-12-28T09:00:00+07:00' },
+      { id: 't-nodate', title: 'Không có ngày', kind: 'task', status: 'todo', priority: 'normal', dueAt: '' },
+      { id: 't-done', title: 'Đã xong', kind: 'hearing', status: 'done', priority: 'normal', dueAt: '2026-12-04T09:00:00+07:00' },
+    ];
+
+    assert.equal(classifyTaskBucket(tasks[0], now), 'overdue');
+    assert.equal(classifyTaskBucket(tasks[1], now), 'overdue');
+    assert.equal(classifyTaskBucket(tasks[2], now), 'today');
+    assert.equal(classifyTaskBucket(tasks[3], now), 'next7days');
+    assert.equal(classifyTaskBucket(tasks[4], now), 'later');
+    assert.equal(classifyTaskBucket(tasks[6], now), 'done');
+
+    const grouped = partitionTasksForCalendar(tasks, now);
+    assert.deepEqual(grouped.overdue.map((t) => t.id), ['t-over', 't-over-time']);
+    assert.deepEqual(grouped.today.map((t) => t.id), ['t-today']);
+    assert.deepEqual(grouped.next7days.map((t) => t.id), ['t-7d']);
+    assert.deepEqual(grouped.later.map((t) => t.id), ['t-later', 't-nodate']);
+    assert.deepEqual(grouped.done.map((t) => t.id), ['t-done']);
+
+    const upcoming = getUpcomingHearingsAndDeadlines(tasks, now, 7);
+    assert.equal(upcoming.overdueCount, 2);
+    assert.deepEqual(upcoming.items.map((t) => t.id), ['t-over', 't-over-time', 't-today', 't-7d']);
+
+    const grid = buildMonthCalendarGrid(tasks, 2026, 12); // Dec 2026 starts Tuesday -> leading Monday Nov 30
+    assert.equal(grid.length % 7, 0);
+    assert.equal(grid[0].dateKey, '2026-11-30');
+    assert.equal(grid[0].inMonth, false);
+    const dec10 = grid.find((cell) => cell.dateKey === '2026-12-10');
+    assert.equal(dec10.inMonth, true);
+    assert.deepEqual(dec10.tasks.map((t) => t.id), ['t-7d']);
   });
 });

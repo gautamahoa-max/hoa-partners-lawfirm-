@@ -88,6 +88,7 @@ function formatScheduledLabel(date) {
 export default function CrmMobileShell({
   currentUser,
   inquiries = [],
+  tasks = [],
   phoneCounts,
   metrics,
   query,
@@ -391,7 +392,13 @@ export default function CrmMobileShell({
           isDataLoading ? (
             <div className="py-16 text-center text-[14px] text-[#6E6E73]">Đang tải số liệu KPI…</div>
           ) : (
-            <CrmKpiDashboard inquiries={inquiries} onDrillDown={handleMobileDrillDown} compact />
+            <CrmKpiDashboard
+              inquiries={inquiries}
+              tasks={tasks}
+              onOpenCalendar={() => setTab('schedule')}
+              onDrillDown={handleMobileDrillDown}
+              compact
+            />
           )
         ) : tab === 'account' ? (
           <div className="space-y-4">

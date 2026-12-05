@@ -6,7 +6,7 @@ const NAV_ITEMS = [
   { id: 'leads', label: 'Khách tiềm năng' },
   { id: 'matters', label: 'Vụ việc' },
   { id: 'contacts', label: 'Danh bạ & Xung đột' },
-  { id: 'calendar', label: 'Lịch & Việc', badgeTag: 'Đợt 2' },
+  { id: 'calendar', label: 'Lịch & Việc' },
   { id: 'billing', label: 'Tài chính', badgeTag: 'Đợt 3' },
 ];
 
@@ -16,6 +16,7 @@ export default function ClioSidebar({
   unconvertedNewCount = 0,
   openMattersCount = 0,
   contactsCount = 0,
+  urgentTasksCount = 0,
   onSelectSection,
   onBack,
   onLogout,
@@ -24,6 +25,7 @@ export default function ClioSidebar({
     leads: unconvertedNewCount,
     matters: openMattersCount,
     contacts: contactsCount,
+    calendar: urgentTasksCount,
   };
 
   return (

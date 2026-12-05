@@ -12,6 +12,8 @@ import { resolveDrillListLabel } from '../../utils/crmKpi';
 import ClioSidebar from './ClioSidebar';
 import ClioMattersView from './ClioMattersView';
 import ClioContactsView from './ClioContactsView';
+import ClioCalendarView from './ClioCalendarView';
+import { getUpcomingHearingsAndDeadlines } from '../../utils/crmClio';
 import CrmMobileShell from './CrmMobileShell';
 import CrmKpiDashboard from './CrmKpiDashboard';
 import CrmPipeline from './CrmPipeline';
@@ -44,6 +46,7 @@ export default function CrmWorkspace({
   contacts = [],
   matters = [],
   activities = [],
+  tasks = [],
   isDataLoading = false,
   dataError = '',
   onDismissError,
@@ -66,6 +69,9 @@ export default function CrmWorkspace({
   onDeleteMatter,
   onCreateActivity,
   onDeleteActivity,
+  onCreateTask,
+  onUpdateTask,
+  onDeleteTask,
 }) {
   const [section, setSection] = useState('overview'); // 'overview' | 'leads' | 'matters' | 'contacts' | 'calendar' | 'billing'
   const [activeList, setActiveList] = useState('all');
@@ -88,6 +94,10 @@ export default function CrmWorkspace({
   const openMattersCount = useMemo(
     () => matters.filter((m) => m.status === 'open').length,
     [matters]
+  );
+  const urgentTasksCount = useMemo(
+    () => getUpcomingHearingsAndDeadlines(tasks, new Date(), 7).items.length,
+    [tasks]
   );
 
   const filteredLeads = useMemo(() => {
@@ -205,6 +215,7 @@ export default function CrmWorkspace({
       <CrmMobileShell
         currentUser={currentUser}
         inquiries={inquiries}
+        tasks={tasks}
         phoneCounts={phoneCounts}
         metrics={metrics}
         query={query}
@@ -227,6 +238,7 @@ export default function CrmWorkspace({
           unconvertedNewCount={unconvertedNewCount}
           openMattersCount={openMattersCount}
           contactsCount={contacts.length}
+          urgentTasksCount={urgentTasksCount}
           onSelectSection={(nextSection) => {
             setSection(nextSection);
             setSelectedLeadId(null);
@@ -394,6 +406,9 @@ export default function CrmWorkspace({
                 <div className="h-full overflow-y-auto overflow-x-hidden p-5">
                   <CrmKpiDashboard
                     inquiries={inquiries}
+                    tasks={tasks}
+                    onOpenCalendar={() => setSection('calendar')}
+                    onOpenMatter={handleOpenMatter}
                     onDrillDown={(drillListId) => {
                       setActiveList(drillListId || 'all');
                       setQuery('');
@@ -407,6 +422,7 @@ export default function CrmWorkspace({
                   matters={matters}
                   contacts={contacts}
                   activities={activities}
+                  tasks={tasks}
                   selectedMatterId={activeMatterId}
                   onSelectMatter={setActiveMatterId}
                   onCreateMatter={onCreateMatter}
@@ -414,6 +430,9 @@ export default function CrmWorkspace({
                   onDeleteMatter={onDeleteMatter}
                   onCreateActivity={onCreateActivity}
                   onDeleteActivity={onDeleteActivity}
+                  onCreateTask={onCreateTask}
+                  onUpdateTask={onUpdateTask}
+                  onDeleteTask={onDeleteTask}
                 />
               ) : section === 'contacts' ? (
                 <ClioContactsView
@@ -426,19 +445,14 @@ export default function CrmWorkspace({
                   onOpenMatter={handleOpenMatter}
                 />
               ) : section === 'calendar' ? (
-                <div className="p-6 max-w-2xl">
-                  <div className="rounded-[14px] bg-white border border-black/[0.08] p-6 space-y-3">
-                    <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#0F2144]/10 text-[#0F2144] text-[11px] font-semibold">
-                      Đợt 2 theo Spec đã duyệt
-                    </span>
-                    <h2 className="text-[17px] font-semibold text-[#1D1D1F]">
-                      Lịch phiên tòa, Thời hiệu &amp; Công việc (Tasks)
-                    </h2>
-                    <p className="text-[13px] text-[#6E6E73] leading-relaxed">
-                      Phân hệ này sẽ quản lý toàn bộ lịch hẹn tòa án, thời hạn kháng cáo/thời hiệu theo từng Vụ việc và cho phép bấm 1 nút tải file <code>.ics</code> đưa thẳng vào Google Calendar / Apple Calendar.
-                    </p>
-                  </div>
-                </div>
+                <ClioCalendarView
+                  tasks={tasks}
+                  matters={matters}
+                  onCreateTask={onCreateTask}
+                  onUpdateTask={onUpdateTask}
+                  onDeleteTask={onDeleteTask}
+                  onOpenMatter={handleOpenMatter}
+                />
               ) : section === 'billing' ? (
                 <div className="p-6 max-w-2xl">
                   <div className="rounded-[14px] bg-white border border-black/[0.08] p-6 space-y-3">

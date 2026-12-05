@@ -8,6 +8,8 @@ import {
   validateMatterPayload,
   validateMatterPatch,
   validateActivityPayload,
+  validateTaskPayload,
+  validateTaskPatch,
   deriveMatterFromLead,
 } from '../../src/utils/crmClio';
 
@@ -431,11 +433,67 @@ const INITIAL_MOCK_ACTIVITIES = [
   },
 ];
 
+const INITIAL_MOCK_TASKS = [
+  {
+    id: 'task-01',
+    matterId: 'matter-01',
+    matterCode: '2026-TK-001',
+    title: 'Phiên họp kiểm tra chứng cứ & hòa giải lần 2',
+    kind: 'hearing',
+    dueAt: daysOffset(0, 14).toISOString(),
+    location: 'Phòng 04, TAND Quận 3, TP. HCM',
+    assignee: 'LS. Võ Văn Hoà',
+    status: 'todo',
+    priority: 'urgent',
+    notes: 'Mang theo bản chính trích lục khai sinh và vi bằng.',
+  },
+  {
+    id: 'task-02',
+    matterId: 'matter-01',
+    matterCode: '2026-TK-001',
+    title: 'Hạn nộp bản tự khai bổ sung của các đồng thừa kế',
+    kind: 'deadline',
+    dueAt: daysOffset(-1, 16).toISOString(),
+    location: 'TAND Quận 3',
+    assignee: 'LS. Võ Văn Hoà',
+    status: 'todo',
+    priority: 'high',
+    notes: 'Cần xác nhận lại chữ ký của người thừa kế thứ 3.',
+  },
+  {
+    id: 'task-03',
+    matterId: 'matter-01',
+    matterCode: '2026-TK-001',
+    title: 'Họp khách hàng rà soát phương án phân chia di sản',
+    kind: 'meeting',
+    dueAt: daysOffset(3, 10).toISOString(),
+    location: 'Văn phòng HQVN TP.HCM',
+    assignee: 'LS. Võ Văn Hoà',
+    status: 'todo',
+    priority: 'normal',
+    notes: '',
+  },
+  {
+    id: 'task-04',
+    matterId: 'matter-01',
+    matterCode: '2026-TK-001',
+    title: 'Thu thập sao kê định giá thửa đất Q.3',
+    kind: 'task',
+    dueAt: daysOffset(-3, 9).toISOString(),
+    location: '',
+    assignee: 'LS. Võ Văn Hoà',
+    status: 'done',
+    priority: 'normal',
+    notes: '',
+  },
+];
+
 function PrototypeApp() {
   const [inquiries, setInquiries] = useState(INITIAL_MOCK_INQUIRIES);
   const [contacts, setContacts] = useState(INITIAL_MOCK_CONTACTS);
   const [matters, setMatters] = useState(INITIAL_MOCK_MATTERS);
   const [activities, setActivities] = useState(INITIAL_MOCK_ACTIVITIES);
+  const [tasks, setTasks] = useState(INITIAL_MOCK_TASKS);
   const [notice, setNotice] = useState('');
 
   const handleUpdateFields = async (id, patch) => {
@@ -578,6 +636,28 @@ function PrototypeApp() {
 
   const handleDeleteActivity = (id) => setActivities((prev) => prev.filter((a) => a.id !== id));
 
+  const handleCreateTask = async (payload) => {
+    try {
+      const clean = validateTaskPayload(payload);
+      setTasks((prev) => [{ id: `task-${Date.now()}`, ...clean }, ...prev]);
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, error: err?.message };
+    }
+  };
+
+  const handleUpdateTask = async (id, patch) => {
+    try {
+      const clean = validateTaskPatch(patch);
+      setTasks((prev) => prev.map((t) => (t.id === id ? { ...t, ...clean } : t)));
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, error: err?.message };
+    }
+  };
+
+  const handleDeleteTask = (id) => setTasks((prev) => prev.filter((t) => t.id !== id));
+
   return (
     <CrmWorkspace
       currentUser={MOCK_USER}
@@ -585,6 +665,7 @@ function PrototypeApp() {
       contacts={contacts}
       matters={matters}
       activities={activities}
+      tasks={tasks}
       isDataLoading={false}
       dataError={notice}
       onDismissError={() => setNotice('')}
@@ -607,6 +688,9 @@ function PrototypeApp() {
       onDeleteMatter={handleDeleteMatter}
       onCreateActivity={handleCreateActivity}
       onDeleteActivity={handleDeleteActivity}
+      onCreateTask={handleCreateTask}
+      onUpdateTask={handleUpdateTask}
+      onDeleteTask={handleDeleteTask}
     />
   );
 }

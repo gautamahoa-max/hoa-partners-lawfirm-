@@ -17,12 +17,15 @@ import {
   validateMatterPayload,
   validateMatterPatch,
   validateActivityPayload,
+  validateTaskPayload,
+  validateTaskPatch,
   deriveMatterFromLead,
 } from '../utils/crmClio.js';
 
 const CONTACTS_COLLECTION = 'contacts';
 const MATTERS_COLLECTION = 'matters';
 const ACTIVITIES_COLLECTION = 'activities';
+const TASKS_COLLECTION = 'tasks';
 const CONSULTATIONS_COLLECTION = 'consultations';
 
 function subscribeOrderedCollection(name, orderField, onData, onError, maxResults) {
@@ -53,6 +56,10 @@ export function subscribeMatters(onData, onError, maxResults = 300) {
 
 export function subscribeActivities(onData, onError, maxResults = 500) {
   return subscribeOrderedCollection(ACTIVITIES_COLLECTION, 'createdAt', onData, onError, maxResults);
+}
+
+export function subscribeTasks(onData, onError, maxResults = 400) {
+  return subscribeOrderedCollection(TASKS_COLLECTION, 'createdAt', onData, onError, maxResults);
 }
 
 /**
@@ -232,4 +239,44 @@ export async function convertLeadToMatter(
     matterId: matterRef.id,
     matter: { id: matterRef.id, ...matterData },
   };
+}
+
+/**
+ * Create a new Task or Court Hearing document in Firestore.
+ */
+export async function createTask(payload, adminEmail = '') {
+  const clean = validateTaskPayload(payload);
+  const actor = typeof adminEmail === 'string' ? adminEmail.trim() : '';
+  const ref = await addDoc(collection(db, TASKS_COLLECTION), {
+    ...clean,
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+    updatedBy: actor,
+  });
+  return { id: ref.id, ...clean };
+}
+
+/**
+ * Update an existing Task or Court Hearing document in Firestore.
+ */
+export async function updateTask(id, patch, adminEmail = '') {
+  if (typeof id !== 'string' || !id.trim()) {
+    throw new Error('Task ID is required.');
+  }
+  const cleanPatch = validateTaskPatch(patch);
+  return updateDoc(doc(db, TASKS_COLLECTION, id), {
+    ...cleanPatch,
+    updatedAt: serverTimestamp(),
+    updatedBy: typeof adminEmail === 'string' ? adminEmail.trim() : '',
+  });
+}
+
+/**
+ * Delete a Task document by ID.
+ */
+export async function deleteTask(id) {
+  if (typeof id !== 'string' || !id.trim()) {
+    throw new Error('Task ID is required.');
+  }
+  return deleteDoc(doc(db, TASKS_COLLECTION, id));
 }

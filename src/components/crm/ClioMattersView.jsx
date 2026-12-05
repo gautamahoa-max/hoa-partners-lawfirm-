@@ -13,6 +13,7 @@ import {
 import { CRM_PRACTICE_AREAS, CRM_CONFLICT_STATES, suggestMatterCode, toDate } from '../../utils/crm';
 import { formatCurrency } from '../../utils/formatters';
 import { PRACTICE_AREA_LABELS, CONFLICT_META } from './crmTheme';
+import { MatterTasksPanel } from './ClioCalendarView';
 
 const DETAIL_TABS = [
   { id: 'overview', label: 'Tổng quan' },
@@ -31,11 +32,15 @@ const STATUS_BADGE = {
 function ClioMatterDetail({
   matter,
   activities = [],
+  tasks = [],
   onBackToList,
   onUpdateMatter,
   onDeleteMatter,
   onCreateActivity,
   onDeleteActivity,
+  onCreateTask,
+  onUpdateTask,
+  onDeleteTask,
 }) {
   const [activeTab, setActiveTab] = useState('overview');
   const [draft, setDraft] = useState({});
@@ -80,6 +85,10 @@ function ClioMatterDetail({
   const matterActivities = useMemo(
     () => (activities || []).filter((a) => a.matterId === matter.id),
     [activities, matter.id]
+  );
+  const openMatterTasksCount = useMemo(
+    () => (tasks || []).filter((t) => t.matterId === matter.id && t.status !== 'done').length,
+    [tasks, matter.id]
   );
 
   const handleSaveOverview = async (e) => {
@@ -224,7 +233,9 @@ function ClioMatterDetail({
                     : 'text-[#6E6E73] hover:text-[#1D1D1F] hover:bg-[#F5F5F7]'
                 }`}
               >
-                {tab.label}
+                {tab.id === 'calendar' && openMatterTasksCount > 0
+                  ? `${tab.label} (${openMatterTasksCount})`
+                  : tab.label}
               </button>
             );
           })}
@@ -583,12 +594,13 @@ function ClioMatterDetail({
         )}
 
         {activeTab === 'calendar' && (
-          <div className="max-w-2xl rounded-[14px] bg-white border border-black/[0.08] p-5 space-y-2">
-            <h3 className="text-[15px] font-semibold text-[#1D1D1F]">Công việc &amp; Lịch phiên tòa (Đợt 2)</h3>
-            <p className="text-[13px] text-[#6E6E73] leading-relaxed">
-              Phân hệ theo dõi thời hạn nộp đơn, lịch phiên tòa/hòa giải gắn với vụ việc này và nút tải file <code>.ics</code> đưa thẳng vào Apple Calendar / Google Calendar sẽ được triển khai ở <strong>Đợt 2</strong> theo đúng Spec đã duyệt.
-            </p>
-          </div>
+          <MatterTasksPanel
+            matter={matter}
+            tasks={tasks}
+            onCreateTask={onCreateTask}
+            onUpdateTask={onUpdateTask}
+            onDeleteTask={onDeleteTask}
+          />
         )}
 
         {activeTab === 'billing' && (
@@ -622,6 +634,7 @@ export default function ClioMattersView({
   matters = [],
   contacts = [],
   activities = [],
+  tasks = [],
   selectedMatterId = null,
   onSelectMatter,
   onCreateMatter,
@@ -629,6 +642,9 @@ export default function ClioMattersView({
   onDeleteMatter,
   onCreateActivity,
   onDeleteActivity,
+  onCreateTask,
+  onUpdateTask,
+  onDeleteTask,
 }) {
   const [statusFilter, setStatusFilter] = useState('all');
   const [stageFilter, setStageFilter] = useState('all');
@@ -664,6 +680,7 @@ export default function ClioMattersView({
       <ClioMatterDetail
         matter={selectedMatter}
         activities={activities}
+        tasks={tasks}
         onBackToList={() => onSelectMatter(null)}
         onUpdateMatter={onUpdateMatter}
         onDeleteMatter={async (id) => {
@@ -672,6 +689,9 @@ export default function ClioMattersView({
         }}
         onCreateActivity={onCreateActivity}
         onDeleteActivity={onDeleteActivity}
+        onCreateTask={onCreateTask}
+        onUpdateTask={onUpdateTask}
+        onDeleteTask={onDeleteTask}
       />
     );
   }
