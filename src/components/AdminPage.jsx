@@ -14,6 +14,20 @@ import {
   syncConsentCounterFloor,
   createManualConsultation,
 } from '../services/consultations';
+import {
+  subscribeContacts,
+  subscribeMatters,
+  subscribeActivities,
+  createContact,
+  updateContact,
+  deleteContact,
+  createMatter,
+  updateMatter,
+  deleteMatter,
+  createActivity,
+  deleteActivity,
+  convertLeadToMatter,
+} from '../services/crmEntities';
 import { deriveFallbackConsentNumber } from '../utils/formatters';
 import { CRM_FONT_STACK } from './crm/crmTheme';
 import CrmWorkspace from './crm/CrmWorkspace';
@@ -25,6 +39,9 @@ export default function AdminPage({ onBack }) {
   const [adminStatus, setAdminStatus] = useState('idle'); // 'idle' | 'checking' | 'authorized' | 'denied'
   const [authError, setAuthError] = useState('');
   const [inquiries, setInquiries] = useState([]);
+  const [contacts, setContacts] = useState([]);
+  const [matters, setMatters] = useState([]);
+  const [activities, setActivities] = useState([]);
   const [isDataLoading, setIsDataLoading] = useState(false);
   const [dataError, setDataError] = useState('');
   const [exportingPdfId, setExportingPdfId] = useState(null);
@@ -46,6 +63,9 @@ export default function AdminPage({ onBack }) {
   useEffect(() => {
     if (!currentUser) {
       setInquiries([]);
+      setContacts([]);
+      setMatters([]);
+      setActivities([]);
       setDataError('');
       return;
     }
@@ -57,7 +77,7 @@ export default function AdminPage({ onBack }) {
 
     getIdTokenResult(currentUser).catch(() => {});
 
-    const unsubscribe = subscribeConsultations(
+    const unsubConsultations = subscribeConsultations(
       (list) => {
         if (cancelled) return;
         setAdminStatus('authorized');
@@ -87,9 +107,21 @@ export default function AdminPage({ onBack }) {
       }
     );
 
+    const onEntityError = (err) => {
+      if (cancelled || err?.code === 'permission-denied') return;
+      console.error('Lỗi tải dữ liệu CRM:', err);
+    };
+
+    const unsubContacts = subscribeContacts((list) => !cancelled && setContacts(list), onEntityError);
+    const unsubMatters = subscribeMatters((list) => !cancelled && setMatters(list), onEntityError);
+    const unsubActivities = subscribeActivities((list) => !cancelled && setActivities(list), onEntityError);
+
     return () => {
       cancelled = true;
-      unsubscribe();
+      unsubConsultations();
+      unsubContacts();
+      unsubMatters();
+      unsubActivities();
     };
   }, [currentUser]);
 
@@ -216,6 +248,58 @@ export default function AdminPage({ onBack }) {
       }))
     );
   };
+
+  const runEntityAction = async (fn, fallbackMsg) => {
+    try {
+      setDataError('');
+      const res = await fn();
+      return { ok: true, ...(res && typeof res === 'object' ? res : {}) };
+    } catch (err) {
+      console.error(fallbackMsg, err);
+      const message = err?.message || fallbackMsg;
+      setDataError(message);
+      return { ok: false, error: message };
+    }
+  };
+
+  const handleConvertLead = (lead) =>
+    runEntityAction(
+      () =>
+        convertLeadToMatter(lead, {
+          existingContacts: contacts,
+          existingMatters: matters,
+          adminEmail: currentUser?.email || '',
+        }),
+      'Không thể chuyển Lead thành Vụ việc.'
+    );
+
+  const handleCreateContact = (payload) =>
+    runEntityAction(() => createContact(payload, currentUser?.email || ''), 'Không thể tạo liên hệ.');
+
+  const handleUpdateContact = (id, payload) =>
+    runEntityAction(() => updateContact(id, payload, currentUser?.email || ''), 'Không thể cập nhật liên hệ.');
+
+  const handleDeleteContact = async (id) => {
+    if (!window.confirm('Xóa liên hệ này khỏi Danh bạ?')) return;
+    await runEntityAction(() => deleteContact(id), 'Không thể xóa liên hệ.');
+  };
+
+  const handleCreateMatter = (payload) =>
+    runEntityAction(() => createMatter(payload, currentUser?.email || ''), 'Không thể tạo vụ việc.');
+
+  const handleUpdateMatter = (id, patch) =>
+    runEntityAction(() => updateMatter(id, patch, currentUser?.email || ''), 'Không thể cập nhật vụ việc.');
+
+  const handleDeleteMatter = async (id) => {
+    if (!window.confirm('Bạn có chắc chắn muốn xóa Vụ việc này khỏi hệ thống?')) return;
+    await runEntityAction(() => deleteMatter(id), 'Không thể xóa vụ việc.');
+  };
+
+  const handleCreateActivity = (payload) =>
+    runEntityAction(() => createActivity(payload, currentUser?.email || ''), 'Không thể lưu nhật ký.');
+
+  const handleDeleteActivity = (id) =>
+    runEntityAction(() => deleteActivity(id), 'Không thể xóa nhật ký.');
 
   if (isAuthLoading || (currentUser && adminStatus === 'checking')) {
     return (
@@ -350,6 +434,9 @@ export default function AdminPage({ onBack }) {
     <CrmWorkspace
       currentUser={currentUser}
       inquiries={inquiries}
+      contacts={contacts}
+      matters={matters}
+      activities={activities}
       isDataLoading={isDataLoading}
       dataError={dataError}
       onDismissError={() => setDataError('')}
@@ -363,6 +450,15 @@ export default function AdminPage({ onBack }) {
       exportingPdfId={exportingPdfId}
       onCreateManualLead={handleCreateManualLead}
       onExportCsv={handleExportCsv}
+      onConvertLead={handleConvertLead}
+      onCreateContact={handleCreateContact}
+      onUpdateContact={handleUpdateContact}
+      onDeleteContact={handleDeleteContact}
+      onCreateMatter={handleCreateMatter}
+      onUpdateMatter={handleUpdateMatter}
+      onDeleteMatter={handleDeleteMatter}
+      onCreateActivity={handleCreateActivity}
+      onDeleteActivity={handleDeleteActivity}
     />
   );
 }

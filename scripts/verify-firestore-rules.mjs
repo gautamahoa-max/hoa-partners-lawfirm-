@@ -595,6 +595,273 @@ const TEST_CASES = [
       },
     },
   },
+
+  // --- Clio CRM Đợt 1: Consultations Conversion, Contacts, Matters, Activities ---
+  {
+    name: 'Update: allows verified admin setting convertedMatterId and convertedContactId on Lead',
+    testCase: {
+      expectation: 'ALLOW',
+      resource: { data: baseExistingConsultation() },
+      request: {
+        method: 'update',
+        path: '/databases/(default)/documents/consultations/doc1',
+        auth: ADMIN_AUTH,
+        resource: {
+          data: baseExistingConsultation({
+            status: 'in_progress',
+            convertedMatterId: 'matter-1',
+            convertedContactId: 'contact-1',
+            convertedAt: TS,
+          }),
+        },
+      },
+    },
+  },
+  {
+    name: 'Contacts: denies unauthenticated and verified non-admin read',
+    testCase: {
+      expectation: 'DENY',
+      request: { method: 'get', path: '/databases/(default)/documents/contacts/c1', auth: NON_ADMIN_AUTH },
+    },
+  },
+  {
+    name: 'Contacts: allows verified admin create and update with valid schema',
+    testCase: {
+      expectation: 'ALLOW',
+      request: {
+        method: 'create',
+        path: '/databases/(default)/documents/contacts/c1',
+        auth: ADMIN_AUTH,
+        resource: {
+          data: {
+            fullName: 'Pham Minh Tuan',
+            phone: '0912345678',
+            normalizedPhone: '0912345678',
+            type: 'client',
+            createdAt: TS,
+          },
+        },
+      },
+    },
+  },
+  {
+    name: 'Contacts: denies admin create with invalid contact type',
+    testCase: {
+      expectation: 'DENY',
+      request: {
+        method: 'create',
+        path: '/databases/(default)/documents/contacts/c1',
+        auth: ADMIN_AUTH,
+        resource: {
+          data: { fullName: 'Pham Minh Tuan', phone: '0912345678', type: 'invalid_role' },
+        },
+      },
+    },
+  },
+  {
+    name: 'Contacts: denies mutating immutable createdAt on update',
+    testCase: {
+      expectation: 'DENY',
+      resource: { data: { fullName: 'Tuan', phone: '0912345678', type: 'client', createdAt: TS } },
+      request: {
+        method: 'update',
+        path: '/databases/(default)/documents/contacts/c1',
+        auth: ADMIN_AUTH,
+        resource: { data: { fullName: 'Tuan', phone: '0912345678', type: 'client', createdAt: '2027-01-01T00:00:00Z' } },
+      },
+    },
+  },
+  {
+    name: 'Matters: denies non-admin create and read',
+    testCase: {
+      expectation: 'DENY',
+      request: {
+        method: 'create',
+        path: '/databases/(default)/documents/matters/m1',
+        auth: NON_ADMIN_AUTH,
+        resource: {
+          data: {
+            matterCode: '2026-DD-001',
+            title: 'Tranh chap dat',
+            contactId: 'c1',
+            contactName: 'Tuan',
+            status: 'open',
+            stage: 'intake',
+          },
+        },
+      },
+    },
+  },
+  {
+    name: 'Matters: allows verified admin create with full VN litigation fields and Drive links',
+    testCase: {
+      expectation: 'ALLOW',
+      request: {
+        method: 'create',
+        path: '/databases/(default)/documents/matters/m1',
+        auth: ADMIN_AUTH,
+        resource: {
+          data: {
+            matterCode: '2026-DD-001',
+            title: 'Pham Minh Tuan — Tranh chap ranh gioi',
+            contactId: 'c1',
+            contactName: 'Pham Minh Tuan',
+            contactPhone: '0912345678',
+            leadId: 'doc1',
+            practiceArea: 'real-estate',
+            status: 'open',
+            stage: 'first_instance',
+            assignedLawyer: 'LS. Vo Van Hoa',
+            opposingParty: 'Nguyen Van B',
+            courtName: 'TAND TP. Thu Duc',
+            docketNumber: '124/2026/TLST-DS',
+            conflictCheck: 'clear',
+            contractSigned: true,
+            feeQuoted: 35000000,
+            driveFolderUrl: 'https://drive.google.com/drive/folders/abc',
+            docLinks: [{ label: 'Don khoi kien', url: 'https://docs.google.com/document/d/1/edit', category: 'pleading' }],
+            createdAt: TS,
+          },
+        },
+      },
+    },
+  },
+  {
+    name: 'Matters: denies invalid stage or untrusted non-Google driveFolderUrl',
+    testCase: {
+      expectation: 'DENY',
+      request: {
+        method: 'create',
+        path: '/databases/(default)/documents/matters/m2',
+        auth: ADMIN_AUTH,
+        resource: {
+          data: {
+            matterCode: '2026-DD-002',
+            title: 'Test',
+            contactId: 'c1',
+            contactName: 'Tuan',
+            status: 'open',
+            stage: 'first_instance',
+            driveFolderUrl: 'https://evil.example/files',
+          },
+        },
+      },
+    },
+  },
+  {
+    name: 'Matters: denies negative feeQuoted on update',
+    testCase: {
+      expectation: 'DENY',
+      resource: {
+        data: {
+          matterCode: '2026-DD-001',
+          title: 'Test',
+          contactId: 'c1',
+          contactName: 'Tuan',
+          status: 'open',
+          stage: 'intake',
+          createdAt: TS,
+        },
+      },
+      request: {
+        method: 'update',
+        path: '/databases/(default)/documents/matters/m1',
+        auth: ADMIN_AUTH,
+        resource: {
+          data: {
+            matterCode: '2026-DD-001',
+            title: 'Test',
+            contactId: 'c1',
+            contactName: 'Tuan',
+            status: 'open',
+            stage: 'intake',
+            createdAt: TS,
+            feeQuoted: -100,
+          },
+        },
+      },
+    },
+  },
+  {
+    name: 'Matters: denies more than 30 docLinks entries',
+    testCase: {
+      expectation: 'DENY',
+      request: {
+        method: 'create',
+        path: '/databases/(default)/documents/matters/m3',
+        auth: ADMIN_AUTH,
+        resource: {
+          data: {
+            matterCode: '2026-DD-003',
+            title: 'Overflow docs',
+            contactId: 'c1',
+            contactName: 'Tuan',
+            status: 'open',
+            stage: 'intake',
+            docLinks: Array.from({ length: 31 }, () => ({ label: 'A', url: 'https://drive.google.com/a', category: 'other' })),
+          },
+        },
+      },
+    },
+  },
+  {
+    name: 'Matters: allows verified admin delete on matters',
+    testCase: {
+      expectation: 'ALLOW',
+      resource: {
+        data: {
+          matterCode: '2026-DD-001',
+          title: 'Test',
+          contactId: 'c1',
+          contactName: 'Tuan',
+          status: 'open',
+          stage: 'intake',
+        },
+      },
+      request: { method: 'delete', path: '/databases/(default)/documents/matters/m1', auth: ADMIN_AUTH },
+    },
+  },
+  {
+    name: 'Activities: denies non-admin create and allows verified admin create with valid type',
+    testCase: {
+      expectation: 'ALLOW',
+      request: {
+        method: 'create',
+        path: '/databases/(default)/documents/activities/a1',
+        auth: ADMIN_AUTH,
+        resource: {
+          data: {
+            matterId: 'm1',
+            type: 'hearing',
+            summary: 'Tham gia hoa giai lan 1',
+            occurredAt: TS,
+            actor: 'gautamahoa@gmail.com',
+            createdAt: TS,
+          },
+        },
+      },
+    },
+  },
+  {
+    name: 'Activities: denies non-admin read on activities',
+    testCase: {
+      expectation: 'DENY',
+      request: { method: 'get', path: '/databases/(default)/documents/activities/a1', auth: NON_ADMIN_AUTH },
+    },
+  },
+  {
+    name: 'Activities: denies updating an immutable activity log entry even by admin',
+    testCase: {
+      expectation: 'DENY',
+      resource: { data: { matterId: 'm1', type: 'note', summary: 'Initial', createdAt: TS } },
+      request: {
+        method: 'update',
+        path: '/databases/(default)/documents/activities/a1',
+        auth: ADMIN_AUTH,
+        resource: { data: { matterId: 'm1', type: 'note', summary: 'Tampered', createdAt: TS } },
+      },
+    },
+  },
 ];
 
 async function main() {

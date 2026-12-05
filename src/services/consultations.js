@@ -537,6 +537,21 @@ export async function updateConsultation(id, patch, adminEmail) {
       throw createValidationError('driveUrl must be empty or a valid Google Drive/Docs HTTPS link (<= 300 chars).');
     }
   }
+  for (const idField of ['convertedMatterId', 'convertedContactId']) {
+    if (patch[idField] !== undefined) {
+      if (typeof patch[idField] !== 'string' || patch[idField].length > 128) {
+        throw createValidationError(`${idField} must be a string <= 128 chars.`);
+      }
+    }
+  }
+  if (patch.convertedAt !== undefined) {
+    const val = patch.convertedAt;
+    const okStr = typeof val === 'string' && val.length <= 50;
+    const okDate = val instanceof Date && !Number.isNaN(val.getTime());
+    if (!okStr && !okDate) {
+      throw createValidationError('convertedAt must be a Date or ISO string <= 50 chars.');
+    }
+  }
 
   // Keep createdAt and consent evidence immutable per firestore.rules
   const {

@@ -5,10 +5,13 @@ import {
   matchesInquiry,
   groupByStatus,
   computeCrmMetrics,
+  getStatus,
 } from '../../utils/crm';
 import { CRM_FONT_STACK } from './crmTheme';
 import { resolveDrillListLabel } from '../../utils/crmKpi';
-import CrmSidebar from './CrmSidebar';
+import ClioSidebar from './ClioSidebar';
+import ClioMattersView from './ClioMattersView';
+import ClioContactsView from './ClioContactsView';
 import CrmMobileShell from './CrmMobileShell';
 import CrmKpiDashboard from './CrmKpiDashboard';
 import CrmPipeline from './CrmPipeline';
@@ -16,31 +19,31 @@ import CrmTable from './CrmTable';
 import CrmInspector from './CrmInspector';
 import ManualLeadSheet from './ManualLeadSheet';
 
-const SIDEBAR_NATIVE_LISTS = new Set([
-  'all',
-  'new',
-  'contacted',
-  'in_progress',
-  'completed',
-  'source:web',
-  'source:zalo',
-  'source:hotline',
-  'source:office',
-  'duplicates',
-  'missing_consent',
-  'retention_expired',
-  'unpaid_balance',
-  'high_priority',
-  'scheduled',
-]);
+const LEAD_FILTER_PILLS = [
+  { id: 'all', label: 'Tất cả' },
+  { id: 'new', label: 'Mới' },
+  { id: 'contacted', label: 'Đã liên hệ' },
+  { id: 'in_progress', label: 'Đang thụ lý' },
+  { id: 'completed', label: 'Hoàn tất' },
+  { id: 'unpaid_balance', label: 'Còn công nợ' },
+  { id: 'retention_expired', label: 'Quá hạn 24 tháng' },
+];
 
-function resolveListTitle(listId) {
-  return resolveDrillListLabel(listId);
-}
+const SECTION_TITLES = {
+  overview: 'Tổng quan văn phòng',
+  leads: 'Khách tiềm năng (Leads)',
+  matters: 'Quản lý Vụ việc (Matters)',
+  contacts: 'Danh bạ & Xung đột lợi ích',
+  calendar: 'Công việc & Lịch phiên tòa',
+  billing: 'Tài chính & Thu phí',
+};
 
 export default function CrmWorkspace({
   currentUser,
   inquiries = [],
+  contacts = [],
+  matters = [],
+  activities = [],
   isDataLoading = false,
   dataError = '',
   onDismissError,
@@ -54,12 +57,22 @@ export default function CrmWorkspace({
   exportingPdfId = null,
   onCreateManualLead,
   onExportCsv,
+  onConvertLead,
+  onCreateContact,
+  onUpdateContact,
+  onDeleteContact,
+  onCreateMatter,
+  onUpdateMatter,
+  onDeleteMatter,
+  onCreateActivity,
+  onDeleteActivity,
 }) {
+  const [section, setSection] = useState('overview'); // 'overview' | 'leads' | 'matters' | 'contacts' | 'calendar' | 'billing'
   const [activeList, setActiveList] = useState('all');
   const [query, setQuery] = useState('');
-  const [view, setView] = useState('dashboard'); // 'dashboard' | 'pipeline' | 'list'
-  const [lastCaseView, setLastCaseView] = useState('pipeline');
-  const [selectedId, setSelectedId] = useState(null);
+  const [leadsView, setLeadsView] = useState('pipeline'); // 'pipeline' | 'list'
+  const [selectedLeadId, setSelectedLeadId] = useState(null);
+  const [activeMatterId, setActiveMatterId] = useState(null);
   const [showManualSheet, setShowManualSheet] = useState(false);
   const [sortDesc, setSortDesc] = useState(true);
 
@@ -67,19 +80,41 @@ export default function CrmWorkspace({
 
   const phoneCounts = useMemo(() => buildPhoneCounts(inquiries), [inquiries]);
   const metrics = useMemo(() => computeCrmMetrics(inquiries), [inquiries]);
-  const listTitle = resolveListTitle(activeList);
 
-  const filtered = useMemo(() => {
+  const unconvertedNewCount = useMemo(
+    () => inquiries.filter((i) => getStatus(i) === 'new' && !i.convertedMatterId).length,
+    [inquiries]
+  );
+  const openMattersCount = useMemo(
+    () => matters.filter((m) => m.status === 'open').length,
+    [matters]
+  );
+
+  const filteredLeads = useMemo(() => {
     const scoped = filterBySmartList(inquiries, activeList, phoneCounts);
     if (!query.trim()) return scoped;
     return scoped.filter((item) => matchesInquiry(item, query, inquiries));
   }, [inquiries, activeList, phoneCounts, query]);
 
-  const grouped = useMemo(() => groupByStatus(filtered), [filtered]);
-  const selectedItem = useMemo(
-    () => inquiries.find((row) => row.id === selectedId) || null,
-    [inquiries, selectedId]
+  const groupedLeads = useMemo(() => groupByStatus(filteredLeads), [filteredLeads]);
+  const selectedLead = useMemo(
+    () => inquiries.find((row) => row.id === selectedLeadId) || null,
+    [inquiries, selectedLeadId]
   );
+
+  const handleOpenMatter = (matterId) => {
+    setSelectedLeadId(null);
+    setActiveMatterId(matterId);
+    setSection('matters');
+  };
+
+  const handleConvertAndOpen = async (lead) => {
+    if (!onConvertLead) return;
+    const res = await onConvertLead(lead);
+    if (res?.ok && res.matterId) {
+      handleOpenMatter(res.matterId);
+    }
+  };
 
   // Global keyboard shortcuts (⌘K / / search, n new lead, Esc dismiss)
   useEffect(() => {
@@ -87,8 +122,8 @@ export default function CrmWorkspace({
       if (e.key === 'Escape') {
         if (showManualSheet) {
           setShowManualSheet(false);
-        } else if (selectedId) {
-          setSelectedId(null);
+        } else if (selectedLeadId) {
+          setSelectedLeadId(null);
         }
         return;
       }
@@ -118,7 +153,7 @@ export default function CrmWorkspace({
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [showManualSheet, selectedId]);
+  }, [showManualSheet, selectedLeadId]);
 
   // Lock outer document scroll & bounce so iOS mobile shell and inspector stay rock-solid
   useEffect(() => {
@@ -158,13 +193,15 @@ export default function CrmWorkspace({
     };
   }, []);
 
+  const showLeadToolbar = section === 'leads';
+
   return (
     <div
       id="main-content"
       style={{ fontFamily: CRM_FONT_STACK }}
       className="fixed inset-0 lg:static lg:h-[100dvh] w-full flex overflow-hidden overscroll-none bg-[#F5F5F7] text-[#1D1D1F] text-[13px] text-left antialiased"
     >
-      {/* Dedicated iPhone 15 Pro iOS Mobile CRM (< lg) */}
+      {/* Dedicated iPhone Mobile CRM (< lg) */}
       <CrmMobileShell
         currentUser={currentUser}
         inquiries={inquiries}
@@ -175,26 +212,26 @@ export default function CrmWorkspace({
         isDataLoading={isDataLoading}
         dataError={dataError}
         onDismissError={onDismissError}
-        onSelect={setSelectedId}
+        onSelect={setSelectedLeadId}
         onOpenManual={() => setShowManualSheet(true)}
         onExportCsv={onExportCsv}
         onBack={onBack}
         onLogout={onLogout}
       />
 
-      {/* Desktop 3-Pane macOS CRM (>= lg) */}
+      {/* Desktop Clio Shell (>= lg) */}
       <div className="hidden lg:flex flex-1 min-w-0 h-full overflow-hidden">
-        <CrmSidebar
+        <ClioSidebar
           currentUser={currentUser}
-          inquiries={inquiries}
-          phoneCounts={phoneCounts}
-          activeList={activeList}
-          isDashboard={view === 'dashboard'}
-          onOpenDashboard={() => setView('dashboard')}
-          onSelectList={(nextList) => {
-            setActiveList(nextList);
-            if (view === 'dashboard') {
-              setView(lastCaseView);
+          activeSection={section}
+          unconvertedNewCount={unconvertedNewCount}
+          openMattersCount={openMattersCount}
+          contactsCount={contacts.length}
+          onSelectSection={(nextSection) => {
+            setSection(nextSection);
+            setSelectedLeadId(null);
+            if (nextSection !== 'matters') {
+              setActiveMatterId(null);
             }
           }}
           onBack={onBack}
@@ -202,19 +239,19 @@ export default function CrmWorkspace({
         />
 
         <div className="flex-1 min-w-0 flex flex-col overflow-hidden">
-          {/* Vibrancy Top Toolbar */}
-          <header className="bg-white/70 backdrop-blur-xl border-b border-black/[0.08] px-5 py-3 flex items-center justify-between gap-3">
+          {/* Top Bar */}
+          <header className="bg-white/75 backdrop-blur-xl border-b border-black/[0.08] px-5 py-3 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <h1 className="text-[22px] font-semibold tracking-tight text-[#1D1D1F] truncate">
-                {view === 'dashboard' ? 'Tổng quan KPI' : listTitle}
+              <h1 className="text-[20px] font-semibold tracking-tight text-[#1D1D1F] truncate">
+                {SECTION_TITLES[section] || 'HQVN Legal CRM'}
               </h1>
             </div>
 
             <div className="flex items-center gap-2 justify-end">
-              {/* Search Input */}
-              <div className="relative w-64">
+              {/* Quick Lead Search */}
+              <div className="relative w-60">
                 <label htmlFor="crm-search" className="sr-only">
-                  Tìm kiếm hồ sơ
+                  Tìm kiếm khách tiềm năng
                 </label>
                 <input
                   ref={searchInputRef}
@@ -224,130 +261,110 @@ export default function CrmWorkspace({
                   onChange={(e) => {
                     const nextQuery = e.target.value;
                     setQuery(nextQuery);
-                    if (nextQuery.trim() && view === 'dashboard') {
-                      setView('list');
-                      setLastCaseView('list');
+                    if (nextQuery.trim() && section === 'overview') {
+                      setSection('leads');
+                      setLeadsView('list');
                     }
                   }}
-                  placeholder="Tìm hồ sơ, SĐT... (⌘K)"
+                  placeholder="Tìm Lead, SĐT... (⌘K)"
                   className="w-full px-3 py-1.5 pr-12 rounded-[8px] border border-black/[0.12] bg-white/90 text-[13px] text-[#1D1D1F] placeholder:text-[#6E6E73] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
                 />
                 {query && (
                   <button
                     type="button"
                     onClick={() => setQuery('')}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded-[6px] text-[11px] font-medium text-[#6E6E73] hover:text-[#1D1D1F] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded-[6px] text-[11px] font-medium text-[#6E6E73] hover:text-[#1D1D1F]"
                   >
                     Xóa
                   </button>
                 )}
               </div>
 
-              {/* Segmented View Switcher */}
-              <div
-                role="group"
-                aria-label="Chế độ hiển thị"
-                className="inline-flex p-0.5 rounded-[8px] bg-[#EBEBF0] border border-black/[0.06]"
-              >
-                <button
-                  type="button"
-                  aria-pressed={view === 'dashboard'}
-                  onClick={() => setView('dashboard')}
-                  className={`px-3 py-1 rounded-[6px] text-[12px] font-medium transition-colors motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] ${
-                    view === 'dashboard'
-                      ? 'bg-white text-[#1D1D1F] shadow-sm'
-                      : 'text-[#6E6E73] hover:text-[#1D1D1F]'
-                  }`}
+              {showLeadToolbar && (
+                <div
+                  role="group"
+                  aria-label="Chế độ hiển thị Leads"
+                  className="inline-flex p-0.5 rounded-[8px] bg-[#EBEBF0] border border-black/[0.06]"
                 >
-                  Tổng quan
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={view === 'pipeline'}
-                  onClick={() => {
-                    setView('pipeline');
-                    setLastCaseView('pipeline');
-                  }}
-                  className={`px-3 py-1 rounded-[6px] text-[12px] font-medium transition-colors motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] ${
-                    view === 'pipeline'
-                      ? 'bg-white text-[#1D1D1F] shadow-sm'
-                      : 'text-[#6E6E73] hover:text-[#1D1D1F]'
-                  }`}
-                >
-                  Pipeline
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={view === 'list'}
-                  onClick={() => {
-                    setView('list');
-                    setLastCaseView('list');
-                  }}
-                  className={`px-3 py-1 rounded-[6px] text-[12px] font-medium transition-colors motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] ${
-                    view === 'list'
-                      ? 'bg-white text-[#1D1D1F] shadow-sm'
-                      : 'text-[#6E6E73] hover:text-[#1D1D1F]'
-                  }`}
-                >
-                  Danh sách
-                </button>
-              </div>
+                  <button
+                    type="button"
+                    aria-pressed={leadsView === 'pipeline'}
+                    onClick={() => setLeadsView('pipeline')}
+                    className={`px-3 py-1 rounded-[6px] text-[12px] font-medium transition-colors ${
+                      leadsView === 'pipeline' ? 'bg-white text-[#1D1D1F] shadow-sm' : 'text-[#6E6E73]'
+                    }`}
+                  >
+                    Pipeline
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={leadsView === 'list'}
+                    onClick={() => setLeadsView('list')}
+                    className={`px-3 py-1 rounded-[6px] text-[12px] font-medium transition-colors ${
+                      leadsView === 'list' ? 'bg-white text-[#1D1D1F] shadow-sm' : 'text-[#6E6E73]'
+                    }`}
+                  >
+                    Danh sách
+                  </button>
+                </div>
+              )}
 
               <button
                 type="button"
                 onClick={() => setShowManualSheet(true)}
-                className="px-3.5 py-1.5 rounded-[8px] bg-[#0F2144] hover:bg-[#162A56] text-white text-[13px] font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] transition-colors motion-reduce:transition-none"
+                className="px-3.5 py-1.5 rounded-[8px] bg-[#0F2144] hover:bg-[#162A56] text-white text-[13px] font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] transition-colors"
               >
-                Ghi nhận liên hệ
+                + Ghi nhận Lead
               </button>
 
-              <button
-                type="button"
-                disabled={filtered.length === 0}
-                onClick={() => onExportCsv(filtered)}
-                className="px-3 py-1.5 rounded-[8px] border border-black/[0.12] bg-white hover:bg-[#F5F5F7] disabled:opacity-40 disabled:cursor-not-allowed text-[#1D1D1F] text-[13px] font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] transition-colors motion-reduce:transition-none"
-              >
-                Xuất CSV
-              </button>
+              {showLeadToolbar && (
+                <button
+                  type="button"
+                  disabled={filteredLeads.length === 0}
+                  onClick={() => onExportCsv(filteredLeads)}
+                  className="px-3 py-1.5 rounded-[8px] border border-black/[0.12] bg-white hover:bg-[#F5F5F7] disabled:opacity-40 text-[#1D1D1F] text-[13px] font-medium"
+                >
+                  Xuất CSV
+                </button>
+              )}
             </div>
           </header>
 
-          {/* Inline Metrics Strip & KPI Drill Banner (when viewing cases) */}
-          {view !== 'dashboard' && (
+          {/* Compact Filter Pills on Leads Section */}
+          {showLeadToolbar && (
             <div className="px-5 py-2 bg-white/60 border-b border-black/[0.08] flex flex-wrap items-center justify-between gap-2 text-[12px]">
-              <div className="flex flex-wrap items-center gap-y-1 divide-x divide-black/[0.08]">
-                <div className="pr-4 flex items-baseline gap-1.5">
-                  <span className="text-[#6E6E73]">Tổng hồ sơ</span>
-                  <span className="font-semibold text-[#1D1D1F] tabular-nums">{metrics.total}</span>
-                </div>
-                <div className="px-4 flex items-baseline gap-1.5">
-                  <span className="text-[#6E6E73]">Chờ tiếp nhận</span>
-                  <span className="font-semibold text-[#C93400] tabular-nums">{metrics.pending}</span>
-                </div>
-                <div className="px-4 flex items-baseline gap-1.5">
-                  <span className="text-[#6E6E73]">7 ngày qua</span>
-                  <span className="font-semibold text-[#1D1D1F] tabular-nums">{metrics.last7Days}</span>
-                </div>
-                <div className="pl-4 flex items-baseline gap-1.5">
-                  <span className="text-[#6E6E73]">Tỷ lệ hoàn tất</span>
-                  <span className="font-semibold text-[#248A3D] tabular-nums">
-                    {metrics.completionRate}%
-                  </span>
-                </div>
-              </div>
-
-              {!SIDEBAR_NATIVE_LISTS.has(activeList) && (
-                <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-[8px] bg-[#0F2144]/[0.08] text-[#0F2144]">
-                  <span className="font-medium">Đang lọc từ KPI: {listTitle}</span>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {LEAD_FILTER_PILLS.map((pill) => {
+                  const active = activeList === pill.id;
+                  return (
+                    <button
+                      key={pill.id}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setActiveList(pill.id)}
+                      className={`px-2.5 py-1 rounded-full font-medium border transition-colors ${
+                        active
+                          ? 'bg-[#0F2144] text-white border-[#0F2144]'
+                          : 'bg-white text-[#6E6E73] border-black/[0.1] hover:text-[#1D1D1F]'
+                      }`}
+                    >
+                      {pill.label}
+                    </button>
+                  );
+                })}
+                {!LEAD_FILTER_PILLS.some((p) => p.id === activeList) && (
                   <button
                     type="button"
                     onClick={() => setActiveList('all')}
-                    className="font-semibold text-[#0071E3] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] rounded"
+                    className="px-2.5 py-1 rounded-full bg-[#0F2144]/10 text-[#0F2144] font-medium"
                   >
-                    Bỏ lọc
+                    {resolveDrillListLabel(activeList)} ×
                   </button>
-                </div>
-              )}
+                )}
+              </div>
+              <span className="text-[#6E6E73] tabular-nums">
+                Hiển thị {filteredLeads.length} / {inquiries.length} Leads
+              </span>
             </div>
           )}
 
@@ -360,7 +377,7 @@ export default function CrmWorkspace({
               <button
                 type="button"
                 onClick={onDismissError}
-                className="px-2 py-1 rounded-[6px] font-medium hover:bg-black/[0.05] shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
+                className="px-2 py-1 rounded-[6px] font-medium hover:bg-black/[0.05] shrink-0"
               >
                 Đóng
               </button>
@@ -371,72 +388,102 @@ export default function CrmWorkspace({
             <div className="flex-1 min-w-0 overflow-hidden">
               {isDataLoading ? (
                 <div className="h-full flex items-center justify-center text-[13px] text-[#6E6E73]">
-                  Đang tải hồ sơ…
+                  Đang tải dữ liệu văn phòng…
                 </div>
-              ) : view === 'dashboard' ? (
+              ) : section === 'overview' ? (
                 <div className="h-full overflow-y-auto overflow-x-hidden p-5">
                   <CrmKpiDashboard
                     inquiries={inquiries}
                     onDrillDown={(drillListId) => {
                       setActiveList(drillListId || 'all');
                       setQuery('');
-                      setView('list');
-                      setLastCaseView('list');
+                      setSection('leads');
+                      setLeadsView('list');
                     }}
                   />
                 </div>
-              ) : filtered.length === 0 ? (
-                <div className="h-full flex flex-col items-center justify-center px-6 text-center space-y-3">
-                  <p className="text-[15px] font-medium text-[#1D1D1F]">
-                    Chưa có hồ sơ khớp bộ lọc.
-                  </p>
-                  <div className="flex flex-wrap items-center justify-center gap-2">
-                    {query && (
-                      <button
-                        type="button"
-                        onClick={() => setQuery('')}
-                        className="px-3.5 py-1.5 rounded-[8px] border border-black/[0.12] bg-white hover:bg-[#EBEBF0] text-[13px] font-medium text-[#1D1D1F] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
-                      >
-                        Xóa từ khóa
-                      </button>
-                    )}
-                    {activeList !== 'all' && (
-                      <button
-                        type="button"
-                        onClick={() => setActiveList('all')}
-                        className="px-3.5 py-1.5 rounded-[8px] bg-[#0F2144] hover:bg-[#162A56] text-white text-[13px] font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
-                      >
-                        Chọn Tất cả
-                      </button>
-                    )}
-                    {!query && activeList === 'all' && (
-                      <button
-                        type="button"
-                        onClick={() => setShowManualSheet(true)}
-                        className="px-3.5 py-1.5 rounded-[8px] bg-[#0F2144] hover:bg-[#162A56] text-white text-[13px] font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
-                      >
-                        Ghi nhận liên hệ đầu tiên
-                      </button>
-                    )}
+              ) : section === 'matters' ? (
+                <ClioMattersView
+                  matters={matters}
+                  contacts={contacts}
+                  activities={activities}
+                  selectedMatterId={activeMatterId}
+                  onSelectMatter={setActiveMatterId}
+                  onCreateMatter={onCreateMatter}
+                  onUpdateMatter={onUpdateMatter}
+                  onDeleteMatter={onDeleteMatter}
+                  onCreateActivity={onCreateActivity}
+                  onDeleteActivity={onDeleteActivity}
+                />
+              ) : section === 'contacts' ? (
+                <ClioContactsView
+                  contacts={contacts}
+                  matters={matters}
+                  leads={inquiries}
+                  onCreateContact={onCreateContact}
+                  onUpdateContact={onUpdateContact}
+                  onDeleteContact={onDeleteContact}
+                  onOpenMatter={handleOpenMatter}
+                />
+              ) : section === 'calendar' ? (
+                <div className="p-6 max-w-2xl">
+                  <div className="rounded-[14px] bg-white border border-black/[0.08] p-6 space-y-3">
+                    <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#0F2144]/10 text-[#0F2144] text-[11px] font-semibold">
+                      Đợt 2 theo Spec đã duyệt
+                    </span>
+                    <h2 className="text-[17px] font-semibold text-[#1D1D1F]">
+                      Lịch phiên tòa, Thời hiệu &amp; Công việc (Tasks)
+                    </h2>
+                    <p className="text-[13px] text-[#6E6E73] leading-relaxed">
+                      Phân hệ này sẽ quản lý toàn bộ lịch hẹn tòa án, thời hạn kháng cáo/thời hiệu theo từng Vụ việc và cho phép bấm 1 nút tải file <code>.ics</code> đưa thẳng vào Google Calendar / Apple Calendar.
+                    </p>
                   </div>
                 </div>
-              ) : view === 'pipeline' ? (
+              ) : section === 'billing' ? (
+                <div className="p-6 max-w-2xl">
+                  <div className="rounded-[14px] bg-white border border-black/[0.08] p-6 space-y-3">
+                    <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#0F2144]/10 text-[#0F2144] text-[11px] font-semibold">
+                      Đợt 3 theo Spec đã duyệt
+                    </span>
+                    <h2 className="text-[17px] font-semibold text-[#1D1D1F]">
+                      Thu phí nhiều đợt &amp; Giấy đề nghị thanh toán
+                    </h2>
+                    <p className="text-[13px] text-[#6E6E73] leading-relaxed">
+                      Phân hệ này sẽ chia nhiều đợt thanh toán, theo dõi chi phí tạm ứng/tố tụng và in mẫu Giấy đề nghị thanh toán chuẩn HQVN.
+                    </p>
+                  </div>
+                </div>
+              ) : filteredLeads.length === 0 ? (
+                <div className="h-full flex flex-col items-center justify-center px-6 text-center space-y-3">
+                  <p className="text-[15px] font-medium text-[#1D1D1F]">Chưa có Lead khớp bộ lọc.</p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setQuery('');
+                      setActiveList('all');
+                    }}
+                    className="px-3.5 py-1.5 rounded-[8px] bg-[#0F2144] text-white text-[13px] font-medium"
+                  >
+                    Xem tất cả Leads
+                  </button>
+                </div>
+              ) : leadsView === 'pipeline' ? (
                 <CrmPipeline
-                  grouped={grouped}
+                  grouped={groupedLeads}
                   phoneCounts={phoneCounts}
-                  selectedId={selectedId}
-                  onSelect={setSelectedId}
+                  selectedId={selectedLeadId}
+                  onSelect={setSelectedLeadId}
                   onUpdateStatus={onUpdateStatus}
                 />
               ) : (
                 <CrmTable
-                  items={filtered}
+                  items={filteredLeads}
                   allInquiries={inquiries}
                   phoneCounts={phoneCounts}
-                  selectedId={selectedId}
+                  selectedId={selectedLeadId}
                   sortDesc={sortDesc}
                   onToggleSort={() => setSortDesc((prev) => !prev)}
-                  onSelect={setSelectedId}
+                  onSelect={setSelectedLeadId}
                 />
               )}
             </div>
@@ -444,19 +491,21 @@ export default function CrmWorkspace({
         </div>
       </div>
 
-      {/* Shared Inspector: Full-screen iOS sheet on < lg, 400px docked right pane on >= lg */}
-      {selectedItem && (
+      {/* Shared Inspector: Lead detail + 1-click Convert to Matter */}
+      {selectedLead && (
         <CrmInspector
-          item={selectedItem}
+          item={selectedLead}
           allInquiries={inquiries}
           exportingPdfId={exportingPdfId}
-          onClose={() => setSelectedId(null)}
-          onSelect={setSelectedId}
+          onClose={() => setSelectedLeadId(null)}
+          onSelect={setSelectedLeadId}
           onUpdateStatus={onUpdateStatus}
           onSaveNotes={onSaveNotes}
           onUpdateFields={onUpdateFields}
           onExportPdf={onExportPdf}
           onDelete={onDelete}
+          onConvertLead={handleConvertAndOpen}
+          onOpenMatter={handleOpenMatter}
         />
       )}
 

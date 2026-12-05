@@ -3,6 +3,13 @@ import { createRoot } from 'react-dom/client';
 import '../../src/index.css';
 import CrmWorkspace from '../../src/components/crm/CrmWorkspace';
 import { isValidPhone, normalizePhone, sanitizeInput } from '../../src/utils/security';
+import {
+  validateContactPayload,
+  validateMatterPayload,
+  validateMatterPatch,
+  validateActivityPayload,
+  deriveMatterFromLead,
+} from '../../src/utils/crmClio';
 
 const daysOffset = (days, hour = 9) => {
   const d = new Date();
@@ -345,8 +352,90 @@ const MOCK_USER = {
   photoURL: '',
 };
 
+const INITIAL_MOCK_CONTACTS = [
+  {
+    id: 'contact-01',
+    fullName: 'Phạm Hoàng Yến',
+    phone: '0977234901',
+    normalizedPhone: '0977234901',
+    email: 'yen.pham@phuongnamcorp.com',
+    type: 'client',
+    idNumber: '079185004411',
+    address: 'Quận 3, TP. Hồ Chí Minh',
+    notes: 'Khách hàng đại diện đồng thừa kế tại Q.3.',
+  },
+  {
+    id: 'contact-02',
+    fullName: 'Ông Nguyễn Văn Hùng',
+    phone: '0903111222',
+    normalizedPhone: '0903111222',
+    type: 'opposing',
+    idNumber: '079072009988',
+    address: 'TP. Thủ Đức, TP. Hồ Chí Minh',
+    notes: 'Bên bị đơn trong tranh chấp ranh giới đất tại Hiệp Bình Chánh.',
+  },
+];
+
+const INITIAL_MOCK_MATTERS = [
+  {
+    id: 'matter-01',
+    matterCode: '2026-TK-001',
+    title: 'Phạm Hoàng Yến — Khai nhận & phân chia di sản thừa kế',
+    contactId: 'contact-01',
+    contactName: 'Phạm Hoàng Yến',
+    contactPhone: '0977234901',
+    leadId: 'mock-05',
+    practiceArea: 'inheritance',
+    status: 'open',
+    stage: 'first_instance',
+    assignedLawyer: 'LS. Võ Văn Hoà',
+    opposingParty: 'Ông Phạm Hoàng Nam',
+    courtName: 'TAND Quận 3, TP. HCM',
+    docketNumber: '88/2026/TLST-DS',
+    conflictCheck: 'clear',
+    contractSigned: true,
+    feeQuoted: 50000000,
+    driveFolderUrl: 'https://drive.google.com/drive/folders/demo-tk-001',
+    docLinks: [
+      {
+        label: 'Hợp đồng dịch vụ pháp lý 2026-TK-001',
+        url: 'https://docs.google.com/document/d/demo-hd/edit',
+        category: 'contract',
+      },
+      {
+        label: 'Đơn khởi kiện chia di sản',
+        url: 'https://docs.google.com/document/d/demo-don/edit',
+        category: 'pleading',
+      },
+    ],
+    notes: 'Đang thụ lý sơ thẩm tại TAND Quận 3. Đã hoàn tất xác minh hàng thừa kế thứ nhất.',
+  },
+];
+
+const INITIAL_MOCK_ACTIVITIES = [
+  {
+    id: 'act-01',
+    matterId: 'matter-01',
+    type: 'hearing',
+    summary: 'Tham dự phiên họp kiểm tra việc giao nộp, tiếp cận chứng cứ tại TAND Quận 3.',
+    occurredAt: daysOffset(-2, 9).toISOString(),
+    actor: 'gautamahoa@gmail.com',
+  },
+  {
+    id: 'act-02',
+    matterId: 'matter-01',
+    type: 'system',
+    summary: 'Khởi tạo vụ việc 2026-TK-001 từ hồ sơ tiếp nhận (05/2026/TCT-HCS).',
+    occurredAt: daysOffset(-5, 10).toISOString(),
+    actor: 'gautamahoa@gmail.com',
+  },
+];
+
 function PrototypeApp() {
   const [inquiries, setInquiries] = useState(INITIAL_MOCK_INQUIRIES);
+  const [contacts, setContacts] = useState(INITIAL_MOCK_CONTACTS);
+  const [matters, setMatters] = useState(INITIAL_MOCK_MATTERS);
+  const [activities, setActivities] = useState(INITIAL_MOCK_ACTIVITIES);
   const [notice, setNotice] = useState('');
 
   const handleUpdateFields = async (id, patch) => {
@@ -406,10 +495,96 @@ function PrototypeApp() {
     window.alert(`Bản mẫu: Xuất CSV gồm ${rows.length} hồ sơ đang hiển thị`);
   };
 
+  const handleConvertLead = async (lead) => {
+    try {
+      const derived = deriveMatterFromLead(lead, { existingContacts: contacts, existingMatters: matters });
+      let contactId = derived.existingContact?.id || '';
+      if (!contactId) {
+        contactId = `contact-${Date.now()}`;
+        setContacts((prev) => [{ id: contactId, ...derived.newContact }, ...prev]);
+      }
+      const matterId = `matter-${Date.now()}`;
+      setMatters((prev) => [{ id: matterId, ...derived.matter, contactId }, ...prev]);
+      setActivities((prev) => [
+        { id: `act-${Date.now()}`, matterId, ...derived.activity, actor: MOCK_USER.email },
+        ...prev,
+      ]);
+      await handleUpdateFields(lead.id, {
+        convertedMatterId: matterId,
+        convertedContactId: contactId,
+        status: 'in_progress',
+        matterCode: derived.matter.matterCode,
+      });
+      return { ok: true, matterId };
+    } catch (err) {
+      return { ok: false, error: err?.message || 'Lỗi chuyển Lead.' };
+    }
+  };
+
+  const handleCreateContact = async (payload) => {
+    try {
+      const clean = validateContactPayload(payload);
+      setContacts((prev) => [{ id: `contact-${Date.now()}`, ...clean }, ...prev]);
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, error: err?.message };
+    }
+  };
+
+  const handleUpdateContact = async (id, payload) => {
+    try {
+      const clean = validateContactPayload(payload);
+      setContacts((prev) => prev.map((c) => (c.id === id ? { ...c, ...clean } : c)));
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, error: err?.message };
+    }
+  };
+
+  const handleDeleteContact = (id) => setContacts((prev) => prev.filter((c) => c.id !== id));
+
+  const handleCreateMatter = async (payload) => {
+    try {
+      const clean = validateMatterPayload(payload);
+      const id = `matter-${Date.now()}`;
+      setMatters((prev) => [{ id, ...clean }, ...prev]);
+      return { ok: true, id };
+    } catch (err) {
+      return { ok: false, error: err?.message };
+    }
+  };
+
+  const handleUpdateMatter = async (id, patch) => {
+    try {
+      const clean = validateMatterPatch(patch);
+      setMatters((prev) => prev.map((m) => (m.id === id ? { ...m, ...clean } : m)));
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, error: err?.message };
+    }
+  };
+
+  const handleDeleteMatter = (id) => setMatters((prev) => prev.filter((m) => m.id !== id));
+
+  const handleCreateActivity = async (payload) => {
+    try {
+      const clean = validateActivityPayload(payload);
+      setActivities((prev) => [{ id: `act-${Date.now()}`, ...clean, actor: MOCK_USER.email }, ...prev]);
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, error: err?.message };
+    }
+  };
+
+  const handleDeleteActivity = (id) => setActivities((prev) => prev.filter((a) => a.id !== id));
+
   return (
     <CrmWorkspace
       currentUser={MOCK_USER}
       inquiries={inquiries}
+      contacts={contacts}
+      matters={matters}
+      activities={activities}
       isDataLoading={false}
       dataError={notice}
       onDismissError={() => setNotice('')}
@@ -423,6 +598,15 @@ function PrototypeApp() {
       exportingPdfId={null}
       onCreateManualLead={handleCreateManualLead}
       onExportCsv={handleExportCsv}
+      onConvertLead={handleConvertLead}
+      onCreateContact={handleCreateContact}
+      onUpdateContact={handleUpdateContact}
+      onDeleteContact={handleDeleteContact}
+      onCreateMatter={handleCreateMatter}
+      onUpdateMatter={handleUpdateMatter}
+      onDeleteMatter={handleDeleteMatter}
+      onCreateActivity={handleCreateActivity}
+      onDeleteActivity={handleDeleteActivity}
     />
   );
 }

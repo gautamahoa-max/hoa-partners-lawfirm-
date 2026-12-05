@@ -38,6 +38,61 @@ rules_version = '2';
 //   - feePaid: int (optional, admin update only, 0..100000000000)
 //   - billingStatus: string (optional, admin update only, 'unquoted' | 'quoted' | 'partial' | 'paid')
 //   - driveUrl: string (optional, admin update only, '' or <= 300 chars matching '^https://(drive|docs)\\.google\\.com/.*$')
+//   - convertedMatterId: string (optional, admin update only, <= 128 chars) - linked Matter ID after lead conversion
+//   - convertedContactId: string (optional, admin update only, <= 128 chars) - linked Contact ID after lead conversion
+//   - convertedAt: timestamp | string (optional, admin update only, <= 50 chars if string) - lead conversion timestamp
+//
+// Collection: contacts
+// Document ID: auto-generated (admin-only)
+// Fields:
+//   - fullName: string (required, 1..150 chars) - contact full name
+//   - phone: string (required, 5..25 chars) - contact phone number
+//   - normalizedPhone: string (optional, <= 25 chars) - digits-only normalized phone for conflict/duplicate matching
+//   - email: string (optional, <= 150 chars) - contact email address
+//   - type: string (required, 'client' | 'opposing' | 'witness' | 'other') - party classification
+//   - idNumber: string (optional, <= 30 chars) - CCCD or tax ID
+//   - address: string (optional, <= 300 chars) - contact street address
+//   - notes: string (optional, <= 2000 chars) - contact notes
+//   - createdAt: timestamp | string (optional, <= 50 chars if string, immutable once set)
+//   - updatedAt: timestamp | string (optional, <= 50 chars if string)
+//   - updatedBy: string (optional, <= 150 chars)
+//
+// Collection: matters
+// Document ID: auto-generated (admin-only)
+// Fields:
+//   - matterCode: string (required, 1..40 chars) - unique matter code (e.g. '2026-DD-001')
+//   - title: string (required, 1..200 chars) - matter title
+//   - contactId: string (required, 1..128 chars) - linked primary contact ID
+//   - contactName: string (required, 1..150 chars) - denormalized primary contact name
+//   - contactPhone: string (optional, <= 25 chars) - denormalized primary contact phone
+//   - leadId: string (optional, <= 128 chars) - originating consultation lead ID
+//   - practiceArea: string (optional, '' | 'litigation' | 'real-estate' | 'inheritance' | 'contract' | 'family' | 'tort')
+//   - status: string (required, 'open' | 'pending' | 'closed')
+//   - stage: string (required, 'intake' | 'pre_litigation' | 'first_instance' | 'appeal' | 'execution' | 'closed')
+//   - assignedLawyer: string (optional, <= 120 chars)
+//   - opposingParty: string (optional, <= 200 chars)
+//   - courtName: string (optional, <= 200 chars)
+//   - docketNumber: string (optional, <= 80 chars)
+//   - conflictCheck: string (optional, 'pending' | 'clear' | 'conflict')
+//   - conflictNotes: string (optional, <= 1000 chars)
+//   - contractSigned: bool (optional)
+//   - feeQuoted: int (optional, 0..100000000000)
+//   - driveFolderUrl: string (optional, '' or <= 300 chars matching '^https://(drive|docs)\\.google\\.com/.*$')
+//   - docLinks: list (optional, <= 30 items)
+//   - notes: string (optional, <= 5000 chars)
+//   - createdAt: timestamp | string (optional, <= 50 chars if string, immutable once set)
+//   - updatedAt: timestamp | string (optional, <= 50 chars if string)
+//   - updatedBy: string (optional, <= 150 chars)
+//
+// Collection: activities
+// Document ID: auto-generated (admin-only, immutable audit log)
+// Fields:
+//   - matterId: string (required, 1..128 chars) - linked Matter ID
+//   - type: string (required, 'note' | 'call' | 'email' | 'hearing' | 'status_change' | 'billing' | 'system')
+//   - summary: string (required, 1..2000 chars) - activity description
+//   - occurredAt: timestamp | string (optional, <= 50 chars if string)
+//   - actor: string (optional, <= 150 chars)
+//   - createdAt: timestamp | string (optional, <= 50 chars if string)
 //
 // Collection: counters
 // Document ID: consent_YYYY (matches '^consent_20[2-9][0-9]$', e.g. 'consent_2026')
@@ -247,7 +302,10 @@ service cloud.firestore {
           'feeQuoted',
           'feePaid',
           'billingStatus',
-          'driveUrl'
+          'driveUrl',
+          'convertedMatterId',
+          'convertedContactId',
+          'convertedAt'
         ]) &&
 
         // 2. Creation timestamp is immutable once set
@@ -357,7 +415,176 @@ service cloud.firestore {
               (data.driveUrl.size() <= 300 && data.driveUrl.matches('^https://(drive|docs)\\.google\\.com/.*$'))
             )
           )
+        ) &&
+        (!('convertedMatterId' in data) || (data.convertedMatterId is string && data.convertedMatterId.size() <= 128)) &&
+        (!('convertedContactId' in data) || (data.convertedContactId is string && data.convertedContactId.size() <= 128)) &&
+        (
+          !('convertedAt' in data) ||
+          data.convertedAt is timestamp ||
+          (data.convertedAt is string && data.convertedAt.size() <= 50)
         );
+    }
+
+    // =========================================================================
+    // CLIO CRM DOMAIN VALIDATORS (CONTACTS, MATTERS, ACTIVITIES)
+    // =========================================================================
+
+    // Verify optional timestamp-or-string field (timestamp or string <= 50 chars)
+    function isValidOptionalTimestampOrString(data, field) {
+      return !(field in data) ||
+        data[field] is timestamp ||
+        (data[field] is string && data[field].size() <= 50);
+    }
+
+    // Ensure createdAt remains immutable on update once set
+    function isImmutableCreatedAt(data, existingData) {
+      return !('createdAt' in existingData) ||
+        ('createdAt' in data && data.createdAt == existingData.createdAt);
+    }
+
+    // Validates Clio CRM contact directory documents (strictly admin-only)
+    function isValidContact(data) {
+      return data.keys().hasAll(['fullName', 'phone', 'type']) &&
+        data.keys().hasOnly([
+          'fullName',
+          'phone',
+          'normalizedPhone',
+          'email',
+          'type',
+          'idNumber',
+          'address',
+          'notes',
+          'createdAt',
+          'updatedAt',
+          'updatedBy'
+        ]) &&
+        data.fullName is string &&
+        data.fullName.size() >= 1 &&
+        data.fullName.size() <= 150 &&
+
+        data.phone is string &&
+        data.phone.size() >= 5 &&
+        data.phone.size() <= 25 &&
+
+        data.type is string &&
+        data.type in ['client', 'opposing', 'witness', 'other'] &&
+
+        (!('normalizedPhone' in data) || (data.normalizedPhone is string && data.normalizedPhone.size() <= 25)) &&
+        (!('email' in data) || (data.email is string && data.email.size() <= 150)) &&
+        (!('idNumber' in data) || (data.idNumber is string && data.idNumber.size() <= 30)) &&
+        (!('address' in data) || (data.address is string && data.address.size() <= 300)) &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 2000)) &&
+
+        isValidOptionalTimestampOrString(data, 'createdAt') &&
+        isValidOptionalTimestampOrString(data, 'updatedAt') &&
+        (!('updatedBy' in data) || (data.updatedBy is string && data.updatedBy.size() <= 150));
+    }
+
+    // Validates Clio CRM matter case files (strictly admin-only)
+    function isValidMatter(data) {
+      return data.keys().hasAll(['matterCode', 'title', 'contactId', 'contactName', 'status', 'stage']) &&
+        data.keys().hasOnly([
+          'matterCode',
+          'title',
+          'contactId',
+          'contactName',
+          'contactPhone',
+          'leadId',
+          'practiceArea',
+          'status',
+          'stage',
+          'assignedLawyer',
+          'opposingParty',
+          'courtName',
+          'docketNumber',
+          'conflictCheck',
+          'conflictNotes',
+          'contractSigned',
+          'feeQuoted',
+          'driveFolderUrl',
+          'docLinks',
+          'notes',
+          'createdAt',
+          'updatedAt',
+          'updatedBy'
+        ]) &&
+        data.matterCode is string &&
+        data.matterCode.size() >= 1 &&
+        data.matterCode.size() <= 40 &&
+
+        data.title is string &&
+        data.title.size() >= 1 &&
+        data.title.size() <= 200 &&
+
+        data.contactId is string &&
+        data.contactId.size() >= 1 &&
+        data.contactId.size() <= 128 &&
+
+        data.contactName is string &&
+        data.contactName.size() >= 1 &&
+        data.contactName.size() <= 150 &&
+
+        (!('contactPhone' in data) || (data.contactPhone is string && data.contactPhone.size() <= 25)) &&
+        (!('leadId' in data) || (data.leadId is string && data.leadId.size() <= 128)) &&
+        (!('practiceArea' in data) || (data.practiceArea is string && data.practiceArea in ['', 'litigation', 'real-estate', 'inheritance', 'contract', 'family', 'tort'])) &&
+
+        data.status is string &&
+        data.status in ['open', 'pending', 'closed'] &&
+
+        data.stage is string &&
+        data.stage in ['intake', 'pre_litigation', 'first_instance', 'appeal', 'execution', 'closed'] &&
+
+        (!('assignedLawyer' in data) || (data.assignedLawyer is string && data.assignedLawyer.size() <= 120)) &&
+        (!('opposingParty' in data) || (data.opposingParty is string && data.opposingParty.size() <= 200)) &&
+        (!('courtName' in data) || (data.courtName is string && data.courtName.size() <= 200)) &&
+        (!('docketNumber' in data) || (data.docketNumber is string && data.docketNumber.size() <= 80)) &&
+        (!('conflictCheck' in data) || (data.conflictCheck is string && data.conflictCheck in ['pending', 'clear', 'conflict'])) &&
+        (!('conflictNotes' in data) || (data.conflictNotes is string && data.conflictNotes.size() <= 1000)) &&
+        (!('contractSigned' in data) || data.contractSigned is bool) &&
+        (!('feeQuoted' in data) || (data.feeQuoted is int && data.feeQuoted >= 0 && data.feeQuoted <= 100000000000)) &&
+        (
+          !('driveFolderUrl' in data) ||
+          (
+            data.driveFolderUrl is string &&
+            (
+              data.driveFolderUrl.size() == 0 ||
+              (data.driveFolderUrl.size() <= 300 && data.driveFolderUrl.matches('^https://(drive|docs)\\.google\\.com/.*$'))
+            )
+          )
+        ) &&
+        (!('docLinks' in data) || (data.docLinks is list && data.docLinks.size() <= 30)) &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 5000)) &&
+
+        isValidOptionalTimestampOrString(data, 'createdAt') &&
+        isValidOptionalTimestampOrString(data, 'updatedAt') &&
+        (!('updatedBy' in data) || (data.updatedBy is string && data.updatedBy.size() <= 150));
+    }
+
+    // Validates Clio CRM activity audit log entries (strictly admin-only, append-only)
+    function isValidActivity(data) {
+      return data.keys().hasAll(['matterId', 'type', 'summary']) &&
+        data.keys().hasOnly([
+          'matterId',
+          'type',
+          'summary',
+          'occurredAt',
+          'actor',
+          'createdAt'
+        ]) &&
+        data.matterId is string &&
+        data.matterId.size() >= 1 &&
+        data.matterId.size() <= 128 &&
+
+        data.type is string &&
+        data.type in ['note', 'call', 'email', 'hearing', 'status_change', 'billing', 'system'] &&
+
+        data.summary is string &&
+        data.summary.size() >= 1 &&
+        data.summary.size() <= 2000 &&
+
+        isValidOptionalTimestampOrString(data, 'occurredAt') &&
+        (!('actor' in data) || (data.actor is string && data.actor.size() <= 150)) &&
+        isValidOptionalTimestampOrString(data, 'createdAt');
     }
 
     // Validates admin counter synchronization writes (allows partial { count: int } such as syncConsentCounterFloor)
@@ -461,6 +688,27 @@ service cloud.firestore {
 
       // Counter documents cannot be deleted from client SDKs
       allow delete: if false;
+    }
+
+    // Contacts collection (Clio CRM normalized client & party directory — strictly admin-only)
+    match /contacts/{contactId} {
+      allow read, delete: if isAdmin();
+      allow create: if isAdmin() && isValidContact(request.resource.data);
+      allow update: if isAdmin() && isValidContact(request.resource.data) && isImmutableCreatedAt(request.resource.data, resource.data);
+    }
+
+    // Matters collection (Clio CRM legal case files — strictly admin-only)
+    match /matters/{matterId} {
+      allow read, delete: if isAdmin();
+      allow create: if isAdmin() && isValidMatter(request.resource.data);
+      allow update: if isAdmin() && isValidMatter(request.resource.data) && isImmutableCreatedAt(request.resource.data, resource.data);
+    }
+
+    // Activities collection (Clio CRM matter activity audit log — strictly admin-only, immutable)
+    match /activities/{activityId} {
+      allow read, delete: if isAdmin();
+      allow create: if isAdmin() && isValidActivity(request.resource.data);
+      allow update: if false;
     }
 
     // =========================================================================

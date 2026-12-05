@@ -55,10 +55,13 @@ export default function CrmInspector({
   onUpdateFields,
   onExportPdf,
   onDelete,
+  onConvertLead,
+  onOpenMatter,
 }) {
   const [isEditingNote, setIsEditingNote] = useState(false);
   const [noteDraft, setNoteDraft] = useState('');
   const [isSavingNote, setIsSavingNote] = useState(false);
+  const [isConverting, setIsConverting] = useState(false);
   const [copiedZalo, setCopiedZalo] = useState(false);
 
   const [actionAtDraft, setActionAtDraft] = useState('');
@@ -344,6 +347,54 @@ export default function CrmInspector({
 
       {/* Scrollable Inspector Body */}
       <div className="flex-1 min-h-0 min-w-0 w-full max-w-full overflow-y-auto overflow-x-hidden touch-pan-y overscroll-none px-4 lg:px-5 pt-4 pb-[calc(5.5rem+env(safe-area-inset-bottom))] lg:py-4 space-y-5 text-[14px] lg:text-[13px]">
+        {/* Lead -> Matter Clio Conversion */}
+        {(item.convertedMatterId || onConvertLead) && (
+          <div className="rounded-[12px] border border-black/[0.08] bg-[#F5F5F7] p-3 flex items-center justify-between gap-2.5">
+            {item.convertedMatterId ? (
+              <>
+                <div className="min-w-0">
+                  <p className="text-[12px] font-semibold text-[#248A3D]">Đã chuyển thành Vụ việc</p>
+                  <p className="text-[11px] text-[#6E6E73] truncate">
+                    {item.matterCode ? `Mã ${item.matterCode}` : 'Hồ sơ đã mở trong mục Vụ việc'}
+                  </p>
+                </div>
+                {onOpenMatter && (
+                  <button
+                    type="button"
+                    onClick={() => onOpenMatter(item.convertedMatterId)}
+                    className="shrink-0 px-3 py-1.5 rounded-[8px] bg-[#0F2144] hover:bg-[#162A56] text-white text-[12px] font-medium"
+                  >
+                    Mở Vụ việc →
+                  </button>
+                )}
+              </>
+            ) : (
+              <>
+                <div className="min-w-0">
+                  <p className="text-[12px] font-semibold text-[#1D1D1F]">Thụ lý chính thức</p>
+                  <p className="text-[11px] text-[#6E6E73]">Tạo Contact &amp; Vụ việc trên Clio Manage</p>
+                </div>
+                <button
+                  type="button"
+                  disabled={isConverting}
+                  onClick={async () => {
+                    if (isConverting) return;
+                    setIsConverting(true);
+                    try {
+                      await onConvertLead(item);
+                    } finally {
+                      setIsConverting(false);
+                    }
+                  }}
+                  className="shrink-0 px-3 py-1.5 rounded-[8px] bg-[#0F2144] hover:bg-[#162A56] text-white text-[12px] font-medium disabled:opacity-50"
+                >
+                  {isConverting ? 'Đang chuyển…' : 'Chuyển thành Vụ việc'}
+                </button>
+              </>
+            )}
+          </div>
+        )}
+
         {/* Status Segmented Control */}
         <div>
           <p className="text-[12px] font-semibold text-[#6E6E73] mb-2">Trạng thái xử lý</p>
