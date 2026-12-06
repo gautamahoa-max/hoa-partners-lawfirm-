@@ -68,8 +68,8 @@ export default function FeeSchedulePage() {
               </h1>
               <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
                 {locale === 'vi'
-                  ? 'Mức thù lao tham chiếu theo Điều 55 Luật Luật sư, chưa bao gồm thuế GTGT (VAT), án phí/lệ phí Nhà nước và công tác phí ngoại tỉnh; miễn công tác phí nội tỉnh tại TP.HCM và Đắk Lắk. Báo phí chính thức được xác nhận bằng văn bản trước khi ký Hợp đồng dịch vụ pháp lý.'
-                  : 'Reference attorney honoraria under Article 55 of the Law on Lawyers, excluding VAT, statutory court/government fees, and inter-provincial travel; no local travel fee applies within Ho Chi Minh City and Dak Lak. Binding quotes are confirmed in writing prior to signing a Legal Service Contract.'}
+                  ? 'Mức phí bên dưới chỉ là mức phí dự kiến, chưa bao gồm thuế VAT, án phí, lệ phí và công tác phí. Phí chính thức được xác nhận bằng văn bản trước khi ký Hợp đồng dịch vụ pháp lý.'
+                  : 'The fees below are estimated fees only and exclude VAT, court fees, statutory charges, and travel expenses. Official fees are confirmed in writing prior to signing a Legal Service Contract.'}
               </p>
             </div>
           </div>
