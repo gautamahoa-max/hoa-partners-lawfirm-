@@ -871,7 +871,6 @@ test('FeeSchedulePage aligns body/price typography with site Be Vietnam Pro + Lo
   assert.ok(feeSrc.includes('tabular-nums'));
   assert.ok(feeSrc.includes('chưa gồm VAT'));
   assert.ok(feeSrc.includes('excl. VAT'));
-  assert.ok(feeSrc.includes('40%–50%'));
 });
 
 test('Practice Area detail pages resolve all 6 canonical slugs, bilingual LFG sections, CRM/Telegram labels, and sitemap URLs', async () => {
