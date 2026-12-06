@@ -383,7 +383,7 @@ export const TRANSLATIONS = {
             heading: '5. Thông tin hành nghề & Sở hữu trí tuệ',
             paragraphs: [
               'Website này là trang thông tin hành nghề luật sư của Công ty Luật TNHH Hoà Quyên (HQVN). Nội dung bài viết, cấu trúc dữ liệu và tài liệu trên website thuộc bản quyền của Công ty Luật TNHH Hoà Quyên.',
-              'Tư liệu video toàn cảnh cầu Ba Son và sông Sài Gòn ở phần mở đầu (hero-saigon-life.mp4) được chuyển thể (cắt gọn, cân chỉnh sắc độ và lặp mượt) từ tác phẩm "Aerial View of Thu Thiem Bridge, Ho Chi Minh City" của tác giả Duy Nguyen trên Pexels, sử dụng theo giấy phép Pexels License.',
+              'Tư liệu video kiến trúc hiện đại ở phần mở đầu (hero-architecture.mp4) được chuyển thể (cắt gọn, đảo khung, cân chỉnh sắc độ và lặp mượt) từ tác phẩm "Time Lapse Video of Cloud Moving over a Building" (Pexels #5124202), sử dụng theo giấy phép Pexels License.',
             ],
           },
         ],
@@ -850,7 +850,7 @@ export const TRANSLATIONS = {
             heading: '5. Attorney Advertising & Intellectual Property',
             paragraphs: [
               'This website constitutes attorney practice information of Hoa Quyen Law Firm LLC (HQVN). All original articles, materials, and trademarks are owned by Hoa Quyen Law Firm LLC.',
-              'The ambient Ho Chi Minh City skyline and Saigon River hero video (hero-saigon-life.mp4) is adapted (trimmed, color-graded, and seamlessly looped) from "Aerial View of Thu Thiem Bridge, Ho Chi Minh City" by Duy Nguyen via Pexels, used under the Pexels License.',
+              'The ambient modern architecture hero video (hero-architecture.mp4) is adapted (trimmed, mirrored, color-graded, and seamlessly looped) from "Time Lapse Video of Cloud Moving over a Building" (Pexels #5124202), used under the Pexels License.',
             ],
           },
         ],

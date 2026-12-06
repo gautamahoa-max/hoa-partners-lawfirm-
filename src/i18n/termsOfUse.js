@@ -73,7 +73,7 @@ export const TERMS_OF_USE_CONTENT = {
         paragraphs: [
           'Một số nội dung trên website này mang tính chất thông tin giới thiệu dịch vụ pháp lý và hoạt động hành nghề luật sư theo quy định pháp luật Việt Nam về luật sư, quảng cáo và Quy tắc Đạo đức và Ứng xử nghề nghiệp Luật sư Việt Nam; các nội dung này không cấu thành lời hứa hay cam kết về kết quả giải quyết vụ việc.',
           'Toàn bộ nội dung bài viết, hình ảnh gốc, cấu trúc trình bày và dữ liệu trên website được pháp luật bảo hộ và thuộc quyền sở hữu trí tuệ của Công ty Luật TNHH Hoà Quyên.',
-          'Tư liệu video toàn cảnh cầu Ba Son và sông Sài Gòn ở phần mở đầu (hero-saigon-life.mp4) được chuyển thể (cắt gọn, cân chỉnh sắc độ và lặp mượt) từ tác phẩm "Aerial View of Thu Thiem Bridge, Ho Chi Minh City" của tác giả Duy Nguyen trên Pexels, sử dụng theo giấy phép Pexels License.',
+          'Tư liệu video kiến trúc hiện đại ở phần mở đầu (hero-architecture.mp4) được chuyển thể (cắt gọn, đảo khung, cân chỉnh sắc độ và lặp mượt) từ tác phẩm "Time Lapse Video of Cloud Moving over a Building" (Pexels #5124202), sử dụng theo giấy phép Pexels License.',
         ],
       },
       {
@@ -158,7 +158,7 @@ export const TERMS_OF_USE_CONTENT = {
         paragraphs: [
           'Portions of this website constitute attorney practice information published in compliance with Vietnamese laws on lawyers, advertising regulations, and the Vietnam Code of Ethics for Lawyers, and do not constitute a promise or guarantee of litigation or advisory outcomes.',
           'All original articles, visual works, layout architecture, and website content are protected by law and owned by Hoa Quyen Law Firm LLC.',
-          'The ambient Ho Chi Minh City skyline and Saigon River hero video (hero-saigon-life.mp4) is adapted (trimmed, color-graded, and seamlessly looped) from "Aerial View of Thu Thiem Bridge, Ho Chi Minh City" by Duy Nguyen via Pexels, used under the Pexels License.',
+          'The ambient modern architecture hero video (hero-architecture.mp4) is adapted (trimmed, mirrored, color-graded, and seamlessly looped) from "Time Lapse Video of Cloud Moving over a Building" (Pexels #5124202), used under the Pexels License.',
         ],
       },
       {

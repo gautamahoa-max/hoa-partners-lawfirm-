@@ -752,7 +752,7 @@ test('Structured Terms of Use & Legal Disclaimer adapts Kirkland disclaimer to V
       assert.equal(externalText.includes('bảo đảm'), false);
     }
     const ipText = byId['thong-tin-hanh-nghe-va-shtt']?.paragraphs?.join(' ') || '';
-    assert.ok(ipText.includes('Duy Nguyen'));
+    assert.ok(ipText.includes('Pexels #5124202'));
     assert.ok(ipText.includes('Pexels License'));
   }
 });

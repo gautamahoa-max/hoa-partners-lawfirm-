@@ -40,7 +40,7 @@ export default function Hero() {
       aria-label={lang === 'en' ? 'Firm Overview' : 'Giới thiệu hãng luật'}
       className="relative w-full min-h-[480px] sm:min-h-[540px] lg:min-h-[600px] flex items-center bg-[#FAF9F6] dark:bg-[#0B1324] text-slate-900 dark:text-slate-100 border-b border-slate-200/80 dark:border-white/10 overflow-hidden"
     >
-      {/* Full-bleed Saigon urban pulse video canvas */}
+      {/* Full-bleed minimalist modern architecture video canvas */}
       <video
         ref={videoRef}
         autoPlay={!prefersReducedMotion}
@@ -48,21 +48,21 @@ export default function Hero() {
         loop
         playsInline
         preload="metadata"
-        poster="/hero-saigon-poster.webp"
+        poster="/hero-architecture-poster.webp"
         aria-hidden="true"
         className="absolute inset-0 w-full h-full object-cover object-center block"
       >
-        <source src="/hero-saigon-life.mp4" type="video/mp4" />
+        <source src="/hero-architecture.mp4" type="video/mp4" />
       </video>
 
       {/* Atmospheric light & midnight veils integrating video cleanly with typography */}
       <div
         aria-hidden="true"
-        className="hidden lg:block pointer-events-none absolute inset-0 bg-gradient-to-r from-[#FAF9F6] via-[#FAF9F6]/86 via-[42%] to-transparent dark:from-[#0B1324] dark:via-[#0B1324]/90 dark:to-transparent"
+        className="hidden lg:block pointer-events-none absolute inset-0 bg-gradient-to-r from-[#FAF9F6] via-[#FAF9F6]/94 via-[55%] to-transparent dark:from-[#0B1324] dark:via-[#0B1324]/92 dark:via-[55%] dark:to-transparent"
       />
       <div
         aria-hidden="true"
-        className="lg:hidden pointer-events-none absolute inset-0 bg-gradient-to-b from-[#FAF9F6]/94 via-[#FAF9F6]/88 to-[#EEF3FA]/30 dark:from-[#0B1324]/95 dark:via-[#0B1324]/90 dark:to-[#0F172A]/45"
+        className="lg:hidden pointer-events-none absolute inset-0 bg-gradient-to-b from-[#FAF9F6]/95 via-[#FAF9F6]/90 to-[#EEF3FA]/30 dark:from-[#0B1324]/95 dark:via-[#0B1324]/90 dark:to-[#0F172A]/45"
       />
       <div
         aria-hidden="true"
@@ -78,7 +78,7 @@ export default function Hero() {
 
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.16] text-[#0F2144] dark:text-white">
             <span className="block">{hero.headlineLine1}</span>
-            <span className="block mt-1.5 text-[#1E3A6D] dark:text-[#7EB0E6]">{hero.headlineLine2}</span>
+            <span className="block mt-1.5 text-[#9A4A08] dark:text-[#F0C16B]">{hero.headlineLine2}</span>
           </h1>
 
           <div className="mt-7 sm:mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4">
