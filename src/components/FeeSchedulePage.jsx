@@ -167,14 +167,9 @@ export default function FeeSchedulePage() {
                       className="rounded-[22px] bg-white p-6 sm:p-8 border border-slate-200/70 shadow-[0_2px_16px_rgba(15,33,68,0.04)] hover:shadow-[0_14px_36px_rgba(15,33,68,0.09)] hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between"
                     >
                       <div>
-                        <div className="flex items-center justify-between gap-3">
-                          <span className="text-xs font-bold uppercase tracking-wider text-amber-700">
-                            {categoryLabel}
-                          </span>
-                          <span className="tabular-nums text-xs font-bold text-slate-600">
-                            {String(item.stt).padStart(2, '0')}
-                          </span>
-                        </div>
+                        <span className="block text-xs font-bold uppercase tracking-wider text-amber-700">
+                          {categoryLabel}
+                        </span>
 
                         <h2 className="mt-3 text-base sm:text-lg font-bold text-[#0F2144] leading-snug tracking-tight">
                           {item.service[locale]}
