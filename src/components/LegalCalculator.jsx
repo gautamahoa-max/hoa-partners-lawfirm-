@@ -174,11 +174,6 @@ export default function LegalCalculator() {
             </span>
             <span aria-hidden="true">→</span>
           </a>
-          <p className="text-xs text-slate-600 dark:text-slate-400 mt-3">
-            {locale === 'vi'
-              ? 'Mức phí tham khảo chưa bao gồm thuế GTGT (VAT), án phí và lệ phí Nhà nước; miễn công tác phí nội tỉnh tại TP.HCM & Đắk Lắk.'
-              : 'Reference attorney fees exclude VAT and statutory court or government charges; no local travel fee within HCMC & Dak Lak.'}
-          </p>
         </div>
       </div>
     </section>
