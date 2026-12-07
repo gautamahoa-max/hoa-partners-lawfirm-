@@ -105,16 +105,6 @@ export default function Footer() {
 
             <div>
               <a
-                href="/bieu-mau"
-                onClick={(e) => handleSpaLink(e, '/bieu-mau')}
-                className="hover:underline underline-offset-4 transition-all text-left block"
-              >
-                {footer.forms || (lang === 'vi' ? 'BIỂU MẪU IN SẴN' : 'PRINTED FORMS')}
-              </a>
-            </div>
-
-            <div>
-              <a
                 href="/kien-thuc-phap-luat"
                 onClick={(e) => handleSpaLink(e, '/kien-thuc-phap-luat')}
                 className="hover:underline underline-offset-4 transition-all text-left block"

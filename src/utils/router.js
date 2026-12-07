@@ -1,5 +1,4 @@
 import { safeScrollToAnchor } from './security.js';
-import { FORM_NICHE_SLUGS } from '../i18n/legalForms.js';
 
 export const SITE_ORIGIN = 'https://hoabestrong.com';
 
@@ -38,18 +37,6 @@ export const ROUTE_META = {
       title: 'Legal Service Fee Schedule | Hoa Quyen Law Firm LLC',
       description:
         'Transparent legal service fee schedule covering 20 advisory, drafting, pre-litigation representation, and courtroom civil litigation items.',
-    },
-  },
-  forms: {
-    vi: {
-      title: 'Biểu mẫu Pháp luật In sẵn & Checklist Hồ sơ 2026 | Hoà Quyên (HQVN)',
-      description:
-        'Checklist kiểm tra hồ sơ miễn phí và bộ biểu mẫu A4 / sổ đặt cọc carbon 2–3 liên in sẵn (Ly hôn, Đặt cọc BĐS NQ 03/2026, Thuê nhà NĐ 96/2024, Vay tiền, Ủy quyền, Di chúc) đặt mua qua Shopee.',
-    },
-    en: {
-      title: 'Printed Legal Forms & 2026 Filing Checklists | Hoa Quyen (HQVN)',
-      description:
-        'Free filing checklists and 100% physical A4 / carbonless legal stationery packs (Divorce, Real Estate Deposit, Lease, Loan, POA, Wills) ordered via Shopee.',
     },
   },
   contact: {
@@ -135,8 +122,6 @@ const KNOWLEDGE_PATH_RE =
 
 const PRACTICE_PATH_RE = /^\/(?:linh-vuc|linh-vuc-hoat-dong|practice-areas)\/([\w-]+)$/;
 
-const FORMS_PATH_RE = /^\/(?:bieu-mau|kho-bieu-mau|legal-forms)(?:\/([\w-]+))?$/;
-
 export const PRACTICE_AREA_SLUG_MAP = new Map([
   ['tranh-tung-dan-su', 'tranh-tung-dan-su'],
   ['litigation', 'tranh-tung-dan-su'],
@@ -213,18 +198,6 @@ export function resolveRoute(pathname) {
         practiceSlug,
       };
     }
-  }
-
-  const formsMatch = lower.match(FORMS_PATH_RE);
-  if (formsMatch) {
-    const candidateNiche = formsMatch[1] || null;
-    const formNiche = candidateNiche && FORM_NICHE_SLUGS.has(candidateNiche) ? candidateNiche : null;
-    return {
-      key: 'forms',
-      canonicalPath: '/bieu-mau',
-      articleId: null,
-      formNiche,
-    };
   }
 
   return { key: 'home', canonicalPath: '/', articleId: null };

@@ -16,11 +16,6 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://hoabestrong.com/bieu-mau</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
     <loc>https://hoabestrong.com/lien-he</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

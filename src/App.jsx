@@ -23,7 +23,6 @@ const ContactPage = React.lazy(() => import('./components/ContactPage'));
 const LegalKnowledgePage = React.lazy(() => import('./components/LegalKnowledgePage'));
 const FeeSchedulePage = React.lazy(() => import('./components/FeeSchedulePage'));
 const PracticeAreaPage = React.lazy(() => import('./components/PracticeAreaPage'));
-const LegalFormsPage = React.lazy(() => import('./components/LegalFormsPage'));
 const LegalPolicyPage = React.lazy(() => import('./components/LegalPolicyPage'));
 const AdminPage = React.lazy(() => import('./components/AdminPage'));
 
@@ -71,7 +70,7 @@ function MainContent() {
   }, []);
 
   const route = resolveRoute(pathname);
-  const { key: routeKey, canonicalPath, articleId, practiceSlug, formNiche } = route;
+  const { key: routeKey, canonicalPath, articleId, practiceSlug } = route;
 
   useEffect(() => {
     const locale = lang === 'en' ? 'en' : 'vi';
@@ -95,14 +94,6 @@ function MainContent() {
     return (
       <React.Suspense fallback={<div className="min-h-screen bg-white dark:bg-[#0B1324]" />}>
         <FeeSchedulePage onBack={() => navigate('/')} />
-      </React.Suspense>
-    );
-  }
-
-  if (routeKey === 'forms') {
-    return (
-      <React.Suspense fallback={<div className="min-h-screen bg-white dark:bg-[#0B1324]" />}>
-        <LegalFormsPage initialNiche={formNiche} onBack={() => navigate('/')} />
       </React.Suspense>
     );
   }

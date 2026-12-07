@@ -7,12 +7,11 @@ import { SITE_ORIGIN } from '../src/utils/router.js';
 const TEMPLATE_HTML = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const SITEMAP_XML = fs.readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
 
-test('buildAllRoutes returns 25 unique paths matching sitemap.xml plus noindex /quan-tri', () => {
+test('buildAllRoutes returns 24 unique paths matching sitemap.xml plus noindex /quan-tri', () => {
   const routes = buildAllRoutes();
   const paths = routes.map((r) => r.path);
-  assert.equal(routes.length, 25);
-  assert.equal(new Set(paths).size, 25);
-  assert.ok(paths.includes('/bieu-mau'));
+  assert.equal(routes.length, 24);
+  assert.equal(new Set(paths).size, 24);
 
   const adminRoute = routes.find((r) => r.path === '/quan-tri');
   assert.equal(adminRoute?.noindex, true);
@@ -26,7 +25,7 @@ test('buildAllRoutes returns 25 unique paths matching sitemap.xml plus noindex /
     (loc) => !loc.endsWith('/llms.txt')
   );
 
-  assert.equal(indexableSet.size, 24);
+  assert.equal(indexableSet.size, 23);
   assert.deepEqual(new Set(sitemapHtmlLocs), indexableSet);
 });
 

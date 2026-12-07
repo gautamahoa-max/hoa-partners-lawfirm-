@@ -591,7 +591,7 @@ test('GEO/AEO artifacts (index.html JSON-LD, llms.txt, robots.txt, sitemap.xml) 
   const sitemapXml = fs.readFileSync(new URL('../../public/sitemap.xml', import.meta.url), 'utf8');
   assert.ok(sitemapXml.includes(`<loc>${baseUrl}</loc>`));
   assert.ok(sitemapXml.includes(`<loc>${baseUrl}llms.txt</loc>`));
-  for (const slug of ['/luat-su', '/bang-gia', '/bieu-mau', '/lien-he', '/kien-thuc-phap-luat', '/chinh-sach-bao-mat', '/dieu-khoan-su-dung']) {
+  for (const slug of ['/luat-su', '/bang-gia', '/lien-he', '/kien-thuc-phap-luat', '/chinh-sach-bao-mat', '/dieu-khoan-su-dung']) {
     assert.ok(sitemapXml.includes(`<loc>https://hoabestrong.com${slug}</loc>`), `Missing ${slug} in sitemap.xml`);
   }
   for (const article of LEGAL_KNOWLEDGE.vi.articles) {
@@ -1043,66 +1043,8 @@ test('updateConsultation validates Growth CRM billing, matterCode, contractSigne
   );
 });
 
-test('/bieu-mau Shopee funnel routes, 3 physical form niches, and Trainee Lawyer compliance metadata hold', async () => {
+test('Trainee Lawyer compliance metadata holds across translations, index.html, and llms.txt', async () => {
   const fs = await import('node:fs');
-  const {
-    LEGAL_FORM_NICHES,
-    SHOPEE_SHOP_URL,
-    buildShopeeUrl,
-    getAllFormItems,
-    filterFormNiches,
-  } = await import('../i18n/legalForms.js');
-
-  assert.equal(SHOPEE_SHOP_URL, 'https://shopee.vn/haichurong1712');
-  assert.ok(buildShopeeUrl({ campaign: 'hon-nhan-ly-hon', content: 't2-79k' }).startsWith('https://shopee.vn/haichurong1712?'));
-  assert.deepEqual(resolveRoute('/bieu-mau'), {
-    key: 'forms',
-    canonicalPath: '/bieu-mau',
-    articleId: null,
-    formNiche: null,
-  });
-  assert.deepEqual(resolveRoute('/bieu-mau/dat-coc-bds-thue-nha'), {
-    key: 'forms',
-    canonicalPath: '/bieu-mau',
-    articleId: null,
-    formNiche: 'dat-coc-bds-thue-nha',
-  });
-
-  assert.equal(LEGAL_FORM_NICHES.length, 3);
-  const expectedCodes = [
-    'BM-01', 'BM-02', 'BM-03', 'BM-04',
-    'BM-05', 'BM-06', 'BM-07', 'BM-08',
-    'BM-09', 'BM-10', 'BM-11', 'BM-12',
-  ];
-  const allViItems = getAllFormItems('vi');
-  const allEnItems = getAllFormItems('en');
-  assert.equal(allViItems.length, 12);
-  assert.equal(allEnItems.length, 12);
-  assert.deepEqual(allViItems.map((item) => item.code), expectedCodes);
-
-  for (const niche of LEGAL_FORM_NICHES) {
-    assert.equal(niche.vi.tiers.length, 4);
-    assert.equal(niche.en.tiers.length, 4);
-    assert.ok(niche.vi.checklist.length >= 4);
-    for (const tier of niche.vi.tiers) {
-      assert.ok(tier.includedItems.some((entry) => entry.gift === true));
-      assert.ok(tier.preview?.heading && tier.preview.sections.length >= 2);
-    }
-  }
-
-  assert.deepEqual(
-    filterFormNiches({ query: 'doi no', locale: 'vi' }).flatMap((n) => n.vi.tiers).map((t) => t.code),
-    ['BM-11']
-  );
-  assert.equal(
-    filterFormNiches({ query: 'BM-06', locale: 'vi' }).flatMap((n) => n.vi.tiers).map((t) => t.code)[0],
-    'BM-06'
-  );
-  const nonMediationCodes = filterFormNiches({ query: 'khong hoa giai', locale: 'vi' })
-    .flatMap((n) => n.vi.tiers)
-    .map((t) => t.code);
-  assert.ok(nonMediationCodes.includes('BM-02'));
-  assert.ok(nonMediationCodes.includes('BM-03'));
 
   // Trainee Lawyer compliance (Article 14 Law on Lawyers)
   assert.ok(TRANSLATIONS.vi.lawyerBio.role.includes('Tập Sự'));
@@ -1113,7 +1055,5 @@ test('/bieu-mau Shopee funnel routes, 3 physical form niches, and Trainee Lawyer
 
   const llmsTxt = fs.readFileSync(new URL('../../public/llms.txt', import.meta.url), 'utf8');
   assert.ok(llmsTxt.includes('Người tập sự hành nghề luật sư'));
-  assert.ok(llmsTxt.includes('https://hoabestrong.com/bieu-mau'));
-  assert.ok(llmsTxt.includes('https://shopee.vn/haichurong1712'));
   assert.equal(llmsTxt.includes('Luật sư Điều hành & Sáng lập'), false);
 });

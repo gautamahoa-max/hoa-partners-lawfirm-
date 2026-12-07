@@ -6,7 +6,6 @@ import { TRANSLATIONS } from '../src/i18n/translations.js';
 import { LEGAL_KNOWLEDGE } from '../src/i18n/legalKnowledge.js';
 import { getAllPracticeAreas } from '../src/i18n/practiceAreas.js';
 import { FEE_SCHEDULE_ITEMS } from '../src/i18n/feeSchedule.js';
-import { LEGAL_FORM_NICHES, SHOPEE_SHOP_URL } from '../src/i18n/legalForms.js';
 import { PRIVACY_POLICY_CONTENT } from '../src/i18n/privacyPolicy.js';
 import { TERMS_OF_USE_CONTENT } from '../src/i18n/termsOfUse.js';
 
@@ -35,7 +34,6 @@ function renderShellNav() {
           <a href="/luat-su">Giới thiệu</a>
           <a href="/#linh-vuc">Lĩnh vực hành nghề</a>
           <a href="/bang-gia">Bảng giá dịch vụ</a>
-          <a href="/bieu-mau">Biểu mẫu</a>
           <a href="/kien-thuc-phap-luat">Kiến thức pháp luật</a>
           <a href="/lien-he">Liên hệ</a>
         </nav>
@@ -111,29 +109,6 @@ function renderFeeScheduleBody() {
         </tbody>
       </table>
       <p><a href="/lien-he">Đặt lịch tư vấn vụ việc</a></p>
-    </main>
-  `;
-}
-
-function renderLegalFormsBody() {
-  return `
-    ${renderShellNav()}
-    <main id="main-content" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
-      <h1 class="text-3xl font-bold text-[#0F2144] font-serif">Biểu mẫu Pháp luật In sẵn &amp; Checklist Điền Hồ sơ</h1>
-      <p>Tra cứu checklist kiểm tra hồ sơ miễn phí và đặt bộ ấn phẩm giấy A4 / sổ carbon 2–3 liên giao hàng vật lý toàn quốc qua gian hàng Shopee (${esc(SHOPEE_SHOP_URL)}).</p>
-      ${LEGAL_FORM_NICHES.map(
-        (niche) => `
-          <section id="${esc(niche.id)}">
-            <h2>${esc(niche.vi.title)} (${esc(niche.vi.priceRange)})</h2>
-            <p>${esc(niche.vi.summary)}</p>
-            <h3>${esc(niche.vi.checklistTitle)}</h3>
-            <ol>${niche.vi.checklist.map((item) => `<li>${esc(item)}</li>`).join('')}</ol>
-            <ul>
-              ${niche.vi.tiers.map((tier) => `<li><strong>${esc(tier.code)} — ${esc(tier.name)}</strong>: ${esc(tier.price)} ${esc(tier.currency)}</li>`).join('')}
-            </ul>
-          </section>`
-      ).join('')}
-      <p><a href="${esc(SHOPEE_SHOP_URL)}" rel="noopener noreferrer">Mở gian hàng Shopee</a></p>
     </main>
   `;
 }
@@ -312,20 +287,6 @@ export function buildAllRoutes() {
       title: ROUTE_META.feeSchedule.vi.title,
       description: ROUTE_META.feeSchedule.vi.description,
       bodyHtml: renderFeeScheduleBody(),
-    },
-    {
-      path: '/bieu-mau',
-      title: ROUTE_META.forms.vi.title,
-      description: ROUTE_META.forms.vi.description,
-      jsonLd: {
-        '@context': 'https://schema.org',
-        '@type': 'CollectionPage',
-        name: ROUTE_META.forms.vi.title,
-        description: ROUTE_META.forms.vi.description,
-        url: `${SITE_ORIGIN}/bieu-mau`,
-        sameAs: SHOPEE_SHOP_URL,
-      },
-      bodyHtml: renderLegalFormsBody(),
     },
     {
       path: '/lien-he',
