@@ -18,8 +18,8 @@ export default function LawyerBioPage({ onBack }) {
   const handleBookConsultation = () => {
     const label =
       lang === 'en'
-        ? 'Direct Consultation — Attorney Vo Van Hoa'
-        : 'Tư vấn trực tiếp cùng Luật sư Võ Văn Hoà';
+        ? 'File Exchange — Vo Van Hoa (Trainee Lawyer)'
+        : 'Trao đổi hồ sơ — Võ Văn Hoà (Luật sư tập sự)';
     try {
       sessionStorage.setItem('hp_prefill_source', 'luat_su');
       sessionStorage.setItem('hp_prefill_service', JSON.stringify({ label }));
@@ -64,7 +64,7 @@ export default function LawyerBioPage({ onBack }) {
 
           {/* 2. Top Executive Split Card chuẩn mẫu YKVN */}
           <section
-            aria-label={lang === 'en' ? 'Managing Partner Profile' : 'Hồ sơ Luật sư Điều hành'}
+            aria-label={lang === 'en' ? 'Trainee Lawyer Profile' : 'Hồ sơ Người tập sự hành nghề luật sư'}
             className="border border-slate-200/90 shadow-sm bg-white overflow-hidden"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12">
@@ -243,7 +243,7 @@ export default function LawyerBioPage({ onBack }) {
                     onClick={handleBookConsultation}
                     className="w-full min-h-[44px] px-5 py-3 bg-[#0F2144] hover:bg-[#162A56] text-white text-sm font-semibold transition-colors cursor-pointer text-center"
                   >
-                    {bio.contactBtn || (lang === 'en' ? 'Contact Attorney Hoa Directly' : 'Liên hệ trực tiếp với Luật sư Hoà')} →
+                    {bio.contactBtn || (lang === 'en' ? 'Contact Vo Van Hoa' : 'Liên hệ trao đổi cùng Võ Văn Hoà')} →
                   </button>
                   <a
                     href="tel:0988886447"

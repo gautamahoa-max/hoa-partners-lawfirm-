@@ -591,7 +591,7 @@ test('GEO/AEO artifacts (index.html JSON-LD, llms.txt, robots.txt, sitemap.xml) 
   const sitemapXml = fs.readFileSync(new URL('../../public/sitemap.xml', import.meta.url), 'utf8');
   assert.ok(sitemapXml.includes(`<loc>${baseUrl}</loc>`));
   assert.ok(sitemapXml.includes(`<loc>${baseUrl}llms.txt</loc>`));
-  for (const slug of ['/luat-su', '/bang-gia', '/lien-he', '/kien-thuc-phap-luat', '/chinh-sach-bao-mat', '/dieu-khoan-su-dung']) {
+  for (const slug of ['/luat-su', '/bang-gia', '/bieu-mau', '/lien-he', '/kien-thuc-phap-luat', '/chinh-sach-bao-mat', '/dieu-khoan-su-dung']) {
     assert.ok(sitemapXml.includes(`<loc>https://hoabestrong.com${slug}</loc>`), `Missing ${slug} in sitemap.xml`);
   }
   for (const article of LEGAL_KNOWLEDGE.vi.articles) {
@@ -1041,4 +1041,44 @@ test('updateConsultation validates Growth CRM billing, matterCode, contractSigne
     () => updateConsultation('doc-1', { driveUrl: 'https://evil.example/folder' }, 'gautamahoa@gmail.com'),
     (err) => err?.code === 'validation/invalid-input'
   );
+});
+
+test('/bieu-mau Shopee funnel routes, 3 physical form niches, and Trainee Lawyer compliance metadata hold', async () => {
+  const fs = await import('node:fs');
+  const { LEGAL_FORM_NICHES, SHOPEE_SHOP_URL, buildShopeeUrl } = await import('../i18n/legalForms.js');
+
+  assert.equal(SHOPEE_SHOP_URL, 'https://shopee.vn/haichurong1712');
+  assert.ok(buildShopeeUrl({ campaign: 'hon-nhan-ly-hon', content: 't2-79k' }).startsWith('https://shopee.vn/haichurong1712?'));
+  assert.deepEqual(resolveRoute('/bieu-mau'), {
+    key: 'forms',
+    canonicalPath: '/bieu-mau',
+    articleId: null,
+    formNiche: null,
+  });
+  assert.deepEqual(resolveRoute('/bieu-mau/dat-coc-bds-thue-nha'), {
+    key: 'forms',
+    canonicalPath: '/bieu-mau',
+    articleId: null,
+    formNiche: 'dat-coc-bds-thue-nha',
+  });
+
+  assert.equal(LEGAL_FORM_NICHES.length, 3);
+  for (const niche of LEGAL_FORM_NICHES) {
+    assert.equal(niche.vi.tiers.length, 3);
+    assert.equal(niche.en.tiers.length, 3);
+    assert.ok(niche.vi.checklist.length >= 4);
+  }
+
+  // Trainee Lawyer compliance (Article 14 Law on Lawyers)
+  assert.ok(TRANSLATIONS.vi.lawyerBio.role.includes('Tập Sự'));
+  assert.ok(TRANSLATIONS.en.lawyerBio.role.includes('Trainee Lawyer'));
+  const indexHtml = fs.readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
+  assert.ok(indexHtml.includes('"jobTitle": "Người tập sự hành nghề luật sư"'));
+  assert.equal(indexHtml.includes('Luật sư Điều hành & Sáng lập'), false);
+
+  const llmsTxt = fs.readFileSync(new URL('../../public/llms.txt', import.meta.url), 'utf8');
+  assert.ok(llmsTxt.includes('Người tập sự hành nghề luật sư'));
+  assert.ok(llmsTxt.includes('https://hoabestrong.com/bieu-mau'));
+  assert.ok(llmsTxt.includes('https://shopee.vn/haichurong1712'));
+  assert.equal(llmsTxt.includes('Luật sư Điều hành & Sáng lập'), false);
 });

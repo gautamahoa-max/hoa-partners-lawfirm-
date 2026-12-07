@@ -4,7 +4,9 @@ import Footer from './Footer';
 import FloatingContact from './FloatingContact';
 import { useLanguage } from '../context/LanguageContext';
 import { LEGAL_KNOWLEDGE } from '../i18n/legalKnowledge';
+import { getFormNicheForArticle } from '../i18n/legalForms';
 import { handleSpaLink, navigate, setDocumentMeta } from '../utils/router';
+import FormPromoCallout from './FormPromoCallout';
 
 export default function LegalKnowledgePage({ articleId, onBack }) {
   const { lang, t } = useLanguage();
@@ -322,6 +324,12 @@ export default function LegalKnowledgePage({ articleId, onBack }) {
                 ))}
               </div>
             )}
+
+            {/* Contextual Printed Forms Callout (Funnel to /bieu-mau & Shopee) */}
+            <FormPromoCallout
+              nicheId={getFormNicheForArticle(activeArticle.id).id}
+              source={`article_${activeArticle.id}`}
+            />
 
             {/* Lawyer Representative Card */}
             <div className="mt-10 pt-4">

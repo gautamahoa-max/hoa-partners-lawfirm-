@@ -1,4 +1,5 @@
 import { safeScrollToAnchor } from './security.js';
+import { FORM_NICHE_SLUGS } from '../i18n/legalForms.js';
 
 export const SITE_ORIGIN = 'https://hoabestrong.com';
 
@@ -7,24 +8,24 @@ export const ROUTE_META = {
     vi: {
       title: 'Công ty Luật TNHH Hoà Quyên (HQVN) | Hãng Luật Tranh Tụng & Tư Vấn Pháp Luật Dân Sự',
       description:
-        'Công ty Luật TNHH Hoà Quyên (HQVN) - Luật sư Võ Văn Hoà. Chuyên sâu Tranh tụng Dân sự tại Tòa án các cấp, Đất đai & Bất động sản, Thừa kế di sản, Hợp đồng dân sự và Hôn nhân gia đình tại TP.HCM & Đắk Lắk.',
+        'Công ty Luật TNHH Hoà Quyên (HQVN) — Chuyên sâu Tranh tụng Dân sự tại Tòa án các cấp, Đất đai & Bất động sản, Thừa kế di sản, Hợp đồng dân sự và Hôn nhân gia đình tại TP.HCM & Đắk Lắk.',
     },
     en: {
       title: 'Hoa Quyen Law Firm LLC (HQVN) | Civil Litigation & Legal Advisory Practice',
       description:
-        'Hoa Quyen Law Firm LLC (HQVN) - Managing Partner Vo Van Hoa. Specialized in Civil Litigation, Land & Real Estate Disputes, Inheritance, Civil Contracts, and Matrimonial Property in Ho Chi Minh City & Dak Lak.',
+        'Hoa Quyen Law Firm LLC (HQVN) — Specialized in Civil Litigation, Land & Real Estate Disputes, Inheritance, Civil Contracts, and Matrimonial Property in Ho Chi Minh City & Dak Lak.',
     },
   },
   lawyer: {
     vi: {
-      title: 'Luật sư Điều hành Võ Văn Hoà | Công ty Luật TNHH Hoà Quyên',
+      title: 'Võ Văn Hoà — Người tập sự hành nghề luật sư | Hoà Quyên (HQVN)',
       description:
-        'Hồ sơ chuyên môn Luật sư Võ Văn Hoà — Luật sư Sáng lập & Điều hành Công ty Luật TNHH Hoà Quyên (HQVN), Đoàn Luật sư TP. Hồ Chí Minh.',
+        'Hồ sơ chuyên môn Võ Văn Hoà — Người tập sự hành nghề luật sư tại TP. Hồ Chí Minh & Đắk Lắk, nền tảng Luật Kinh tế và kinh nghiệm ngân hàng OCB, VIB, Eximbank.',
     },
     en: {
-      title: 'Managing Partner Vo Van Hoa | Hoa Quyen Law Firm LLC',
+      title: 'Vo Van Hoa — Trainee Lawyer | Hoa Quyen (HQVN)',
       description:
-        'Professional profile of Attorney Vo Van Hoa, Founder and Managing Partner of Hoa Quyen Law Firm LLC (HQVN), Ho Chi Minh City Bar Association.',
+        'Professional profile of Vo Van Hoa, Trainee Lawyer in Ho Chi Minh City & Dak Lak, specializing in Civil dossiers, Real Estate, Contracts, and Banking background (OCB, VIB, Eximbank).',
     },
   },
   feeSchedule: {
@@ -37,6 +38,18 @@ export const ROUTE_META = {
       title: 'Legal Service Fee Schedule | Hoa Quyen Law Firm LLC',
       description:
         'Transparent legal service fee schedule covering 20 advisory, drafting, pre-litigation representation, and courtroom civil litigation items.',
+    },
+  },
+  forms: {
+    vi: {
+      title: 'Biểu mẫu Pháp luật In sẵn & Checklist Hồ sơ 2026 | Hoà Quyên (HQVN)',
+      description:
+        'Checklist kiểm tra hồ sơ miễn phí và bộ biểu mẫu A4 / sổ đặt cọc carbon 2–3 liên in sẵn (Ly hôn, Đặt cọc BĐS NQ 03/2026, Thuê nhà NĐ 96/2024, Vay tiền, Ủy quyền, Di chúc) đặt mua qua Shopee.',
+    },
+    en: {
+      title: 'Printed Legal Forms & 2026 Filing Checklists | Hoa Quyen (HQVN)',
+      description:
+        'Free filing checklists and 100% physical A4 / carbonless legal stationery packs (Divorce, Real Estate Deposit, Lease, Loan, POA, Wills) ordered via Shopee.',
     },
   },
   contact: {
@@ -55,12 +68,12 @@ export const ROUTE_META = {
     vi: {
       title: 'Cập Nhật Pháp Luật & Phân Tích Chuyên Sâu | Công ty Luật TNHH Hoà Quyên',
       description:
-        'Tổng hợp bài phân tích pháp lý chuyên sâu về Đất đai, Hợp đồng, Thừa kế, Hôn nhân và Bồi thường thiệt hại ngoài hợp đồng từ Luật sư Võ Văn Hoà.',
+        'Tổng hợp bài phân tích pháp lý chuyên sâu về Đất đai, Hợp đồng, Thừa kế, Hôn nhân và Bồi thường thiệt hại ngoài hợp đồng từ Võ Văn Hoà và cộng sự Hoà Quyên (HQVN).',
     },
     en: {
       title: 'Legal Updates & Practice Insights | Hoa Quyen Law Firm LLC',
       description:
-        'In-depth legal analysis on Real Estate, Contracts, Inheritance, Matrimonial Property, and Civil Litigation from Attorney Vo Van Hoa.',
+        'In-depth legal analysis on Real Estate, Contracts, Inheritance, Matrimonial Property, and Civil Litigation from Vo Van Hoa (Trainee Lawyer) and Hoa Quyen associates.',
     },
   },
   privacy: {
@@ -90,11 +103,11 @@ export const ROUTE_META = {
   admin: {
     vi: {
       title: 'Cổng Quản Trị Nội Bộ | Công ty Luật TNHH Hoà Quyên (HQVN)',
-      description: 'Cổng quản trị tiếp nhận yêu cầu tư vấn dành riêng cho Luật sư Điều hành.',
+      description: 'Cổng quản trị tiếp nhận yêu cầu tư vấn nội bộ Hoà Quyên (HQVN).',
     },
     en: {
       title: 'Internal Admin Portal | Hoa Quyen Law Firm LLC (HQVN)',
-      description: 'Restricted case intake portal for Managing Counsel.',
+      description: 'Restricted internal case intake portal for Hoa Quyen (HQVN).',
     },
   },
 };
@@ -121,6 +134,8 @@ const KNOWLEDGE_PATH_RE =
   /^\/(?:cap-nhat-phap-luat|legal-updates|kien-thuc-phap-luat|kien-thuc|legal-knowledge)(?:\/([\w-]+))?$/;
 
 const PRACTICE_PATH_RE = /^\/(?:linh-vuc|linh-vuc-hoat-dong|practice-areas)\/([\w-]+)$/;
+
+const FORMS_PATH_RE = /^\/(?:bieu-mau|kho-bieu-mau|legal-forms)(?:\/([\w-]+))?$/;
 
 export const PRACTICE_AREA_SLUG_MAP = new Map([
   ['tranh-tung-dan-su', 'tranh-tung-dan-su'],
@@ -198,6 +213,18 @@ export function resolveRoute(pathname) {
         practiceSlug,
       };
     }
+  }
+
+  const formsMatch = lower.match(FORMS_PATH_RE);
+  if (formsMatch) {
+    const candidateNiche = formsMatch[1] || null;
+    const formNiche = candidateNiche && FORM_NICHE_SLUGS.has(candidateNiche) ? candidateNiche : null;
+    return {
+      key: 'forms',
+      canonicalPath: '/bieu-mau',
+      articleId: null,
+      formNiche,
+    };
   }
 
   return { key: 'home', canonicalPath: '/', articleId: null };

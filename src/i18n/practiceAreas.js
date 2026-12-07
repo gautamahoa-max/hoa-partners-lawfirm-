@@ -12,11 +12,11 @@ export const PRACTICE_AREA_DETAILS = [
     overview: {
       vi: [
         'Công ty Luật TNHH Hoà Quyên trực tiếp thụ lý các vụ án tranh chấp dân sự, tài sản và nghĩa vụ hợp đồng phức tạp có giá trị lớn. Với định hướng ưu tiên xử lý triệt để ngay từ giai đoạn tiền tố tụng, chúng tôi hỗ trợ thân chủ đánh giá chứng cứ, đàm phán và hòa giải có chiến lược nhằm tiết kiệm tối đa thời gian và chi phí.',
-        'Đối với các vụ việc buộc phải giải quyết tại Tòa án nhân dân hoặc Trọng tài, Luật sư Điều hành Võ Văn Hoà cùng đội ngũ luật sư Hoà Quyên xây dựng phương án tranh tụng bài bản qua từng cấp xét xử (sơ thẩm, phúc thẩm đến giám đốc thẩm, tái thẩm) và cam kết bảo mật tuyệt đối mọi thông tin hồ sơ của thân chủ theo Điều 25 Luật Luật sư.',
+        'Đối với các vụ việc buộc phải giải quyết tại Tòa án nhân dân hoặc Trọng tài, đội ngũ Hoà Quyên (HQVN) phối hợp cùng luật sư hướng dẫn xây dựng phương án tranh tụng bài bản qua từng cấp xét xử (sơ thẩm, phúc thẩm đến giám đốc thẩm, tái thẩm) và cam kết bảo mật tuyệt đối mọi thông tin hồ sơ của thân chủ theo Điều 25 Luật Luật sư.',
       ],
       en: [
         'Hoa Quyen Law Firm LLC handles complex civil, property, and contractual disputes involving significant stakes. Prioritizing early resolution before formal litigation, we assist clients with evidentiary audits, strategic negotiation, and pre-trial conciliation to save substantial time and legal expense.',
-        'When courtroom or arbitral proceedings are unavoidable, Managing Partner Vo Van Hoa and the legal team at Hoa Quyen Law Firm execute disciplined advocacy across First Instance, Appellate, and Cassation levels while safeguarding strict client confidentiality under Article 25 of the Vietnam Law on Lawyers.',
+        'When courtroom or arbitral proceedings are unavoidable, the legal team at Hoa Quyen (HQVN) executes disciplined advocacy across First Instance, Appellate, and Cassation levels while safeguarding strict client confidentiality under Article 25 of the Vietnam Law on Lawyers.',
       ],
     },
     services: {

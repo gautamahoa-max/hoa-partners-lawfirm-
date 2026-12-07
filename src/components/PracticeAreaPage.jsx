@@ -12,7 +12,9 @@ import Footer from './Footer';
 import FloatingContact from './FloatingContact';
 import { useLanguage } from '../context/LanguageContext';
 import { getAllPracticeAreas, getPracticeAreaBySlug } from '../i18n/practiceAreas';
+import { getFormNicheForPractice } from '../i18n/legalForms';
 import { handleSpaLink, navigate, setDocumentMeta } from '../utils/router';
+import FormPromoCallout from './FormPromoCallout';
 
 const ICON_MAP = {
   litigation: ScaleIcon,
@@ -165,6 +167,13 @@ export default function PracticeAreaPage({ slug }) {
                 </li>
               ))}
             </ol>
+
+            <div className="mt-10">
+              <FormPromoCallout
+                nicheId={getFormNicheForPractice(area.id).id}
+                source={`practice_${area.id}`}
+              />
+            </div>
           </div>
         </section>
 
