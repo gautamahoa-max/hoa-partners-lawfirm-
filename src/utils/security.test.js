@@ -1045,7 +1045,13 @@ test('updateConsultation validates Growth CRM billing, matterCode, contractSigne
 
 test('/bieu-mau Shopee funnel routes, 3 physical form niches, and Trainee Lawyer compliance metadata hold', async () => {
   const fs = await import('node:fs');
-  const { LEGAL_FORM_NICHES, SHOPEE_SHOP_URL, buildShopeeUrl } = await import('../i18n/legalForms.js');
+  const {
+    LEGAL_FORM_NICHES,
+    SHOPEE_SHOP_URL,
+    buildShopeeUrl,
+    getAllFormItems,
+    filterFormNiches,
+  } = await import('../i18n/legalForms.js');
 
   assert.equal(SHOPEE_SHOP_URL, 'https://shopee.vn/haichurong1712');
   assert.ok(buildShopeeUrl({ campaign: 'hon-nhan-ly-hon', content: 't2-79k' }).startsWith('https://shopee.vn/haichurong1712?'));
@@ -1063,11 +1069,40 @@ test('/bieu-mau Shopee funnel routes, 3 physical form niches, and Trainee Lawyer
   });
 
   assert.equal(LEGAL_FORM_NICHES.length, 3);
+  const expectedCodes = [
+    'BM-01', 'BM-02', 'BM-03', 'BM-04',
+    'BM-05', 'BM-06', 'BM-07', 'BM-08',
+    'BM-09', 'BM-10', 'BM-11', 'BM-12',
+  ];
+  const allViItems = getAllFormItems('vi');
+  const allEnItems = getAllFormItems('en');
+  assert.equal(allViItems.length, 12);
+  assert.equal(allEnItems.length, 12);
+  assert.deepEqual(allViItems.map((item) => item.code), expectedCodes);
+
   for (const niche of LEGAL_FORM_NICHES) {
-    assert.equal(niche.vi.tiers.length, 3);
-    assert.equal(niche.en.tiers.length, 3);
+    assert.equal(niche.vi.tiers.length, 4);
+    assert.equal(niche.en.tiers.length, 4);
     assert.ok(niche.vi.checklist.length >= 4);
+    for (const tier of niche.vi.tiers) {
+      assert.ok(tier.includedItems.some((entry) => entry.gift === true));
+      assert.ok(tier.preview?.heading && tier.preview.sections.length >= 2);
+    }
   }
+
+  assert.deepEqual(
+    filterFormNiches({ query: 'doi no', locale: 'vi' }).flatMap((n) => n.vi.tiers).map((t) => t.code),
+    ['BM-11']
+  );
+  assert.equal(
+    filterFormNiches({ query: 'BM-06', locale: 'vi' }).flatMap((n) => n.vi.tiers).map((t) => t.code)[0],
+    'BM-06'
+  );
+  const nonMediationCodes = filterFormNiches({ query: 'khong hoa giai', locale: 'vi' })
+    .flatMap((n) => n.vi.tiers)
+    .map((t) => t.code);
+  assert.ok(nonMediationCodes.includes('BM-02'));
+  assert.ok(nonMediationCodes.includes('BM-03'));
 
   // Trainee Lawyer compliance (Article 14 Law on Lawyers)
   assert.ok(TRANSLATIONS.vi.lawyerBio.role.includes('Tập Sự'));

@@ -129,7 +129,7 @@ function renderLegalFormsBody() {
             <h3>${esc(niche.vi.checklistTitle)}</h3>
             <ol>${niche.vi.checklist.map((item) => `<li>${esc(item)}</li>`).join('')}</ol>
             <ul>
-              ${niche.vi.tiers.map((tier) => `<li><strong>${esc(tier.name)}</strong>: ${esc(tier.price)} ${esc(tier.currency)}</li>`).join('')}
+              ${niche.vi.tiers.map((tier) => `<li><strong>${esc(tier.code)} — ${esc(tier.name)}</strong>: ${esc(tier.price)} ${esc(tier.currency)}</li>`).join('')}
             </ul>
           </section>`
       ).join('')}
