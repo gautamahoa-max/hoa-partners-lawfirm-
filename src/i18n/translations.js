@@ -250,13 +250,13 @@ export const TRANSLATIONS = {
         'Thừa Kế & Di Sản',
         'Hợp Đồng Dân Sự & Tín Dụng',
         'Hôn Nhân & Gia Đình',
-        'Biểu Mẫu Giao Dịch Tham Khảo',
+        'Bồi Thường Thiệt Hại Ngoài Hợp Đồng',
       ],
       paragraphs: [
         'Võ Văn Hoà hiện là Người tập sự hành nghề luật sư (Luật sư tập sự), hoạt động nghiên cứu và hỗ trợ hồ sơ pháp lý chuyên sâu trong các nhóm quan hệ Dân sự như Đất đai - Bất động sản, Thừa kế, Hợp đồng dân sự - tín dụng và Hôn nhân gia đình tại TP. Hồ Chí Minh và Đắk Lắk.',
         'Trong khuôn khổ Điều 14 Luật Luật sư và Thông tư 10/2021/TT-BTP, anh trực tiếp phụ giúp Luật sư hướng dẫn trong việc nghiên cứu hồ sơ vụ việc, tổng hợp chứng cứ, rà soát bố cục đơn từ - hợp đồng dân sự và tham dự các buổi làm việc cùng Luật sư hướng dẫn khi có sự đồng ý của khách hàng.',
         'Với nền tảng Cử nhân Luật Kinh tế (Trường Đại học Mở TP.HCM) cùng kinh nghiệm thực tiễn tích lũy trong thời gian công tác tại các ngân hàng thương mại lớn (OCB, VIB, Eximbank), anh chú trọng tính cẩn trọng, đối chiếu chứng cứ xác thực và chuẩn hóa cấu trúc tài liệu để tiết kiệm thời gian, chi phí cho khách hàng.',
-        'Bên cạnh công việc nghiên cứu hồ sơ tố tụng và giao dịch bất động sản - tín dụng, Võ Văn Hoà còn biên soạn bộ tài liệu phân tích pháp lý thực tiễn và các ấn phẩm biểu mẫu tham khảo chuẩn hóa nhằm giúp cá nhân, hộ gia đình hạn chế sai sót ngay từ khâu chuẩn bị giấy tờ ban đầu.',
+        'Bên cạnh công việc nghiên cứu hồ sơ tố tụng và giao dịch bất động sản - tín dụng, Võ Văn Hoà còn biên soạn bộ tài liệu phân tích pháp lý thực tiễn nhằm giúp cá nhân, hộ gia đình hạn chế rủi ro và sai sót ngay từ khâu chuẩn bị hồ sơ ban đầu.',
       ],
       educationTitle: 'Học Vấn',
       educationItems: [
@@ -717,13 +717,13 @@ export const TRANSLATIONS = {
         'Inheritance & Estate Matters',
         'Civil & Credit Contracts',
         'Matrimonial & Family Law',
-        'Standardized Reference Forms',
+        'Non-Contractual Civil Damages',
       ],
       paragraphs: [
         'Vo Van Hoa is currently a Trainee Lawyer focusing on civil legal research and dossier preparation across land and real estate disputes, inheritance, civil and credit contracts, and matrimonial property matters in Ho Chi Minh City and Dak Lak.',
         'Acting strictly within Article 14 of the Vietnam Law on Lawyers and Circular 10/2021/TT-BTP, he assists his supervising attorney in reviewing case files, structuring documentary evidence, drafting transaction documents, and attending client meetings or hearings alongside supervising counsel upon client consent.',
         'Combining a Bachelor of Economic Law from Ho Chi Minh City Open University with hands-on practical experience gained during his tenure at major Vietnamese commercial banks (OCB, VIB, Eximbank), he emphasizes careful documentation, verifiable evidence, and structured preparation.',
-        'Alongside case research and banking-contract review, Vo Van Hoa compiles practical legal guides and standardized printed reference form checklists to help individuals and families avoid procedural pitfalls from the very first step.',
+        'Alongside case research and banking-contract review, Vo Van Hoa compiles practical legal guides to help individuals and families avoid procedural pitfalls from the very first step.',
       ],
       educationTitle: 'Education',
       educationItems: [
