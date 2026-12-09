@@ -37,7 +37,7 @@ export default function Hero() {
 
   return (
     <section
-      aria-label={lang === 'en' ? 'Firm Overview' : 'Giới thiệu hãng luật'}
+      aria-label={lang === 'en' ? 'Personal Overview' : 'Giới thiệu tổng quan'}
       className="relative w-full min-h-[480px] sm:min-h-[540px] lg:min-h-[600px] flex items-center bg-[#FAF9F6] dark:bg-[#0B1324] text-slate-900 dark:text-slate-100 border-b border-slate-200/80 dark:border-white/10 overflow-hidden"
     >
       {/* Full-bleed minimalist modern architecture video canvas */}
@@ -89,14 +89,6 @@ export default function Hero() {
             >
               <span>{hero.primaryCta}</span>
               <span aria-hidden="true">→</span>
-            </a>
-
-            <a
-              href="/bang-gia"
-              onClick={(e) => handleSpaLink(e, '/bang-gia')}
-              className="min-h-[48px] px-7 py-3 rounded-full bg-white/90 hover:bg-white dark:bg-white/[0.08] dark:hover:bg-white/[0.14] backdrop-blur-md border border-slate-300 dark:border-white/20 hover:border-[#0F2144]/40 dark:hover:border-white/35 text-[#0F2144] dark:text-white font-semibold text-sm sm:text-base shadow-[0_2px_10px_rgba(15,33,68,0.04)] active:scale-[0.98] transition-all inline-flex items-center justify-center text-center"
-            >
-              {hero.secondaryCta}
             </a>
           </div>
         </div>

@@ -53,7 +53,6 @@ function renderHomeBody() {
         <p class="mt-4 text-slate-700">${esc(vi.hero.subtitle)}</p>
         <div class="mt-6 flex flex-wrap gap-4">
           <a href="/lien-he">${esc(vi.hero.primaryCta)}</a>
-          <a href="/bang-gia">${esc(vi.hero.secondaryCta)}</a>
         </div>
       </section>
       <section id="linh-vuc">

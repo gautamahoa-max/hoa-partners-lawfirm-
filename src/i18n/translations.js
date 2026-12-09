@@ -6,7 +6,6 @@ export const TRANSLATIONS = {
       headlineLine2: 'Chuẩn hóa Hồ sơ Dân sự.',
       subtitle: 'Trang thông tin & phân tích chuyên sâu về Dân sự, Đất đai & Bất động sản, Thừa kế, Hợp đồng và Hôn nhân gia đình — kết hợp nền tảng tài chính ngân hàng cùng khung chi phí tham khảo minh bạch.',
       primaryCta: 'Gửi thông tin trao đổi',
-      secondaryCta: 'Tham khảo khung phí (20 mục)',
     },
     navbar: {
       locations: 'TP.HCM • Đắk Lắk',
@@ -473,7 +472,6 @@ export const TRANSLATIONS = {
       headlineLine2: 'Structured Dossier Support.',
       subtitle: 'Personal information and analytical portal covering civil litigation dossiers, land and real estate disputes, inheritance, contracts, and family law — grounded in banking practice and transparent reference fee guides.',
       primaryCta: 'Submit Inquiry',
-      secondaryCta: 'Reference Fee Guide (20 Items)',
     },
     navbar: {
       locations: 'HCMC • Dak Lak',
