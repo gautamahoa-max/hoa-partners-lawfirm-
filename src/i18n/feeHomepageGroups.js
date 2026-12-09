@@ -2,6 +2,7 @@ export const FEE_HOMEPAGE_GROUPS = {
   vi: [
     {
       id: 'advisory',
+      badge: 'Hot',
       title: 'Tư vấn & Soạn thảo',
       fromLabel: 'Từ',
       priceText: '1.000.000',
@@ -49,6 +50,7 @@ export const FEE_HOMEPAGE_GROUPS = {
   en: [
     {
       id: 'advisory',
+      badge: 'Hot',
       title: 'Advisory & Legal Drafting',
       fromLabel: 'From',
       priceText: '1.000.000',

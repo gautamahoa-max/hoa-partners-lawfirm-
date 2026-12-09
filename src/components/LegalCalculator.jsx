@@ -104,7 +104,11 @@ export default function LegalCalculator() {
           {cards.map((card) => (
             <article
               key={card.id}
-              className="group bg-white/55 hover:bg-white/68 dark:bg-[#132038]/75 dark:hover:bg-[#182947]/85 backdrop-blur-2xl backdrop-saturate-150 rounded-[28px] border border-white/80 dark:border-white/[0.12] shadow-[0_18px_48px_rgba(15,33,68,0.08),inset_0_1px_1px_rgba(255,255,255,0.95),inset_0_-1px_2px_rgba(15,33,68,0.04)] dark:shadow-[0_18px_48px_rgba(0,0,0,0.45),inset_0_1px_1px_rgba(255,255,255,0.12)] hover:shadow-[0_26px_60px_rgba(15,33,68,0.12),inset_0_1px_1px_rgba(255,255,255,1)] dark:hover:shadow-[0_26px_60px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.18)] hover:-translate-y-1 pt-9 pb-8 px-7 sm:px-8 flex flex-col justify-between relative overflow-hidden transition-all duration-300"
+              className={`group bg-white/55 hover:bg-white/68 dark:bg-[#132038]/75 dark:hover:bg-[#182947]/85 backdrop-blur-2xl backdrop-saturate-150 rounded-[28px] border ${
+                card.badge
+                  ? 'border-[#9A4A08]/45 dark:border-[#F0C16B]/55 ring-1 ring-[#9A4A08]/15 dark:ring-[#F0C16B]/20'
+                  : 'border-white/80 dark:border-white/[0.12]'
+              } shadow-[0_18px_48px_rgba(15,33,68,0.08),inset_0_1px_1px_rgba(255,255,255,0.95),inset_0_-1px_2px_rgba(15,33,68,0.04)] dark:shadow-[0_18px_48px_rgba(0,0,0,0.45),inset_0_1px_1px_rgba(255,255,255,0.12)] hover:shadow-[0_26px_60px_rgba(15,33,68,0.12),inset_0_1px_1px_rgba(255,255,255,1)] dark:hover:shadow-[0_26px_60px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.18)] hover:-translate-y-1 pt-9 pb-8 px-7 sm:px-8 flex flex-col justify-between relative overflow-hidden transition-all duration-300`}
             >
               {/* Specular liquid-glass sheen */}
               <div
@@ -120,9 +124,19 @@ export default function LegalCalculator() {
               </div>
 
               <div className="relative z-10">
-                <h3 className="text-lg sm:text-[20px] font-bold text-[#0F2144] dark:text-white text-left mt-2 mb-5 pr-8">
-                  {card.title}
-                </h3>
+                <div className="flex flex-wrap items-center gap-2.5 mt-2 mb-5 pr-8">
+                  <h3 className="text-lg sm:text-[20px] font-bold text-[#0F2144] dark:text-white text-left">
+                    {card.title}
+                  </h3>
+                  {card.badge && (
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase tracking-[0.1em] bg-gradient-to-r from-[#C2410C] to-[#9A4A08] text-white dark:from-[#F0C16B] dark:to-[#E0A94A] dark:text-[#0F2144] shadow-[0_2px_10px_rgba(154,74,8,0.28)] shrink-0">
+                      <svg className="w-3 h-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12.7 2.3a.75.75 0 0 0-1.2.37c-.64 2.2-2.06 3.53-3.42 4.82C6.46 9.03 5 10.42 5 13.5a7 7 0 1 0 14 0c0-3.28-1.92-6.1-3.98-8.28a19.7 19.7 0 0 0-2.32-2.92ZM12 19a3.5 3.5 0 0 1-3.5-3.5c0-1.45.77-2.43 1.78-3.47.4-.42.84-.86 1.25-1.36.73.84 1.56 1.85 1.88 2.95.33-.38.58-.86.72-1.4A4.2 4.2 0 0 1 15.5 15.5 3.5 3.5 0 0 1 12 19Z" />
+                      </svg>
+                      <span>{card.badge}</span>
+                    </span>
+                  )}
+                </div>
 
                 <div className="-ml-7 sm:-ml-8 pl-7 sm:pl-8 pr-5 py-3 rounded-r-full bg-white/65 dark:bg-white/[0.07] backdrop-blur-md border-y border-r border-white/90 dark:border-white/[0.14] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_4px_14px_rgba(15,33,68,0.05)] dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.1),0_4px_14px_rgba(0,0,0,0.25)] w-[94%] mb-7 text-left flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
                   <span className="text-xs font-bold uppercase tracking-wide text-slate-600 dark:text-slate-300 shrink-0">
