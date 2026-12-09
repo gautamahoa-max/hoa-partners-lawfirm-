@@ -1,7 +1,7 @@
 export const TRANSLATIONS = {
   vi: {
     hero: {
-      eyebrow: 'NGƯỜI TẬP SỰ HÀNH NGHỀ LUẬT SƯ • TP.HCM & ĐẮK LẮK',
+      eyebrow: 'LUẬT SƯ TẬP SỰ • TP.HCM & ĐẮK LẮK',
       headlineLine1: 'Nghiên cứu Pháp lý.',
       headlineLine2: 'Chuẩn hóa Hồ sơ Dân sự.',
       subtitle: 'Trang thông tin & phân tích chuyên sâu về Dân sự, Đất đai & Bất động sản, Thừa kế, Hợp đồng và Hôn nhân gia đình — kết hợp nền tảng tài chính ngân hàng cùng khung chi phí tham khảo minh bạch.',
@@ -12,7 +12,7 @@ export const TRANSLATIONS = {
       tagline: 'Trang thông tin & nghiên cứu pháp lý Dân sự',
       hotline: 'Hotline: 098.888.6447',
       firmName: 'VÕ VĂN HOÀ',
-      firmSub: 'NGƯỜI TẬP SỰ HÀNH NGHỀ LUẬT SƯ',
+      firmSub: 'LUẬT SƯ TẬP SỰ',
       nav: [
         { name: 'Giới thiệu', href: '/luat-su' },
         { name: 'Lĩnh vực nghiên cứu', href: '/#linh-vuc' },
@@ -26,7 +26,7 @@ export const TRANSLATIONS = {
     services: {
       eyebrow: 'Lĩnh vực nghiên cứu & hỗ trợ',
       title: 'Các lĩnh vực nghiên cứu và hồ sơ Dân sự cốt lõi',
-      desc: 'Mỗi lĩnh vực được nghiên cứu kỹ lưỡng dưới góc độ chứng cứ và tố tụng trong phạm vi tập sự hành nghề (Điều 14 Luật Luật sư), phối hợp kết nối Luật sư hướng dẫn khi khách hàng cần ký hợp đồng dịch vụ pháp lý.',
+      desc: 'Mỗi lĩnh vực được nghiên cứu kỹ lưỡng dưới góc độ chứng cứ và tố tụng trong phạm vi Luật sư tập sự (Điều 14 Luật Luật sư), phối hợp kết nối Luật sư hướng dẫn khi khách hàng cần ký hợp đồng dịch vụ pháp lý.',
       hubTag: 'TRỤ CỘT CHUYÊN MÔN',
       hubAction: 'Xem hồ sơ',
       modalTag: 'Lĩnh vực tư vấn & Tranh tụng',
@@ -231,10 +231,10 @@ export const TRANSLATIONS = {
       ],
     },
     lawyerBio: {
-      badge: 'NGƯỜI TẬP SỰ HÀNH NGHỀ LUẬT SƯ',
+      badge: 'LUẬT SƯ TẬP SỰ',
       name: 'Võ Văn Hoà',
-      fullNameWithTitle: 'Võ Văn Hoà — Người tập sự hành nghề luật sư',
-      role: 'Người Tập Sự Hành Nghề Luật Sư',
+      fullNameWithTitle: 'Võ Văn Hoà — Luật sư tập sự',
+      role: 'Luật Sư Tập Sự',
       locations: 'TP. Hồ Chí Minh • Đắk Lắk',
       phone: '098.888.6447',
       phoneFormatted: '098.888.6447',
@@ -252,7 +252,7 @@ export const TRANSLATIONS = {
         'Bồi Thường Thiệt Hại Ngoài Hợp Đồng',
       ],
       paragraphs: [
-        'Võ Văn Hoà hiện là Người tập sự hành nghề luật sư (Luật sư tập sự), hoạt động nghiên cứu và hỗ trợ hồ sơ pháp lý chuyên sâu trong các nhóm quan hệ Dân sự như Đất đai - Bất động sản, Thừa kế, Hợp đồng dân sự - tín dụng và Hôn nhân gia đình tại TP. Hồ Chí Minh và Đắk Lắk.',
+        'Võ Văn Hoà hiện là Luật sư tập sự, hoạt động nghiên cứu và hỗ trợ hồ sơ pháp lý chuyên sâu trong các nhóm quan hệ Dân sự như Đất đai - Bất động sản, Thừa kế, Hợp đồng dân sự - tín dụng và Hôn nhân gia đình tại TP. Hồ Chí Minh và Đắk Lắk.',
         'Trong khuôn khổ Điều 14 Luật Luật sư và Thông tư 10/2021/TT-BTP, anh trực tiếp phụ giúp Luật sư hướng dẫn trong việc nghiên cứu hồ sơ vụ việc, tổng hợp chứng cứ, rà soát bố cục đơn từ - hợp đồng dân sự và tham dự các buổi làm việc cùng Luật sư hướng dẫn khi có sự đồng ý của khách hàng.',
         'Với nền tảng Cử nhân Luật Kinh tế (Trường Đại học Mở TP.HCM) cùng kinh nghiệm thực tiễn tích lũy trong thời gian công tác tại các ngân hàng thương mại lớn (OCB, VIB, Eximbank), anh chú trọng tính cẩn trọng, đối chiếu chứng cứ xác thực và chuẩn hóa cấu trúc tài liệu để tiết kiệm thời gian, chi phí cho khách hàng.',
         'Bên cạnh công việc nghiên cứu hồ sơ tố tụng và giao dịch bất động sản - tín dụng, Võ Văn Hoà còn biên soạn bộ tài liệu phân tích pháp lý thực tiễn nhằm giúp cá nhân, hộ gia đình hạn chế rủi ro và sai sót ngay từ khâu chuẩn bị hồ sơ ban đầu.',
@@ -263,7 +263,7 @@ export const TRANSLATIONS = {
       ],
       barTitle: 'Tập Sự Hành Nghề & Đạo Đức Nghề Nghiệp',
       barItems: [
-        'Người tập sự hành nghề luật sư — Danh sách tập sự thuộc Đoàn Luật sư TP. Hồ Chí Minh',
+        'Luật sư tập sự — Danh sách tập sự thuộc Đoàn Luật sư TP. Hồ Chí Minh',
         'Hoạt động trong phạm vi Điều 14 Luật Luật sư và Quy tắc Đạo đức & Ứng xử nghề nghiệp Luật sư Việt Nam',
       ],
       experienceTitle: 'Nơi Từng Công Tác',
@@ -273,14 +273,14 @@ export const TRANSLATIONS = {
         'Ngân hàng TMCP Xuất Nhập Khẩu Việt Nam (Eximbank)',
       ],
       creds: [
-        'Người tập sự hành nghề luật sư theo quy định Điều 14 Luật Luật sư',
+        'Luật sư tập sự theo quy định Điều 14 Luật Luật sư',
         'Kinh nghiệm thực tiễn trong lĩnh vực tài chính - ngân hàng tại OCB, VIB, Eximbank và hồ sơ Dân sự, Đất đai, Hợp đồng',
         'Phối hợp cùng Luật sư hướng dẫn và cộng sự hỗ trợ rà soát hồ sơ tại TP.HCM, Đắk Lắk và các tỉnh phía Nam',
       ],
       contactBtn: 'Liên hệ trao đổi cùng Võ Văn Hoà',
       principlesEyebrow: 'Tôn chỉ hành nghề • Văn hóa thực thi',
       principlesTitle: 'Tận tâm bảo vệ quyền lợi, định hình giải pháp pháp lý vững bền',
-      principlesBody: 'Website này là không gian thông tin và nghiên cứu pháp lý Dân sự cá nhân của Võ Văn Hoà (Người tập sự hành nghề luật sư). Trong các giao dịch hoặc tranh chấp thực tế, việc chuẩn bị chứng cứ sớm và đối chiếu quy định chính xác là bước đệm quan trọng trước khi giao kết dịch vụ pháp lý cùng Luật sư có chứng chỉ hành nghề.',
+      principlesBody: 'Website này là không gian thông tin và nghiên cứu pháp lý Dân sự cá nhân của Võ Văn Hoà (Luật sư tập sự). Trong các giao dịch hoặc tranh chấp thực tế, việc chuẩn bị chứng cứ sớm và đối chiếu quy định chính xác là bước đệm quan trọng trước khi giao kết dịch vụ pháp lý cùng Luật sư có chứng chỉ hành nghề.',
       p1Title: 'Tư duy pháp lý sắc bén và đánh giá xác suất trung thực',
       p1Desc: 'Chúng tôi phân tích hồ sơ dưới nhiều góc độ tố tụng và giải thích thẳng thắn điểm mạnh, điểm yếu của vụ việc, không hứa hẹn viển vông.',
       p2Title: 'Minh bạch chi phí và tiến độ',
@@ -290,7 +290,7 @@ export const TRANSLATIONS = {
     },
     footer: {
       firmTitle: 'Võ Văn Hoà',
-      firmSubtitle: 'NGƯỜI TẬP SỰ HÀNH NGHỀ LUẬT SƯ • NGHIÊN CỨU PHÁP LÝ DÂN SỰ',
+      firmSubtitle: 'LUẬT SƯ TẬP SỰ • NGHIÊN CỨU PHÁP LÝ DÂN SỰ',
       headquartersLabel: 'Khu vực Đắk Lắk:',
       headquartersAddress: '9/12 Chu Huy Mân, phường Tân An, tỉnh Đắk Lắk',
       repOfficeLabel: 'Khu vực TP.HCM:',
@@ -303,7 +303,7 @@ export const TRANSLATIONS = {
       knowledge: 'KIẾN THỨC PHÁP LUẬT',
       privacyLink: 'CHÍNH SÁCH BẢO MẬT',
       termsLink: 'ĐIỀU KHOẢN & MIỄN TRỪ',
-      disclaimer: 'Đây là trang thông tin và nghiên cứu pháp lý cá nhân của Người tập sự hành nghề luật sư (Điều 14 Luật Luật sư). Nội dung trên website chỉ nhằm mục đích tham khảo, không cấu thành ý kiến tư vấn pháp lý chính thức và không tự động thiết lập quan hệ Luật sư – Thân chủ; việc ký Hợp đồng dịch vụ pháp lý do tổ chức hành nghề luật sư / Luật sư hướng dẫn có thẩm quyền thực hiện.',
+      disclaimer: 'Đây là trang thông tin và nghiên cứu pháp lý cá nhân của Luật sư tập sự (Điều 14 Luật Luật sư). Nội dung trên website chỉ nhằm mục đích tham khảo, không cấu thành ý kiến tư vấn pháp lý chính thức và không tự động thiết lập quan hệ Luật sư – Thân chủ; việc ký Hợp đồng dịch vụ pháp lý do tổ chức hành nghề luật sư / Luật sư hướng dẫn có thẩm quyền thực hiện.',
       copyright: 'Trang thông tin & nghiên cứu pháp lý cá nhân. © {year} Võ Văn Hoà.',
     },
     articleDisclaimer: {
@@ -318,12 +318,12 @@ export const TRANSLATIONS = {
         eyebrow: 'BẢO VỆ DỮ LIỆU CÁ NHÂN • LUẬT 91/2025/QH15',
         title: 'Chính sách Bảo mật Dữ liệu Cá nhân',
         updated: 'Phiên bản áp dụng: HP-PDPL-03/2026 • Cập nhật: 28/11/2026',
-        intro: 'Võ Văn Hoà (Người tập sự hành nghề luật sư, chủ quản hoabestrong.com) cam kết tôn trọng, bảo vệ dữ liệu cá nhân và bí mật thông tin người gửi theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15, Nghị định 356/2025/NĐ-CP và nguyên tắc đạo đức nghề nghiệp Luật sư.',
+        intro: 'Võ Văn Hoà (Luật sư tập sự, chủ quản hoabestrong.com) cam kết tôn trọng, bảo vệ dữ liệu cá nhân và bí mật thông tin người gửi theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15, Nghị định 356/2025/NĐ-CP và nguyên tắc đạo đức nghề nghiệp Luật sư.',
         sections: [
           {
             heading: '1. Cá nhân Kiểm soát & Tiếp nhận Dữ liệu',
             paragraphs: [
-              'Võ Văn Hoà — Người tập sự hành nghề luật sư (Chủ quản website hoabestrong.com; khu vực liên hệ Đắk Lắk: 9/12 Chu Huy Mân, phường Tân An, tỉnh Đắk Lắk; khu vực liên hệ TP.HCM: 2A đường 33, phường Bình Trưng, TP. Hồ Chí Minh; Điện thoại: 098.888.6447; Email: gautamahoa@gmail.com).',
+              'Võ Văn Hoà — Luật sư tập sự (Chủ quản website hoabestrong.com; khu vực liên hệ Đắk Lắk: 9/12 Chu Huy Mân, phường Tân An, tỉnh Đắk Lắk; khu vực liên hệ TP.HCM: 2A đường 33, phường Bình Trưng, TP. Hồ Chí Minh; Điện thoại: 098.888.6447; Email: gautamahoa@gmail.com).',
             ],
           },
           {
@@ -352,7 +352,7 @@ export const TRANSLATIONS = {
         eyebrow: 'NGUYÊN TẮC SỬ DỤNG & TƯ CÁCH CÁ NHÂN',
         title: 'Điều khoản Sử dụng & Miễn trừ Trách nhiệm',
         updated: 'Cập nhật: 28/11/2026',
-        intro: 'Vui lòng đọc kỹ các nguyên tắc dưới đây trước khi sử dụng tài liệu tham khảo hoặc gửi thông tin trao đổi qua website cá nhân hoabestrong.com của Võ Văn Hoà (Người tập sự hành nghề luật sư).',
+        intro: 'Vui lòng đọc kỹ các nguyên tắc dưới đây trước khi sử dụng tài liệu tham khảo hoặc gửi thông tin trao đổi qua website cá nhân hoabestrong.com của Võ Văn Hoà (Luật sư tập sự).',
         sections: [
           {
             heading: '1. Nội dung chỉ mang tính tham khảo (Không phải tư vấn pháp lý)',
@@ -363,7 +363,7 @@ export const TRANSLATIONS = {
           {
             heading: '2. Không tự động thiết lập quan hệ Luật sư – Thân chủ',
             paragraphs: [
-              'Website không thuộc quyền sở hữu của một công ty luật độc lập và Võ Văn Hoà hiện hoạt động trong phạm vi Người tập sự hành nghề luật sư (Điều 14 Luật Luật sư). Việc truy cập website, xem khung phí tham khảo hay gửi thông tin tại /lien-he không tạo lập quan hệ Luật sư – Thân chủ; việc giao kết Hợp đồng dịch vụ pháp lý chỉ phát sinh với tổ chức hành nghề luật sư / Luật sư hướng dẫn có chứng chỉ hợp pháp.',
+              'Website không thuộc quyền sở hữu của một công ty luật độc lập và Võ Văn Hoà hiện hoạt động trong phạm vi Luật sư tập sự (Điều 14 Luật Luật sư). Việc truy cập website, xem khung phí tham khảo hay gửi thông tin tại /lien-he không tạo lập quan hệ Luật sư – Thân chủ; việc giao kết Hợp đồng dịch vụ pháp lý chỉ phát sinh với tổ chức hành nghề luật sư / Luật sư hướng dẫn có chứng chỉ hợp pháp.',
             ],
           },
           {
@@ -422,7 +422,7 @@ export const TRANSLATIONS = {
         notesLabel: 'Nội dung vụ việc',
         notesPlaceholder: 'Vui lòng mô tả tóm tắt diễn biến sự việc, tài liệu đang có hoặc nội dung cần trao đổi sơ bộ...',
         disclaimerTitle: 'LƯU Ý TIẾP NHẬN SƠ BỘ & BẢO MẬT',
-        disclaimerText: 'Việc gửi thông tin này chưa thiết lập quan hệ Luật sư – Thân chủ. Trong phạm vi Người tập sự hành nghề luật sư (Điều 14 Luật Luật sư), tôi tiếp nhận rà soát sơ bộ và kết nối với Luật sư hướng dẫn có thẩm quyền nếu Quý khách cần ký Hợp đồng dịch vụ pháp lý.',
+        disclaimerText: 'Việc gửi thông tin này chưa thiết lập quan hệ Luật sư – Thân chủ. Trong phạm vi Luật sư tập sự (Điều 14 Luật Luật sư), tôi tiếp nhận rà soát sơ bộ và kết nối với Luật sư hướng dẫn có thẩm quyền nếu Quý khách cần ký Hợp đồng dịch vụ pháp lý.',
         confidentialityText: 'Cam kết bảo mật thông tin: Mọi thông tin liên hệ và nội dung mô tả sơ bộ được giữ kín nghiêm ngặt, không chia sẻ trái phép cho bên thứ ba.',
         consentPrefix: 'Bằng việc đánh dấu vào ô này, Tôi tự nguyện xác nhận đã đọc, hiểu rõ và hoàn toàn đồng ý với toàn bộ nội dung tại ',
         consentLinkText: 'Thư chấp thuận về việc xử lý Dữ liệu cá nhân',

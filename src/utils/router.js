@@ -5,9 +5,9 @@ export const SITE_ORIGIN = 'https://hoabestrong.com';
 export const ROUTE_META = {
   home: {
     vi: {
-      title: 'Võ Văn Hoà — Người tập sự hành nghề luật sư | Nghiên cứu Pháp lý Dân sự',
+      title: 'Võ Văn Hoà — Luật sư tập sự | Nghiên cứu Pháp lý Dân sự',
       description:
-        'Trang thông tin và nghiên cứu pháp lý Dân sự cá nhân của Võ Văn Hoà (Người tập sự hành nghề luật sư): Đất đai & Bất động sản, Thừa kế, Hợp đồng dân sự và Hôn nhân gia đình tại TP.HCM & Đắk Lắk.',
+        'Trang thông tin và nghiên cứu pháp lý Dân sự cá nhân của Võ Văn Hoà (Luật sư tập sự): Đất đai & Bất động sản, Thừa kế, Hợp đồng dân sự và Hôn nhân gia đình tại TP.HCM & Đắk Lắk.',
     },
     en: {
       title: 'Vo Van Hoa — Trainee Lawyer | Civil Legal Research & Dossier Portal',
@@ -17,9 +17,9 @@ export const ROUTE_META = {
   },
   lawyer: {
     vi: {
-      title: 'Võ Văn Hoà — Người tập sự hành nghề luật sư | Hoà Quyên • Nghiên cứu Pháp lý',
+      title: 'Võ Văn Hoà — Luật sư tập sự | Nghiên cứu Pháp lý Dân sự',
       description:
-        'Hồ sơ chuyên môn Võ Văn Hoà — Người tập sự hành nghề luật sư tại TP. Hồ Chí Minh & Đắk Lắk, nền tảng Luật Kinh tế và kinh nghiệm ngân hàng OCB, VIB, Eximbank.',
+        'Hồ sơ chuyên môn Võ Văn Hoà — Luật sư tập sự tại TP. Hồ Chí Minh & Đắk Lắk, nền tảng Luật Kinh tế và kinh nghiệm ngân hàng OCB, VIB, Eximbank.',
     },
     en: {
       title: 'Vo Van Hoa — Trainee Lawyer | Personal Legal Profile',
@@ -41,7 +41,7 @@ export const ROUTE_META = {
   },
   contact: {
     vi: {
-      title: 'Gửi thông tin trao đổi hồ sơ | Võ Văn Hoà — Người tập sự hành nghề luật sư',
+      title: 'Gửi thông tin trao đổi hồ sơ | Võ Văn Hoà — Luật sư tập sự',
       description:
         'Gửi thông tin mô tả sơ bộ để trao đổi hồ sơ Dân sự hoặc liên hệ trực tiếp 098.888.6447 tại TP. Hồ Chí Minh và Đắk Lắk.',
     },
@@ -55,7 +55,7 @@ export const ROUTE_META = {
     vi: {
       title: 'Cập Nhật Pháp Luật & Phân Tích Dân Sự | Võ Văn Hoà',
       description:
-        'Tổng hợp bài phân tích pháp lý thực tiễn về Đất đai, Hợp đồng, Thừa kế, Hôn nhân và Bồi thường thiệt hại ngoài hợp đồng từ Võ Văn Hoà (Người tập sự hành nghề luật sư).',
+        'Tổng hợp bài phân tích pháp lý thực tiễn về Đất đai, Hợp đồng, Thừa kế, Hôn nhân và Bồi thường thiệt hại ngoài hợp đồng từ Võ Văn Hoà (Luật sư tập sự).',
     },
     en: {
       title: 'Legal Updates & Civil Law Insights | Vo Van Hoa',

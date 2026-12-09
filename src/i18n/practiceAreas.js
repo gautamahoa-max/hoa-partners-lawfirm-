@@ -12,7 +12,7 @@ export const PRACTICE_AREA_DETAILS = [
     overview: {
       vi: [
         'Trong các vụ việc tranh chấp dân sự, tài sản và nghĩa vụ hợp đồng phức tạp có giá trị lớn, việc rà soát chứng cứ chặt chẽ ngay từ giai đoạn tiền tố tụng giúp đánh giá đúng xác suất pháp lý, định hướng thương lượng và hòa giải hiệu quả nhằm tiết kiệm thời gian và chi phí.',
-        'Ở phạm vi Người tập sự hành nghề luật sư (Điều 14 Luật Luật sư), Võ Văn Hoà hỗ trợ hệ thống hóa tài liệu và phối hợp cùng Luật sư hướng dẫn có chứng chỉ xây dựng phương án tố tụng bài bản qua từng cấp xét xử (sơ thẩm, phúc thẩm đến giám đốc thẩm, tái thẩm), bảo đảm bảo mật nghiêm ngặt mọi thông tin hồ sơ.',
+        'Ở phạm vi Luật sư tập sự (Điều 14 Luật Luật sư), Võ Văn Hoà hỗ trợ hệ thống hóa tài liệu và phối hợp cùng Luật sư hướng dẫn có chứng chỉ xây dựng phương án tố tụng bài bản qua từng cấp xét xử (sơ thẩm, phúc thẩm đến giám đốc thẩm, tái thẩm), bảo đảm bảo mật nghiêm ngặt mọi thông tin hồ sơ.',
       ],
       en: [
         'In high-stakes civil, property, and contractual disputes, thorough evidentiary auditing from the pre-litigation stage enables structured negotiation and pre-trial conciliation to save substantial time and expense.',

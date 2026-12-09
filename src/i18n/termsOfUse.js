@@ -17,7 +17,7 @@ export const TERMS_OF_USE_CONTENT = {
         shortTitle: 'Tính chất tham khảo',
         heading: 'Điều 1. Tính chất Tham khảo & Giới hạn Trách nhiệm Thông tin',
         paragraphs: [
-          'Võ Văn Hoà (Người tập sự hành nghề luật sư, chủ quản website hoabestrong.com với khu vực công tác tại tỉnh Đắk Lắk và TP. Hồ Chí Minh) không chịu trách nhiệm pháp lý đối với tính đầy đủ, tính chính xác tuyệt đối hoặc tính kịp thời tại mọi thời điểm của bất kỳ nội dung nghiên cứu nào đăng tải trên website trong bối cảnh quy định pháp luật luôn thay đổi.',
+          'Võ Văn Hoà (Luật sư tập sự, chủ quản website hoabestrong.com với khu vực công tác tại tỉnh Đắk Lắk và TP. Hồ Chí Minh) không chịu trách nhiệm pháp lý đối với tính đầy đủ, tính chính xác tuyệt đối hoặc tính kịp thời tại mọi thời điểm của bất kỳ nội dung nghiên cứu nào đăng tải trên website trong bối cảnh quy định pháp luật luôn thay đổi.',
           'Mọi nội dung trên website chỉ nhằm mục đích cung cấp thông tin nghiên cứu tham khảo tổng quan, không phải là ý kiến tư vấn pháp lý áp dụng cho vụ việc cụ thể và không thay thế cho việc tham vấn trực tiếp Luật sư có chứng chỉ hành nghề. Người đọc không nên tự ý thực hiện hoặc bỏ qua hành động pháp lý chỉ dựa trên nội dung đọc tại website.',
         ],
       },
@@ -25,9 +25,9 @@ export const TERMS_OF_USE_CONTENT = {
         id: 'khong-thiet-lap-quan-he-luat-su',
         number: '02',
         shortTitle: 'Phạm vi tập sự & Hợp đồng',
-        heading: 'Điều 2. Tư cách Người tập sự & Không Thiết lập Quan hệ Luật sư – Khách hàng',
+        heading: 'Điều 2. Tư cách Luật sư tập sự & Không Thiết lập Quan hệ Luật sư – Khách hàng',
         paragraphs: [
-          'Website hoabestrong.com là trang thông tin và nghiên cứu pháp lý cá nhân, không phải trang chính thức của một công ty luật độc lập. Võ Văn Hoà hiện hoạt động trong phạm vi Người tập sự hành nghề luật sư theo Điều 14 Luật Luật sư và Thông tư 10/2021/TT-BTP (không trực tiếp nhận vụ việc độc lập hay ký Hợp đồng dịch vụ pháp lý).',
+          'Website hoabestrong.com là trang thông tin và nghiên cứu pháp lý cá nhân, không phải trang chính thức của một công ty luật độc lập. Võ Văn Hoà hiện hoạt động trong phạm vi Luật sư tập sự theo Điều 14 Luật Luật sư và Thông tư 10/2021/TT-BTP (không trực tiếp nhận vụ việc độc lập hay ký Hợp đồng dịch vụ pháp lý).',
           'Việc truy cập website hay gửi thông tin trao đổi tại /lien-he không tạo lập quan hệ Luật sư – Khách hàng. Quan hệ dịch vụ pháp lý chính thức chỉ phát sinh sau khi Luật sư hướng dẫn hoặc tổ chức hành nghề luật sư có thẩm quyền hoàn tất kiểm tra xung đột lợi ích và ký kết Hợp đồng dịch vụ pháp lý bằng văn bản.',
         ],
         callout: {
@@ -71,7 +71,7 @@ export const TERMS_OF_USE_CONTENT = {
         shortTitle: 'Trang cá nhân & Sở hữu trí tuệ',
         heading: 'Điều 6. Tính chất Trang cá nhân & Quyền Sở hữu Trí tuệ',
         paragraphs: [
-          'Nội dung trên website này phục vụ mục đích chia sẻ kiến thức pháp luật Dân sự và giới thiệu quá trình học tập, công tác của Người tập sự hành nghề luật sư theo quy định pháp luật Việt Nam; hoàn toàn không cấu thành lời hứa hay cam kết về kết quả giải quyết bất kỳ vụ việc nào.',
+          'Nội dung trên website này phục vụ mục đích chia sẻ kiến thức pháp luật Dân sự và giới thiệu quá trình học tập, công tác của Luật sư tập sự theo quy định pháp luật Việt Nam; hoàn toàn không cấu thành lời hứa hay cam kết về kết quả giải quyết bất kỳ vụ việc nào.',
           'Toàn bộ bài viết gốc, cấu trúc trình bày và dữ liệu trên website thuộc quyền quản lý, sở hữu trí tuệ của cá nhân tác giả Võ Văn Hoà.',
           'Tư liệu video kiến trúc hiện đại ở phần mở đầu (hero-architecture.mp4) được chuyển thể (cắt gọn, đảo khung, cân chỉnh sắc độ và lặp mượt) từ tác phẩm "Time Lapse Video of Cloud Moving over a Building" (Pexels #5124202), sử dụng theo giấy phép Pexels License.',
         ],

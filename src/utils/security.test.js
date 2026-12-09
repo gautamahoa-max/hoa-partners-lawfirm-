@@ -1051,12 +1051,12 @@ test('Trainee Lawyer compliance metadata holds across translations, index.html, 
   assert.ok(TRANSLATIONS.vi.lawyerBio.role.includes('Tập Sự'));
   assert.ok(TRANSLATIONS.en.lawyerBio.role.includes('Trainee Lawyer'));
   const indexHtml = fs.readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
-  assert.ok(indexHtml.includes('"jobTitle": "Người tập sự hành nghề luật sư"'));
+  assert.ok(indexHtml.includes('"jobTitle": "Luật sư tập sự"'));
   assert.equal(indexHtml.includes('Luật sư Điều hành & Sáng lập'), false);
   assert.equal(indexHtml.includes('Công ty Luật TNHH Hoà Quyên'), false);
 
   const llmsTxt = fs.readFileSync(new URL('../../public/llms.txt', import.meta.url), 'utf8');
-  assert.ok(llmsTxt.includes('Người tập sự hành nghề luật sư'));
+  assert.ok(llmsTxt.includes('Luật sư tập sự'));
   assert.equal(llmsTxt.includes('Luật sư Điều hành & Sáng lập'), false);
   assert.equal(llmsTxt.includes('Công ty Luật TNHH Hoà Quyên'), false);
   assert.equal(TRANSLATIONS.vi.footer.copyright.includes('Công ty Luật TNHH Hoà Quyên'), false);

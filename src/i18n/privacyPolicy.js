@@ -18,11 +18,11 @@ export const PRIVACY_POLICY_CONTENT = {
         shortTitle: 'Cam kết & Cá nhân quản lý',
         heading: 'Điều 1. Cam kết Bảo mật & Cá nhân Kiểm soát Dữ liệu',
         paragraphs: [
-          'Võ Văn Hoà (Người tập sự hành nghề luật sư, chủ quản trang thông tin cá nhân hoabestrong.com) xác định việc bảo vệ dữ liệu cá nhân và giữ gìn bí mật thông tin người gửi là nguyên tắc nghề nghiệp cốt lõi, tuân thủ chặt chẽ quy trình thu thập, lưu giữ và bảo vệ dữ liệu theo pháp luật Việt Nam.',
+          'Võ Văn Hoà (Luật sư tập sự, chủ quản trang thông tin cá nhân hoabestrong.com) xác định việc bảo vệ dữ liệu cá nhân và giữ gìn bí mật thông tin người gửi là nguyên tắc nghề nghiệp cốt lõi, tuân thủ chặt chẽ quy trình thu thập, lưu giữ và bảo vệ dữ liệu theo pháp luật Việt Nam.',
           'Chính sách này công bố công khai cách thức dữ liệu cá nhân được tiếp nhận và bảo vệ khi Quý khách truy cập website, gửi thông tin trao đổi sơ bộ tại /lien-he hoặc được kết nối tới Luật sư hướng dẫn có thẩm quyền.',
         ],
         controllerFacts: [
-          { label: 'Cá nhân Kiểm soát & Quản trị', value: 'Võ Văn Hoà — Người tập sự hành nghề luật sư' },
+          { label: 'Cá nhân Kiểm soát & Quản trị', value: 'Võ Văn Hoà — Luật sư tập sự' },
           { label: 'Khu vực công tác (Đắk Lắk)', value: '9/12 Chu Huy Mân, phường Tân An, tỉnh Đắk Lắk' },
           { label: 'Khu vực công tác (TP.HCM)', value: '2A đường 33, phường Bình Trưng, TP. Hồ Chí Minh' },
           { label: 'Liên hệ chính thức', value: 'Hotline: 098.888.6447 • Email: gautamahoa@gmail.com' },
@@ -114,7 +114,7 @@ export const PRIVACY_POLICY_CONTENT = {
           {
             number: '01',
             title: 'Cá nhân tiếp nhận & Luật sư hướng dẫn',
-            text: 'Chủ quản website (Võ Văn Hoà — Người tập sự hành nghề luật sư) và Luật sư hướng dẫn có chứng chỉ (chỉ chia sẻ khi có sự đồng ý của Quý khách để kiểm tra xung đột lợi ích hoặc tiếp nhận vụ việc chính thức).',
+            text: 'Chủ quản website (Võ Văn Hoà — Luật sư tập sự) và Luật sư hướng dẫn có chứng chỉ (chỉ chia sẻ khi có sự đồng ý của Quý khách để kiểm tra xung đột lợi ích hoặc tiếp nhận vụ việc chính thức).',
           },
           {
             number: '02',

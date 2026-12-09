@@ -337,7 +337,7 @@ export function buildAllRoutes() {
         areaServed: 'VN',
         provider: {
           '@type': 'Person',
-          name: 'Võ Văn Hoà (Người tập sự hành nghề luật sư)',
+          name: 'Võ Văn Hoà (Luật sư tập sự)',
           url: `${SITE_ORIGIN}/`,
         },
         url: fullUrl,

@@ -64,7 +64,7 @@ export default function LawyerBioPage({ onBack }) {
 
           {/* 2. Top Executive Split Card chuẩn mẫu YKVN */}
           <section
-            aria-label={lang === 'en' ? 'Trainee Lawyer Profile' : 'Hồ sơ Người tập sự hành nghề luật sư'}
+            aria-label={lang === 'en' ? 'Trainee Lawyer Profile' : 'Hồ sơ Luật sư tập sự'}
             className="border border-slate-200/90 shadow-sm bg-white overflow-hidden"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12">
