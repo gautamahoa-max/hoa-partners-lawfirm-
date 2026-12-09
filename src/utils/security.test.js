@@ -801,6 +801,8 @@ test('Clean URL router resolves canonical paths, legacy hash redirects, and Clou
   assert.ok(headers.includes('Strict-Transport-Security:'));
   assert.ok(headers.includes('Cross-Origin-Opener-Policy: same-origin-allow-popups'));
   assert.ok(headers.includes('X-Robots-Tag: noindex, nofollow'));
+  assert.equal(headers.includes('immutable'), false);
+  assert.equal(fs.existsSync(new URL('../../public/404.html', import.meta.url)), true);
 
   const redirects = fs.readFileSync(new URL('../../public/_redirects', import.meta.url), 'utf8');
   assert.ok(redirects.includes('/contact /lien-he 301'));

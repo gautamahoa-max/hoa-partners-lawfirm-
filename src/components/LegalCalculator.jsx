@@ -129,7 +129,7 @@ export default function LegalCalculator() {
                     {card.title}
                   </h3>
                   {card.badge && (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase tracking-[0.1em] bg-gradient-to-r from-[#C2410C] to-[#9A4A08] text-white dark:from-[#F0C16B] dark:to-[#E0A94A] dark:text-[#0F2144] shadow-[0_2px_10px_rgba(154,74,8,0.28)] shrink-0">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase tracking-[0.1em] bg-[#B93815] text-white dark:bg-[#F0C16B] dark:text-[#0F2144] shadow-[0_2px_10px_rgba(185,56,21,0.28)] shrink-0">
                       <svg className="w-3 h-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M12.7 2.3a.75.75 0 0 0-1.2.37c-.64 2.2-2.06 3.53-3.42 4.82C6.46 9.03 5 10.42 5 13.5a7 7 0 1 0 14 0c0-3.28-1.92-6.1-3.98-8.28a19.7 19.7 0 0 0-2.32-2.92ZM12 19a3.5 3.5 0 0 1-3.5-3.5c0-1.45.77-2.43 1.78-3.47.4-.42.84-.86 1.25-1.36.73.84 1.56 1.85 1.88 2.95.33-.38.58-.86.72-1.4A4.2 4.2 0 0 1 15.5 15.5 3.5 3.5 0 0 1 12 19Z" />
                       </svg>
