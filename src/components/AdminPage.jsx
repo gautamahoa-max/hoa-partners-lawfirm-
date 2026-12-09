@@ -343,7 +343,7 @@ export default function AdminPage({ onBack }) {
       >
         <div className="w-full max-w-md rounded-[16px] bg-white border border-black/[0.08] shadow-[0_12px_32px_rgba(0,0,0,0.06)] p-8 text-center space-y-3">
           <div className="w-11 h-11 rounded-[12px] bg-white dark:bg-[#0F172A] p-0.5 border border-black/[0.06] dark:border-white/[0.14] mx-auto flex items-center justify-center">
-            <BrandEmblem alt="Công ty Luật TNHH Hoà Quyên (HQVN)" size={36} />
+            <BrandEmblem alt="Võ Văn Hoà (hoabestrong.com)" size={36} />
           </div>
           <p className="text-[14px] font-medium text-[#1D1D1F]">
             Đang xác thực tài khoản và quyền truy cập…
@@ -364,15 +364,15 @@ export default function AdminPage({ onBack }) {
           className="w-full max-w-md rounded-[16px] bg-white border border-black/[0.08] shadow-[0_16px_40px_rgba(0,0,0,0.08)] p-6 sm:p-8 text-center space-y-6"
         >
           <div className="w-12 h-12 rounded-[12px] bg-white dark:bg-[#0F172A] p-0.5 border border-black/[0.06] dark:border-white/[0.14] mx-auto flex items-center justify-center">
-            <BrandEmblem alt="Biểu trưng Công ty Luật TNHH Hoà Quyên (HQVN)" size={40} />
+            <BrandEmblem alt="Biểu trưng Võ Văn Hoà (hoabestrong.com)" size={40} />
           </div>
 
           <div>
             <h1 className="text-[22px] font-semibold tracking-tight text-[#1D1D1F]">
-              Cổng luật sư
+              Cổng quản trị cá nhân
             </h1>
             <p className="text-[13px] text-[#6E6E73] mt-1.5 leading-relaxed">
-              Khu vực quản trị hồ sơ dành riêng cho Luật sư và Ban Quản trị Công ty Luật TNHH Hoà Quyên (HQVN).
+              Khu vực quản trị thông tin trao đổi hồ sơ nội bộ của Võ Văn Hoà (hoabestrong.com).
             </p>
           </div>
 
@@ -441,7 +441,7 @@ export default function AdminPage({ onBack }) {
           </div>
           <h1 className="text-[18px] font-semibold text-[#1D1D1F]">Truy cập bị từ chối</h1>
           <p className="text-[13px] text-[#6E6E73] leading-relaxed">
-            Tài khoản <strong className="text-[#1D1D1F]">{currentUser.email}</strong> chưa được phân quyền Quản trị viên tại Hãng luật Hoà Quyên (HQVN).
+            Tài khoản <strong className="text-[#1D1D1F]">{currentUser.email}</strong> chưa được phân quyền Quản trị viên trên cổng hoabestrong.com.
           </p>
           <div className="pt-2 flex items-center justify-center gap-2">
             <button

@@ -22,7 +22,7 @@ export default function Footer() {
             <div className="flex items-center gap-3.5 mb-3">
               <div className="w-12 h-12 rounded-lg bg-white dark:bg-[#0F172A] p-0.5 flex items-center justify-center shrink-0 shadow-sm border border-slate-200/80 dark:border-white/[0.14]">
                 <BrandEmblem
-                  alt={lang === 'en' ? 'Hoa Quyen Law Firm LLC (HQVN) Emblem' : 'Biểu trưng Công ty Luật TNHH Hoà Quyên (HQVN)'}
+                  alt={lang === 'en' ? 'Vo Van Hoa Emblem' : 'Biểu trưng Võ Văn Hoà'}
                   size={44}
                   loading="lazy"
                 />
@@ -37,11 +37,11 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* Khối địa chỉ Trụ sở chính & Văn phòng đại diện chuẩn pháp lý */}
+            {/* Khối khu vực công tác Đắk Lắk & TP.HCM */}
             <div className="mt-6 pt-5 border-t border-slate-200/80 dark:border-white/10 space-y-2.5 text-xs sm:text-[13px]">
               <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2">
                 <span className="font-bold text-[#0F2144] dark:text-[#7EB0E6] uppercase tracking-wider shrink-0">
-                  • {footer.headquartersLabel || 'Trụ sở chính:'}
+                  • {footer.headquartersLabel || 'Khu vực Đắk Lắk:'}
                 </span>
                 <span className="text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
                   {footer.headquartersAddress}
@@ -49,7 +49,7 @@ export default function Footer() {
               </div>
               <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2">
                 <span className="font-bold text-[#0F2144] dark:text-[#7EB0E6] uppercase tracking-wider shrink-0">
-                  • {footer.repOfficeLabel || 'Văn phòng đại diện:'}
+                  • {footer.repOfficeLabel || 'Khu vực TP.HCM:'}
                 </span>
                 <span className="text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
                   {footer.repOfficeAddress}

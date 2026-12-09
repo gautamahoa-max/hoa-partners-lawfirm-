@@ -11,7 +11,7 @@ import { TERMS_OF_USE_CONTENT } from '../src/i18n/termsOfUse.js';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
-const FIRM_NAME = 'Công ty Luật TNHH Hoà Quyên';
+const FIRM_NAME = 'Võ Văn Hoà — Nghiên cứu Pháp lý Dân sự';
 
 function esc(value) {
   return String(value ?? '')
@@ -29,11 +29,11 @@ function renderShellNav() {
   return `
     <header class="border-b border-slate-200 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-        <a href="/" class="font-extrabold text-[#0F2144]">HQVN — CÔNG TY LUẬT TNHH HOÀ QUYÊN</a>
+        <a href="/" class="font-extrabold text-[#0F2144]">VÕ VĂN HOÀ — NGHIÊN CỨU PHÁP LÝ DÂN SỰ</a>
         <nav class="hidden lg:flex items-center gap-5 text-sm text-slate-700">
           <a href="/luat-su">Giới thiệu</a>
-          <a href="/#linh-vuc">Lĩnh vực hành nghề</a>
-          <a href="/bang-gia">Bảng giá dịch vụ</a>
+          <a href="/#linh-vuc">Lĩnh vực nghiên cứu</a>
+          <a href="/bang-gia">Khung phí tham khảo</a>
           <a href="/kien-thuc-phap-luat">Kiến thức pháp luật</a>
           <a href="/lien-he">Liên hệ</a>
         </nav>
@@ -337,8 +337,8 @@ export function buildAllRoutes() {
         serviceType: area.shortName,
         areaServed: 'VN',
         provider: {
-          '@type': 'LegalService',
-          name: FIRM_NAME,
+          '@type': 'Person',
+          name: 'Võ Văn Hoà (Người tập sự hành nghề luật sư)',
           url: `${SITE_ORIGIN}/`,
         },
         url: fullUrl,
@@ -367,13 +367,9 @@ export function buildAllRoutes() {
           name: article.author || 'Võ Văn Hoà (Luật sư tập sự)',
         },
         publisher: {
-          '@type': 'Organization',
-          name: FIRM_NAME,
+          '@type': 'Person',
+          name: 'Võ Văn Hoà',
           url: `${SITE_ORIGIN}/`,
-          logo: {
-            '@type': 'ImageObject',
-            url: `${SITE_ORIGIN}/logo-hqvn-emblem.png`,
-          },
         },
         mainEntityOfPage: {
           '@type': 'WebPage',

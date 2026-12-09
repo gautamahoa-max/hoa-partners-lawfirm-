@@ -94,7 +94,7 @@ export default function Navbar() {
           >
             <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-lg bg-white dark:bg-[#0F172A] p-0.5 flex items-center justify-center shrink-0 shadow-sm border border-slate-200/80 dark:border-white/[0.14] transition-transform group-hover:scale-105">
               <BrandEmblem
-                alt={lang === 'en' ? 'Hoa Quyen Law Firm LLC (HQVN) Logo' : 'Logo Công ty Luật TNHH Hoà Quyên (HQVN)'}
+                alt={lang === 'en' ? 'Vo Van Hoa Emblem' : 'Biểu trưng Võ Văn Hoà'}
                 size={44}
               />
             </div>

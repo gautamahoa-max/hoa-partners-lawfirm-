@@ -980,7 +980,7 @@ export default function CrmKpiDashboard({
                   Thiết lập chỉ tiêu KPI
                 </h2>
                 <p className="text-[12px] text-[#6E6E73] mt-0.5">
-                  Lưu trực tiếp trên thiết bị của Luật sư điều hành.
+                  Lưu trực tiếp trên thiết bị của Quản trị viên.
                 </p>
               </div>
               <button

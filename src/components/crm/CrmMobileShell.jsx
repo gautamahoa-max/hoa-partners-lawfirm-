@@ -408,12 +408,12 @@ export default function CrmMobileShell({
             <div className="rounded-[14px] bg-white border border-black/[0.06] p-4 flex items-center gap-3.5">
               <img
                 src={currentUser?.photoURL || '/logo-hqvn-emblem.png'}
-                alt={currentUser?.displayName || 'Luật sư điều hành'}
+                alt={currentUser?.displayName || 'Quản trị viên'}
                 className="w-12 h-12 rounded-full object-cover border border-black/[0.1] shrink-0"
               />
               <div className="min-w-0">
                 <p className="text-[16px] font-semibold text-[#1D1D1F] truncate">
-                  {currentUser?.displayName || 'Luật sư Điều hành'}
+                  {currentUser?.displayName || 'Quản trị viên'}
                 </p>
                 <p className="text-[13px] text-[#6E6E73] truncate">{currentUser?.email || ''}</p>
               </div>

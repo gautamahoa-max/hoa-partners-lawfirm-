@@ -13,8 +13,8 @@ export const FAQ_ITEMS = {
       a: 'Chưa. Biểu phí công bố là thù lao dịch vụ luật sư (chưa bao gồm thuế GTGT/VAT); chưa gồm án phí, tạm ứng án phí theo Nghị quyết 326/2016/UBTVQH14, lệ phí trước bạ, phí công chứng, phí thừa phát lại, đo đạc địa chính, định giá tài sản hoặc công tác phí ngoại tỉnh ngoài TP.HCM và Đắk Lắk (nếu phát sinh).',
     },
     {
-      q: 'Công ty Luật TNHH Hoà Quyên (HQVN) tiếp nhận vụ việc tại những khu vực nào?',
-      a: 'Công ty có Trụ sở chính tại 9/12 Chu Huy Mân, phường Tân An, tỉnh Đắk Lắk và Văn phòng đại diện tại 2A đường 33, phường Bình Trưng, TP. Hồ Chí Minh; tiếp nhận tư vấn và tranh tụng tại TP.HCM, Đắk Lắk và các tỉnh thành phía Nam.',
+      q: 'Võ Văn Hoà hiện công tác và hỗ trợ trao đổi hồ sơ tại những khu vực nào?',
+      a: 'Tôi hiện công tác và tiếp nhận trao đổi hồ sơ sơ bộ tại khu vực Đắk Lắk (9/12 Chu Huy Mân, phường Tân An) và khu vực TP. Hồ Chí Minh (2A đường 33, phường Bình Trưng), đồng thời hỗ trợ kết nối Luật sư hướng dẫn có thẩm quyền cho các vụ việc tại TP.HCM, Đắk Lắk và khu vực phía Nam.',
     },
     {
       q: 'Cần chuẩn bị giấy tờ gì trước khi gửi yêu cầu hoặc gặp Luật sư tư vấn?',
@@ -39,8 +39,8 @@ export const FAQ_ITEMS = {
       a: 'No. The published fee schedule covers attorney service fees only (excluding VAT); it excludes statutory court fees and advances under Resolution 326/2016/UBTVQH14, stamp duties, notarization charges, bailiff fees, cadastral survey or asset appraisal fees, and inter-provincial travel expenses outside HCMC and Dak Lak if applicable.',
     },
     {
-      q: 'Which regions does Hoa Quyen Law Firm LLC (HQVN) serve?',
-      a: 'Our Head Office is at 9/12 Chu Huy Man, Tan An Ward, Dak Lak Province, and our Representative Office is at 2A Street 33, Binh Trung Ward, Ho Chi Minh City. We advise and litigate across Ho Chi Minh City, Dak Lak, and the southern provinces of Vietnam.',
+      q: 'Which regions does Vo Van Hoa work in for dossier research and referrals?',
+      a: 'Working areas cover Dak Lak (9/12 Chu Huy Man, Tan An Ward) and Ho Chi Minh City (2A 33rd Street, Binh Trung Ward), coordinating preliminary dossier preparation and connecting clients with licensed supervising counsel across Ho Chi Minh City, Dak Lak, and southern Vietnam.',
     },
     {
       q: 'What documents should I prepare before submitting a request or meeting an attorney?',

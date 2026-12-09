@@ -138,8 +138,8 @@ export const buildZaloContextMessage = ({ fullName = '', consentNumber = '', not
 
   const headerParts = [
     isEn
-      ? `Hello Hoa Quyen Law Firm LLC${cleanName ? ` (${cleanName})` : ''}.`
-      : `Xin chào Công ty Luật TNHH Hoà Quyên (HQVN)${cleanName ? ` (${cleanName})` : ''}.`,
+      ? `Hello Vo Van Hoa${cleanName ? ` (${cleanName})` : ''}.`
+      : `Xin chào Võ Văn Hoà${cleanName ? ` (${cleanName})` : ''}.`,
   ];
   if (cleanConsent) {
     headerParts.push(isEn ? `Ref: ${cleanConsent}.` : `Số hồ sơ: ${cleanConsent}.`);

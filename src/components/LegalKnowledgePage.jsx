@@ -44,7 +44,7 @@ export default function LegalKnowledgePage({ articleId, onBack }) {
   useEffect(() => {
     if (!articleId) return;
     const firmName =
-      lang === 'en' ? 'Hoa Quyen Law Firm LLC' : 'Công ty Luật TNHH Hoà Quyên';
+      lang === 'en' ? 'Vo Van Hoa — Civil Legal Research' : 'Võ Văn Hoà — Nghiên cứu Pháp lý Dân sự';
     if (activeArticle) {
       setDocumentMeta({
         title: `${activeArticle.displayTitle || activeArticle.title} | ${firmName}`,

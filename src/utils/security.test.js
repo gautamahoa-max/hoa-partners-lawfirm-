@@ -501,7 +501,7 @@ test('Offline manual sources, source labels, Zalo summary builder, and consent n
     notes: 'Boundary claim inquiry',
     lang: 'en',
   });
-  assert.ok(msgEn.includes('Hello Hoa Quyen Law Firm LLC (Jane Doe)'));
+  assert.ok(msgEn.includes('Hello Vo Van Hoa (Jane Doe)'));
   assert.ok(msgEn.includes('Boundary claim inquiry'));
 
   const mixedInquiries = [
@@ -546,19 +546,20 @@ test('GEO/AEO artifacts (index.html JSON-LD, llms.txt, robots.txt, sitemap.xml) 
   const graph = jsonLd['@graph'];
   assert.ok(Array.isArray(graph));
 
-  const firm = graph.find((node) => node['@type'] === 'LegalService');
+  const profilePage = graph.find((node) => node['@type'] === 'ProfilePage');
   const lawyer = graph.find((node) => node['@type'] === 'Person');
   const faq = graph.find((node) => node['@type'] === 'FAQPage');
-  assert.ok(firm && lawyer && faq);
+  assert.ok(profilePage && lawyer && faq);
+  assert.equal(graph.some((node) => node['@type'] === 'LegalService'), false);
 
-  assert.equal(firm.hasOfferCatalog.itemListElement.length, FEE_SCHEDULE_ITEMS.length);
+  assert.equal(lawyer.hasOfferCatalog.itemListElement.length, FEE_SCHEDULE_ITEMS.length);
   for (const item of FEE_SCHEDULE_ITEMS) {
     assert.ok(
-      firm.hasOfferCatalog.itemListElement.some((offer) => offer.itemOffered?.name === item.service.vi),
+      lawyer.hasOfferCatalog.itemListElement.some((offer) => offer.itemOffered?.name === item.service.vi),
       `Missing service in JSON-LD OfferCatalog: ${item.service.vi}`
     );
   }
-  const offers = firm.hasOfferCatalog.itemListElement;
+  const offers = lawyer.hasOfferCatalog.itemListElement;
   assert.equal(offers[3]?.priceSpecification?.maxPrice, 10000000);
   assert.equal(offers[5]?.priceSpecification?.minPrice, 3000000);
   assert.equal(offers[6]?.priceSpecification?.minPrice, 6000000);
@@ -1052,8 +1053,12 @@ test('Trainee Lawyer compliance metadata holds across translations, index.html, 
   const indexHtml = fs.readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
   assert.ok(indexHtml.includes('"jobTitle": "Người tập sự hành nghề luật sư"'));
   assert.equal(indexHtml.includes('Luật sư Điều hành & Sáng lập'), false);
+  assert.equal(indexHtml.includes('Công ty Luật TNHH Hoà Quyên'), false);
 
   const llmsTxt = fs.readFileSync(new URL('../../public/llms.txt', import.meta.url), 'utf8');
   assert.ok(llmsTxt.includes('Người tập sự hành nghề luật sư'));
   assert.equal(llmsTxt.includes('Luật sư Điều hành & Sáng lập'), false);
+  assert.equal(llmsTxt.includes('Công ty Luật TNHH Hoà Quyên'), false);
+  assert.equal(TRANSLATIONS.vi.footer.copyright.includes('Công ty Luật TNHH Hoà Quyên'), false);
+  assert.equal(TRANSLATIONS.en.footer.copyright.includes('Hoa Quyen Law Firm LLC'), false);
 });

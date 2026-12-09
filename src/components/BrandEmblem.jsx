@@ -4,7 +4,7 @@ import React from 'react';
  * Render HQVN emblem automatically switching between light and dark artwork via OS prefers-color-scheme.
  */
 export default function BrandEmblem({
-  alt = 'Logo Công ty Luật TNHH Hoà Quyên (HQVN)',
+  alt = 'Biểu trưng Võ Văn Hoà',
   size = 44,
   loading,
 }) {

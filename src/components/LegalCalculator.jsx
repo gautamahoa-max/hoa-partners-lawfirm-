@@ -91,12 +91,12 @@ export default function LegalCalculator() {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto text-center mb-12 sm:mb-14">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F2144] dark:text-white tracking-tight font-serif">
-            {locale === 'vi' ? 'Bảng giá dịch vụ pháp lý' : 'Legal Service Fee Schedule'}
+            {locale === 'vi' ? 'Khung chi phí pháp lý tham khảo' : 'Reference Civil Legal Fee Guide'}
           </h2>
           <p className="mt-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
             {locale === 'vi'
-              ? 'Công ty Luật TNHH Hoà Quyên (HQVN) đồng hành cùng thân chủ từ bước đầu tư vấn chiến lược, rà soát hợp đồng, đại diện hòa giải tiền tố tụng cho đến trực tiếp tranh tụng bảo vệ quyền lợi tại Tòa án nhân dân các cấp.'
-              : 'Hoa Quyen Law Firm LLC (HQVN) partners with clients from strategic legal assessment, contract review, and pre-trial representation to full courtroom advocacy.'}
+              ? 'Bảng tổng hợp khung chi phí thị trường tham chiếu (20 hạng mục Dân sự) giúp chuẩn bị ngân sách trước khi làm việc cùng Luật sư hướng dẫn hoặc tổ chức hành nghề luật sư có thẩm quyền ký Hợp đồng dịch vụ pháp lý.'
+              : 'Reference market fee benchmarks (20 civil-law categories) for advance budget planning before executing a formal Legal Service Contract with licensed supervising counsel.'}
           </p>
         </div>
 

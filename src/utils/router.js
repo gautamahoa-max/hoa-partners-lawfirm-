@@ -5,96 +5,96 @@ export const SITE_ORIGIN = 'https://hoabestrong.com';
 export const ROUTE_META = {
   home: {
     vi: {
-      title: 'Công ty Luật TNHH Hoà Quyên (HQVN) | Hãng Luật Tranh Tụng & Tư Vấn Pháp Luật Dân Sự',
+      title: 'Võ Văn Hoà — Người tập sự hành nghề luật sư | Nghiên cứu Pháp lý Dân sự',
       description:
-        'Công ty Luật TNHH Hoà Quyên (HQVN) — Chuyên sâu Tranh tụng Dân sự tại Tòa án các cấp, Đất đai & Bất động sản, Thừa kế di sản, Hợp đồng dân sự và Hôn nhân gia đình tại TP.HCM & Đắk Lắk.',
+        'Trang thông tin và nghiên cứu pháp lý Dân sự cá nhân của Võ Văn Hoà (Người tập sự hành nghề luật sư): Đất đai & Bất động sản, Thừa kế, Hợp đồng dân sự và Hôn nhân gia đình tại TP.HCM & Đắk Lắk.',
     },
     en: {
-      title: 'Hoa Quyen Law Firm LLC (HQVN) | Civil Litigation & Legal Advisory Practice',
+      title: 'Vo Van Hoa — Trainee Lawyer | Civil Legal Research & Dossier Portal',
       description:
-        'Hoa Quyen Law Firm LLC (HQVN) — Specialized in Civil Litigation, Land & Real Estate Disputes, Inheritance, Civil Contracts, and Matrimonial Property in Ho Chi Minh City & Dak Lak.',
+        'Personal Civil Law research and information portal by Vo Van Hoa (Trainee Lawyer): Land & Real Estate Disputes, Inheritance, Civil Contracts, and Matrimonial Property in Ho Chi Minh City & Dak Lak.',
     },
   },
   lawyer: {
     vi: {
-      title: 'Võ Văn Hoà — Người tập sự hành nghề luật sư | Hoà Quyên (HQVN)',
+      title: 'Võ Văn Hoà — Người tập sự hành nghề luật sư | Hoà Quyên • Nghiên cứu Pháp lý',
       description:
         'Hồ sơ chuyên môn Võ Văn Hoà — Người tập sự hành nghề luật sư tại TP. Hồ Chí Minh & Đắk Lắk, nền tảng Luật Kinh tế và kinh nghiệm ngân hàng OCB, VIB, Eximbank.',
     },
     en: {
-      title: 'Vo Van Hoa — Trainee Lawyer | Hoa Quyen (HQVN)',
+      title: 'Vo Van Hoa — Trainee Lawyer | Personal Legal Profile',
       description:
         'Professional profile of Vo Van Hoa, Trainee Lawyer in Ho Chi Minh City & Dak Lak, specializing in Civil dossiers, Real Estate, Contracts, and Banking background (OCB, VIB, Eximbank).',
     },
   },
   feeSchedule: {
     vi: {
-      title: 'Bảng giá dịch vụ luật sư | Công ty Luật TNHH Hoà Quyên',
+      title: 'Khung chi phí pháp lý tham khảo (20 mục) | Võ Văn Hoà — Nghiên cứu Dân sự',
       description:
-        'Biểu phí dịch vụ pháp lý minh bạch gồm 20 hạng mục tư vấn, soạn thảo, đại diện ngoài tố tụng và tranh tụng dân sự tại Tòa án các cấp.',
+        'Khung chi phí tham khảo gồm 20 nhóm công việc Dân sự phổ biến (tư vấn, soạn thảo, ngoài tố tụng và tranh tụng) giúp ước tính trước khi làm việc cùng Luật sư.',
     },
     en: {
-      title: 'Legal Service Fee Schedule | Hoa Quyen Law Firm LLC',
+      title: 'Reference Legal Fee Guide (20 Items) | Vo Van Hoa — Civil Legal Research',
       description:
-        'Transparent legal service fee schedule covering 20 advisory, drafting, pre-litigation representation, and courtroom civil litigation items.',
+        'Transparent reference civil fee benchmarks covering 20 advisory, drafting, pre-litigation, and courtroom civil litigation items prior to formal engagement with licensed counsel.',
     },
   },
   contact: {
     vi: {
-      title: 'Đặt lịch tư vấn với Luật sư | Công ty Luật TNHH Hoà Quyên',
+      title: 'Gửi thông tin trao đổi hồ sơ | Võ Văn Hoà — Người tập sự hành nghề luật sư',
       description:
-        'Gửi yêu cầu đặt lịch tư vấn pháp lý sơ bộ hoặc liên hệ Hotline 24/7 (098.888.6447) tại TP. Hồ Chí Minh và Đắk Lắk.',
+        'Gửi thông tin mô tả sơ bộ để trao đổi hồ sơ Dân sự hoặc liên hệ trực tiếp 098.888.6447 tại TP. Hồ Chí Minh và Đắk Lắk.',
     },
     en: {
-      title: 'Schedule a Legal Consultation | Hoa Quyen Law Firm LLC',
+      title: 'Submit Preliminary Inquiry | Vo Van Hoa — Trainee Lawyer',
       description:
-        'Submit a preliminary legal consultation request or call our 24/7 Hotline (+84 98.888.6447) in Ho Chi Minh City and Dak Lak.',
+        'Submit a preliminary civil dossier summary or call +84 98.888.6447 in Ho Chi Minh City and Dak Lak.',
     },
   },
   knowledge: {
     vi: {
-      title: 'Cập Nhật Pháp Luật & Phân Tích Chuyên Sâu | Công ty Luật TNHH Hoà Quyên',
+      title: 'Cập Nhật Pháp Luật & Phân Tích Dân Sự | Võ Văn Hoà',
       description:
-        'Tổng hợp bài phân tích pháp lý chuyên sâu về Đất đai, Hợp đồng, Thừa kế, Hôn nhân và Bồi thường thiệt hại ngoài hợp đồng từ Võ Văn Hoà và cộng sự Hoà Quyên (HQVN).',
+        'Tổng hợp bài phân tích pháp lý thực tiễn về Đất đai, Hợp đồng, Thừa kế, Hôn nhân và Bồi thường thiệt hại ngoài hợp đồng từ Võ Văn Hoà (Người tập sự hành nghề luật sư).',
     },
     en: {
-      title: 'Legal Updates & Practice Insights | Hoa Quyen Law Firm LLC',
+      title: 'Legal Updates & Civil Law Insights | Vo Van Hoa',
       description:
-        'In-depth legal analysis on Real Estate, Contracts, Inheritance, Matrimonial Property, and Civil Litigation from Vo Van Hoa (Trainee Lawyer) and Hoa Quyen associates.',
+        'In-depth legal research notes on Real Estate, Contracts, Inheritance, Matrimonial Property, and Civil Litigation from Vo Van Hoa (Trainee Lawyer).',
     },
   },
   privacy: {
     vi: {
-      title: 'Chính sách Bảo mật Dữ liệu Cá nhân (HP-PDPL-03/2026) | Hoà Quyên',
+      title: 'Chính sách Bảo mật Dữ liệu Cá nhân (HP-PDPL-03/2026) | Võ Văn Hoà',
       description:
-        'Chính sách bảo vệ dữ liệu cá nhân theo Luật 91/2025/QH15, Nghị định 356/2025/NĐ-CP và Điều 25 Luật Luật sư.',
+        'Chính sách bảo vệ dữ liệu cá nhân tại website hoabestrong.com theo Luật 91/2025/QH15 và Nghị định 356/2025/NĐ-CP.',
     },
     en: {
-      title: 'Personal Data Privacy Policy (HP-PDPL-03/2026) | Hoa Quyen Law Firm LLC',
+      title: 'Personal Data Privacy Policy (HP-PDPL-03/2026) | Vo Van Hoa',
       description:
-        'Personal data protection policy pursuant to Vietnam Law No. 91/2025/QH15, Decree No. 356/2025/ND-CP, and Article 25 of the Law on Lawyers.',
+        'Personal data protection policy on hoabestrong.com pursuant to Vietnam Law No. 91/2025/QH15 and Decree No. 356/2025/ND-CP.',
     },
   },
   terms: {
     vi: {
-      title: 'Điều khoản Sử dụng & Miễn trừ Trách nhiệm | Công ty Luật TNHH Hoà Quyên',
+      title: 'Điều khoản Sử dụng & Miễn trừ Trách nhiệm | Võ Văn Hoà',
       description:
-        'Điều khoản sử dụng website, nguyên tắc chưa xác lập quan hệ Luật sư – Thân chủ và miễn trừ trách nhiệm nghề nghiệp.',
+        'Điều khoản sử dụng trang cá nhân hoabestrong.com, phạm vi tập sự hành nghề luật sư và nguyên tắc chưa xác lập quan hệ Luật sư – Thân chủ.',
     },
     en: {
-      title: 'Terms of Use & Legal Disclaimer | Hoa Quyen Law Firm LLC',
+      title: 'Terms of Use & Legal Disclaimer | Vo Van Hoa',
       description:
-        'Website terms of use, non-establishment of attorney-client relationship prior to formal engagement, and professional disclaimers.',
+        'Terms of use for personal portal hoabestrong.com, Trainee Lawyer scope under Article 14 Law on Lawyers, and non-establishment of attorney-client relationship.',
     },
   },
   admin: {
     vi: {
-      title: 'Cổng Quản Trị Nội Bộ | Công ty Luật TNHH Hoà Quyên (HQVN)',
-      description: 'Cổng quản trị tiếp nhận yêu cầu tư vấn nội bộ Hoà Quyên (HQVN).',
+      title: 'Cổng Quản Trị Cá Nhân | Võ Văn Hoà (hoabestrong.com)',
+      description: 'Cổng quản trị tiếp nhận thông tin trao đổi hồ sơ nội bộ của Võ Văn Hoà.',
     },
     en: {
-      title: 'Internal Admin Portal | Hoa Quyen Law Firm LLC (HQVN)',
-      description: 'Restricted internal case intake portal for Hoa Quyen (HQVN).',
+      title: 'Personal Admin Portal | Vo Van Hoa (hoabestrong.com)',
+      description: 'Restricted internal dossier intake portal for Vo Van Hoa (hoabestrong.com).',
     },
   },
 };

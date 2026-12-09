@@ -1,9 +1,9 @@
 export const LEGAL_KNOWLEDGE = {
   vi: {
-    eyebrow: 'HQVN • HOÀ QUYÊN • TÀI NGUYÊN PHÁP LÝ',
+    eyebrow: 'VÕ VĂN HOÀ • NGHIÊN CỨU PHÁP LÝ DÂN SỰ',
     title: 'Cập Nhật Pháp Luật',
     pageTitle: 'Cập Nhật Pháp Luật',
-    desc: 'Tổng hợp các bài phân tích pháp lý chuyên sâu, cập nhật chính sách mới và kinh nghiệm hồ sơ thực tiễn từ Võ Văn Hoà (Luật sư tập sự) cùng cộng sự Hoà Quyên (HQVN).',
+    desc: 'Tổng hợp các bài phân tích pháp lý chuyên sâu, cập nhật chính sách mới và kinh nghiệm hồ sơ thực tiễn từ Võ Văn Hoà (Người tập sự hành nghề luật sư).',
     backBtn: '← Quay lại trang chủ',
     backToListBtn: '← Quay lại Cập Nhật Pháp Luật',
     filterSearchTitle: 'Tìm kiếm',
@@ -22,7 +22,7 @@ export const LEGAL_KNOWLEDGE = {
     lawyerName: 'Võ Văn Hoà',
     lawyerRole: 'Người tập sự hành nghề luật sư',
     lawyerLocation: 'TP. Hồ Chí Minh • Đắk Lắk',
-    moreInfoPrompt: 'Để biết thêm thông tin chi tiết, vui lòng liên hệ Bộ phận Tư vấn của Công ty Luật TNHH Hoà Quyên:',
+    moreInfoPrompt: 'Để trao đổi thêm thông tin chi tiết hoặc kết nối Luật sư hướng dẫn phụ trách, vui lòng liên hệ:',
     firmPhone: 'T: 098.888.6447',
     firmContactLink: 'Gửi yêu cầu tư vấn trực tuyến →',
     printLabel: 'In bài viết',
@@ -50,7 +50,6 @@ export const LEGAL_KNOWLEDGE = {
     authors: [
       'Tác giả',
       'Võ Văn Hoà (Luật sư tập sự)',
-      'Ban Nghiên cứu Pháp lý Hoà Quyên (HQVN)',
     ],
     dateOptions: [
       { label: 'Ngày', value: 'all' },
@@ -378,10 +377,10 @@ export const LEGAL_KNOWLEDGE = {
     ctaBtn2: 'Hotline 24/7: 098.888.6447',
   },
   en: {
-    eyebrow: 'HQVN • HOA QUYEN • LEGAL RESOURCES',
+    eyebrow: 'VO VAN HOA • CIVIL LEGAL RESEARCH',
     title: 'Legal Updates',
     pageTitle: 'Legal Updates',
-    desc: 'Practical legal analysis, policy updates, and civil dossier insights from Vo Van Hoa (Trainee Lawyer) and Hoa Quyen associates.',
+    desc: 'Practical legal analysis, policy updates, and civil dossier insights from Vo Van Hoa (Trainee Lawyer).',
     backBtn: '← Back to Home',
     backToListBtn: '← Back to Legal Updates',
     filterSearchTitle: 'Search',
@@ -400,7 +399,7 @@ export const LEGAL_KNOWLEDGE = {
     lawyerName: 'Vo Van Hoa',
     lawyerRole: 'Trainee Lawyer',
     lawyerLocation: 'Ho Chi Minh City • Dak Lak',
-    moreInfoPrompt: 'For more information, please contact the Legal Advisory Team of Hoa Quyen Law Firm LLC:',
+    moreInfoPrompt: 'For further case review or referral to licensed supervising counsel, please contact:',
     firmPhone: 'T: +84 98.888.6447',
     firmContactLink: 'Submit an Online Consultation Request →',
     printLabel: 'Print',
@@ -428,7 +427,6 @@ export const LEGAL_KNOWLEDGE = {
     authors: [
       'Author',
       'Vo Van Hoa (Trainee Lawyer)',
-      'Hoa Quyen (HQVN) Legal Research Team',
     ],
     dateOptions: [
       { label: 'Date', value: 'all' },

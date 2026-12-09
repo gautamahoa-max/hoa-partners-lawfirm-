@@ -157,11 +157,11 @@ export default function CrmSidebar({
     >
       <div className="px-4 pt-4 pb-3 border-b border-black/[0.08] flex items-center gap-2.5">
         <div className="w-8 h-8 rounded-[8px] bg-white dark:bg-[#0F172A] p-0.5 border border-black/[0.06] dark:border-white/[0.14] flex items-center justify-center shrink-0">
-          <BrandEmblem alt="Công ty Luật TNHH Hoà Quyên (HQVN)" size={28} />
+          <BrandEmblem alt="Võ Văn Hoà (hoabestrong.com)" size={28} />
         </div>
         <div className="min-w-0">
-          <p className="text-[13px] font-semibold text-[#1D1D1F] truncate">Hoà Quyên</p>
-          <p className="text-[11px] text-[#6E6E73] truncate">HQVN · Quản trị hồ sơ</p>
+          <p className="text-[13px] font-semibold text-[#1D1D1F] truncate">Võ Văn Hoà</p>
+          <p className="text-[11px] text-[#6E6E73] truncate">Quản trị hồ sơ cá nhân</p>
         </div>
       </div>
 
@@ -271,12 +271,12 @@ export default function CrmSidebar({
         <div className="flex items-center gap-2.5 px-1">
           <img
             src={currentUser?.photoURL || '/logo-hqvn-emblem.png'}
-            alt={currentUser?.displayName || 'Luật sư điều hành'}
+            alt={currentUser?.displayName || 'Quản trị viên'}
             className="w-8 h-8 rounded-full object-cover border border-black/[0.1] shrink-0"
           />
           <div className="min-w-0">
             <p className="text-[13px] font-medium text-[#1D1D1F] truncate">
-              {currentUser?.displayName || 'Luật sư Điều hành'}
+              {currentUser?.displayName || 'Quản trị viên'}
             </p>
             <p className="text-[11px] text-[#6E6E73] truncate">{currentUser?.email || ''}</p>
           </div>

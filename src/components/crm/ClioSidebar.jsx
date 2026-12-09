@@ -38,13 +38,13 @@ export default function ClioSidebar({
       {/* Firm Brand Header */}
       <div className="px-4 py-4 border-b border-white/10 flex items-center gap-2.5">
         <div className="w-9 h-9 rounded-[10px] bg-white p-0.5 flex items-center justify-center shrink-0">
-          <BrandEmblem alt="Công ty Luật TNHH Hoà Quyên (HQVN)" size={30} />
+          <BrandEmblem alt="Võ Văn Hoà (hoabestrong.com)" size={30} />
         </div>
         <div className="min-w-0">
           <p className="text-[14px] font-semibold tracking-tight text-white truncate">
-            HQVN Legal CRM
+            Võ Văn Hoà CRM
           </p>
-          <p className="text-[11px] text-slate-300 truncate">Hoà Quyên &amp; Cộng sự</p>
+          <p className="text-[11px] text-slate-300 truncate">Quản trị hồ sơ cá nhân</p>
         </div>
       </div>
 
@@ -102,7 +102,7 @@ export default function ClioSidebar({
           )}
           <div className="min-w-0">
             <p className="text-[12px] font-medium text-white truncate">
-              {currentUser?.displayName || 'Luật sư điều hành'}
+              {currentUser?.displayName || 'Quản trị viên'}
             </p>
             <p className="text-[11px] text-slate-300 truncate">{currentUser?.email || ''}</p>
           </div>
