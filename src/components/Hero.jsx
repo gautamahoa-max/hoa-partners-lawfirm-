@@ -90,6 +90,13 @@ export default function Hero() {
               <span>{hero.primaryCta}</span>
               <span aria-hidden="true">→</span>
             </a>
+            <a
+              href="/bang-gia"
+              onClick={(e) => handleSpaLink(e, '/bang-gia')}
+              className="min-h-[48px] px-7 py-3 rounded-full bg-white/90 hover:bg-white dark:bg-white/10 dark:hover:bg-white/15 border border-[#0F2144]/20 dark:border-white/20 text-[#0F2144] dark:text-white font-semibold text-sm sm:text-base shadow-sm active:scale-[0.98] transition-all inline-flex items-center justify-center text-center"
+            >
+              {hero.secondaryCta}
+            </a>
           </div>
         </div>
       </div>
