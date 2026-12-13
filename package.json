@@ -4,8 +4,9 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "npm test && vite build && node scripts/prerender.mjs",
+    "sync:articles": "node scripts/build-articles.mjs",
+    "dev": "node scripts/build-articles.mjs && vite",
+    "build": "node scripts/build-articles.mjs && npm test && vite build && node scripts/prerender.mjs",
     "test": "node --test",
     "test:rules": "node scripts/verify-firestore-rules.mjs",
     "preview": "vite preview",

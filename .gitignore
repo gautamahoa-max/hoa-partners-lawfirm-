@@ -28,3 +28,7 @@ dist-prototype
 *.sw?
 __pycache__/
 *.pyc
+
+# Obsidian local workspace state (keep vault notes & .base tracked)
+content/articles/.obsidian/workspace*.json
+content/articles/.trash/

@@ -2,16 +2,23 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { buildAllRoutes, buildPageHtml } from './prerender.mjs';
+import { LEGAL_KNOWLEDGE } from '../src/i18n/legalKnowledge.js';
+import { getAllPracticeAreas } from '../src/i18n/practiceAreas.js';
 import { SITE_ORIGIN } from '../src/utils/router.js';
 
 const TEMPLATE_HTML = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const SITEMAP_XML = fs.readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
 
-test('buildAllRoutes returns 24 unique paths matching sitemap.xml plus noindex /quan-tri', () => {
+test('buildAllRoutes returns unique paths matching sitemap.xml plus noindex /quan-tri', () => {
   const routes = buildAllRoutes();
   const paths = routes.map((r) => r.path);
-  assert.equal(routes.length, 24);
-  assert.equal(new Set(paths).size, 24);
+  const expectedArticleCount = LEGAL_KNOWLEDGE.vi.articles.length;
+  const expectedPracticeCount = getAllPracticeAreas('vi').length;
+  const expectedIndexableCount = 7 + expectedPracticeCount + expectedArticleCount;
+
+  assert.equal(expectedArticleCount >= 10, true);
+  assert.equal(routes.length, expectedIndexableCount + 1);
+  assert.equal(new Set(paths).size, routes.length);
 
   const adminRoute = routes.find((r) => r.path === '/quan-tri');
   assert.equal(adminRoute?.noindex, true);
@@ -25,7 +32,7 @@ test('buildAllRoutes returns 24 unique paths matching sitemap.xml plus noindex /
     (loc) => !loc.endsWith('/llms.txt')
   );
 
-  assert.equal(indexableSet.size, 23);
+  assert.equal(indexableSet.size, expectedIndexableCount);
   assert.deepEqual(new Set(sitemapHtmlLocs), indexableSet);
 });
 
@@ -34,13 +41,13 @@ test('practice area and article routes emit valid Service and Article JSON-LD me
   const practiceRoutes = routes.filter((r) => r.path.startsWith('/linh-vuc/'));
   const articleRoutes = routes.filter((r) => r.path.startsWith('/kien-thuc-phap-luat/'));
 
-  assert.equal(practiceRoutes.length, 6);
+  assert.equal(practiceRoutes.length, getAllPracticeAreas('vi').length);
   for (const route of practiceRoutes) {
     assert.equal(route.jsonLd?.['@type'], 'Service');
     assert.equal(route.jsonLd?.url, `${SITE_ORIGIN}${route.path}`);
   }
 
-  assert.equal(articleRoutes.length, 10);
+  assert.equal(articleRoutes.length, LEGAL_KNOWLEDGE.vi.articles.length);
   for (const route of articleRoutes) {
     assert.equal(route.ogType, 'article');
     assert.equal(route.jsonLd?.['@type'], 'Article');

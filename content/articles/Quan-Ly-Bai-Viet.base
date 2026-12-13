@@ -1,0 +1,74 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - not:
+        - 'file.inFolder("_templates")'
+
+formulas:
+  trang_thai: 'if(published, "✅ Đã đăng", "📝 Nháp")'
+  url_web: 'if(published && id, "https://hoabestrong.com/kien-thuc-phap-luat/" + id, "")'
+
+properties:
+  note.displayTitle:
+    displayName: "Tiêu đề bài viết"
+  note.lang:
+    displayName: "Ngôn ngữ"
+  note.rawDate:
+    displayName: "Ngày đăng"
+  note.practice:
+    displayName: "Lĩnh vực"
+  note.badge:
+    displayName: "Nhãn"
+  note.published:
+    displayName: "Xuất bản"
+  formula.trang_thai:
+    displayName: "Trạng thái"
+  formula.url_web:
+    displayName: "Đường dẫn web"
+
+views:
+  - type: table
+    name: "Bài tiếng Việt"
+    filters:
+      and:
+        - 'lang == "vi"'
+    sort:
+      - property: rawDate
+        direction: DESC
+    order:
+      - note.rawDate
+      - note.displayTitle
+      - formula.trang_thai
+      - note.practice
+      - note.badge
+      - formula.url_web
+
+  - type: table
+    name: "Bản nháp"
+    filters:
+      and:
+        - 'published == false'
+    sort:
+      - property: file.mtime
+        direction: DESC
+    order:
+      - file.name
+      - note.lang
+      - note.displayTitle
+      - note.rawDate
+      - note.practice
+
+  - type: table
+    name: "Tất cả bài viết (VI & EN)"
+    sort:
+      - property: rawDate
+        direction: DESC
+      - property: lang
+        direction: DESC
+    order:
+      - note.lang
+      - note.rawDate
+      - note.displayTitle
+      - formula.trang_thai
+      - note.badge
+      - file.name
