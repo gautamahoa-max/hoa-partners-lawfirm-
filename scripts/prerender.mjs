@@ -215,7 +215,8 @@ function renderPolicyBody(doc) {
 }
 
 export function buildPageHtml(templateHtml, page) {
-  const canonicalUrl = page.path === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${page.path}`;
+  const canonicalUrl =
+    page.path === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${page.path.replace(/\/+$/, '')}/`;
   let html = templateHtml;
 
   html = html.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${esc(page.title)}</title>`);
@@ -324,7 +325,7 @@ export function buildAllRoutes() {
 
   for (const area of getAllPracticeAreas('vi')) {
     const cleanPath = `/linh-vuc/${area.slug}`;
-    const fullUrl = `${SITE_ORIGIN}${cleanPath}`;
+    const fullUrl = `${SITE_ORIGIN}${cleanPath}/`;
     routes.push({
       path: cleanPath,
       title: `${area.title} | ${FIRM_NAME}`,
@@ -349,7 +350,7 @@ export function buildAllRoutes() {
 
   for (const article of LEGAL_KNOWLEDGE.vi.articles) {
     const cleanPath = `/kien-thuc-phap-luat/${article.id}`;
-    const fullUrl = `${SITE_ORIGIN}${cleanPath}`;
+    const fullUrl = `${SITE_ORIGIN}${cleanPath}/`;
     const title = `${article.displayTitle || article.title} | ${FIRM_NAME}`;
     routes.push({
       path: cleanPath,

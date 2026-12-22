@@ -296,7 +296,7 @@ export function syncSitemapXml(sitemapPath, viArticles) {
   const articleEntries = viArticles
     .map(
       (article) => `  <url>
-    <loc>${SITE_ORIGIN}/kien-thuc-phap-luat/${article.id}</loc>
+    <loc>${SITE_ORIGIN}/kien-thuc-phap-luat/${article.id}/</loc>
     <lastmod>${article.rawDate}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -309,7 +309,7 @@ export function syncSitemapXml(sitemapPath, viArticles) {
     ''
   );
 
-  const hubUrlPattern = /(<url>\s*<loc>https:\/\/hoabestrong\.com\/kien-thuc-phap-luat<\/loc>[\s\S]*?<\/url>)/;
+  const hubUrlPattern = /(<url>\s*<loc>https:\/\/hoabestrong\.com\/kien-thuc-phap-luat\/?<\/loc>[\s\S]*?<\/url>)/;
   if (!hubUrlPattern.test(withoutOldArticles)) {
     throw new Error('Could not find /kien-thuc-phap-luat hub entry in sitemap.xml');
   }

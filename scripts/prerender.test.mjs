@@ -26,7 +26,7 @@ test('buildAllRoutes returns unique paths matching sitemap.xml plus noindex /qua
   const indexableSet = new Set(
     routes
       .filter((r) => !r.noindex)
-      .map((r) => (r.path === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${r.path}`))
+      .map((r) => (r.path === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${r.path}/`))
   );
   const sitemapHtmlLocs = Array.from(SITEMAP_XML.matchAll(/<loc>([^<]+)<\/loc>/g), (m) => m[1]).filter(
     (loc) => !loc.endsWith('/llms.txt')
@@ -44,14 +44,14 @@ test('practice area and article routes emit valid Service and Article JSON-LD me
   assert.equal(practiceRoutes.length, getAllPracticeAreas('vi').length);
   for (const route of practiceRoutes) {
     assert.equal(route.jsonLd?.['@type'], 'Service');
-    assert.equal(route.jsonLd?.url, `${SITE_ORIGIN}${route.path}`);
+    assert.equal(route.jsonLd?.url, `${SITE_ORIGIN}${route.path}/`);
   }
 
   assert.equal(articleRoutes.length, LEGAL_KNOWLEDGE.vi.articles.length);
   for (const route of articleRoutes) {
     assert.equal(route.ogType, 'article');
     assert.equal(route.jsonLd?.['@type'], 'Article');
-    assert.equal(route.jsonLd?.mainEntityOfPage?.['@id'], `${SITE_ORIGIN}${route.path}`);
+    assert.equal(route.jsonLd?.mainEntityOfPage?.['@id'], `${SITE_ORIGIN}${route.path}/`);
   }
 });
 
@@ -71,7 +71,7 @@ test('buildPageHtml updates SEO meta tags, handles noindex flag, and escapes HTM
 
   assert.ok(articleHtml.includes('<title>Phân tích &lt;/script&gt;&lt;script&gt;alert(1)&lt;/script&gt;</title>'));
   assert.ok(articleHtml.includes('<meta name="description" content="Mô tả &quot;trích dẫn&quot; &amp; &lt;tag&gt;" />'));
-  assert.ok(articleHtml.includes('<link rel="canonical" href="https://hoabestrong.com/kien-thuc-phap-luat/test-bai-viet" />'));
+  assert.ok(articleHtml.includes('<link rel="canonical" href="https://hoabestrong.com/kien-thuc-phap-luat/test-bai-viet/" />'));
   assert.ok(articleHtml.includes('<meta property="og:type" content="article" />'));
   assert.equal(articleHtml.includes('<meta name="robots" content="noindex, nofollow" />'), false);
   assert.ok(articleHtml.includes('<div id="root"><main><p>Nội dung thử</p></main></div>'));

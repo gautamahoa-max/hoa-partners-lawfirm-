@@ -593,12 +593,12 @@ test('GEO/AEO artifacts (index.html JSON-LD, llms.txt, robots.txt, sitemap.xml) 
   assert.ok(sitemapXml.includes(`<loc>${baseUrl}</loc>`));
   assert.ok(sitemapXml.includes(`<loc>${baseUrl}llms.txt</loc>`));
   for (const slug of ['/luat-su', '/bang-gia', '/lien-he', '/kien-thuc-phap-luat', '/chinh-sach-bao-mat', '/dieu-khoan-su-dung']) {
-    assert.ok(sitemapXml.includes(`<loc>https://hoabestrong.com${slug}</loc>`), `Missing ${slug} in sitemap.xml`);
+    assert.ok(sitemapXml.includes(`<loc>https://hoabestrong.com${slug}/</loc>`), `Missing ${slug}/ in sitemap.xml`);
   }
   for (const article of LEGAL_KNOWLEDGE.vi.articles) {
     assert.ok(
-      sitemapXml.includes(`<loc>https://hoabestrong.com/kien-thuc-phap-luat/${article.id}</loc>`),
-      `Missing article ${article.id} in sitemap.xml`
+      sitemapXml.includes(`<loc>https://hoabestrong.com/kien-thuc-phap-luat/${article.id}/</loc>`),
+      `Missing article ${article.id}/ in sitemap.xml`
     );
   }
   assert.equal(sitemapXml.includes('#/'), false);
@@ -912,8 +912,8 @@ test('Practice Area detail pages resolve all 6 canonical slugs, bilingual LFG se
         practiceSlug: area.slug,
       });
       assert.ok(
-        sitemapXml.includes(`<loc>https://hoabestrong.com/linh-vuc/${area.slug}</loc>`),
-        `Missing /linh-vuc/${area.slug} in sitemap.xml`
+        sitemapXml.includes(`<loc>https://hoabestrong.com/linh-vuc/${area.slug}/</loc>`),
+        `Missing /linh-vuc/${area.slug}/ in sitemap.xml`
       );
     }
   }

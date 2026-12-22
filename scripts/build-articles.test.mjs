@@ -136,14 +136,14 @@ test('buildArticlesFromDir falls back EN to VI when translation file is not yet 
     const tmpSitemap = path.join(tmpDir, 'sitemap.xml');
     fs.writeFileSync(
       tmpSitemap,
-      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset>\n  <url>\n    <loc>https://hoabestrong.com/kien-thuc-phap-luat</loc>\n  </url>\n  <url>\n    <loc>https://hoabestrong.com/kien-thuc-phap-luat/cu</loc>\n  </url>\n</urlset>`,
+      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset>\n  <url>\n    <loc>https://hoabestrong.com/kien-thuc-phap-luat/</loc>\n  </url>\n  <url>\n    <loc>https://hoabestrong.com/kien-thuc-phap-luat/cu/</loc>\n  </url>\n</urlset>`,
       'utf8'
     );
     const changed = syncSitemapXml(tmpSitemap, built.vi);
     assert.equal(changed, true);
     const xml = fs.readFileSync(tmpSitemap, 'utf8');
-    assert.ok(xml.includes('<loc>https://hoabestrong.com/kien-thuc-phap-luat/bai-moi</loc>'));
-    assert.equal(xml.includes('/cu</loc>'), false);
+    assert.ok(xml.includes('<loc>https://hoabestrong.com/kien-thuc-phap-luat/bai-moi/</loc>'));
+    assert.equal(xml.includes('/cu/</loc>'), false);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
