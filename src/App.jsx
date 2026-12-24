@@ -8,6 +8,7 @@ import FaqSection from './components/FaqSection';
 import LocationSection from './components/LocationSection';
 import Footer from './components/Footer';
 import FloatingContact from './components/FloatingContact';
+import FeeSchedulePage from './components/FeeSchedulePage';
 import { purgeLegacySensitiveStorage, safeScrollToAnchor } from './utils/security';
 import {
   ROUTE_META,
@@ -21,7 +22,6 @@ import {
 const LawyerBioPage = React.lazy(() => import('./components/LawyerBioPage'));
 const ContactPage = React.lazy(() => import('./components/ContactPage'));
 const LegalKnowledgePage = React.lazy(() => import('./components/LegalKnowledgePage'));
-const FeeSchedulePage = React.lazy(() => import('./components/FeeSchedulePage'));
 const PracticeAreaPage = React.lazy(() => import('./components/PracticeAreaPage'));
 const LegalPolicyPage = React.lazy(() => import('./components/LegalPolicyPage'));
 const AdminPage = React.lazy(() => import('./components/AdminPage'));
@@ -91,11 +91,7 @@ function MainContent() {
   }, [lang, routeKey, canonicalPath, articleId, practiceSlug]);
 
   if (routeKey === 'feeSchedule') {
-    return (
-      <React.Suspense fallback={<div className="min-h-screen bg-white dark:bg-[#0B1324]" />}>
-        <FeeSchedulePage onBack={() => navigate('/')} />
-      </React.Suspense>
-    );
+    return <FeeSchedulePage onBack={() => navigate('/')} />;
   }
 
   if (routeKey === 'admin') {
