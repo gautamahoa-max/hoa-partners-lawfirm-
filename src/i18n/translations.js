@@ -304,7 +304,6 @@ export const TRANSLATIONS = {
       knowledge: 'KIẾN THỨC PHÁP LUẬT',
       privacyLink: 'CHÍNH SÁCH BẢO MẬT',
       termsLink: 'ĐIỀU KHOẢN & MIỄN TRỪ',
-      disclaimer: 'Đây là trang thông tin và nghiên cứu pháp lý cá nhân của Luật sư tập sự (Điều 14 Luật Luật sư). Nội dung trên website chỉ nhằm mục đích tham khảo, không cấu thành ý kiến tư vấn pháp lý chính thức và không tự động thiết lập quan hệ Luật sư – Thân chủ; việc ký Hợp đồng dịch vụ pháp lý do tổ chức hành nghề luật sư / Luật sư hướng dẫn có thẩm quyền thực hiện.',
       copyright: 'Trang thông tin & nghiên cứu pháp lý cá nhân. © {year} Võ Văn Hoà.',
     },
     articleDisclaimer: {
@@ -771,7 +770,6 @@ export const TRANSLATIONS = {
       knowledge: 'LEGAL KNOWLEDGE',
       privacyLink: 'PRIVACY POLICY',
       termsLink: 'TERMS & DISCLAIMER',
-      disclaimer: 'Personal legal research and informational portal by a Trainee Lawyer (Article 14, Law on Lawyers). Materials do not constitute formal legal advice and do not create an attorney-client relationship; any formal engagement is executed strictly by licensed supervising counsel.',
       copyright: 'Personal legal research & information portal. © {year} Vo Van Hoa.',
     },
     articleDisclaimer: {

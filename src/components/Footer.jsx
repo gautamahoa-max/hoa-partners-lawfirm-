@@ -151,11 +151,6 @@ export default function Footer() {
               </a>
             </div>
           </div>
-          {footer.disclaimer && (
-            <p className="text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 leading-relaxed max-w-4xl">
-              {footer.disclaimer}
-            </p>
-          )}
         </div>
 
       </div>
