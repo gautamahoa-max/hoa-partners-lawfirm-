@@ -77,34 +77,105 @@
 }
 
 @keyframes badge-heartbeat {
-  0%, 52%, 100% {
+  0%, 48%, 100% {
     transform: scale(1);
-    opacity: 0.94;
   }
-  14% {
-    transform: scale(1.12);
-    opacity: 1;
+  12% {
+    transform: scale(1.07);
   }
-  26% {
-    transform: scale(0.98);
-    opacity: 0.9;
+  22% {
+    transform: scale(0.99);
   }
-  38% {
-    transform: scale(1.08);
-    opacity: 1;
+  32% {
+    transform: scale(1.045);
   }
 }
 
-.animate-heartbeat {
-  animation: badge-heartbeat 1.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+@keyframes badge-aura {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.45, 1.75);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.45, 1.75);
+    opacity: 0;
+  }
+}
+
+@keyframes badge-sheen {
+  0%, 62% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-22deg);
+  }
+}
+
+.hot-badge-modern {
+  isolation: isolate;
+  background: linear-gradient(135deg, #FF4D2E 0%, #E11D48 52%, #F97316 100%);
+  box-shadow: 0 6px 20px -4px rgba(225, 29, 72, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  animation: badge-heartbeat 1.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
   will-change: transform;
+}
+
+.hot-badge-modern::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255, 77, 46, 0.65), rgba(225, 29, 72, 0.55));
+  z-index: -1;
+  pointer-events: none;
+  animation: badge-aura 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.hot-badge-sheen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.hot-badge-sheen::before {
+  content: "";
+  position: absolute;
+  inset: -4px auto -4px 0;
+  width: 48%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 100%
+  );
+  animation: badge-sheen 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+
+@media (prefers-color-scheme: dark) {
+  .hot-badge-modern {
+    background: linear-gradient(135deg, #FDE047 0%, #F59E0B 55%, #FB923C 100%);
+    box-shadow: 0 6px 22px -4px rgba(245, 158, 11, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  }
+
+  .hot-badge-modern::after {
+    background: linear-gradient(135deg, rgba(253, 224, 71, 0.55), rgba(245, 158, 11, 0.45));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .animate-heartbeat {
+  .hot-badge-modern,
+  .hot-badge-modern::after,
+  .hot-badge-sheen::before {
     animation: none;
   }
 }

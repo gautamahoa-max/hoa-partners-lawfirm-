@@ -116,26 +116,28 @@ export default function LegalCalculator() {
                 className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/55 via-white/10 to-sky-100/20 dark:from-white/[0.08] dark:via-white/[0.02] dark:to-sky-400/[0.05]"
               />
 
+              {card.badge && (
+                <span className="hot-badge-modern absolute top-5 right-6 z-20 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-[0.14em] text-white dark:text-[#0F2144] ring-1 ring-white/40 dark:ring-white/30 select-none">
+                  <span className="hot-badge-sheen" aria-hidden="true" />
+                  <svg className="relative z-10 w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12.7 2.3a.75.75 0 0 0-1.2.37c-.64 2.2-2.06 3.53-3.42 4.82C6.46 9.03 5 10.42 5 13.5a7 7 0 1 0 14 0c0-3.28-1.92-6.1-3.98-8.28a19.7 19.7 0 0 0-2.32-2.92ZM12 19a3.5 3.5 0 0 1-3.5-3.5c0-1.45.77-2.43 1.78-3.47.4-.42.84-.86 1.25-1.36.73.84 1.56 1.85 1.88 2.95.33-.38.58-.86.72-1.4A4.2 4.2 0 0 1 15.5 15.5 3.5 3.5 0 0 1 12 19Z" />
+                  </svg>
+                  <span className="relative z-10">{card.badge}</span>
+                </span>
+              )}
+
               <div
                 aria-hidden="true"
-                className="absolute top-4 right-4 w-20 h-20 text-[#0F2144]/[0.07] dark:text-white/[0.06] pointer-events-none"
+                className={`absolute ${card.badge ? 'top-14' : 'top-4'} right-4 w-20 h-20 text-[#0F2144]/[0.07] dark:text-white/[0.06] pointer-events-none`}
               >
                 {CARD_WATERMARKS[card.id]}
               </div>
 
               <div className="relative z-10">
-                <div className="flex flex-wrap items-center gap-2.5 mt-2 mb-5 pr-8">
+                <div className={`mt-2 mb-5 ${card.badge ? 'pr-20' : 'pr-8'}`}>
                   <h3 className="text-lg sm:text-[20px] font-bold text-[#0F2144] dark:text-white text-left">
                     {card.title}
                   </h3>
-                  {card.badge && (
-                    <span className="animate-heartbeat inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase tracking-[0.1em] bg-[#B93815] text-white dark:bg-[#F0C16B] dark:text-[#0F2144] shadow-[0_2px_10px_rgba(185,56,21,0.28)] shrink-0">
-                      <svg className="w-3 h-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M12.7 2.3a.75.75 0 0 0-1.2.37c-.64 2.2-2.06 3.53-3.42 4.82C6.46 9.03 5 10.42 5 13.5a7 7 0 1 0 14 0c0-3.28-1.92-6.1-3.98-8.28a19.7 19.7 0 0 0-2.32-2.92ZM12 19a3.5 3.5 0 0 1-3.5-3.5c0-1.45.77-2.43 1.78-3.47.4-.42.84-.86 1.25-1.36.73.84 1.56 1.85 1.88 2.95.33-.38.58-.86.72-1.4A4.2 4.2 0 0 1 15.5 15.5 3.5 3.5 0 0 1 12 19Z" />
-                      </svg>
-                      <span>{card.badge}</span>
-                    </span>
-                  )}
                 </div>
 
                 <div className="-ml-7 sm:-ml-8 pl-7 sm:pl-8 pr-5 py-3 rounded-r-full bg-white/65 dark:bg-white/[0.07] backdrop-blur-md border-y border-r border-white/90 dark:border-white/[0.14] shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_4px_14px_rgba(15,33,68,0.05)] dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.1),0_4px_14px_rgba(0,0,0,0.25)] w-[94%] mb-7 text-left flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
