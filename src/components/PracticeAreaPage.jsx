@@ -23,16 +23,23 @@ export default function PracticeAreaPage({ slug }) {
   const firmName =
     locale === 'en' ? 'Vo Van Hoa — Civil Legal Research' : 'Võ Văn Hoà — Nghiên cứu Pháp lý Dân sự';
 
+  const areaSlug = area?.slug || null;
+  const areaTitle = area?.title || '';
+  const areaShortDesc = area?.shortDesc || '';
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     setOpenOtherId(null);
-    if (!area) return;
+  }, [areaSlug]);
+
+  useEffect(() => {
+    if (!areaSlug) return;
     setDocumentMeta({
-      title: `${area.title} | ${firmName}`,
-      description: area.shortDesc,
-      canonicalPath: `/linh-vuc/${area.slug}`,
+      title: `${areaTitle} | ${firmName}`,
+      description: areaShortDesc,
+      canonicalPath: `/linh-vuc/${areaSlug}`,
     });
-  }, [area, firmName]);
+  }, [areaSlug, areaTitle, areaShortDesc, firmName]);
 
   if (!area) {
     return null;
@@ -65,9 +72,9 @@ export default function PracticeAreaPage({ slug }) {
         {/* 1. Full-bleed Architectural Hero Banner + Right-aligned Frosted Callout (YKVN style) */}
         <section className="relative w-full min-h-[240px] sm:min-h-[300px] lg:min-h-[360px] flex items-center overflow-hidden border-b border-slate-200/80 dark:border-white/10">
           <picture className="absolute inset-0 block w-full h-full">
-            <source srcSet="/hero-ykvn-shot-1600.webp" type="image/webp" />
+            <source srcSet="/hero-bg-1600.webp" type="image/webp" />
             <img
-              src="/hero-ykvn-shot.jpg"
+              src="/hero-bg.jpg"
               alt={area.title}
               width="1600"
               height="900"
@@ -79,11 +86,11 @@ export default function PracticeAreaPage({ slug }) {
           </picture>
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#0F2144]/50 via-[#0F2144]/25 to-[#0F2144]/45"
+            className="absolute inset-0 bg-gradient-to-r from-[#0F2144]/40 via-[#0F2144]/20 to-[#0F2144]/35"
           />
 
           <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex justify-start md:justify-end">
-            <div className="w-full md:max-w-[440px] bg-white/88 dark:bg-[#0B1324]/88 backdrop-blur-md border border-white/90 dark:border-white/15 shadow-[0_12px_36px_rgba(15,33,68,0.18)] p-5 sm:p-7 text-left">
+            <div className="w-full md:max-w-[440px] bg-white/95 dark:bg-[#0B1324]/90 backdrop-blur-md border border-white/95 dark:border-white/15 shadow-[0_12px_36px_rgba(15,33,68,0.22)] p-5 sm:p-7 text-left">
               <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#0F2144] dark:text-[#F0C16B] mb-2.5 ykvn-accent-block">
                 {locale === 'en' ? 'CIVIL RESEARCH & DOSSIER PRACTICE' : 'LĨNH VỰC NGHIÊN CỨU & HỒ SƠ'}
               </p>
