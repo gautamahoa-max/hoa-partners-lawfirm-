@@ -239,7 +239,7 @@ export const TRANSLATIONS = {
       locations: 'TP. Hồ Chí Minh • Đắk Lắk',
       phone: '098.888.6447',
       phoneFormatted: '098.888.6447',
-      email: 'gautamahoa@gmail.com',
+      email: 'hoa@hoabestrong.com',
       avatar: '/lawyer-vo-van-hoa.jpg',
       degree: 'Cử nhân Luật Kinh tế (LL.B)',
       quote: '“Một người làm nghề Luật nghiêm túc không chỉ nắm vững điều luật, mà phải thấu hiểu bản chất quan hệ dân sự, chuẩn bị hồ sơ cẩn trọng và phụng sự khách hàng bằng sự liêm chính.”',
@@ -324,7 +324,7 @@ export const TRANSLATIONS = {
           {
             heading: '1. Cá nhân Kiểm soát & Tiếp nhận Dữ liệu',
             paragraphs: [
-              'Võ Văn Hoà — Luật sư tập sự (Chủ quản website hoabestrong.com; khu vực liên hệ Đắk Lắk: 9/12 Chu Huy Mân, phường Tân An, tỉnh Đắk Lắk; khu vực liên hệ TP.HCM: 2A đường 33, phường Bình Trưng, TP. Hồ Chí Minh; Điện thoại: 098.888.6447; Email: gautamahoa@gmail.com).',
+              'Võ Văn Hoà — Luật sư tập sự (Chủ quản website hoabestrong.com; khu vực liên hệ Đắk Lắk: 9/12 Chu Huy Mân, phường Tân An, tỉnh Đắk Lắk; khu vực liên hệ TP.HCM: 2A đường 33, phường Bình Trưng, TP. Hồ Chí Minh; Điện thoại: 098.888.6447; Email: hoa@hoabestrong.com).',
             ],
           },
           {
@@ -344,7 +344,7 @@ export const TRANSLATIONS = {
           {
             heading: '4. Quyền của chủ thể dữ liệu',
             paragraphs: [
-              'Quý khách có quyền yêu cầu biết, truy cập, chỉnh sửa, rút lại sự đồng ý hoặc yêu cầu xóa dữ liệu cá nhân của mình bất kỳ lúc nào bằng cách gọi Hotline 098.888.6447 hoặc gửi email về gautamahoa@gmail.com.',
+              'Quý khách có quyền yêu cầu biết, truy cập, chỉnh sửa, rút lại sự đồng ý hoặc yêu cầu xóa dữ liệu cá nhân của mình bất kỳ lúc nào bằng cách gọi Hotline 098.888.6447 hoặc gửi email về hoa@hoabestrong.com.',
             ],
           },
         ],
@@ -706,7 +706,7 @@ export const TRANSLATIONS = {
       locations: 'Ho Chi Minh City • Dak Lak',
       phone: '+84 98.888.6447',
       phoneFormatted: '+84 98.888.6447',
-      email: 'gautamahoa@gmail.com',
+      email: 'hoa@hoabestrong.com',
       avatar: '/lawyer-vo-van-hoa.jpg',
       degree: 'Bachelor of Economic Laws (LL.B)',
       quote: '“Dedicated legal work starts with mastering the law, understanding civil relationships, preparing evidence rigorously, and serving every client with integrity.”',
@@ -791,7 +791,7 @@ export const TRANSLATIONS = {
           {
             heading: '1. Individual Data Controller & Processor',
             paragraphs: [
-              'Vo Van Hoa — Trainee Lawyer (Personal operator of hoabestrong.com; Dak Lak Area: 9/12 Chu Huy Man, Tan An Ward, Dak Lak Province; HCMC Area: 2A 33rd Street, Binh Trung Ward, Ho Chi Minh City; Tel: +84 98.888.6447; Email: gautamahoa@gmail.com).',
+              'Vo Van Hoa — Trainee Lawyer (Personal operator of hoabestrong.com; Dak Lak Area: 9/12 Chu Huy Man, Tan An Ward, Dak Lak Province; HCMC Area: 2A 33rd Street, Binh Trung Ward, Ho Chi Minh City; Tel: +84 98.888.6447; Email: hoa@hoabestrong.com).',
             ],
           },
           {
@@ -811,7 +811,7 @@ export const TRANSLATIONS = {
           {
             heading: '4. Data Subject Rights',
             paragraphs: [
-              'You may request information, access, correction, withdrawal of consent, or deletion of your personal data at any time by calling +84 98.888.6447 or emailing gautamahoa@gmail.com.',
+              'You may request information, access, correction, withdrawal of consent, or deletion of your personal data at any time by calling +84 98.888.6447 or emailing hoa@hoabestrong.com.',
             ],
           },
         ],

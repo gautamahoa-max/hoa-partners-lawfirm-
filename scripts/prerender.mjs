@@ -122,7 +122,7 @@ function renderContactBody() {
       <p>${esc(contact.form.confidentialityText)}</p>
       <p>${esc(contact.sidebar.daklakOfficeTitle)}: ${esc(contact.sidebar.daklakAddress)}</p>
       <p>${esc(contact.sidebar.hcmOfficeTitle)}: ${esc(contact.sidebar.hcmAddress)}</p>
-      <p>Hotline 24/7: ${esc(contact.sidebar.hotlineVal)} • Email: gautamahoa@gmail.com</p>
+      <p>Hotline 24/7: ${esc(contact.sidebar.hotlineVal)} • Email: hoa@hoabestrong.com</p>
       <p><a href="/chinh-sach-bao-mat">Chính sách Bảo mật Dữ liệu Cá nhân</a> • <a href="/dieu-khoan-su-dung">Điều khoản Sử dụng &amp; Miễn trừ</a></p>
     </main>
   `;

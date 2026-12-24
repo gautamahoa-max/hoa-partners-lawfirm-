@@ -25,7 +25,7 @@ export const PRIVACY_POLICY_CONTENT = {
           { label: 'Cá nhân Kiểm soát & Quản trị', value: 'Võ Văn Hoà — Luật sư tập sự' },
           { label: 'Khu vực công tác (Đắk Lắk)', value: '9/12 Chu Huy Mân, phường Tân An, tỉnh Đắk Lắk' },
           { label: 'Khu vực công tác (TP.HCM)', value: '2A đường 33, phường Bình Trưng, TP. Hồ Chí Minh' },
-          { label: 'Liên hệ chính thức', value: 'Hotline: 098.888.6447 • Email: gautamahoa@gmail.com' },
+          { label: 'Liên hệ chính thức', value: 'Hotline: 098.888.6447 • Email: hoa@hoabestrong.com' },
           {
             label: 'Phạm vi tiếp nhận sơ bộ',
             value:
@@ -161,7 +161,7 @@ export const PRIVACY_POLICY_CONTENT = {
           title: 'Khuyến cáo an toàn khi trao đổi thông tin trực tuyến',
           subtitle: 'Để bảo vệ bí mật hồ sơ và an toàn tài sản cá nhân, Quý khách lưu ý:',
           items: [
-            'Chỉ gửi thông tin qua địa chỉ hoabestrong.com, số điện thoại 098.888.6447 hoặc Email gautamahoa@gmail.com đã công bố công khai.',
+            'Chỉ gửi thông tin qua địa chỉ hoabestrong.com, số điện thoại 098.888.6447 hoặc Email hoa@hoabestrong.com đã công bố công khai.',
             'Trước khi trao đổi trực tiếp với Luật sư hướng dẫn hoặc ký Hợp đồng dịch vụ pháp lý cùng tổ chức hành nghề, Quý khách chỉ mô tả khái quát sự việc trên biểu mẫu; không đính kèm mật khẩu hay tài liệu mật của bên thứ ba.',
             'Tôi KHÔNG BAO GIỜ yêu cầu Quý khách cung cấp mật khẩu tài khoản ngân hàng, mã OTP hay chuyển tiền phí dịch vụ luật sư khi chưa có Hợp đồng dịch vụ pháp lý hợp lệ với Luật sư / tổ chức hành nghề luật sư.',
             'Lập tức thông báo tới số 098.888.6447 nếu phát hiện dấu hiệu giả mạo hoặc nghi ngờ dữ liệu bị truy cập trái phép.',
@@ -268,7 +268,7 @@ export const PRIVACY_POLICY_CONTENT = {
           { label: 'Individual Data Controller', value: 'Vo Van Hoa — Trainee Lawyer (hoabestrong.com)' },
           { label: 'Dak Lak Working Area', value: '9/12 Chu Huy Man, Tan An Ward, Dak Lak Province' },
           { label: 'Ho Chi Minh City Working Area', value: '2A 33rd Street, Binh Trung Ward, Ho Chi Minh City' },
-          { label: 'Verified Contact', value: 'Hotline: +84 98.888.6447 • Email: gautamahoa@gmail.com' },
+          { label: 'Verified Contact', value: 'Hotline: +84 98.888.6447 • Email: hoa@hoabestrong.com' },
           {
             label: 'Preliminary Scope',
             value:
@@ -404,7 +404,7 @@ export const PRIVACY_POLICY_CONTENT = {
           title: 'Online Safety Advisory for Legal Inquiries',
           subtitle: 'To protect privacy and prevent impersonation risks, please observe the following:',
           items: [
-            'Verify that you are communicating strictly through hoabestrong.com, +84 98.888.6447, or Email gautamahoa@gmail.com.',
+            'Verify that you are communicating strictly through hoabestrong.com, +84 98.888.6447, or Email hoa@hoabestrong.com.',
             'Prior to formal conflict clearance and execution of a written Legal Service Contract with licensed counsel, share only a high-level summary online; refrain from sending passwords or confidential third-party secrets.',
             'I will NEVER ask for online banking passwords, OTP codes, or legal fee transfers outside a duly executed Legal Service Contract with a licensed law-practicing entity or attorney.',
             'Call +84 98.888.6447 immediately if you suspect impersonation or unauthorized access to your submitted records.',
