@@ -473,10 +473,10 @@
   }
 }
 
-/* Article interactive checklist (native checkbox & progress bar) */
+/* Article interactive checklist (editorial legal stationery + native controls) */
 .article-checklist-checkbox {
-  --checkbox-size: 1.25rem;
-  --checkbox-icon-size: 0.75rem;
+  --checkbox-size: 1.15rem;
+  --checkbox-icon-size: 0.7rem;
 
   appearance: none;
   display: inline-grid;
@@ -485,8 +485,8 @@
   block-size: var(--checkbox-size);
   flex-shrink: 0;
   margin: 0;
-  border: 2px solid #94a3b8;
-  border-radius: 0.375rem;
+  border: 1.5px solid #94a3b8;
+  border-radius: 2px;
   background-color: #ffffff;
   cursor: pointer;
 }
@@ -514,8 +514,8 @@
 }
 
 .article-checklist-checkbox:checked {
-  background-color: #1E345B;
-  border-color: #1E345B;
+  background-color: #0F2144;
+  border-color: #0F2144;
 }
 
 .article-checklist-checkbox:checked::before {
@@ -523,7 +523,7 @@
 }
 
 .article-checklist-checkbox:focus-visible {
-  outline: 2px solid #1E345B;
+  outline: 2px solid #0F2144;
   outline-offset: 2px;
 }
 
@@ -546,14 +546,14 @@
 }
 
 .article-checklist-progress {
-  --progress-bar-radius: 1e5px;
+  --progress-bar-radius: 0px;
 
   appearance: none;
   border: 0 solid;
   overflow: clip;
   border-radius: var(--progress-bar-radius);
   inline-size: 100%;
-  block-size: 0.5rem;
+  block-size: 3px;
   background: #e2e8f0;
 }
 
@@ -566,7 +566,7 @@
 }
 
 .article-checklist-progress::-webkit-progress-value {
-  background: #1E345B;
+  background: #0F2144;
   border-radius: var(--progress-bar-radius);
 }
 
@@ -577,7 +577,7 @@
 }
 
 .article-checklist-progress::-moz-progress-bar {
-  background: #1E345B;
+  background: #0F2144;
   border-radius: var(--progress-bar-radius);
 }
 

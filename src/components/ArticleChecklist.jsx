@@ -80,30 +80,36 @@ export default function ArticleChecklist({ articleId, articleTitle, checklist, l
   return (
     <section
       aria-labelledby={headingId}
-      className="my-10 rounded-xl border border-slate-200/90 dark:border-white/10 bg-[#F8FAFC] dark:bg-[#111C31] p-5 sm:p-7 print:break-inside-avoid"
+      className="my-12 border-t-2 border-t-[#0F2144] dark:border-t-[#7EB0E6] border-b border-b-slate-200 dark:border-b-white/10 bg-[#FAF9F6] dark:bg-[#101B30] px-5 sm:px-8 py-6 sm:py-8 print:break-inside-avoid"
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-        <h2
-          id={headingId}
-          className="text-lg sm:text-xl font-bold font-serif text-[#1E345B] dark:text-white"
-        >
-          {checklist.title}
-        </h2>
-        <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#9A7B3E] dark:text-[#E2C27D] mb-1.5">
+            {isEn ? 'DOSSIER SELF-CHECKLIST' : 'PHIẾU TỰ RÀ SOÁT HỒ SƠ'}
+          </p>
+          <h2
+            id={headingId}
+            className="text-xl sm:text-2xl font-bold font-serif text-[#0F2144] dark:text-white tracking-tight leading-snug"
+          >
+            {checklist.title}
+          </h2>
+        </div>
+
+        <div className="flex items-center gap-3 shrink-0">
           <p
             role="status"
             aria-live="polite"
-            className="text-xs sm:text-sm font-semibold text-[#1E345B] dark:text-[#7EB0E6]"
+            className="text-xs sm:text-sm font-semibold tabular-nums text-[#0F2144] dark:text-[#7EB0E6]"
           >
             {isEn
-              ? `Prepared ${summary.checkedCount}/${summary.total} items`
-              : `Đã chuẩn bị ${summary.checkedCount}/${summary.total} mục`}
+              ? `${summary.checkedCount} / ${summary.total} items ready`
+              : `${summary.checkedCount} / ${summary.total} mục đã chuẩn bị`}
           </p>
           {summary.checkedCount > 0 && (
             <button
               type="button"
               onClick={handleReset}
-              className="text-xs font-medium text-slate-500 hover:text-[#1E345B] dark:text-slate-400 dark:hover:text-white underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E345B] dark:focus-visible:outline-[#7EB0E6] rounded"
+              className="text-xs font-medium text-slate-500 hover:text-[#0F2144] dark:text-slate-400 dark:hover:text-white underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2144] dark:focus-visible:outline-[#7EB0E6]"
             >
               {isEn ? 'Reset' : 'Đặt lại'}
             </button>
@@ -112,29 +118,35 @@ export default function ArticleChecklist({ articleId, articleTitle, checklist, l
       </div>
 
       <progress
-        className="article-checklist-progress mb-5 block"
+        className="article-checklist-progress mt-5 mb-4 block"
         value={summary.checkedCount}
         max={summary.total}
         aria-labelledby={headingId}
       />
 
-      <ul className="divide-y divide-slate-200/70 dark:divide-white/10">
+      <ul className="divide-y divide-slate-200/80 dark:divide-white/10">
         {items.map((item, idx) => {
           const isChecked = checkedIndices.includes(idx);
           return (
             <li key={idx}>
-              <label className="flex items-start gap-3 min-h-[44px] py-2.5 cursor-pointer select-none">
+              <label className="flex items-start gap-3.5 min-h-[44px] py-3 cursor-pointer select-none group">
                 <input
                   type="checkbox"
                   checked={isChecked}
                   onChange={() => toggleItem(idx)}
-                  className="article-checklist-checkbox mt-0.5"
+                  className="article-checklist-checkbox mt-1"
                 />
                 <span
-                  className={`text-[14px] sm:text-[15px] leading-relaxed transition-colors ${
+                  aria-hidden="true"
+                  className="text-xs font-bold tabular-nums tracking-wider text-slate-400 dark:text-[#7EB0E6]/60 pt-0.5 shrink-0"
+                >
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <span
+                  className={`text-[14px] sm:text-[15px] leading-[1.7] transition-colors ${
                     isChecked
-                      ? 'line-through text-slate-400 dark:text-slate-500'
-                      : 'text-slate-700 dark:text-slate-200'
+                      ? 'line-through decoration-slate-300 dark:decoration-slate-600 text-slate-400 dark:text-slate-500'
+                      : 'text-[#333333] dark:text-slate-200 group-hover:text-[#0F2144] dark:group-hover:text-white'
                   }`}
                 >
                   {item}
@@ -145,29 +157,36 @@ export default function ArticleChecklist({ articleId, articleTitle, checklist, l
         })}
       </ul>
 
-      <div className="mt-6 pt-5 border-t border-slate-200/80 dark:border-white/10 flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          onClick={handleSendZalo}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#1E345B] hover:bg-[#152644] dark:bg-[#2F649B] dark:hover:bg-[#3A75B3] text-white text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E345B] dark:focus-visible:outline-[#7EB0E6] print:hidden"
-        >
-          <span>
-            {copiedNotice
-              ? isEn
-                ? 'Copied — opening Zalo'
-                : 'Đã sao chép — mở Zalo'
-              : isEn
-                ? 'Copy missing list & open Zalo'
-                : 'Sao chép danh sách còn thiếu & mở Zalo'}
-          </span>
-        </button>
+      <div className="mt-6 pt-5 border-t border-slate-200/90 dark:border-white/10">
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={handleSendZalo}
+            className="inline-flex items-center justify-center gap-2 rounded-sm bg-[#0F2144] hover:bg-[#1E345B] dark:bg-[#2F649B] dark:hover:bg-[#3A75B3] text-white text-[13px] font-semibold tracking-wide px-5 py-2.5 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2144] dark:focus-visible:outline-[#7EB0E6] print:hidden"
+          >
+            <span>
+              {copiedNotice
+                ? isEn
+                  ? 'Copied — opening Zalo'
+                  : 'Đã sao chép — đang mở Zalo'
+                : isEn
+                  ? 'Copy missing items & open Zalo'
+                  : 'Sao chép mục còn thiếu & mở Zalo'}
+            </span>
+          </button>
 
-        <a
-          href={summary.mailtoHref}
-          className="inline-flex items-center justify-center px-4 py-2.5 rounded-lg border border-slate-300 dark:border-white/20 text-slate-700 dark:text-slate-200 hover:border-[#1E345B] hover:text-[#1E345B] dark:hover:border-[#7EB0E6] dark:hover:text-[#7EB0E6] text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E345B] dark:focus-visible:outline-[#7EB0E6] print:hidden"
-        >
-          {isEn ? 'Send via Email' : 'Gửi qua Email'}
-        </a>
+          <a
+            href={summary.mailtoHref}
+            className="inline-flex items-center justify-center rounded-sm border border-[#0F2144]/30 hover:border-[#0F2144] bg-white/70 hover:bg-white dark:border-white/25 dark:bg-transparent dark:hover:border-[#7EB0E6] text-[#0F2144] dark:text-slate-100 text-[13px] font-semibold tracking-wide px-5 py-2.5 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2144] dark:focus-visible:outline-[#7EB0E6] print:hidden"
+          >
+            {isEn ? 'Send via Email' : 'Gửi qua Email'}
+          </a>
+        </div>
+        <p className="mt-2.5 text-xs text-slate-500 dark:text-slate-400 print:hidden">
+          {isEn
+            ? 'Unchecked items are copied automatically so you can paste them directly into Zalo.'
+            : 'Các mục chưa chuẩn bị sẽ tự động sao chép vào bộ nhớ tạm để dán nhanh vào Zalo.'}
+        </p>
       </div>
     </section>
   );
