@@ -141,11 +141,11 @@ export const GENERATED_ARTICLES = {
             "Hợp đồng công chứng tuyên bố đã bàn giao nhà đất cho bên mua"
           ]
         ],
-        "footnote": "(*) Căn cứ Án lệ số 03/2016/AL về việc xác định hợp đồng chuyển nhượng quyền sử dụng đất là giao dịch giả tạo nhằm che giấu hợp đồng vay."
+        "footnote": "(*) Căn cứ Điều 124 Bộ luật Dân sự 2015 về giao dịch dân sự vô hiệu do giả tạo và Điều 133 Bộ luật Dân sự 2015 về bảo vệ quyền lợi của người thứ ba ngay tình."
       },
       "closingParagraphs": [
         "Khó khăn lớn nhất trong các vụ án đòi lại nhà đất dạng này nằm ở nghĩa vụ chứng cứ theo Điều 91 Bộ luật Tố tụng Dân sự 2015. Bên vay thường không lưu giữ chứng từ chuyển tiền nhận nợ, nội dung tin nhắn trao đổi mập mờ, trong khi hợp đồng chuyển nhượng lại được công chứng viên chứng nhận hợp pháp với đầy đủ chữ ký, điểm chỉ và lời cam đoan \"đã nhận đủ tiền mua bán\". Nguy hiểm hơn, nếu bên cho vay nhanh chóng đem giấy chứng nhận đi sang tên rồi chuyển nhượng tiếp cho người thứ ba ngay tình theo quy định tại Điều 133 Bộ luật Dân sự, quyền đòi lại tài sản của chủ đất ban đầu gần như rơi vào bế tắc.",
-        "Án lệ số 03/2016/AL của Hội đồng Thẩm phán Tòa án nhân dân Tối cao đã mở ra cơ chế bảo vệ bên vay nếu chứng minh được giá chuyển nhượng thấp bất thường so với thị trường, bên bán vẫn quản lý sử dụng nhà đất liên tục và có giao dịch trả lãi đều đặn. Dẫu vậy, con đường thu thập tài liệu để hủy bỏ giấy chứng nhận đã cấp qua tay nhiều người luôn kéo dài đằng đẵng từ sơ thẩm đến giám đốc thẩm.",
+        "Thực tiễn xét xử theo Điều 124 Bộ luật Dân sự 2015 cho thấy Tòa án vẫn có cơ sở bảo vệ bên vay nếu chứng minh được giá chuyển nhượng thấp bất thường so với thị trường, bên bán vẫn quản lý sử dụng nhà đất liên tục và có giao dịch trả lãi đều đặn. Dẫu vậy, con đường thu thập tài liệu để hủy bỏ giấy chứng nhận đã cấp qua tay nhiều người luôn kéo dài đằng đẵng từ sơ thẩm đến giám đốc thẩm.",
         "Nguyên tắc bất di bất dịch trong quản trị tài sản: Đã là quan hệ vay nợ thì chỉ ký hợp đồng vay hoặc hợp đồng thế chấp hợp pháp tại văn phòng công chứng. Tuyệt đối không bao giờ dùng quyền sở hữu nhà đất để làm vật bảo đảm bằng hình thức \"bán đứt trên giấy\"."
       ]
     },
@@ -188,7 +188,7 @@ export const GENERATED_ARTICLES = {
             "Được trích chia công sức tôn tạo xứng đáng trước khi chia đều di sản"
           ]
         ],
-        "footnote": "(*) Căn cứ Bộ luật Dân sự 2015 và Nghị quyết 02/2004/NQ-HĐTP hướng dẫn áp dụng pháp luật trong việc giải quyết các vụ án dân sự, hôn nhân và gia đình."
+        "footnote": "(*) Căn cứ các Điều 623, 651, 658 Bộ luật Dân sự 2015 và Án lệ số 05/2016/AL của Hội đồng Thẩm phán Tòa án nhân dân Tối cao về xem xét công sức đóng góp vào việc quản lý, tôn tạo di sản thừa kế."
       },
       "closingParagraphs": [
         "Sai lầm thứ hai thuộc về phía người trực tiếp ở lại mảnh đất hương hỏa. Họ tin rằng mình thờ cúng cha mẹ, nộp thuế đất hàng chục năm và bỏ tiền xây cất nhà cửa kiên cố thì đương nhiên toàn bộ đất đã thuộc về mình. Pháp luật dân sự không mặc định như vậy. Theo quy định về hàng thừa kế tại Điều 651 Bộ luật Dân sự 2015, mọi người con đều có quyền hưởng phần di sản ngang nhau nếu người mất không để lại di chúc hợp pháp.",
@@ -682,11 +682,11 @@ export const GENERATED_ARTICLES = {
             "Notarized contract states the property has been handed over to the buyer"
           ]
         ],
-        "footnote": "(*) Pursuant to Precedent No. 03/2016/AL on determining contracts for transfer of land use rights as fictitious transactions concealing loan contracts."
+        "footnote": "(*) Pursuant to Article 124 of the 2015 Civil Code on civil transactions invalid due to falsification and Article 133 of the 2015 Civil Code on protection of bona fide third parties."
       },
       "closingParagraphs": [
         "The greatest hurdle in lawsuits seeking recovery of real estate of this kind lies in the burden of proof under Article 91 of the 2015 Civil Procedure Code. Borrowers often fail to retain fund-transfer and debt-receipt records, and text message exchanges remain ambiguous, whereas the transfer contract is lawfully attested by a notary public complete with signatures, thumbprints, and the declaration of \"having received full purchase payment.\" Even more dangerously, if the lender promptly registers the Certificate transfer under their name and further transfers the property to a bona fide third party under Article 133 of the Civil Code, the original landowner's right to reclaim the property reaches a virtual dead end.",
-        "Precedent No. 03/2016/AL of the Council of Justices of the Supreme People's Court opened a protective mechanism for borrowers if they can prove an abnormally low transfer price compared to market value, continuous management and use of the property by the seller, and regular interest payments. Even so, gathering documentation to cancel Certificates transferred across multiple hands consistently drags on from first-instance trial through cassation review.",
+        "Judicial practice applying Article 124 of the 2015 Civil Code shows that courts still have grounds to protect borrowers who can prove an abnormally low transfer price compared to market value, continuous management and use of the property by the seller, and regular interest payments. Even so, gathering documentation to cancel Certificates transferred across multiple hands consistently drags on from first-instance trial through cassation review.",
         "An immutable principle in asset governance: When the relationship is a loan, execute only a lawful loan contract or mortgage contract at a notary office. Never use real estate ownership as security through an \"outright sale on paper.\""
       ]
     },
@@ -729,7 +729,7 @@ export const GENERATED_ARTICLES = {
             "Entitled to fair deduction for preservation contributions before equal estate division"
           ]
         ],
-        "footnote": "(*) Pursuant to the 2015 Civil Code and Resolution 02/2004/NQ-HDTP guiding the application of law in resolving civil, marriage and family cases."
+        "footnote": "(*) Pursuant to Articles 623, 651, and 658 of the 2015 Civil Code and Precedent No. 05/2016/AL of the Council of Justices of the Supreme People's Court on considering contributions to managing and preserving an inheritance estate."
       },
       "closingParagraphs": [
         "The second mistake belongs to the person residing directly on the ancestral homeland (huong hoa land). They believe that performing ancestor worship, paying land taxes for decades, and spending money to build solid houses automatically vest all the land in them. Civil law does not presume so. Under the rules on orders of inheritance in Article 651 of the 2015 Civil Code, all children are entitled to equal shares of the estate if the decedent did not leave a valid will.",

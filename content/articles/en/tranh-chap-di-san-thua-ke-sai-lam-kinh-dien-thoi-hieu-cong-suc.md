@@ -26,7 +26,7 @@ One of the most common misconceptions is thinking: "Land left by parents remains
 | Rights of the child performing ancestor worship | The child worshipping and living on the land automatically takes all land | All children in the first order of inheritance receive equal shares (Article 651) |
 | Preservation efforts and land tax payments | Losing all construction funds if the Court awards land to others | Entitled to fair deduction for preservation contributions before equal estate division |
 
-> (*) Pursuant to the 2015 Civil Code and Resolution 02/2004/NQ-HDTP guiding the application of law in resolving civil, marriage and family cases.
+> (*) Pursuant to Articles 623, 651, and 658 of the 2015 Civil Code and Precedent No. 05/2016/AL of the Council of Justices of the Supreme People's Court on considering contributions to managing and preserving an inheritance estate.
 
 The second mistake belongs to the person residing directly on the ancestral homeland (huong hoa land). They believe that performing ancestor worship, paying land taxes for decades, and spending money to build solid houses automatically vest all the land in them. Civil law does not presume so. Under the rules on orders of inheritance in Article 651 of the 2015 Civil Code, all children are entitled to equal shares of the estate if the decedent did not leave a valid will.
 
