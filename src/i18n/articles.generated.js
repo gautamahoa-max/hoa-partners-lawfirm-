@@ -2,6 +2,60 @@
 export const GENERATED_ARTICLES = {
   "vi": [
     {
+      "id": "thu-tuc-hoa-giai-tranh-chap-dat-dai-cap-xa-dak-lak-tphcm",
+      "title": "THỦ TỤC HÒA GIẢI TRANH CHẤP ĐẤT ĐAI CẤP PHƯỜNG, XÃ TẠI ĐẮK LẮK VÀ TP.HCM NĂM 2026 - 2027",
+      "displayTitle": "Thủ Tục Hòa Giải Tranh Chấp Đất Đai Cấp Phường, Xã Tại Đắk Lắk Và TP.HCM Năm 2026 - 2027",
+      "date": "28 Tháng 12, 2026",
+      "rawDate": "2026-12-28",
+      "industry": "Bất động sản, Xây dựng, Cơ sở hạ tầng",
+      "practice": "Tranh Tụng Tòa Án",
+      "author": "Võ Văn Hoà (Luật sư tập sự)",
+      "badge": "ĐẤT ĐAI & HÒA GIẢI",
+      "readTime": "7 phút đọc",
+      "summary": "Hướng dẫn chi tiết 6 bước hòa giải tranh chấp đất đai bắt buộc tại UBND cấp phường, xã ở Đắk Lắk và TP.HCM theo Điều 235 Luật Đất đai 2024, Điều 105 NĐ 102/2024/NĐ-CP, mô hình chính quyền 02 cấp theo NĐ 151/2025/NĐ-CP cùng bảng chi phí cập nhật mốc 01/01/2027.",
+      "introParagraphs": [
+        "Thực tiễn giải quyết các vụ kiện đất đai tại Đắk Lắk và TP.HCM cho thấy rất nhiều đơn khởi kiện bị Tòa án trả lại ngay từ bước đầu vì bỏ qua thủ tục hòa giải bắt buộc tại UBND cấp phường, xã. Theo Khoản 2 Điều 3 Nghị quyết 04/2017/NQ-HĐTP (dẫn chiếu tương ứng sang Điều 235 Luật Đất đai số 31/2024/QH15), đối với tranh chấp ai là người có quyền sử dụng đất mà chưa hòa giải tại UBND cấp xã nơi có đất tranh chấp thì bị coi là chưa đủ điều kiện khởi kiện. Ngược lại, các tranh chấp về hợp đồng đặt cọc, chuyển nhượng, thừa kế hoặc chia tài sản chung gắn với đất được phép khởi kiện trực tiếp tại Tòa án mà không bắt buộc qua hòa giải cấp xã.",
+        "Về trình tự thực hiện theo Điều 105 Nghị định 102/2024/NĐ-CP, quy trình gồm 6 bước khép kín áp dụng chung tại cả Đắk Lắk và TP.HCM. Đầu tiên, người có yêu cầu chuẩn bị 01 bộ hồ sơ (đơn yêu cầu hòa giải, bản sao giấy tờ đất đai, CCCD và tài liệu chứng minh) rồi nộp tại UBND cấp phường, xã hoặc Trung tâm Phục vụ hành chính công cấp xã. Trong thời hạn 03 ngày làm việc kể từ ngày nhận đơn, UBND cấp xã phải thông báo bằng văn bản cho các bên và Chi nhánh Văn phòng Đăng ký đất đai (VPĐKĐĐ) về việc thụ lý (nếu từ chối phải nêu rõ lý do). Tiếp đó, địa phương tiến hành thẩm tra thực địa, thành lập Hội đồng hòa giải và tổ chức phiên họp trong tổng thời hạn không quá 30 ngày kể từ ngày nhận đơn. Phiên họp chỉ tiến hành khi đủ mặt các bên; trường hợp một bên vắng mặt đến lần thứ hai không lý do chính đáng thì được coi là hòa giải không thành.",
+        "Sau khi kết thúc phiên họp, việc xử lý hậu hòa giải phụ thuộc vào kết quả biên bản và tình trạng pháp lý thửa đất. Nếu hòa giải thành, các bên cần chờ đủ 10 ngày kể từ ngày lập biên bản để bảo đảm không bên nào có ý kiến thay đổi bằng văn bản; sau đó nếu có biến động ranh giới hoặc chủ sử dụng thì gửi biên bản đến VPĐKĐĐ để đăng ký biến động trong thời hạn không quá 08 ngày làm việc (theo QĐ 2304/QĐ-BNNMT và QĐ 445/QĐ-BNNMT). Nếu hòa giải không thành, đối với đất đã có Giấy chứng nhận (hoặc giấy tờ theo Điều 137 Luật Đất đai 2024) và tranh chấp tài sản gắn liền với đất thì khởi kiện ra Tòa án nhân dân. Riêng đất chưa có Giấy chứng nhận giữa hộ gia đình, cá nhân hoặc cộng đồng dân cư, đương sự được chọn khởi kiện Tòa án hoặc nộp đơn yêu cầu Chủ tịch UBND cấp xã giải quyết hành chính theo thẩm quyền phân định từ cấp huyện về cấp xã tại Điểm g Khoản 2 Điều 5 Nghị định 151/2025/NĐ-CP.",
+        "Để người dân chủ động dự trù ngân sách khi làm thủ tục tại hai địa bàn, bảng dưới đây đối chiếu đầy đủ các tầng chi phí áp dụng từ cuối năm 2026 và mốc 01/01/2027:"
+      ],
+      "table": {
+        "headers": [
+          "Tầng chi phí và loại phí",
+          "Tại TP.HCM",
+          "Tại Đắk Lắk"
+        ],
+        "rows": [
+          [
+            "Phí hòa giải tranh chấp đất đai tại UBND cấp phường, xã",
+            "0 đồng (miễn phí hoàn toàn)",
+            "0 đồng (miễn phí hoàn toàn)"
+          ],
+          [
+            "Phí khai thác tài liệu đất đai và đo đạc xác minh (tùy chọn)",
+            "Từ 01/01/2027 áp dụng NQ 172/2026/NQ-HĐND (45.000đ/thửa thông tin đầy đủ; 150.000 - 250.000đ/mảnh bản đồ Vector; 32.800đ/bản scan GCN; đo đạc theo đơn giá địa phương)",
+            "Áp dụng NQ 24/2024/NQ-HĐND (hồ sơ thông thường khoảng 30.000đ/hồ sơ; đo đạc theo đơn giá UBND tỉnh Đắk Lắk)"
+          ],
+          [
+            "Phí thẩm định và lệ phí cấp GCN sau hòa giải thành",
+            "Từ 01/01/2027 áp dụng NQ 171/2026/NQ-HĐND (biến động không cấp mới 690.000 - 2.800.000đ; cấp lần đầu đơn lẻ 2.830.000 - 9.500.000đ) và lệ phí cấp GCN 0 đồng khi nộp trực tuyến theo NQ 411/NQ-HĐND (trực tiếp theo NQ 173/2026)",
+            "Áp dụng Điều 11 NQ 24/2024/NQ-HĐND (lưu ý đối chiếu TB 0165/TB-UBND với địa bàn Phú Yên cũ); lệ phí cấp GCN trực tuyến 0 đồng theo NQ 09/2025/NQ-HĐND"
+          ],
+          [
+            "Tạm ứng án phí khi hòa giải không thành và khởi kiện Tòa án",
+            "300.000đ (không có giá ngạch) hoặc theo tỷ lệ giá trị tài sản theo NQ 326/2016/UBTVQH14",
+            "300.000đ (không có giá ngạch) hoặc theo tỷ lệ giá trị tài sản theo NQ 326/2016/UBTVQH14"
+          ]
+        ],
+        "footnote": "(*) Căn cứ Điều 235 Luật Đất đai 31/2024/QH15, Điều 105 NĐ 102/2024/NĐ-CP, Điểm g Khoản 2 Điều 5 NĐ 151/2025/NĐ-CP, QĐ 445/QĐ-BNNMT ngày 02/02/2026 và các Nghị quyết HĐND TP.HCM, Đắk Lắk hiệu lực đến mốc 01/01/2027."
+      },
+      "closingParagraphs": [
+        "Checklist tự kiểm tra giúp hạn chế rủi ro thủ tục gồm ba điểm cốt lõi. Thứ nhất, tuyệt đối không vắng mặt đến lần thứ hai tại phiên họp hòa giải nếu không có lý do chính đáng. Thứ hai, khi nhận biên bản hòa giải nhiều trang phải kiểm tra chữ ký của các bên và Chủ tịch Hội đồng trên từng trang kèm dấu đỏ của UBND cấp xã (nếu thiếu có thể bị Tòa án yêu cầu bổ sung hoặc làm lại). Thứ ba, dù hòa giải thành vẫn nên chờ đủ 10 ngày mới giao nhận tiền hoặc tháo dỡ, bàn giao hiện trạng tài sản để tránh trường hợp đối phương gửi văn bản thay đổi ý kiến.",
+        "Người sử dụng đất cũng cần đặc biệt lưu ý hai mốc chuyển tiếp pháp lý quan trọng trong năm 2027. Hiện tại, cả Quyết định phân cấp của Đắk Lắk (QĐ 55/2026/QĐ-UBND) lẫn TP.HCM (QĐ 41/2026/QĐ-UBND) theo NĐ 151/2025/NĐ-CP và NĐ 49/2026/NĐ-CP đều kết thúc thời hạn thực hiện vào hết ngày 28/02/2027 trong khi Chính phủ chưa ban hành Nghị định thay thế (theo Công văn 14028/BNNMT-PC và Công văn 10344/BTP cuối tháng 12/2026). Từ ngày 01/07/2027, Luật Đất đai số 47/2026/QH16 (Điều 99 và Điều 100) chính thức có hiệu lực, luật hóa thẩm quyền của Chủ tịch UBND cấp xã và thu hẹp phạm vi bắt buộc hòa giải cấp xã chỉ còn áp dụng đối với tranh chấp đất chưa có Giấy chứng nhận hoặc giấy tờ quyền sử dụng đất.",
+        "Trước khi nộp đơn yêu cầu hòa giải đối với các thửa đất phức tạp, nhiều thế hệ sử dụng hoặc có chồng lấn ranh giới thực địa, các bên nên chủ động trích lục hồ sơ địa chính qua các thời kỳ và rà soát kỹ tư cách chủ thể tranh chấp để bảo vệ trọn vẹn quyền lợi ở cả giai đoạn hành chính lẫn tố tụng tại Tòa án."
+      ]
+    },
+    {
       "id": "bay-phap-ly-hop-dong-dat-coc-luat-dat-dai-2024",
       "title": "BẪY PHÁP LÝ TRONG HỢP ĐỒNG ĐẶT CỌC MUA BÁN NHÀ ĐẤT DƯỚI GÓC NHÌN LUẬT ĐẤT ĐAI 2024",
       "displayTitle": "Bẫy Pháp Lý Trong Hợp Đồng Đặt Cọc Mua Bán Nhà Đất Dưới Góc Nhìn Luật Đất Đai 2024",
@@ -488,6 +542,60 @@ export const GENERATED_ARTICLES = {
     }
   ],
   "en": [
+    {
+      "id": "thu-tuc-hoa-giai-tranh-chap-dat-dai-cap-xa-dak-lak-tphcm",
+      "title": "COMMUNE-LEVEL LAND DISPUTE MEDIATION PROCEDURE IN DAK LAK AND HO CHI MINH CITY 2026 - 2027",
+      "displayTitle": "Commune-Level Land Dispute Mediation Procedure in Dak Lak and Ho Chi Minh City 2026 - 2027",
+      "date": "December 28, 2026",
+      "rawDate": "2026-12-28",
+      "industry": "Real Estate, Construction, Infrastructure",
+      "practice": "Court Litigation",
+      "author": "Vo Van Hoa (Trainee Lawyer)",
+      "badge": "LAND & MEDIATION",
+      "readTime": "7 min read",
+      "summary": "A detailed 6-step guide to mandatory commune-level land dispute mediation in Dak Lak and Ho Chi Minh City under Article 235 of Land Law 2024, Article 105 of Decree 102/2024/ND-CP, two-tier decentralization under Decree 151/2025/ND-CP, and updated 2027 fee schedules.",
+      "introParagraphs": [
+        "Practical experience handling land lawsuits in Dak Lak and Ho Chi Minh City shows that many statements of claim are returned by the Court at intake because parties skipped mandatory mediation at the commune-level People's Committee (UBND). Under Article 3.2 of Resolution 04/2017/NQ-HDTP (referencing Article 235 of Land Law No. 31/2024/QH15), a dispute over who holds land use rights that has not undergone mediation at the commune-level People's Committee where the land sits is deemed ineligible for court filing. By contrast, disputes over deposit contracts, land transfers, inheritance, or marital property division involving land may be filed directly with the Court without mandatory commune mediation.",
+        "Under Article 105 of Decree 102/2024/ND-CP, the procedure follows a closed 6-step cycle applied uniformly in both Dak Lak and Ho Chi Minh City. First, the applicant prepares 01 dossier (mediation request petition, copies of land documents, citizen ID, and supporting evidence) and submits it to the commune-level People's Committee or its Public Administration Service Center. Within 03 working days of receipt, the commune-level People's Committee must issue written notice of acceptance to the parties and the local Land Registration Office branch (or written refusal stating reasons). Next, local officials conduct field verification, establish the Land Dispute Mediation Council, and hold the mediation session within a total statutory period not exceeding 30 days from receipt. The meeting may only proceed when all disputing parties attend; a second unjustified absence by any party results in unsuccessful mediation.",
+        "Following the session, post-mediation steps depend on the outcome and whether the parcel holds a Land Use Rights Certificate (Red Book). If mediation succeeds, parties should wait 10 full days from the minute date to confirm no party submits a written objection; where boundaries or holders change, the minute is forwarded to the Land Registration Office for land-change registration within 08 working days (under Decision 2304/QD-BNNMT and Decision 445/QD-BNNMT). If mediation fails, titled land (or land holding Article 137 papers) and disputes over attached assets proceed to the People's Court. For untitled land disputes among households, individuals, or communities, parties may choose either court litigation or administrative resolution by the Chairperson of the commune-level People's Committee under the decentralized authority transferred from district level pursuant to Article 5.2(g) of Decree 151/2025/ND-CP.",
+        "To help landowners budget accurately in both jurisdictions, the table below compares each layer of fees applicable through late 2026 and effective January 1, 2027:"
+      ],
+      "table": {
+        "headers": [
+          "Fee Layer and Category",
+          "In Ho Chi Minh City",
+          "In Dak Lak"
+        ],
+        "rows": [
+          [
+            "Commune-level land dispute mediation fee",
+            "0 VND (completely free)",
+            "0 VND (completely free)"
+          ],
+          [
+            "Land archive extraction and surveying costs (optional)",
+            "From Jan 1, 2027 under Resolution 172/2026/NQ-HDND (45,000 VND/parcel full record; 150,000 - 250,000 VND/sheet vector map; 32,800 VND/scanned Certificate; surveying at local rates)",
+            "Under Resolution 24/2024/NQ-HDND (standard dossier approx. 30,000 VND/file; surveying at Dak Lak provincial rates)"
+          ],
+          [
+            "Appraisal fee and Certificate issuance fee after successful mediation",
+            "From Jan 1, 2027 under Resolution 171/2026/NQ-HDND (non-reissuance changes 690,000 - 2,800,000 VND; standalone first issuance 2,830,000 - 9,500,000 VND) and 0 VND online issuance fee under Resolution 411/NQ-HDND (in-person under Resolution 173/2026)",
+            "Under Article 11 of Resolution 24/2024/NQ-HDND (check Notice 0165/TB-UBND for former Phu Yen areas); 0 VND online issuance fee under Resolution 09/2025/NQ-HDND"
+          ],
+          [
+            "Advance court fee if mediation fails and lawsuit is filed",
+            "300,000 VND (non-monetary) or tiered percentage of disputed value under Resolution 326/2016/UBTVQH14",
+            "300,000 VND (non-monetary) or tiered percentage of disputed value under Resolution 326/2016/UBTVQH14"
+          ]
+        ],
+        "footnote": "(*) Pursuant to Article 235 of Land Law 31/2024/QH15, Article 105 of Decree 102/2024/ND-CP, Article 5.2(g) of Decree 151/2025/ND-CP, Decision 445/QD-BNNMT dated February 2, 2026, and relevant Ho Chi Minh City and Dak Lak People's Council Resolutions effective through January 1, 2027."
+      },
+      "closingParagraphs": [
+        "A practical three-point self-check helps avoid fatal procedural defects. First, never miss two consecutive mediation sessions without legitimate reason. Second, on multi-page mediation minutes, verify that the Council Chairperson and all parties sign every single page alongside the red seal of the commune-level People's Committee (otherwise courts may require supplementary or repeated mediation). Third, even after signing a successful mediation minute, wait the full 10-day window before paying funds or dismantling structures in case the counterparty files a written change of position.",
+        "Land users should also watch two major legislative transition milestones in 2027. Current decentralization decisions in both Dak Lak (Decision 55/2026/QD-UBND) and Ho Chi Minh City (Decision 41/2026/QD-UBND) issued under Decree 151/2025/ND-CP and Decree 49/2026/ND-CP expire at the end of February 28, 2027, while replacement decrees remain pending per Official Letters 14028/BNNMT-PC and 10344/BTP as of late December 2026. Starting July 1, 2027, Land Law No. 47/2026/QH16 (Articles 99 and 100) takes effect, permanently codifying commune-level resolution authority and narrowing mandatory commune mediation to untitled land disputes.",
+        "Before filing a mediation petition involving complex parcels, multi-generational occupancy, or boundary overlaps, parties should obtain historical cadastral extracts and verify legal standing carefully to protect their rights across both administrative and judicial proceedings."
+      ]
+    },
     {
       "id": "bay-phap-ly-hop-dong-dat-coc-luat-dat-dai-2024",
       "title": "LEGAL PITFALLS IN REAL ESTATE DEPOSIT CONTRACTS UNDER THE 2024 LAND LAW",

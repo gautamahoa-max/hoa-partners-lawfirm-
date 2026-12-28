@@ -43,6 +43,7 @@ export const PRACTICE_AREA_DETAILS = [
     slug: 'tranh-chap-dat-dai-bat-dong-san',
     sourceLabel: 'Lĩnh vực • Đất đai & BĐS',
     relatedArticleIds: [
+      'thu-tuc-hoa-giai-tranh-chap-dat-dai-cap-xa-dak-lak-tphcm',
       'giai-quyet-tranh-chap-ranh-gioi-dat-dai',
       'bay-phap-ly-hop-dong-dat-coc-luat-dat-dai-2024',
       'rui-ro-hop-dong-dat-coc-mua-ban-nha-dat',
