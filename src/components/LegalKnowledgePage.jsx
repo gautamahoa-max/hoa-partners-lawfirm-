@@ -2,7 +2,6 @@ import React, { useState, useEffect, useMemo } from 'react';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import FloatingContact from './FloatingContact';
-import ArticleChecklist from './ArticleChecklist';
 import { useLanguage } from '../context/LanguageContext';
 import { LEGAL_KNOWLEDGE } from '../i18n/legalKnowledge';
 import { handleSpaLink, navigate, setDocumentMeta } from '../utils/router';
@@ -322,16 +321,6 @@ export default function LegalKnowledgePage({ articleId, onBack }) {
                   <p key={idx}>{para}</p>
                 ))}
               </div>
-            )}
-
-            {/* Interactive Document & Procedure Checklist */}
-            {activeArticle.checklist?.items?.length > 0 && (
-              <ArticleChecklist
-                articleId={activeArticle.id}
-                articleTitle={activeArticle.displayTitle || activeArticle.title}
-                checklist={activeArticle.checklist}
-                lang={lang}
-              />
             )}
 
             {/* Lawyer Representative Card */}

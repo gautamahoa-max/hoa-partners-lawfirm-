@@ -149,45 +149,6 @@ test('buildArticlesFromDir falls back EN to VI when translation file is not yet 
   }
 });
 
-test('parseArticleMarkdown parses optional checklist frontmatter with Obsidian cleanup and default title', () => {
-  const withCustomTitle = `---
-displayTitle: "Bài Có Checklist"
-rawDate: "2026-12-28"
-checklistTitle: "Danh mục kiểm tra nhanh"
-checklist:
-  - "Chuẩn bị [[Luật Đất đai|CCCD bản sao]] %%kiểm tra hạn%%"
-  - "Đơn yêu cầu hòa giải"
----
-
-Nội dung hướng dẫn.`;
-
-  const parsed = parseArticleMarkdown(withCustomTitle, {
-    lang: 'vi',
-    filename: 'bai-co-checklist.md',
-  });
-  assert.deepEqual(parsed.checklist, {
-    title: 'Danh mục kiểm tra nhanh',
-    items: ['Chuẩn bị CCCD bản sao', 'Đơn yêu cầu hòa giải'],
-  });
-
-  const withDefaultTitle = `---
-displayTitle: "Checklist Article"
-rawDate: "2026-12-28"
-checklist:
-  - "Prepare ID copy"
----
-
-Guide body.`;
-  const parsedEn = parseArticleMarkdown(withDefaultTitle, {
-    lang: 'en',
-    filename: 'checklist-article.md',
-  });
-  assert.deepEqual(parsedEn.checklist, {
-    title: 'Document & Procedure Self-Checklist',
-    items: ['Prepare ID copy'],
-  });
-});
-
 test('content/articles vault loads published VI and EN articles cleanly', () => {
   const vault = buildArticlesFromDir(new URL('../content/articles', import.meta.url).pathname);
   assert.equal(vault.vi.length >= 10, true);

@@ -15,15 +15,6 @@ summary: "Hướng dẫn chi tiết 6 bước hòa giải tranh chấp đất đ
 tags:
   - bai-viet
   - vi
-checklistTitle: "Checklist tự kiểm tra hồ sơ hòa giải tranh chấp đất đai"
-checklist:
-  - "Xác định đúng loại tranh chấp bắt buộc hòa giải (tranh chấp ai có quyền sử dụng đất, không phải tranh chấp hợp đồng hay thừa kế)"
-  - "Đơn yêu cầu hòa giải tranh chấp đất đai ghi rõ thông tin các bên, vị trí thửa đất và nội dung tranh chấp"
-  - "Bản sao Giấy chứng nhận quyền sử dụng đất hoặc giấy tờ nguồn gốc đất theo Điều 137 Luật Đất đai 2024 (nếu có)"
-  - "Bản sao CCCD và giấy tờ chứng minh tư cách chủ thể tranh chấp (hoặc văn bản ủy quyền hợp lệ)"
-  - "Tài liệu chứng minh quá trình sử dụng đất, ranh giới thực địa hoặc trích lục hồ sơ địa chính (nếu thửa đất phức tạp)"
-  - "Tham gia đầy đủ các phiên họp hòa giải (tránh vắng mặt đến lần thứ hai không có lý do chính đáng)"
-  - "Kiểm tra đủ chữ ký các bên, Chủ tịch Hội đồng trên từng trang biên bản kèm dấu đỏ UBND cấp xã và chờ đủ 10 ngày trước khi giao nhận tiền hoặc tài sản"
 ---
 Thực tiễn giải quyết các vụ kiện đất đai tại Đắk Lắk và TP.HCM cho thấy rất nhiều đơn khởi kiện bị Tòa án trả lại ngay từ bước đầu vì bỏ qua thủ tục hòa giải bắt buộc tại UBND cấp phường, xã. Theo Khoản 2 Điều 3 Nghị quyết 04/2017/NQ-HĐTP (dẫn chiếu tương ứng sang Điều 235 Luật Đất đai số 31/2024/QH15), đối với tranh chấp ai là người có quyền sử dụng đất mà chưa hòa giải tại UBND cấp xã nơi có đất tranh chấp thì bị coi là chưa đủ điều kiện khởi kiện. Ngược lại, các tranh chấp về hợp đồng đặt cọc, chuyển nhượng, thừa kế hoặc chia tài sản chung gắn với đất được phép khởi kiện trực tiếp tại Tòa án mà không bắt buộc qua hòa giải cấp xã.
 

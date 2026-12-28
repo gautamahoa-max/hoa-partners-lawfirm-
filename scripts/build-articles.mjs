@@ -247,21 +247,6 @@ export function parseArticleMarkdown(raw, { lang = 'vi', filename = 'article.md'
   }
   article.closingParagraphs = closingParagraphs;
 
-  if (Array.isArray(data.checklist)) {
-    const checklistItems = data.checklist.map((item) => cleanObsidianText(item)).filter(Boolean);
-    if (checklistItems.length > 0) {
-      article.checklist = {
-        title: String(
-          data.checklistTitle ||
-            (lang === 'en'
-              ? 'Document & Procedure Self-Checklist'
-              : 'Checklist tự kiểm tra hồ sơ & thủ tục')
-        ),
-        items: checklistItems,
-      };
-    }
-  }
-
   return article;
 }
 
