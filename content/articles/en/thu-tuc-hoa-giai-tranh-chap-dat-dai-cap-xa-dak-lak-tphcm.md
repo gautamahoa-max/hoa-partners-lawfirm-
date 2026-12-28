@@ -15,6 +15,15 @@ summary: "A detailed 6-step guide to mandatory commune-level land dispute mediat
 tags:
   - bai-viet
   - en
+checklistTitle: "Land Dispute Mediation Self-Checklist"
+checklist:
+  - "Confirm the dispute requires mandatory mediation (dispute over who holds land use rights, not contract or inheritance disputes)"
+  - "Prepared mediation request petition detailing all parties, parcel location, and dispute summary"
+  - "Copies of Land Use Rights Certificate or Article 137 origin documents under Land Law 2024 (if available)"
+  - "Copies of Citizen ID and proof of legal standing (or valid power of attorney)"
+  - "Supporting evidence of land use history, boundary records, or cadastral extracts (for complex parcels)"
+  - "Plan to attend all scheduled mediation sessions (avoid missing two sessions without legitimate reason)"
+  - "Verify signatures of all parties and the Council Chairperson on every page of the minute with the commune red seal, and wait 10 days before transferring funds or property"
 ---
 Practical experience handling land lawsuits in Dak Lak and Ho Chi Minh City shows that many statements of claim are returned by the Court at intake because parties skipped mandatory mediation at the commune-level People's Committee (UBND). Under Article 3.2 of Resolution 04/2017/NQ-HDTP (referencing Article 235 of Land Law No. 31/2024/QH15), a dispute over who holds land use rights that has not undergone mediation at the commune-level People's Committee where the land sits is deemed ineligible for court filing. By contrast, disputes over deposit contracts, land transfers, inheritance, or marital property division involving land may be filed directly with the Court without mandatory commune mediation.
 

@@ -53,7 +53,19 @@ export const GENERATED_ARTICLES = {
         "Checklist tự kiểm tra giúp hạn chế rủi ro thủ tục gồm ba điểm cốt lõi. Thứ nhất, tuyệt đối không vắng mặt đến lần thứ hai tại phiên họp hòa giải nếu không có lý do chính đáng. Thứ hai, khi nhận biên bản hòa giải nhiều trang phải kiểm tra chữ ký của các bên và Chủ tịch Hội đồng trên từng trang kèm dấu đỏ của UBND cấp xã (nếu thiếu có thể bị Tòa án yêu cầu bổ sung hoặc làm lại). Thứ ba, dù hòa giải thành vẫn nên chờ đủ 10 ngày mới giao nhận tiền hoặc tháo dỡ, bàn giao hiện trạng tài sản để tránh trường hợp đối phương gửi văn bản thay đổi ý kiến.",
         "Người sử dụng đất cũng cần đặc biệt lưu ý hai mốc chuyển tiếp pháp lý quan trọng trong năm 2027. Hiện tại, cả Quyết định phân cấp của Đắk Lắk (QĐ 55/2026/QĐ-UBND) lẫn TP.HCM (QĐ 41/2026/QĐ-UBND) theo NĐ 151/2025/NĐ-CP và NĐ 49/2026/NĐ-CP đều kết thúc thời hạn thực hiện vào hết ngày 28/02/2027 trong khi Chính phủ chưa ban hành Nghị định thay thế (theo Công văn 14028/BNNMT-PC và Công văn 10344/BTP cuối tháng 12/2026). Từ ngày 01/07/2027, Luật Đất đai số 47/2026/QH16 (Điều 99 và Điều 100) chính thức có hiệu lực, luật hóa thẩm quyền của Chủ tịch UBND cấp xã và thu hẹp phạm vi bắt buộc hòa giải cấp xã chỉ còn áp dụng đối với tranh chấp đất chưa có Giấy chứng nhận hoặc giấy tờ quyền sử dụng đất.",
         "Trước khi nộp đơn yêu cầu hòa giải đối với các thửa đất phức tạp, nhiều thế hệ sử dụng hoặc có chồng lấn ranh giới thực địa, các bên nên chủ động trích lục hồ sơ địa chính qua các thời kỳ và rà soát kỹ tư cách chủ thể tranh chấp để bảo vệ trọn vẹn quyền lợi ở cả giai đoạn hành chính lẫn tố tụng tại Tòa án."
-      ]
+      ],
+      "checklist": {
+        "title": "Checklist tự kiểm tra hồ sơ hòa giải tranh chấp đất đai",
+        "items": [
+          "Xác định đúng loại tranh chấp bắt buộc hòa giải (tranh chấp ai có quyền sử dụng đất, không phải tranh chấp hợp đồng hay thừa kế)",
+          "Đơn yêu cầu hòa giải tranh chấp đất đai ghi rõ thông tin các bên, vị trí thửa đất và nội dung tranh chấp",
+          "Bản sao Giấy chứng nhận quyền sử dụng đất hoặc giấy tờ nguồn gốc đất theo Điều 137 Luật Đất đai 2024 (nếu có)",
+          "Bản sao CCCD và giấy tờ chứng minh tư cách chủ thể tranh chấp (hoặc văn bản ủy quyền hợp lệ)",
+          "Tài liệu chứng minh quá trình sử dụng đất, ranh giới thực địa hoặc trích lục hồ sơ địa chính (nếu thửa đất phức tạp)",
+          "Tham gia đầy đủ các phiên họp hòa giải (tránh vắng mặt đến lần thứ hai không có lý do chính đáng)",
+          "Kiểm tra đủ chữ ký các bên, Chủ tịch Hội đồng trên từng trang biên bản kèm dấu đỏ UBND cấp xã và chờ đủ 10 ngày trước khi giao nhận tiền hoặc tài sản"
+        ]
+      }
     },
     {
       "id": "bay-phap-ly-hop-dong-dat-coc-luat-dat-dai-2024",
@@ -594,7 +606,19 @@ export const GENERATED_ARTICLES = {
         "A practical three-point self-check helps avoid fatal procedural defects. First, never miss two consecutive mediation sessions without legitimate reason. Second, on multi-page mediation minutes, verify that the Council Chairperson and all parties sign every single page alongside the red seal of the commune-level People's Committee (otherwise courts may require supplementary or repeated mediation). Third, even after signing a successful mediation minute, wait the full 10-day window before paying funds or dismantling structures in case the counterparty files a written change of position.",
         "Land users should also watch two major legislative transition milestones in 2027. Current decentralization decisions in both Dak Lak (Decision 55/2026/QD-UBND) and Ho Chi Minh City (Decision 41/2026/QD-UBND) issued under Decree 151/2025/ND-CP and Decree 49/2026/ND-CP expire at the end of February 28, 2027, while replacement decrees remain pending per Official Letters 14028/BNNMT-PC and 10344/BTP as of late December 2026. Starting July 1, 2027, Land Law No. 47/2026/QH16 (Articles 99 and 100) takes effect, permanently codifying commune-level resolution authority and narrowing mandatory commune mediation to untitled land disputes.",
         "Before filing a mediation petition involving complex parcels, multi-generational occupancy, or boundary overlaps, parties should obtain historical cadastral extracts and verify legal standing carefully to protect their rights across both administrative and judicial proceedings."
-      ]
+      ],
+      "checklist": {
+        "title": "Land Dispute Mediation Self-Checklist",
+        "items": [
+          "Confirm the dispute requires mandatory mediation (dispute over who holds land use rights, not contract or inheritance disputes)",
+          "Prepared mediation request petition detailing all parties, parcel location, and dispute summary",
+          "Copies of Land Use Rights Certificate or Article 137 origin documents under Land Law 2024 (if available)",
+          "Copies of Citizen ID and proof of legal standing (or valid power of attorney)",
+          "Supporting evidence of land use history, boundary records, or cadastral extracts (for complex parcels)",
+          "Plan to attend all scheduled mediation sessions (avoid missing two sessions without legitimate reason)",
+          "Verify signatures of all parties and the Council Chairperson on every page of the minute with the commune red seal, and wait 10 days before transferring funds or property"
+        ]
+      }
     },
     {
       "id": "bay-phap-ly-hop-dong-dat-coc-luat-dat-dai-2024",
