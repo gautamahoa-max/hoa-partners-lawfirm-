@@ -80,6 +80,7 @@ export const PRACTICE_AREA_DETAILS = [
     slug: 'thua-ke-phan-chia-di-san',
     sourceLabel: 'Lĩnh vực • Thừa kế & Di sản',
     relatedArticleIds: [
+      'thua-ke-quyen-su-dung-dat-co-yeu-to-nuoc-ngoai-2026',
       'tranh-chap-di-san-thua-ke-sai-lam-kinh-dien-thoi-hieu-cong-suc',
       'lap-di-chuc-hop-phap-phan-chia-di-san-thua-ke',
     ],

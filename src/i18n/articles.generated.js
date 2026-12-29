@@ -2,6 +2,59 @@
 export const GENERATED_ARTICLES = {
   "vi": [
     {
+      "id": "thua-ke-quyen-su-dung-dat-co-yeu-to-nuoc-ngoai-2026",
+      "title": "THỦ TỤC THỪA KẾ QUYỀN SỬ DỤNG ĐẤT CÓ YẾU TỐ NƯỚC NGOÀI VÀ QUY ĐỊNH APOSTILLE NĂM 2026",
+      "displayTitle": "Thủ Tục Thừa Kế Quyền Sử Dụng Đất Có Yếu Tố Nước Ngoài Và Quy Định Apostille Năm 2026",
+      "date": "29 Tháng 12, 2026",
+      "rawDate": "2026-12-29",
+      "industry": "Bất động sản, Xây dựng, Cơ sở hạ tầng",
+      "practice": "Thừa Kế & Quản Lý Di Sản",
+      "author": "Võ Văn Hoà (Luật sư tập sự)",
+      "badge": "THỪA KẾ & ĐẤT ĐAI",
+      "readTime": "7 phút đọc",
+      "summary": "Hướng dẫn chi tiết thủ tục thừa kế quyền sử dụng đất có yếu tố nước ngoài theo Điều 680 BLDS 2015, chứng nhận Apostille theo NĐ 293/2026/NĐ-CP từ 11/09/2026, ghi chú khai tử tại UBND cấp xã theo NĐ 120/2025/NĐ-CP, công chứng phân chia di sản, miễn thuế TNCN và lệ phí trước bạ cùng đăng ký biến động Mẫu số 18.",
+      "introParagraphs": [
+        "Thực tiễn giải quyết hồ sơ thừa kế nhà đất có người để lại di sản hoặc người thừa kế sinh sống ở nước ngoài (kể cả trường hợp mang song tịch) luôn đòi hỏi sự đối chiếu đồng bộ giữa pháp luật dân sự, đất đai, công chứng, hộ tịch và thuế. Theo Khoản 2 Điều 680 Bộ luật Dân sự 2015, việc thực hiện quyền thừa kế đối với bất động sản tại Việt Nam được xác định theo pháp luật Việt Nam. Khi không có di chúc, hàng thừa kế thứ nhất được xác định theo Điều 651 Bộ luật Dân sự 2015 (vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ và con nuôi của người chết còn sống tại thời điểm mở thừa kế); đồng thời phải làm rõ quyền sử dụng đất là tài sản chung vợ chồng hay tài sản riêng theo Điều 33, Điều 43 và Điều 66 Luật Hôn nhân và Gia đình 2014 để tách riêng 1/2 tài sản chung của người còn sống trước khi chia thừa kế. Một yếu tố then chốt khác là chứng cứ quốc tịch Việt Nam theo Điều 11 Luật Quốc tịch Việt Nam (sửa đổi bởi Luật 79/2025/QH15): người còn quốc tịch Việt Nam được đứng tên nhận thừa kế quyền sử dụng đất như cá nhân trong nước, còn nếu mất toàn bộ chứng cứ quốc tịch Việt Nam thì có nguy cơ bị xếp vào nhóm người gốc Việt Nam định cư ở nước ngoài và chịu hạn chế nghiêm ngặt theo Điều 44 Luật Đất đai 31/2024/QH15 (đặc biệt với đất nông nghiệp).",
+        "Giai đoạn 2025 - 2026 ghi nhận ba thay đổi pháp lý mang tính bước ngoặt giúp rút ngắn đáng kể quy trình giải quyết hồ sơ thừa kế có yếu tố nước ngoài. Thứ nhất, từ ngày 11/09/2026, Việt Nam chính thức áp dụng Công ước Apostille theo Nghị định 293/2026/NĐ-CP; theo Điều 25 của Nghị định này, giấy tờ công do cơ quan có thẩm quyền của nước thành viên Công ước cấp (như Hoa Kỳ) đã có chứng nhận Apostille hợp lệ sẽ được tiếp nhận sử dụng trực tiếp tại Việt Nam mà không phải thực hiện thêm thủ tục hợp pháp hóa lãnh sự tại Đại sứ quán Việt Nam. Thứ hai, theo mô hình chính quyền 02 cấp có hiệu lực từ ngày 01/07/2025, Nghị định 120/2025/NĐ-CP (Điều 5) đã chuyển thẩm quyền ghi vào Sổ hộ tịch việc khai tử giải quyết tại nước ngoài về UBND cấp xã nơi cư trú cuối cùng ở Việt Nam và người yêu cầu không bắt buộc có mặt để ký vào Sổ hộ tịch. Thứ ba, thủ tục công chứng văn bản phân chia di sản thực hiện theo Điều 59 Luật Công chứng 46/2024/QH15 với thời hạn niêm yết công khai 15 ngày tại UBND cấp xã (Điều 44 Nghị định 104/2025/NĐ-CP), sau đó nộp hồ sơ đăng ký biến động theo Mẫu số 18 (Nghị định 151/2025/NĐ-CP) với thời hạn giải quyết không quá 08 ngày làm việc không tính thời gian xử lý thuế.",
+        "Trong thực tế, gia đình có thể linh hoạt chọn một trong ba phương án tổ chức thực hiện tùy khả năng đi lại: cả các đồng thừa kế trực tiếp về Việt Nam ký công chứng; thực hiện từ xa qua Đại sứ quán hoặc Tổng lãnh sự quán Việt Nam ở nước ngoài theo Điều 73 Luật Công chứng 46/2024/QH15; hoặc ký văn bản ủy quyền/từ chối nhận di sản trước Notary Public tại địa phương rồi xin chứng nhận Apostille. Bảng dưới đây tổng hợp các khâu thủ tục cốt lõi và những điểm dễ bị trả hồ sơ cuối năm 2026:"
+      ],
+      "table": {
+        "headers": [
+          "Khâu thủ tục và phương án",
+          "Quy định áp dụng cuối năm 2026",
+          "Lưu ý thực tiễn tránh bị trả hồ sơ"
+        ],
+        "rows": [
+          [
+            "Hợp thức hóa giấy tờ nước ngoài (chứng tử, kết hôn, khai sinh)",
+            "Từ 11/09/2026 áp dụng chứng nhận Apostille theo Điều 25 NĐ 293/2026/NĐ-CP thay cho hợp pháp hóa lãnh sự đối với nước thành viên Công ước",
+            "Dịch thuật công chứng tiếng Việt toàn bộ giấy tờ nước ngoài sau khi đã có Apostille; rà soát khớp họ tên và ngày sinh giữa hộ chiếu nước ngoài với giấy tờ Việt Nam"
+          ],
+          [
+            "Thực hiện từ xa (Ủy quyền hoặc Từ chối nhận di sản)",
+            "Lập tại ĐSQ/TLSQ Việt Nam (Điều 73 Luật Công chứng 46/2024/QH15, dùng thẳng không cần Apostille) hoặc qua Notary Public kèm chứng nhận Apostille",
+            "Văn bản từ chối nhận di sản (Điều 620 BLDS 2015) không thể rút lại sau khi phân chia xong; nên ưu tiên văn bản ủy quyền và gửi công chứng viên Việt Nam duyệt mẫu câu chữ trước khi ký"
+          ],
+          [
+            "Ghi chú khai tử, công chứng phân chia di sản và sang tên GCN",
+            "Ghi chú khai tử tại UBND cấp xã (NĐ 120/2025/NĐ-CP), niêm yết 15 ngày (Điều 44 NĐ 104/2025/NĐ-CP) và nộp Mẫu số 18 (NĐ 151/2025/NĐ-CP) tối đa 08 ngày làm việc",
+            "Chuẩn bị đủ giấy chứng tử của cha mẹ đẻ người để lại di sản và giấy xác nhận tình trạng hôn nhân/độc thân của người con đã mất trước (nếu có) để loại trừ suất thừa kế thế vị"
+          ],
+          [
+            "Nghĩa vụ thuế, lệ phí và chế tài chậm kê khai",
+            "Miễn 100% thuế TNCN (Điều 4 Luật Thuế TNCN 109/2025/QH15) và lệ phí trước bạ (Điều 10 NĐ 10/2022/NĐ-CP sửa bởi NĐ 175/2025/NĐ-CP) giữa vợ chồng, cha mẹ và con đẻ",
+            "Dù thuộc diện miễn thuế 0 đồng vẫn bắt buộc nộp tờ khai đúng hạn kèm giấy tờ chứng minh quan hệ nhân thân để tránh bị phạt từ 2.000.000 đến 5.000.000 đồng (Điều 13 NĐ 125/2020/NĐ-CP sửa bởi NĐ 310/2025/NĐ-CP)"
+          ]
+        ],
+        "footnote": "(*) Căn cứ Điều 620, 623, 651, 680 BLDS 91/2015/QH13; Điều 33, 43, 66 Luật HNGĐ 52/2014/QH13; Điều 11 Luật Quốc tịch VN (sửa bởi Luật 79/2025/QH15); Điều 44, 133 Luật Đất đai 31/2024/QH15; Luật Công chứng 46/2024/QH15; Luật Quản lý thuế 108/2025/QH15; Luật Thuế TNCN 109/2025/QH15; NĐ 104/2025/NĐ-CP, NĐ 120/2025/NĐ-CP, NĐ 151/2025/NĐ-CP, NĐ 281/2026/NĐ-CP, NĐ 293/2026/NĐ-CP và NĐ 310/2025/NĐ-CP hiệu lực tại mốc cuối tháng 12/2026."
+      },
+      "closingParagraphs": [
+        "Một nhầm lẫn rất phổ biến là cho rằng chậm làm thủ tục thừa kế sẽ lập tức bị phạt hành chính về đất đai. Thực tế, theo Khoản 3 Điều 133 Luật Đất đai 2024, thời hạn 30 ngày đăng ký biến động chỉ bắt đầu chạy kể từ ngày phân chia xong quyền sử dụng đất là di sản thừa kế (tức ngày công chứng Văn bản phân chia di sản) hoặc ngày bản án có hiệu lực pháp luật. Một khi đã ký công chứng phân chia di sản mà chậm nộp hồ sơ sang tên quá 30 ngày, người sử dụng đất sẽ bị phạt từ 2.000.000 đến 3.000.000 đồng theo Khoản 2 Điều 16 Nghị định 123/2024/NĐ-CP (sửa đổi bởi Điều 4 Nghị định 281/2026/NĐ-CP hiệu lực từ ngày 31/08/2026). Trong thời gian chờ hoàn thiện hồ sơ thừa kế, người đang quản lý đất vẫn nên chủ động liên hệ cơ quan thuế để tạm nộp thuế sử dụng đất phi nông nghiệp hằng năm theo Luật Quản lý thuế 108/2025/QH15 nhằm tránh phát sinh tiền chậm nộp và vướng mắc khi cập nhật mã số thuế của người đã mất.",
+        "Dù chưa bị phạt hành chính nếu chưa phân chia di sản, việc trì hoãn kéo dài nhiều năm vẫn kéo theo ba rủi ro lớn. Đầu tiên là rủi ro \"thừa kế chồng thừa kế\": nếu một trong các đồng thừa kế qua đời trước khi hoàn tất thủ tục, di sản lại phát sinh thêm một tầng thừa kế mới với nhiều người liên quan hơn và chi phí giấy tờ Apostille tăng gấp nhiều lần. Thứ hai là nguy cơ thất lạc giấy tờ chứng minh quốc tịch Việt Nam (hộ chiếu cũ, giấy khai sinh, CCCD), khiến người thừa kế gặp khó khăn khi xác nhận tư cách đứng tên Giấy chứng nhận theo Luật Đất đai 2024. Thứ ba là tình trạng đóng băng quyền tài sản (không thể chuyển nhượng, tặng cho, thế chấp, tách thửa hay xin phép xây dựng), cũng như bị tạm giữ tiền bồi thường khi Nhà nước thu hồi đất cho đến khi xác lập xong quyền thừa kế hợp pháp. Đồng thời, cần lưu ý mốc thời hiệu yêu cầu chia di sản bất động sản là 30 năm kể từ thời điểm mở thừa kế theo Khoản 1 Điều 623 Bộ luật Dân sự 2015.",
+        "Trước khi bắt tay thực hiện thủ tục thừa kế quyền sử dụng đất có yếu tố nước ngoài, các đồng thừa kế nên rà soát đầy đủ giấy tờ chứng minh nhân thân qua các thế hệ, kiểm tra nguồn gốc tài sản chung hoặc riêng trên hồ sơ cấp Giấy chứng nhận gốc và đối chiếu sớm thông tin hộ tịch giữa hai quốc gia. Với phương án ủy quyền thực hiện từ xa, việc gửi dự thảo văn bản ủy quyền để tổ chức hành nghề công chứng tại Việt Nam xem trước câu chữ sẽ giúp hồ sơ thông suốt ngay từ lần nộp đầu tiên, tiết kiệm đáng kể thời gian và chi phí chuyển phát quốc tế."
+      ]
+    },
+    {
       "id": "thu-tuc-hoa-giai-tranh-chap-dat-dai-cap-xa-dak-lak-tphcm",
       "title": "THỦ TỤC HÒA GIẢI TRANH CHẤP ĐẤT ĐAI CẤP PHƯỜNG, XÃ TẠI ĐẮK LẮK VÀ TP.HCM NĂM 2026 - 2027",
       "displayTitle": "Thủ Tục Hòa Giải Tranh Chấp Đất Đai Cấp Phường, Xã Tại Đắk Lắk Và TP.HCM Năm 2026 - 2027",
@@ -542,6 +595,59 @@ export const GENERATED_ARTICLES = {
     }
   ],
   "en": [
+    {
+      "id": "thua-ke-quyen-su-dung-dat-co-yeu-to-nuoc-ngoai-2026",
+      "title": "LAND USE RIGHTS INHERITANCE WITH FOREIGN ELEMENTS AND APOSTILLE RULES 2026",
+      "displayTitle": "Land Use Rights Inheritance With Foreign Elements And Apostille Rules 2026",
+      "date": "December 29, 2026",
+      "rawDate": "2026-12-29",
+      "industry": "Real Estate, Construction, Infrastructure",
+      "practice": "Inheritance & Estate Administration",
+      "author": "Vo Van Hoa (Trainee Lawyer)",
+      "badge": "INHERITANCE & LAND",
+      "readTime": "7 min read",
+      "summary": "A practical guide to inheriting land use rights in Vietnam with foreign elements under Article 680 of Civil Code 2015, Apostille rules under Decree 293/2026/ND-CP effective September 11, 2026, commune-level death registration under Decree 120/2025/ND-CP, tax exemptions, and land title transfer using Form 18.",
+      "introParagraphs": [
+        "Handling real estate inheritance dossiers where the decedent or heirs reside abroad (including dual citizens) requires coordinating civil law, land law, notarization, civil status registration, and tax rules simultaneously. Under Article 680.2 of the 2015 Civil Code, exercising inheritance rights over immovable property in Vietnam is governed by Vietnamese law. Without a will, the first order of statutory heirs is determined under Article 651 of the 2015 Civil Code (surviving spouse, biological and adoptive parents, and biological and adoptive children alive when inheritance opens); parties must also verify whether the land is marital joint property or separate property under Articles 33, 43, and 66 of the 2014 Law on Marriage and Family so that the surviving spouse's half of joint property is separated before estate division. Another decisive factor is proof of Vietnamese nationality under Article 11 of the Law on Vietnamese Nationality (as amended by Law 79/2025/QH15): heirs retaining Vietnamese citizenship may hold title directly like domestic individuals, whereas losing proof of Vietnamese nationality risks classification as overseas persons of Vietnamese origin subject to strict restrictions under Article 44 of Land Law 31/2024/QH15 (especially for agricultural land).",
+        "The 2025 - 2026 period introduced three landmark reforms that significantly streamline cross-border inheritance filings. First, effective September 11, 2026, Vietnam implemented the Apostille Convention through Decree 293/2026/ND-CP; under Article 25, public documents issued by member states (such as the United States) bearing a valid Apostille are accepted directly in Vietnam without additional consular legalization at a Vietnamese Embassy. Second, under the two-tier local government structure effective July 1, 2025, Article 5 of Decree 120/2025/ND-CP transferred foreign death-record annotation authority to the commune-level People's Committee where the decedent last resided in Vietnam, without requiring the applicant to appear in person to sign the civil register. Third, notarization of estate division agreements follows Article 59 of the 2024 Law on Notarization (Law 46/2024/QH15) with a 15-day public posting period at the commune-level People's Committee (Article 44 of Decree 104/2025/ND-CP), followed by land-change registration using Form 18 (Decree 151/2025/ND-CP) within 08 working days excluding tax processing time.",
+        "Depending on travel logistics, heirs may choose among three practical execution pathways: returning to Vietnam in person to sign before a notary; executing documents remotely at a Vietnamese Embassy or Consulate General under Article 73 of Law 46/2024/QH15; or signing a power of attorney or disclaimer before a local Notary Public with an Apostille certificate. The table below summarizes each stage and key filing traps as of late 2026:"
+      ],
+      "table": {
+        "headers": [
+          "Stage and Execution Option",
+          "Applicable Rules at End of 2026",
+          "Practical Tips to Avoid Rejection"
+        ],
+        "rows": [
+          [
+            "Document legalization (death, marriage, and birth certificates)",
+            "From September 11, 2026, Apostille under Article 25 of Decree 293/2026/ND-CP replaces consular legalization for member states",
+            "Translate and notarize all foreign documents into Vietnamese after obtaining Apostille; reconcile spelling and date-of-birth discrepancies between foreign passports and Vietnamese records"
+          ],
+          [
+            "Remote execution (Power of Attorney or Inheritance Disclaimer)",
+            "Executed at a Vietnamese Embassy/Consulate (Article 73 of Law 46/2024/QH15, no Apostille needed) or before a Notary Public with Apostille",
+            "An inheritance disclaimer (Article 620 of Civil Code 2015) cannot be revoked after division; prefer a Power of Attorney and ask the Vietnamese notary to review draft wording prior to signing"
+          ],
+          [
+            "Death annotation, notarized estate division, and title transfer",
+            "Foreign death annotation at commune-level People's Committee (Decree 120/2025/ND-CP), 15-day posting (Decree 104/2025/ND-CP), and Form 18 filing (Decree 151/2025/ND-CP) within 08 working days",
+            "Prepare death certificates of the decedent's parents and marital/single-status proof for any predeceased child to rule out subrogation heirs"
+          ],
+          [
+            "Taxes, registration fees, and late-filing penalties",
+            "100% exempt from personal income tax (Article 4 of PIT Law 109/2025/QH15) and registration fee (Article 10 of Decree 10/2022/ND-CP amended by Decree 175/2025/ND-CP) among spouses, parents, and children",
+            "Even when tax payable is 0 VND, heirs must still file tax declarations on time with kinship proof to avoid fines of 2,000,000 to 5,000,000 VND (Article 13 of Decree 125/2020/ND-CP amended by Decree 310/2025/ND-CP)"
+          ]
+        ],
+        "footnote": "(*) Pursuant to Articles 620, 623, 651, and 680 of Civil Code 91/2015/QH13; Articles 33, 43, and 66 of Law on Marriage and Family 52/2014/QH13; Article 11 of Law on Vietnamese Nationality (amended by Law 79/2025/QH15); Articles 44 and 133 of Land Law 31/2024/QH15; Law on Notarization 46/2024/QH15; Law on Tax Administration 108/2025/QH15; Personal Income Tax Law 109/2025/QH15; and Decrees 104/2025/ND-CP, 120/2025/ND-CP, 151/2025/ND-CP, 281/2026/ND-CP, 293/2026/ND-CP, and 310/2025/ND-CP in force as of late December 2026."
+      },
+      "closingParagraphs": [
+        "A common misconception is that delaying inheritance proceedings immediately triggers administrative land penalties. Under Article 133.3 of Land Law 2024, the 30-day registration clock only starts running from the date the land inheritance is legally divided (typically the notarization date of the estate division deed) or the date a court judgment takes legal effect. Once the division deed is notarized, failing to submit the title-transfer dossier within 30 days triggers a fine of 2,000,000 to 3,000,000 VND under Article 16.2 of Decree 123/2024/ND-CP (as amended by Article 4 of Decree 281/2026/ND-CP effective August 31, 2026). While inheritance papers are still being compiled, the person managing the property should notify the tax office and pay annual non-agricultural land use tax on behalf of the estate under Law on Tax Administration 108/2025/QH15 to prevent late-payment interest.",
+        "Even before penalties apply, prolonged delay creates three serious risks. First is \"stacked inheritance\": if any co-heir passes away before transfer is completed, another layer of heirs and foreign Apostille paperwork is added, multiplying cost and complexity. Second is losing historical documents proving Vietnamese citizenship (old passports, birth certificates, citizen IDs), which can trigger Article 44 restrictions under Land Law 2024. Third is frozen property rights (inability to sell, gift, mortgage, subdivide, or obtain building permits) and withheld compensation funds if the State acquires the land before inheritance title is finalized. Heirs should also track the 30-year statute of limitations to request immovable estate division from the date inheritance opens under Article 623.1 of the 2015 Civil Code.",
+        "Before initiating a cross-border land inheritance filing, co-heirs should gather civil status records across generations, verify joint versus separate property status from the original land dossier, and reconcile personal data across both jurisdictions. When executing remotely via power of attorney, having the intended notary office in Vietnam review the draft wording before signing abroad helps ensure smooth approval on the first submission and avoids costly international re-shipping."
+      ]
+    },
     {
       "id": "thu-tuc-hoa-giai-tranh-chap-dat-dai-cap-xa-dak-lak-tphcm",
       "title": "COMMUNE-LEVEL LAND DISPUTE MEDIATION PROCEDURE IN DAK LAK AND HO CHI MINH CITY 2026 - 2027",
