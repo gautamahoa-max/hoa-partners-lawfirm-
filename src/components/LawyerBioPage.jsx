@@ -233,9 +233,6 @@ export default function LawyerBioPage({ onBack }) {
                           <p className="mt-2 text-xs font-semibold text-[#0F2144] dark:text-slate-100 leading-snug group-hover:underline underline-offset-2">
                             {cred.title}
                           </p>
-                          <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
-                            {cred.issuer}
-                          </p>
                         </button>
                       ))}
                     </div>
