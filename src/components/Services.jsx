@@ -93,9 +93,6 @@ export default function Services() {
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F2144] dark:text-white tracking-tight leading-[1.3]">
               {servicesText.title}
             </h2>
-            <p className="mt-3 sm:mt-3.5 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mx-auto">
-              {servicesText.desc}
-            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 md:gap-6">

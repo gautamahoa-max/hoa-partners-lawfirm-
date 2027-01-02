@@ -27,7 +27,6 @@ export const TRANSLATIONS = {
     services: {
       eyebrow: 'Lĩnh vực nghiên cứu & hỗ trợ',
       title: 'Các lĩnh vực nghiên cứu và hồ sơ Dân sự cốt lõi',
-      desc: 'Mỗi lĩnh vực được nghiên cứu kỹ lưỡng dưới góc độ chứng cứ và tố tụng trong phạm vi Luật sư tập sự (Điều 14 Luật Luật sư), phối hợp kết nối Luật sư hướng dẫn khi khách hàng cần ký hợp đồng dịch vụ pháp lý.',
       hubTag: 'TRỤ CỘT CHUYÊN MÔN',
       hubAction: 'Xem hồ sơ',
       modalTag: 'Lĩnh vực tư vấn & Tranh tụng',
@@ -518,7 +517,6 @@ export const TRANSLATIONS = {
     services: {
       eyebrow: 'Research & Dossier Focus',
       title: 'Core Civil Research & Dossier Support Areas',
-      desc: 'Each practice pillar is researched systematically under Article 14 of the Law on Lawyers, with direct coordination and referral to licensed supervising counsel when formal legal engagement is needed.',
       hubTag: 'PRACTICE PILLAR',
       hubAction: 'View Profile',
       modalTag: 'Practice & Dispute Advisory',
