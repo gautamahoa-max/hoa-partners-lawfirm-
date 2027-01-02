@@ -146,7 +146,7 @@ export const TERMS_OF_USE_CONTENT = {
         shortTitle: 'Reference Fee Guide',
         heading: 'Article 5. Reference Fee Guide Principles',
         paragraphs: [
-          'Figures published in the Reference Fee Guide (/bang-gia) serve purely as general market benchmarks across 20 common civil-law workstreams to assist budget preparation.',
+          'Figures published in the Reference Fee Guide (/bang-gia) serve purely as general market benchmarks across 10 common civil-law workstreams to assist budget preparation.',
           'Binding attorney fees are agreed exclusively in writing with a licensed law-practicing organization or attorney following case-file review (Article 55, Law on Lawyers) and exclude statutory court fees under Resolution 326/2016/UBTVQH14, notarization, surveying, property valuation, and inter-provincial travel.',
         ],
       },

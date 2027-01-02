@@ -95,8 +95,8 @@ export default function LegalCalculator() {
           </h2>
           <p className="mt-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
             {locale === 'vi'
-              ? 'Bảng tổng hợp khung chi phí thị trường tham chiếu (20 hạng mục Dân sự) giúp chuẩn bị ngân sách trước khi làm việc cùng Luật sư hướng dẫn hoặc tổ chức hành nghề luật sư có thẩm quyền ký Hợp đồng dịch vụ pháp lý.'
-              : 'Reference market fee benchmarks (20 civil-law categories) for advance budget planning before executing a formal Legal Service Contract with licensed supervising counsel.'}
+              ? 'Bảng tổng hợp khung chi phí thị trường tham chiếu (10 hạng mục Dân sự) giúp chuẩn bị ngân sách trước khi làm việc cùng Luật sư hướng dẫn hoặc tổ chức hành nghề luật sư có thẩm quyền ký Hợp đồng dịch vụ pháp lý.'
+              : 'Reference market fee benchmarks (10 civil-law categories) for advance budget planning before executing a formal Legal Service Contract with licensed supervising counsel.'}
           </p>
         </div>
 

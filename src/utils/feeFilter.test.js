@@ -29,7 +29,7 @@ test('formatDisplayFee formats numeric ranges with VNĐ/VND and optional unit wh
 });
 
 test('filterFeeItems filters by category cleanly across all tabs', () => {
-  assert.equal(filterFeeItems(FEE_SCHEDULE_ITEMS, { category: 'all' }).length, 20);
+  assert.equal(filterFeeItems(FEE_SCHEDULE_ITEMS, { category: 'all' }).length, 10);
   const advisory = filterFeeItems(FEE_SCHEDULE_ITEMS, { category: 'advisory' });
   const rep = filterFeeItems(FEE_SCHEDULE_ITEMS, { category: 'representation' });
   const lit = filterFeeItems(FEE_SCHEDULE_ITEMS, { category: 'litigation' });
@@ -37,7 +37,7 @@ test('filterFeeItems filters by category cleanly across all tabs', () => {
   assert.ok(advisory.length > 0 && advisory.every((item) => item.category === 'advisory'));
   assert.ok(rep.length > 0 && rep.every((item) => item.category === 'representation'));
   assert.ok(lit.length > 0 && lit.every((item) => item.category === 'litigation'));
-  assert.equal(advisory.length + rep.length + lit.length, 20);
+  assert.equal(advisory.length + rep.length + lit.length, 10);
 });
 
 test('filterFeeItems matches Vietnamese queries entered without diacritics', () => {
@@ -54,18 +54,18 @@ test('filterFeeItems matches Vietnamese queries entered without diacritics', () 
 
 test('filterFeeItems matches numeric fee queries written without dot or comma separators', () => {
   const viMatches = filterFeeItems(FEE_SCHEDULE_ITEMS, { query: '6000000', locale: 'vi' });
-  assert.ok(viMatches.some((item) => item.stt === 7));
+  assert.ok(viMatches.some((item) => item.stt === 4));
 
   const enMatches = filterFeeItems(FEE_SCHEDULE_ITEMS, { query: '6000000', locale: 'en' });
-  assert.ok(enMatches.some((item) => item.stt === 7));
+  assert.ok(enMatches.some((item) => item.stt === 4));
 });
 
 test('filterFeeItems matches recurring unit labels across VI and EN locales', () => {
   const viUnit = filterFeeItems(FEE_SCHEDULE_ITEMS, { query: 'thang', locale: 'vi' });
-  assert.ok(viUnit.some((item) => item.stt === 12));
+  assert.ok(viUnit.some((item) => item.stt === 7));
 
   const enUnit = filterFeeItems(FEE_SCHEDULE_ITEMS, { query: 'month', locale: 'en' });
-  assert.ok(enUnit.some((item) => item.stt === 12));
+  assert.ok(enUnit.some((item) => item.stt === 7));
 });
 
 test('filterFeeItems matches zero-padded item numbers such as 04', () => {

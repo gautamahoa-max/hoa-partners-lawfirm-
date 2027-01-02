@@ -889,7 +889,7 @@ export const TRANSLATIONS = {
           {
             heading: '4. Reference Fee Guide Principles',
             paragraphs: [
-              'Fees published at /bang-gia serve as market reference benchmarks for 20 common civil matters under Article 55 of the Law on Lawyers. Binding honoraria are quoted in writing by licensed counsel following dossier review and exclude VAT, statutory court fees (Resolution 326/2016/UBTVQH14), notarization, bailiff fees, surveying, valuation, and out-of-province travel.',
+              'Fees published at /bang-gia serve as market reference benchmarks for 10 common civil matters under Article 55 of the Law on Lawyers. Binding honoraria are quoted in writing by licensed counsel following dossier review and exclude VAT, statutory court fees (Resolution 326/2016/UBTVQH14), notarization, bailiff fees, surveying, valuation, and out-of-province travel.',
             ],
           },
           {

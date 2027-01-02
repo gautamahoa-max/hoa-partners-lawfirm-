@@ -325,8 +325,8 @@ test('buildPdfFromJpegPages produces valid multi-page A4 PDF readable by pdfjs-d
   await doc.destroy();
 });
 
-test('FEE_SCHEDULE_ITEMS contains 20 civil-law rows synced in content and floor price with FEE_HOMEPAGE_GROUPS', () => {
-  assert.equal(FEE_SCHEDULE_ITEMS.length, 20);
+test('FEE_SCHEDULE_ITEMS contains 10 civil-law rows synced in content and floor price with FEE_HOMEPAGE_GROUPS', () => {
+  assert.equal(FEE_SCHEDULE_ITEMS.length, 10);
   const validCategories = new Set(FEE_CATEGORIES.map((c) => c.id).filter((id) => id !== 'all'));
   const bannedTerms = ['Mild Sunshine', 'Hải quan', 'visa', 'hình sự', 'Đăng ký kinh doanh', 'môi giới thương mại', 'Tổi thiểu'];
 
@@ -347,7 +347,7 @@ test('FEE_SCHEDULE_ITEMS contains 20 civil-law rows synced in content and floor 
   assert.equal(FEE_HOMEPAGE_GROUPS.en[1].priceText, '5.000.000');
   for (const group of FEE_HOMEPAGE_GROUPS.vi) {
     const groupRows = FEE_SCHEDULE_ITEMS.filter((row) => row.category === group.id);
-    assert.ok(groupRows.length >= 4, `Group ${group.id} should back homepage bullets`);
+    assert.ok(groupRows.length >= 3, `Group ${group.id} should back homepage bullets`);
     assert.ok(
       groupRows.some((row) => row.fee.vi.includes(group.priceText)),
       `Expected homepage floor ${group.priceText} to appear in ${group.id} detailed schedule`
@@ -560,13 +560,13 @@ test('GEO/AEO artifacts (index.html JSON-LD, llms.txt, robots.txt, sitemap.xml) 
     );
   }
   const offers = lawyer.hasOfferCatalog.itemListElement;
-  assert.equal(offers[3]?.priceSpecification?.maxPrice, 10000000);
-  assert.equal(offers[5]?.priceSpecification?.minPrice, 3000000);
-  assert.equal(offers[6]?.priceSpecification?.minPrice, 6000000);
-  assert.equal(offers[6]?.priceSpecification?.maxPrice, 12000000);
-  assert.equal(offers[8]?.priceSpecification?.minPrice, 5000000);
-  assert.equal(offers[10]?.priceSpecification?.minPrice, 15000000);
-  assert.equal(offers[10]?.priceSpecification?.maxPrice, undefined);
+  assert.equal(offers[1]?.priceSpecification?.maxPrice, 8000000);
+  assert.equal(offers[2]?.priceSpecification?.minPrice, 3000000);
+  assert.equal(offers[3]?.priceSpecification?.minPrice, 6000000);
+  assert.equal(offers[3]?.priceSpecification?.maxPrice, 12000000);
+  assert.equal(offers[5]?.priceSpecification?.minPrice, 5000000);
+  assert.equal(offers[7]?.priceSpecification?.minPrice, 20000000);
+  assert.equal(offers[7]?.priceSpecification?.maxPrice, undefined);
 
   assert.equal(FAQ_ITEMS.vi.length, 6);
   assert.equal(FAQ_ITEMS.en.length, 6);
