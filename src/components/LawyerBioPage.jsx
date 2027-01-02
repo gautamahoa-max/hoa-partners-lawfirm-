@@ -198,13 +198,54 @@ export default function LawyerBioPage({ onBack }) {
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
 
-              {/* Cột trái (~68% width): 4 Đoạn văn bản tiểu sử trang trọng chuẩn YKVN */}
-              <div className="lg:col-span-8 space-y-5 text-sm sm:text-base text-slate-700 leading-relaxed">
-                {(bio.paragraphs || []).map((paragraph, idx) => (
-                  <p key={idx} className="text-justify sm:text-left">
-                    {paragraph}
-                  </p>
-                ))}
+              {/* Cột trái (~68% width): 4 Đoạn văn bản tiểu sử trang trọng chuẩn YKVN + Thư viện văn bằng */}
+              <div className="lg:col-span-8">
+                <div className="space-y-5 text-sm sm:text-base text-slate-700 leading-relaxed">
+                  {(bio.paragraphs || []).map((paragraph, idx) => (
+                    <p key={idx} className="text-justify sm:text-left">
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+
+                {bio.credentials?.length > 0 && (
+                  <div className="pt-8 mt-8 border-t border-slate-200/80 dark:border-white/10">
+                    <h3 className="text-base sm:text-lg font-bold text-[#0F2144] dark:text-white font-serif tracking-tight">
+                      {lang === 'en' ? 'Credentials & Certifications' : 'Văn Bằng & Chứng Chỉ'}
+                    </h3>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                      {lang === 'en'
+                        ? 'Click any document to enlarge — personal identifiers have been redacted.'
+                        : 'Bấm vào từng văn bằng để phóng to — một số thông tin định danh cá nhân đã được che kín.'}
+                    </p>
+                    <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                      {bio.credentials.map((cred) => (
+                        <button
+                          key={cred.id}
+                          type="button"
+                          onClick={() => setActiveCred(cred)}
+                          className="group text-left cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2144] dark:focus-visible:outline-[#7EB0E6]"
+                        >
+                          <div className="aspect-[4/3] w-full bg-[#FAF9F6] dark:bg-[#101B30] border border-slate-200/90 dark:border-white/10 group-hover:border-[#0F2144] dark:group-hover:border-[#7EB0E6] p-2 flex items-center justify-center overflow-hidden transition-colors">
+                            <img
+                              src={cred.src}
+                              alt={cred.alt}
+                              loading="lazy"
+                              decoding="async"
+                              className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+                            />
+                          </div>
+                          <p className="mt-2 text-xs font-semibold text-[#0F2144] dark:text-slate-100 leading-snug group-hover:underline underline-offset-2">
+                            {cred.title}
+                          </p>
+                          <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
+                            {cred.issuer}
+                          </p>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* Cột phải (~32% width): Học Vấn, Đoàn Luật Sư & CTA tư vấn */}
@@ -215,24 +256,10 @@ export default function LawyerBioPage({ onBack }) {
                   <h3 className="text-sm sm:text-base font-bold text-[#0F2144] mb-2.5 tracking-tight">
                     {bio.educationTitle || (lang === 'vi' ? 'Học Vấn & Chứng Chỉ' : 'Education & Certifications')}
                   </h3>
-                  <div className="space-y-3 text-slate-600 leading-relaxed">
-                    {(bio.educationItems || []).map((edu, idx) => {
-                      const cred = bio.credentials?.[idx];
-                      return (
-                        <div key={idx}>
-                          <p>{edu}</p>
-                          {cred && (
-                            <button
-                              type="button"
-                              onClick={() => setActiveCred(cred)}
-                              className="mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-[#0F2144] dark:text-[#7EB0E6] underline underline-offset-2 decoration-[#0F2144]/40 dark:decoration-[#7EB0E6]/40 hover:decoration-current transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2144] dark:focus-visible:outline-[#7EB0E6]"
-                            >
-                              {lang === 'en' ? 'View redacted copy' : 'Xem bản sao đã che thông tin'}
-                            </button>
-                          )}
-                        </div>
-                      );
-                    })}
+                  <div className="space-y-1.5 text-slate-600 leading-relaxed">
+                    {(bio.educationItems || []).map((edu, idx) => (
+                      <p key={idx}>{edu}</p>
+                    ))}
                   </div>
                 </div>
 
