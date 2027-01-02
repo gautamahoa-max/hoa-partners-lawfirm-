@@ -151,6 +151,10 @@ export default function LegalKnowledgePage({ articleId, onBack }) {
     return (
       <div className="min-h-screen bg-[#FFFFFF] dark:bg-[#0B1324] text-slate-900 dark:text-slate-100 flex flex-col font-sans selection:bg-slate-200 selection:text-slate-900">
         <Navbar />
+        <div
+          aria-hidden="true"
+          className="apple-read-progress fixed top-0 left-0 right-0 z-50 h-[2px] bg-[#0F2144] dark:bg-[#7EB0E6] pointer-events-none print:hidden"
+        />
 
         <main id="main-content" className="flex-grow pt-6 sm:pt-8 pb-20">
           <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">

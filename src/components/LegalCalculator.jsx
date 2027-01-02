@@ -176,7 +176,7 @@ export default function LegalCalculator() {
           <a
             href="/bang-gia"
             onClick={(e) => handleSpaLink(e, '/bang-gia')}
-            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 rounded-full bg-white/80 hover:bg-white dark:bg-white/[0.08] dark:hover:bg-white/[0.14] border border-[#0F2144]/20 dark:border-white/20 hover:border-[#0F2144] dark:hover:border-white/35 text-sm font-semibold text-[#0F2144] dark:text-white shadow-sm transition-all"
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 rounded-full bg-white/80 hover:bg-white dark:bg-white/[0.08] dark:hover:bg-white/[0.14] border border-[#0F2144]/20 dark:border-white/20 hover:border-[#0F2144] dark:hover:border-white/35 text-sm font-semibold text-[#0F2144] dark:text-white shadow-sm active:scale-[0.985] transition-all"
           >
             <span>
               {locale === 'vi'

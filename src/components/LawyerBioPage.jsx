@@ -219,7 +219,7 @@ export default function LawyerBioPage({ onBack }) {
                           key={cred.id}
                           type="button"
                           onClick={() => setActiveCred(cred)}
-                          className="group flex flex-col items-stretch justify-start text-left cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2144] dark:focus-visible:outline-[#7EB0E6]"
+                          className="group flex flex-col items-stretch justify-start text-left cursor-pointer active:scale-[0.985] transition-transform focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2144] dark:focus-visible:outline-[#7EB0E6]"
                         >
                           <div className="aspect-[4/3] w-full bg-[#FAF9F6] dark:bg-[#101B30] border border-slate-200/90 dark:border-white/10 group-hover:border-[#0F2144] dark:group-hover:border-[#7EB0E6] p-2 flex items-center justify-center overflow-hidden transition-colors">
                             <img
@@ -286,7 +286,7 @@ export default function LawyerBioPage({ onBack }) {
                   <button
                     type="button"
                     onClick={handleBookConsultation}
-                    className="w-full min-h-[44px] px-5 py-3 bg-[#0F2144] hover:bg-[#162A56] text-white text-sm font-semibold transition-colors cursor-pointer text-center"
+                    className="w-full min-h-[44px] px-5 py-3 bg-[#0F2144] hover:bg-[#162A56] text-white text-sm font-semibold active:scale-[0.985] transition-all cursor-pointer text-center"
                   >
                     {bio.contactBtn || (lang === 'en' ? 'Contact Vo Van Hoa' : 'Liên hệ trao đổi cùng Võ Văn Hoà')} →
                   </button>
@@ -314,7 +314,7 @@ export default function LawyerBioPage({ onBack }) {
           if (e.target === dialogRef.current) setActiveCred(null);
         }}
         aria-label={activeCred?.title || (lang === 'en' ? 'Credential viewer' : 'Xem văn bằng')}
-        className="bg-white dark:bg-[#0F1A2E] text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-white/15 shadow-2xl p-0 max-w-4xl w-[94vw] backdrop:bg-[#0F2144]/75"
+        className="apple-dialog bg-white dark:bg-[#0F1A2E] text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-white/15 shadow-2xl p-0 max-w-4xl w-[94vw] backdrop:bg-[#0F2144]/75"
       >
         {activeCred && (
           <div>

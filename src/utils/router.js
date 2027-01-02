@@ -29,14 +29,14 @@ export const ROUTE_META = {
   },
   feeSchedule: {
     vi: {
-      title: 'Khung chi phí pháp lý tham khảo (20 mục) | Võ Văn Hoà — Nghiên cứu Dân sự',
+      title: 'Khung chi phí pháp lý tham khảo (10 mục) | Võ Văn Hoà — Nghiên cứu Dân sự',
       description:
-        'Khung chi phí tham khảo gồm 20 nhóm công việc Dân sự phổ biến (tư vấn, soạn thảo, ngoài tố tụng và tranh tụng) giúp ước tính trước khi làm việc cùng Luật sư.',
+        'Khung chi phí tham khảo gồm 10 nhóm công việc Dân sự phổ biến (tư vấn, soạn thảo, ngoài tố tụng và tranh tụng) giúp ước tính trước khi làm việc cùng Luật sư.',
     },
     en: {
-      title: 'Reference Legal Fee Guide (20 Items) | Vo Van Hoa — Civil Legal Research',
+      title: 'Reference Legal Fee Guide (10 Items) | Vo Van Hoa — Civil Legal Research',
       description:
-        'Transparent reference civil fee benchmarks covering 20 advisory, drafting, pre-litigation, and courtroom civil litigation items prior to formal engagement with licensed counsel.',
+        'Transparent reference civil fee benchmarks covering 10 advisory, drafting, pre-litigation, and courtroom civil litigation items prior to formal engagement with licensed counsel.',
     },
   },
   contact: {

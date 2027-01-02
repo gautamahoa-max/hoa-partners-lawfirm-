@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { flushSync } from 'react-dom';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -43,14 +44,28 @@ function MainContent() {
   useEffect(() => {
     purgeLegacySensitiveStorage();
 
+    const transitionToPath = (nextPath) => {
+      if (
+        typeof document !== 'undefined' &&
+        typeof document.startViewTransition === 'function' &&
+        !window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
+      ) {
+        document.startViewTransition(() => {
+          flushSync(() => setPathname(nextPath));
+        });
+        return;
+      }
+      setPathname(nextPath);
+    };
+
     const syncLocation = () => {
       const legacyPath = parseLegacyHashPath(window.location.hash);
       if (legacyPath) {
         window.history.replaceState(null, '', legacyPath);
-        setPathname(legacyPath);
+        transitionToPath(legacyPath);
         return;
       }
-      setPathname(normalizePathname(window.location.pathname));
+      transitionToPath(normalizePathname(window.location.pathname));
     };
 
     if (

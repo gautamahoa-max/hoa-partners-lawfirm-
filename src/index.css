@@ -4,6 +4,7 @@
 
 :root {
   color-scheme: light dark;
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
   --crm-amber-text: #C93400;
   --crm-blue-text: #0040DD;
   --crm-indigo-text: #3634A3;
@@ -28,6 +29,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 7.25rem;
     -webkit-tap-highlight-color: transparent;
     font-family: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }
@@ -469,5 +471,124 @@
   #contact-agreement[aria-checked="true"] {
     background-color: #2F649B !important;
     border-color: #2F649B !important;
+  }
+}
+
+/* ==========================================================================
+   Apple-inspired smooth motion (GPU-composited, progressive enhancement)
+   ========================================================================== */
+
+/* Keep sticky header anchored cleanly across View Transitions */
+.apple-sticky-header {
+  view-transition-name: site-header;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 240ms;
+    animation-timing-function: var(--ease-apple);
+  }
+}
+
+/* Scroll-driven header elevation shadow (light & dark) */
+@keyframes apple-header-elevate-light {
+  from {
+    box-shadow: 0 0 0 rgba(15, 33, 68, 0);
+  }
+  to {
+    box-shadow: 0 10px 30px rgba(15, 33, 68, 0.08);
+  }
+}
+
+@keyframes apple-header-elevate-dark {
+  from {
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+  to {
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    .apple-sticky-header {
+      animation: apple-header-elevate-light linear both;
+      animation-timeline: scroll(block root);
+      animation-range: 0px 100px;
+    }
+
+    .dark .apple-sticky-header {
+      animation: apple-header-elevate-dark linear both;
+      animation-timeline: scroll(block root);
+      animation-range: 0px 100px;
+    }
+  }
+}
+
+/* macOS-style <dialog> entry & exit with @starting-style and allow-discrete */
+@media (prefers-reduced-motion: no-preference) {
+  .apple-dialog {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+    transition:
+      opacity 240ms var(--ease-apple),
+      transform 240ms var(--ease-apple),
+      overlay 240ms var(--ease-apple) allow-discrete,
+      display 240ms var(--ease-apple) allow-discrete;
+  }
+
+  .apple-dialog[open] {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+
+  @starting-style {
+    .apple-dialog[open] {
+      opacity: 0;
+      transform: scale(0.96) translateY(8px);
+    }
+  }
+
+  .apple-dialog::backdrop {
+    opacity: 0;
+    transition:
+      opacity 240ms var(--ease-apple),
+      overlay 240ms var(--ease-apple) allow-discrete,
+      display 240ms var(--ease-apple) allow-discrete;
+  }
+
+  .apple-dialog[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .apple-dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}
+
+/* 2px scroll-driven reading progress hairline for long legal articles */
+.apple-read-progress {
+  display: none;
+}
+
+@keyframes apple-read-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    .apple-read-progress {
+      display: block;
+      transform-origin: left center;
+      transform: scaleX(0);
+      animation: apple-read-progress linear both;
+      animation-timeline: scroll(block root);
+      animation-range: 0% 100%;
+    }
   }
 }

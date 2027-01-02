@@ -30,12 +30,12 @@ function PracticeAreaCard({ item, isLeft }) {
   return (
     <div
       ref={cardRef}
-      className={`h-full transition-all duration-700 ease-out transform motion-reduce:transition-none ${
-        !isLeft ? 'md:delay-100 motion-reduce:delay-0' : ''
+      className={`h-full transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] transform motion-reduce:transition-none ${
+        !isLeft ? 'md:delay-75 motion-reduce:delay-0' : ''
       } ${
         isVisible
-          ? 'opacity-100 translate-y-0 md:translate-x-0 scale-100'
-          : `opacity-0 translate-y-8 scale-[0.98] ${isLeft ? 'md:-translate-x-8' : 'md:translate-x-8'}`
+          ? 'opacity-100 translate-y-0 scale-100'
+          : 'opacity-0 translate-y-5 scale-[0.985]'
       }`}
     >
       <a
@@ -43,7 +43,7 @@ function PracticeAreaCard({ item, isLeft }) {
         onClick={(e) => handleSpaLink(e, href)}
         className="block h-full rounded-[24px] md:rounded-[28px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2144] dark:focus-visible:ring-[#60A5FA] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B1324]"
       >
-        <article className="group relative h-full overflow-hidden rounded-[24px] md:rounded-[28px] bg-white/55 hover:bg-white/70 dark:bg-[#132038]/75 dark:hover:bg-[#182947]/85 backdrop-blur-2xl backdrop-saturate-150 p-5 md:p-7 border border-white/80 dark:border-white/[0.12] shadow-[0_16px_44px_rgba(15,33,68,0.08),inset_0_1px_1px_rgba(255,255,255,0.95),inset_0_-1px_2px_rgba(15,33,68,0.05)] dark:shadow-[0_18px_48px_rgba(0,0,0,0.45),inset_0_1px_1px_rgba(255,255,255,0.12)] hover:shadow-[0_24px_56px_rgba(15,33,68,0.12),inset_0_1px_1px_rgba(255,255,255,1)] dark:hover:shadow-[0_24px_56px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.18)] hover:-translate-y-1 flex flex-col justify-center text-left transition-all duration-300">
+        <article className="group relative h-full overflow-hidden rounded-[24px] md:rounded-[28px] bg-white/55 hover:bg-white/70 dark:bg-[#132038]/75 dark:hover:bg-[#182947]/85 backdrop-blur-2xl backdrop-saturate-150 p-5 md:p-7 border border-white/80 dark:border-white/[0.12] shadow-[0_16px_44px_rgba(15,33,68,0.08),inset_0_1px_1px_rgba(255,255,255,0.95),inset_0_-1px_2px_rgba(15,33,68,0.05)] dark:shadow-[0_18px_48px_rgba(0,0,0,0.45),inset_0_1px_1px_rgba(255,255,255,0.12)] hover:shadow-[0_24px_56px_rgba(15,33,68,0.12),inset_0_1px_1px_rgba(255,255,255,1)] dark:hover:shadow-[0_24px_56px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.18)] hover:-translate-y-1 active:scale-[0.985] flex flex-col justify-center text-left transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
           {/* Specular Liquid Glass sheen & top-rim refraction */}
           <div
             aria-hidden="true"
