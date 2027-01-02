@@ -323,9 +323,6 @@ export default function LawyerBioPage({ onBack }) {
                 <h4 className="text-sm sm:text-base font-bold text-[#0F2144] dark:text-white leading-snug">
                   {activeCred.title}
                 </h4>
-                <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
-                  {activeCred.issuer}
-                </p>
               </div>
               <button
                 type="button"
