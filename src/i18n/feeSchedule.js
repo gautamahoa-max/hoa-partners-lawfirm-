@@ -7,7 +7,6 @@ export const FEE_CATEGORIES = [
   { id: 'litigation', label: { vi: 'Tranh tụng & Thi hành án (3)', en: 'Litigation & Enforcement (3)' } },
 ];
 
-// shortcut: reusing 3 studio visuals across 10 cards while image quota resets, replace with 10 unique assets when quota is available
 export const FEE_SCHEDULE_ITEMS = [
   // Nhóm 1: Tư vấn & Soạn thảo (3 mục)
   {
@@ -47,7 +46,7 @@ export const FEE_SCHEDULE_ITEMS = [
   {
     stt: 3,
     category: 'advisory',
-    image: '/fee-cards/fee-01-consultation.webp',
+    image: '/fee-cards/fee-03-opinion.webp',
     service: {
       vi: 'Thẩm định hồ sơ & Thư tư vấn bằng văn bản',
       en: 'Written Legal Opinion & Case Assessment',
@@ -66,7 +65,7 @@ export const FEE_SCHEDULE_ITEMS = [
   {
     stt: 4,
     category: 'representation',
-    image: '/fee-cards/fee-02-drafting.webp',
+    image: '/fee-cards/fee-04-divorce.webp',
     service: {
       vi: 'Thủ tục Ly hôn thuận tình',
       en: 'Uncontested Mutual Divorce',
@@ -100,7 +99,7 @@ export const FEE_SCHEDULE_ITEMS = [
   {
     stt: 6,
     category: 'representation',
-    image: '/fee-cards/fee-01-consultation.webp',
+    image: '/fee-cards/fee-06-mediation.webp',
     service: {
       vi: 'Đại diện hòa giải, đàm phán, thu hồi nợ & thu thập chứng cứ',
       en: 'Mediation, Negotiation, Debt Recovery & Evidence Collection',
@@ -117,7 +116,7 @@ export const FEE_SCHEDULE_ITEMS = [
   {
     stt: 7,
     category: 'representation',
-    image: '/fee-cards/fee-02-drafting.webp',
+    image: '/fee-cards/fee-07-retainer.webp',
     service: {
       vi: 'Cố vấn pháp lý thường xuyên cho Gia đình & Doanh nghiệp',
       en: 'Ongoing Legal Retainer for Families & Businesses',
@@ -140,7 +139,7 @@ export const FEE_SCHEDULE_ITEMS = [
   {
     stt: 8,
     category: 'litigation',
-    image: '/fee-cards/fee-01-consultation.webp',
+    image: '/fee-cards/fee-08-civil-litigation.webp',
     service: {
       vi: 'Tranh tụng Dân sự, Hợp đồng, Bồi thường & Ly hôn đơn phương',
       en: 'Civil, Contract, Damages & Contested Divorce Litigation',
@@ -157,7 +156,7 @@ export const FEE_SCHEDULE_ITEMS = [
   {
     stt: 9,
     category: 'litigation',
-    image: '/fee-cards/fee-05-inheritance-land.webp',
+    image: '/fee-cards/fee-09-land-litigation.webp',
     service: {
       vi: 'Tranh tụng Đất đai, Thừa kế, Phúc thẩm & Hành chính đất đai',
       en: 'Land, Inheritance, Appellate & Land Administrative Litigation',
@@ -174,7 +173,7 @@ export const FEE_SCHEDULE_ITEMS = [
   {
     stt: 10,
     category: 'litigation',
-    image: '/fee-cards/fee-02-drafting.webp',
+    image: '/fee-cards/fee-10-enforcement.webp',
     service: {
       vi: 'Đại diện Thi hành án dân sự & Các vụ việc theo yêu cầu',
       en: 'Civil Judgment Enforcement & Other Civil Matters',
