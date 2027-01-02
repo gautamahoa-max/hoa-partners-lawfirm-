@@ -259,9 +259,9 @@ export const TRANSLATIONS = {
       ],
       educationTitle: 'Học Vấn & Chứng Chỉ',
       educationItems: [
-        'Chứng nhận tốt nghiệp Đào tạo nghề Luật sư, Học viện Tư pháp (2026)',
-        'Cử nhân Luật Kinh tế, Trường Đại học Mở TP.HCM (2021)',
-        'Chứng nhận Nhận biết chứng từ thật giả, VCCI - Viện ITB (2026)',
+        'Chứng nhận tốt nghiệp Đào tạo nghề Luật sư, Học viện Tư pháp',
+        'Cử nhân Luật Kinh tế, Trường Đại học Mở TP.HCM',
+        'Chứng nhận Nhận biết chứng từ thật giả, VCCI - Viện ITB',
       ],
       credentials: [
         {
@@ -764,9 +764,9 @@ export const TRANSLATIONS = {
       ],
       educationTitle: 'Education & Certifications',
       educationItems: [
-        'Certificate of Lawyer Training Completion, Judicial Academy of Vietnam (2026)',
-        'Bachelor of Economic Law (LL.B), Ho Chi Minh City Open University (2021)',
-        'Certificate in Document Authentication, VCCI - ITB Institute (2026)',
+        'Certificate of Lawyer Training Completion, Judicial Academy of Vietnam',
+        'Bachelor of Economic Law (LL.B), Ho Chi Minh City Open University',
+        'Certificate in Document Authentication, VCCI - ITB Institute',
       ],
       credentials: [
         {
