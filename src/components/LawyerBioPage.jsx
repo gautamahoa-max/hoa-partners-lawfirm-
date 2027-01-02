@@ -1,10 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { VCardIcon } from './Icons';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import FloatingContact from './FloatingContact';
 import { useLanguage } from '../context/LanguageContext';
-import { handleSpaLink, navigate } from '../utils/router';
+import { handleSpaLink } from '../utils/router';
 
 export default function LawyerBioPage({ onBack }) {
   const { lang, t } = useLanguage();
@@ -26,22 +25,6 @@ export default function LawyerBioPage({ onBack }) {
       dialog.close();
     }
   }, [activeCred]);
-
-  const handleBookConsultation = () => {
-    const label =
-      lang === 'en'
-        ? 'File Exchange — Vo Van Hoa (Trainee Lawyer)'
-        : 'Trao đổi hồ sơ — Võ Văn Hoà (Luật sư tập sự)';
-    try {
-      sessionStorage.setItem('hp_prefill_source', 'luat_su');
-      sessionStorage.setItem('hp_prefill_service', JSON.stringify({ label }));
-    } catch {
-      // Ignore storage errors in restricted contexts
-    }
-    navigate('/lien-he');
-  };
-
-  const phoneDisplay = lang === 'en' ? '+84 98.888.6447' : '098.888.6447';
 
   return (
     <div className="min-h-screen bg-white text-slate-900 flex flex-col font-sans selection:bg-slate-200 selection:text-slate-900">
@@ -120,45 +103,53 @@ export default function LawyerBioPage({ onBack }) {
                   </div>
 
                   {/* Khối chức danh và liên hệ chuẩn YKVN */}
-                  <div className="mt-6 sm:mt-12 pt-4 border-t border-slate-100 sm:border-0 sm:pt-0">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm leading-relaxed">
+                  <div className="mt-6 sm:mt-10 pt-4 border-t border-slate-100 dark:border-white/10">
+                    <div className="grid grid-cols-1 sm:grid-cols-12 gap-y-4 sm:gap-x-6 items-start text-xs sm:text-sm leading-relaxed">
 
                       {/* Cột 1: Chức vụ & Địa bàn hoạt động */}
-                      <div>
-                        <p className="font-bold text-[#0F2144]">{bio.role}</p>
-                        <p className="text-slate-600 mt-1">{bio.locations}</p>
+                      <div className="sm:col-span-5">
+                        <p className="font-bold text-[#0F2144] dark:text-white leading-snug">{bio.role}</p>
+                        <p className="text-slate-600 dark:text-slate-300 mt-1.5 leading-snug">{bio.locations}</p>
                       </div>
 
-                      {/* Cột 2: Điện thoại & Email & Nút vCard, Zalo/LinkedIn */}
-                      <div className="space-y-2.5">
-                        <div className="flex items-center gap-1.5">
-                          <span className="text-slate-600 font-medium">{lang === 'vi' ? 'ĐT.' : 'Tel.'}</span>
+                      {/* Cột 2: Điện thoại, Email & Zalo căn thẳng cột */}
+                      <div className="sm:col-span-7 space-y-1.5">
+                        <div className="flex items-center gap-2">
+                          <span className="w-11 shrink-0 text-slate-500 dark:text-slate-400 font-medium">
+                            {lang === 'vi' ? 'ĐT.' : 'Tel.'}
+                          </span>
                           <a
                             href={`tel:${bio.phone}`}
-                            className="inline-flex items-center min-h-[36px] py-1.5 text-[#0F2144] font-medium hover:underline underline-offset-2"
+                            className="inline-flex items-center py-0.5 text-[#0F2144] dark:text-slate-100 font-medium hover:underline underline-offset-2"
                           >
                             {bio.phoneFormatted || bio.phone}
                           </a>
                         </div>
 
-                        <div className="flex items-center gap-3 flex-wrap">
+                        <div className="flex items-center gap-2">
+                          <span className="w-11 shrink-0 text-slate-500 dark:text-slate-400 font-medium">
+                            Email
+                          </span>
                           <a
                             href={`mailto:${bio.email}`}
-                            className="inline-flex items-center min-h-[36px] py-1.5 text-[#0F2144] font-medium hover:underline underline-offset-2 break-all"
+                            className="inline-flex items-center py-0.5 text-[#0F2144] dark:text-slate-100 font-medium hover:underline underline-offset-2 break-all"
                           >
                             {bio.email}
                           </a>
+                        </div>
 
-                          {/* Nút liên hệ Zalo trực tiếp với icon dạng thẻ vCard chuẩn YKVN */}
+                        <div className="flex items-center gap-2">
+                          <span className="w-11 shrink-0 text-slate-500 dark:text-slate-400 font-medium">
+                            Zalo
+                          </span>
                           <a
                             href="https://zalo.me/0988886447"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center w-8 h-8 min-w-[32px] min-h-[32px] rounded bg-[#0F2144] hover:bg-[#18356d] text-white transition-colors shrink-0 cursor-pointer"
-                            title={lang === 'en' ? 'Contact via Zalo: +84 98.888.6447' : 'Liên hệ Zalo: 098.888.6447'}
-                            aria-label={lang === 'en' ? 'Contact via Zalo' : 'Liên hệ Zalo'}
+                            className="inline-flex items-center gap-1 py-0.5 text-[#0F2144] dark:text-[#7EB0E6] font-medium hover:underline underline-offset-2"
                           >
-                            <VCardIcon className="w-4 h-4 text-white" />
+                            <span>{lang === 'en' ? 'Message on Zalo' : 'Nhắn Zalo trực tiếp'}</span>
+                            <span aria-hidden="true">↗</span>
                           </a>
                         </div>
                       </div>
@@ -282,23 +273,6 @@ export default function LawyerBioPage({ onBack }) {
                     </div>
                   </div>
                 )}
-
-                {/* Direct Consultation CTA */}
-                <div className="pt-6 border-t border-slate-200 space-y-3">
-                  <button
-                    type="button"
-                    onClick={handleBookConsultation}
-                    className="w-full min-h-[44px] px-5 py-3 bg-[#0F2144] hover:bg-[#162A56] text-white text-sm font-semibold active:scale-[0.985] transition-all cursor-pointer text-center"
-                  >
-                    {bio.contactBtn || (lang === 'en' ? 'Contact Vo Van Hoa' : 'Liên hệ trao đổi cùng Võ Văn Hoà')} →
-                  </button>
-                  <a
-                    href="tel:0988886447"
-                    className="block w-full min-h-[44px] px-5 py-2.5 border border-[#0F2144]/30 hover:border-[#0F2144] text-[#0F2144] text-sm font-medium text-center transition-colors"
-                  >
-                    {lang === 'en' ? `Hotline 24/7: ${phoneDisplay}` : `Hotline 24/7: ${phoneDisplay}`}
-                  </a>
-                </div>
 
               </div>
 
