@@ -195,7 +195,7 @@ export default function FeeSchedulePage() {
                     return (
                       <article
                         key={item.stt}
-                        className="w-[82vw] max-w-[340px] sm:w-[340px] lg:w-[360px] shrink-0 snap-start min-h-[340px] sm:min-h-[360px] rounded-[24px] bg-white dark:bg-[#101B30] p-7 sm:p-8 border border-slate-200/60 dark:border-white/10 shadow-[0_4px_24px_rgba(15,33,68,0.06)] hover:shadow-[0_14px_36px_rgba(15,33,68,0.11)] hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between"
+                        className="w-[82vw] max-w-[340px] sm:w-[340px] lg:w-[360px] shrink-0 snap-start min-h-[250px] sm:min-h-[270px] rounded-[24px] bg-white dark:bg-[#101B30] p-7 sm:p-8 border border-slate-200/60 dark:border-white/10 shadow-[0_4px_24px_rgba(15,33,68,0.06)] hover:shadow-[0_14px_36px_rgba(15,33,68,0.11)] hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between"
                       >
                         <div>
                           <span className="block text-[11px] font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-400">
