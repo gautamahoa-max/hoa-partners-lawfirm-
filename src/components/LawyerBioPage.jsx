@@ -210,7 +210,7 @@ export default function LawyerBioPage({ onBack }) {
 
                 {bio.credentials?.length > 0 && (
                   <div className="pt-8 mt-8 border-t border-slate-200/80 dark:border-white/10">
-                    <h3 className="text-base sm:text-lg font-bold text-[#0F2144] dark:text-white font-serif tracking-tight">
+                    <h3 className="text-sm sm:text-base font-bold text-[#0F2144] dark:text-white tracking-tight">
                       {lang === 'en' ? 'Credentials & Certifications' : 'Văn Bằng & Chứng Chỉ'}
                     </h3>
                     <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -224,7 +224,7 @@ export default function LawyerBioPage({ onBack }) {
                           key={cred.id}
                           type="button"
                           onClick={() => setActiveCred(cred)}
-                          className="group text-left cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2144] dark:focus-visible:outline-[#7EB0E6]"
+                          className="group flex flex-col items-stretch justify-start text-left cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2144] dark:focus-visible:outline-[#7EB0E6]"
                         >
                           <div className="aspect-[4/3] w-full bg-[#FAF9F6] dark:bg-[#101B30] border border-slate-200/90 dark:border-white/10 group-hover:border-[#0F2144] dark:group-hover:border-[#7EB0E6] p-2 flex items-center justify-center overflow-hidden transition-colors">
                             <img
@@ -328,7 +328,7 @@ export default function LawyerBioPage({ onBack }) {
           <div>
             <div className="flex items-start justify-between gap-4 px-5 py-4 border-b border-slate-200 dark:border-white/10">
               <div>
-                <h4 className="text-sm sm:text-base font-bold font-serif text-[#0F2144] dark:text-white leading-snug">
+                <h4 className="text-sm sm:text-base font-bold text-[#0F2144] dark:text-white leading-snug">
                   {activeCred.title}
                 </h4>
                 <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
