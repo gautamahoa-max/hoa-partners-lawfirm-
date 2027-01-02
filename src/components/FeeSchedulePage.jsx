@@ -66,11 +66,6 @@ export default function FeeSchedulePage() {
               <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-[#0F2144] font-serif tracking-tight leading-[1.2]">
                 {locale === 'vi' ? 'Khung chi phí pháp lý Dân sự tham khảo' : 'Reference Civil Legal Fee Guide'}
               </h1>
-              <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
-                {locale === 'vi'
-                  ? 'Đây là khung chi phí thị trường mang tính tham khảo cho 20 hạng mục Dân sự phổ biến (chưa gồm VAT, án phí, lệ phí và công tác phí). Hợp đồng dịch vụ pháp lý và mức thù lao chính thức được thỏa thuận trực tiếp cùng Luật sư / tổ chức hành nghề luật sư có thẩm quyền theo Điều 55 Luật Luật sư.'
-                  : 'The ranges below serve purely as market reference benchmarks across 20 common civil-law items (excluding VAT, statutory court fees, and travel). Official fees and Legal Service Contracts are executed strictly with licensed counsel or an authorized law-practicing entity under Article 55 of the Law on Lawyers.'}
-              </p>
             </div>
           </div>
         </section>
