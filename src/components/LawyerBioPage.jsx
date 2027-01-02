@@ -213,11 +213,6 @@ export default function LawyerBioPage({ onBack }) {
                     <h3 className="text-sm sm:text-base font-bold text-[#0F2144] dark:text-white tracking-tight">
                       {lang === 'en' ? 'Credentials & Certifications' : 'Văn Bằng & Chứng Chỉ'}
                     </h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                      {lang === 'en'
-                        ? 'Click any document to enlarge — personal identifiers have been redacted.'
-                        : 'Bấm vào từng văn bằng để phóng to — một số thông tin định danh cá nhân đã được che kín.'}
-                    </p>
                     <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
                       {bio.credentials.map((cred) => (
                         <button
