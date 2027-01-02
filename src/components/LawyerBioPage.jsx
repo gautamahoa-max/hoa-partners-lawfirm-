@@ -95,7 +95,7 @@ export default function LawyerBioPage({ onBack }) {
                 )}
 
                 {/* Thông tin chức danh & Liên hệ */}
-                <div className="flex-1 min-w-0 flex flex-col justify-between self-stretch text-left">
+                <div className="flex-1 min-w-0 flex flex-col justify-center self-stretch text-left">
                   <div>
                     <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F2144] font-serif tracking-tight leading-tight">
                       {bio.name}
@@ -107,18 +107,17 @@ export default function LawyerBioPage({ onBack }) {
                     </p>
                   </div>
 
-                  {/* Khối liên hệ tối giản 2 liên kết */}
-                  <div className="mt-6 pt-3 border-t border-slate-100 dark:border-white/10 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm">
+                  {/* Nút liên hệ tối giản */}
+                  <div className="mt-5 flex flex-wrap items-center gap-2.5">
                     <a
                       href={`tel:${bio.phone}`}
-                      className="font-medium text-[#0F2144] dark:text-slate-100 hover:underline underline-offset-2"
+                      className="inline-flex items-center justify-center min-h-[44px] px-5 py-2 rounded-full bg-[#0F2144] hover:bg-[#183161] text-white text-xs sm:text-sm font-semibold tracking-tight active:scale-[0.98] transition-all"
                     >
                       {bio.phoneFormatted || bio.phone}
                     </a>
-                    <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">·</span>
                     <a
                       href={`mailto:${bio.email}`}
-                      className="font-medium text-[#0F2144] dark:text-slate-100 hover:underline underline-offset-2"
+                      className="inline-flex items-center justify-center min-h-[44px] px-5 py-2 rounded-full bg-white dark:bg-white/5 border border-slate-200 dark:border-white/15 hover:border-[#0F2144] dark:hover:border-white/30 text-[#0F2144] dark:text-slate-100 text-xs sm:text-sm font-medium tracking-tight active:scale-[0.98] transition-all"
                     >
                       {bio.email}
                     </a>
