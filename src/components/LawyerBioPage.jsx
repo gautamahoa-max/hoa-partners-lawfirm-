@@ -213,13 +213,13 @@ export default function LawyerBioPage({ onBack }) {
                     <h3 className="text-sm sm:text-base font-bold text-[#0F2144] dark:text-white tracking-tight">
                       {lang === 'en' ? 'Credentials & Certifications' : 'Văn Bằng & Chứng Chỉ'}
                     </h3>
-                    <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div className="mt-4 flex gap-3.5 overflow-x-auto snap-x snap-mandatory pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible">
                       {bio.credentials.map((cred) => (
                         <button
                           key={cred.id}
                           type="button"
                           onClick={() => setActiveCred(cred)}
-                          className="group flex flex-col items-stretch justify-start text-left cursor-pointer active:scale-[0.985] transition-transform focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2144] dark:focus-visible:outline-[#7EB0E6]"
+                          className="group w-[74%] max-w-[280px] shrink-0 snap-start sm:w-auto sm:max-w-none sm:shrink flex flex-col items-stretch justify-start text-left cursor-pointer active:scale-[0.985] transition-transform focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2144] dark:focus-visible:outline-[#7EB0E6]"
                         >
                           <div className="aspect-[4/3] w-full bg-[#FAF9F6] dark:bg-[#101B30] border border-slate-200/90 dark:border-white/10 group-hover:border-[#0F2144] dark:group-hover:border-[#7EB0E6] p-2 flex items-center justify-center overflow-hidden transition-colors">
                             <img
