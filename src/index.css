@@ -592,3 +592,35 @@
     }
   }
 }
+
+/* Hide scrollbar on horizontal snap tracks */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Apple-style 5s pill progress fill for mobile credentials carousel */
+@keyframes cred-pill-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.cred-pill-fill {
+  transform-origin: left center;
+  animation: cred-pill-fill 5s linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cred-pill-fill {
+    animation: none;
+    transform: scaleX(1);
+  }
+}

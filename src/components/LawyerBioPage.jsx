@@ -10,7 +10,11 @@ export default function LawyerBioPage({ onBack }) {
   const bio = t.lawyerBio;
   const [imgError, setImgError] = useState(false);
   const [activeCred, setActiveCred] = useState(null);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isCarouselPaused, setIsCarouselPaused] = useState(false);
   const dialogRef = useRef(null);
+  const credTrackRef = useRef(null);
+  const credCount = bio.credentials?.length || 0;
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -25,6 +29,28 @@ export default function LawyerBioPage({ onBack }) {
       dialog.close();
     }
   }, [activeCred]);
+
+  const scrollToSlide = (index) => {
+    setActiveSlide(index);
+    const track = credTrackRef.current;
+    if (!track || !track.children[index]) return;
+    track.scrollTo({ left: track.children[index].offsetLeft, behavior: 'smooth' });
+  };
+
+  useEffect(() => {
+    if (credCount <= 1 || activeCred || isCarouselPaused) return;
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const isMobile = window.matchMedia('(max-width: 639px)').matches;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!isMobile || prefersReduced) return;
+
+    const timer = window.setTimeout(() => {
+      const nextIndex = (activeSlide + 1) % credCount;
+      scrollToSlide(nextIndex);
+    }, 5000);
+
+    return () => window.clearTimeout(timer);
+  }, [activeSlide, activeCred, isCarouselPaused, credCount]);
 
   return (
     <div className="min-h-screen bg-white text-slate-900 flex flex-col font-sans selection:bg-slate-200 selection:text-slate-900">
@@ -250,13 +276,28 @@ export default function LawyerBioPage({ onBack }) {
                 </div>
 
                 <div className="lg:col-span-8">
-                  <div className="flex gap-6 overflow-x-auto snap-x snap-mandatory pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-3 sm:gap-8 sm:overflow-visible items-start">
+                  <div
+                    ref={credTrackRef}
+                    onScroll={(e) => {
+                      if (typeof window !== 'undefined' && window.innerWidth >= 640) return;
+                      const el = e.currentTarget;
+                      if (!el.clientWidth) return;
+                      const idx = Math.round(el.scrollLeft / el.clientWidth);
+                      if (idx !== activeSlide && idx >= 0 && idx < credCount) {
+                        setActiveSlide(idx);
+                      }
+                    }}
+                    onTouchStart={() => setIsCarouselPaused(true)}
+                    onTouchEnd={() => setIsCarouselPaused(false)}
+                    onTouchCancel={() => setIsCarouselPaused(false)}
+                    className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar sm:grid sm:grid-cols-3 sm:gap-8 sm:overflow-visible items-start"
+                  >
                     {bio.credentials.map((cred) => (
                       <button
                         key={cred.id}
                         type="button"
                         onClick={() => setActiveCred(cred)}
-                        className="group w-[68%] max-w-[240px] shrink-0 snap-start sm:w-auto sm:max-w-none sm:shrink flex flex-col items-center justify-start text-center cursor-pointer active:scale-[0.985] transition-transform focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2144] dark:focus-visible:outline-[#7EB0E6]"
+                        className="group w-full shrink-0 snap-center px-2 sm:w-auto sm:shrink sm:px-0 flex flex-col items-center justify-start text-center cursor-pointer active:scale-[0.985] transition-transform focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2144] dark:focus-visible:outline-[#7EB0E6]"
                       >
                         <div className="h-32 sm:h-36 w-full flex items-center justify-center">
                           <img
@@ -275,6 +316,41 @@ export default function LawyerBioPage({ onBack }) {
                       </button>
                     ))}
                   </div>
+
+                  {/* Mobile-only Apple-style pagination pill indicators */}
+                  {credCount > 1 && (
+                    <div className="flex sm:hidden items-center justify-center gap-1 mt-4">
+                      {bio.credentials.map((cred, idx) => {
+                        const isActive = idx === activeSlide;
+                        return (
+                          <button
+                            key={cred.id}
+                            type="button"
+                            onClick={() => scrollToSlide(idx)}
+                            aria-label={
+                              lang === 'en'
+                                ? `View credential ${idx + 1} of ${credCount}`
+                                : `Xem văn bằng ${idx + 1} / ${credCount}`
+                            }
+                            aria-current={isActive ? 'true' : undefined}
+                            className="min-h-[44px] px-1.5 inline-flex items-center justify-center cursor-pointer"
+                          >
+                            {isActive ? (
+                              <span className="relative block w-8 h-2 rounded-full bg-slate-400/50 dark:bg-slate-600/60 overflow-hidden">
+                                <span
+                                  key={activeSlide}
+                                  className="block w-full h-full rounded-full bg-[#0F2144] dark:bg-white cred-pill-fill"
+                                  style={isCarouselPaused || activeCred ? { animationPlayState: 'paused' } : undefined}
+                                />
+                              </span>
+                            ) : (
+                              <span className="block w-2 h-2 rounded-full bg-slate-400/70 dark:bg-slate-500/70 transition-colors" />
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
