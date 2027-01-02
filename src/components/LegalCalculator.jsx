@@ -93,11 +93,6 @@ export default function LegalCalculator() {
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F2144] dark:text-white tracking-tight font-serif">
             {locale === 'vi' ? 'Khung chi phí pháp lý tham khảo' : 'Reference Civil Legal Fee Guide'}
           </h2>
-          <p className="mt-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-            {locale === 'vi'
-              ? 'Bảng tổng hợp khung chi phí thị trường tham chiếu (10 hạng mục Dân sự) giúp chuẩn bị ngân sách trước khi làm việc cùng Luật sư hướng dẫn hoặc tổ chức hành nghề luật sư có thẩm quyền ký Hợp đồng dịch vụ pháp lý.'
-              : 'Reference market fee benchmarks (10 civil-law categories) for advance budget planning before executing a formal Legal Service Contract with licensed supervising counsel.'}
-          </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-9 max-w-6xl mx-auto items-stretch">
