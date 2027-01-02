@@ -100,39 +100,28 @@ export default function LawyerBioPage({ onBack }) {
                     <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F2144] font-serif tracking-tight leading-tight">
                       {bio.name}
                     </h1>
-                  </div>
-
-                  {/* Khối chức danh và liên hệ tối giản 2 dòng */}
-                  <div className="mt-6 sm:mt-8">
-                    <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                       <span className="font-semibold text-[#0F2144] dark:text-white">{bio.role}</span>
                       <span aria-hidden="true" className="mx-2 text-slate-300 dark:text-slate-600">·</span>
                       <span>{bio.locations}</span>
                     </p>
-                    <div className="mt-3 pt-3 border-t border-slate-100 dark:border-white/10 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm">
-                      <a
-                        href={`tel:${bio.phone}`}
-                        className="font-medium text-[#0F2144] dark:text-slate-100 hover:underline underline-offset-2"
-                      >
-                        {bio.phoneFormatted || bio.phone}
-                      </a>
-                      <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">·</span>
-                      <a
-                        href={`mailto:${bio.email}`}
-                        className="font-medium text-[#0F2144] dark:text-slate-100 hover:underline underline-offset-2"
-                      >
-                        {bio.email}
-                      </a>
-                      <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">·</span>
-                      <a
-                        href="https://zalo.me/0988886447"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-0.5 font-medium text-[#0F2144] dark:text-[#7EB0E6] hover:underline underline-offset-2"
-                      >
-                        Zalo <span aria-hidden="true">↗</span>
-                      </a>
-                    </div>
+                  </div>
+
+                  {/* Khối liên hệ tối giản 2 liên kết */}
+                  <div className="mt-6 pt-3 border-t border-slate-100 dark:border-white/10 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm">
+                    <a
+                      href={`tel:${bio.phone}`}
+                      className="font-medium text-[#0F2144] dark:text-slate-100 hover:underline underline-offset-2"
+                    >
+                      {bio.phoneFormatted || bio.phone}
+                    </a>
+                    <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">·</span>
+                    <a
+                      href={`mailto:${bio.email}`}
+                      className="font-medium text-[#0F2144] dark:text-slate-100 hover:underline underline-offset-2"
+                    >
+                      {bio.email}
+                    </a>
                   </div>
 
                 </div>
