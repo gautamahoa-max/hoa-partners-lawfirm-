@@ -27,15 +27,15 @@
 Mức phí chính thức được thống nhất minh bạch bằng Hợp đồng dịch vụ pháp lý theo Điều 55 Luật Luật sư (chưa bao gồm thuế GTGT/VAT và án phí, lệ phí Nhà nước; miễn công tác phí nội tỉnh tại TP.HCM & Đắk Lắk).
 
 ### Nhóm 1: Tư vấn & Soạn thảo (Từ 1.000.000 VNĐ)
-1. **Tư vấn trực tiếp với Luật sư:** 1.000.000 – 2.000.000 VNĐ (tối đa 60 phút; phần quá giờ tính theo block 30 phút; khấu trừ 100% khi ký Hợp đồng dịch vụ pháp lý).
-2. **Soạn thảo & Rà soát đơn từ, hợp đồng, di chúc:** 1.000.000 – 8.000.000 VNĐ (đơn khiếu nại, khởi kiện, kháng cáo: 1–5 triệu; hợp đồng dân sự, di chúc, văn bản phân chia tài sản: 2–8 triệu; chưa gồm phí công chứng, dịch thuật).
-3. **Thẩm định hồ sơ & Thư tư vấn bằng văn bản:** 3.000.000 – 15.000.000 VNĐ (3–5 triệu thẩm định hồ sơ sơ bộ; 8–15 triệu Legal Opinion toàn diện; khấu trừ khi ký Hợp đồng tố tụng).
+1. **Tư vấn trực tiếp với Luật sư:** Từ 1.000.000 VNĐ (tối đa 60 phút; phần quá giờ tính theo block 30 phút; khấu trừ 100% khi ký Hợp đồng dịch vụ pháp lý).
+2. **Soạn thảo & Rà soát đơn từ, hợp đồng, di chúc:** Từ 1.000.000 VNĐ (đơn khiếu nại, khởi kiện, kháng cáo: từ 1 triệu; hợp đồng dân sự, di chúc, văn bản phân chia tài sản: từ 2 triệu; chưa gồm phí công chứng, dịch thuật).
+3. **Thẩm định hồ sơ & Thư tư vấn bằng văn bản:** Từ 3.000.000 VNĐ (từ 3 triệu thẩm định hồ sơ sơ bộ; từ 8 triệu Legal Opinion toàn diện; khấu trừ khi ký Hợp đồng tố tụng).
 
 ### Nhóm 2: Đại diện Ngoài tố tụng (Từ 5.000.000 VNĐ)
-4. **Thủ tục Ly hôn thuận tình:** 6.000.000 – 12.000.000 VNĐ (chưa gồm lệ phí Tòa án 300.000 VNĐ theo NQ 326).
-5. **Khai nhận thừa kế & Sang tên, cấp đổi Sổ đỏ:** 10.000.000 – 35.000.000 VNĐ (kể cả hồ sơ có yếu tố nước ngoài báo phí riêng; chưa gồm thuế, lệ phí trước bạ, đo đạc, công chứng, Apostille).
-6. **Đại diện hòa giải, đàm phán, thu hồi nợ & thu thập chứng cứ:** 5.000.000 – 20.000.000 VNĐ (từ 5 triệu hòa giải UBND xã/phường; 8–20 triệu đàm phán, thu hồi nợ, trích lục địa chính, phối hợp lập vi bằng).
-7. **Cố vấn pháp lý thường xuyên cho Gia đình & Doanh nghiệp:** 8.000.000 – 16.000.000 VNĐ/tháng (định mức tham chiếu 8–12 giờ/tháng).
+4. **Thủ tục Ly hôn thuận tình:** Từ 6.000.000 VNĐ (chưa gồm lệ phí Tòa án 300.000 VNĐ theo NQ 326).
+5. **Khai nhận thừa kế & Sang tên, cấp đổi Sổ đỏ:** Từ 10.000.000 VNĐ (kể cả hồ sơ có yếu tố nước ngoài báo phí riêng; chưa gồm thuế, lệ phí trước bạ, đo đạc, công chứng, Apostille).
+6. **Đại diện hòa giải, đàm phán, thu hồi nợ & thu thập chứng cứ:** Từ 5.000.000 VNĐ (từ 5 triệu hòa giải UBND xã/phường; từ 8 triệu đàm phán, thu hồi nợ, trích lục địa chính, phối hợp lập vi bằng).
+7. **Cố vấn pháp lý thường xuyên cho Gia đình & Doanh nghiệp:** Từ 8.000.000 VNĐ/tháng (định mức tham chiếu 8–12 giờ/tháng).
 
 ### Nhóm 3: Tranh tụng & Thi hành án (Từ 20.000.000 VNĐ)
 8. **Tranh tụng Dân sự, Hợp đồng, Bồi thường & Ly hôn đơn phương:** Từ 20.000.000 VNĐ (01 cấp xét xử sơ thẩm).
@@ -57,7 +57,7 @@ Mức phí chính thức được thống nhất minh bạch bằng Hợp đồn
 
 ## Câu hỏi thường gặp (FAQ)
 
-- **Phí tư vấn pháp luật trực tiếp với Luật sư là bao nhiêu và có được khấu trừ không?** 1.000.000 – 2.000.000 VNĐ cho phiên tối đa 60 phút, được khấu trừ 100% khi ký Hợp đồng dịch vụ pháp lý.
+- **Phí tư vấn pháp luật trực tiếp với Luật sư là bao nhiêu và có được khấu trừ không?** Từ 1.000.000 VNĐ cho phiên tối đa 60 phút, được khấu trừ 100% khi ký Hợp đồng dịch vụ pháp lý.
 - **Chi phí thuê Luật sư tranh chấp đất đai, thừa kế hoặc hợp đồng dân sự khoảng bao nhiêu?** Tư vấn & soạn thảo từ 1.000.000 VNĐ; Đại diện ngoài tố tụng từ 5.000.000 VNĐ; Tranh tụng tại Tòa án từ 20.000.000 VNĐ (đất đai và thừa kế từ 25.000.000 VNĐ cho 01 cấp xét xử).
 - **Mức phí niêm yết đã bao gồm án phí Tòa án và các lệ phí nhà nước chưa?** Chưa. Chưa gồm thuế GTGT/VAT, án phí theo Nghị quyết 326/2016/UBTVQH14, lệ phí công chứng, phí thừa phát lại, đo đạc địa chính, định giá tài sản hay công tác phí ngoại tỉnh ngoài TP.HCM và Đắk Lắk.
 - **Võ Văn Hoà hiện công tác và hỗ trợ trao đổi hồ sơ tại những khu vực nào?** Tôi hiện công tác và tiếp nhận trao đổi hồ sơ sơ bộ tại khu vực Đắk Lắk (9/12 Chu Huy Mân, phường Tân An) và khu vực TP. Hồ Chí Minh (2A đường 33, phường Bình Trưng), đồng thời hỗ trợ kết nối Luật sư hướng dẫn có thẩm quyền cho các vụ việc tại TP.HCM, Đắk Lắk và khu vực phía Nam.

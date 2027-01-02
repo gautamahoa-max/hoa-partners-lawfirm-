@@ -560,13 +560,18 @@ test('GEO/AEO artifacts (index.html JSON-LD, llms.txt, robots.txt, sitemap.xml) 
     );
   }
   const offers = lawyer.hasOfferCatalog.itemListElement;
-  assert.equal(offers[1]?.priceSpecification?.maxPrice, 8000000);
+  assert.equal(offers[0]?.priceSpecification?.minPrice, 1000000);
+  assert.equal(offers[1]?.priceSpecification?.minPrice, 1000000);
   assert.equal(offers[2]?.priceSpecification?.minPrice, 3000000);
   assert.equal(offers[3]?.priceSpecification?.minPrice, 6000000);
-  assert.equal(offers[3]?.priceSpecification?.maxPrice, 12000000);
+  assert.equal(offers[4]?.priceSpecification?.minPrice, 10000000);
   assert.equal(offers[5]?.priceSpecification?.minPrice, 5000000);
+  assert.equal(offers[6]?.priceSpecification?.minPrice, 8000000);
   assert.equal(offers[7]?.priceSpecification?.minPrice, 20000000);
-  assert.equal(offers[7]?.priceSpecification?.maxPrice, undefined);
+  assert.equal(offers[8]?.priceSpecification?.minPrice, 25000000);
+  for (const offer of offers) {
+    assert.equal(offer?.priceSpecification?.maxPrice, undefined);
+  }
 
   assert.equal(FAQ_ITEMS.vi.length, 6);
   assert.equal(FAQ_ITEMS.en.length, 6);

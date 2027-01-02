@@ -2,7 +2,7 @@ export const FAQ_ITEMS = {
   vi: [
     {
       q: 'Phí tư vấn pháp luật trực tiếp với Luật sư là bao nhiêu và có được khấu trừ không?',
-      a: 'Phí tư vấn pháp luật Dân sự trực tiếp với Luật sư là 1.000.000 – 2.000.000 VNĐ cho phiên tối đa 60 phút (quá thời lượng tính phí phụ trội). Khoản phí này được khấu trừ 100% khi khách hàng ký Hợp đồng dịch vụ pháp lý.',
+      a: 'Phí tư vấn pháp luật Dân sự trực tiếp với Luật sư từ 1.000.000 VNĐ cho phiên tối đa 60 phút (quá thời lượng tính phí phụ trội). Khoản phí này được khấu trừ 100% khi khách hàng ký Hợp đồng dịch vụ pháp lý.',
     },
     {
       q: 'Chi phí thuê Luật sư tranh chấp đất đai, thừa kế hoặc hợp đồng dân sự khoảng bao nhiêu?',
@@ -28,7 +28,7 @@ export const FAQ_ITEMS = {
   en: [
     {
       q: 'How much is a direct legal consultation with an attorney and is it credited toward legal fees?',
-      a: 'A direct Civil Law consultation with a licensed attorney ranges from 1,000,000 to 2,000,000 VND for a session of up to 60 minutes (overtime billed additionally). This consultation fee is credited 100% when signing a Legal Service Contract.',
+      a: 'A direct Civil Law consultation with a licensed attorney starts from 1,000,000 VND for a session of up to 60 minutes (overtime billed additionally). This consultation fee is credited 100% when signing a Legal Service Contract.',
     },
     {
       q: 'How much does it cost to hire a lawyer for land, inheritance, or civil contract disputes?',
