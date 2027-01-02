@@ -130,21 +130,21 @@ export default function LawyerBioPage({ onBack }) {
                       </div>
 
                       {/* Cột 2: Điện thoại & Email & Nút vCard, Zalo/LinkedIn */}
-                      <div className="space-y-1">
+                      <div className="space-y-2.5">
                         <div className="flex items-center gap-1.5">
                           <span className="text-slate-600 font-medium">{lang === 'vi' ? 'ĐT.' : 'Tel.'}</span>
                           <a
                             href={`tel:${bio.phone}`}
-                            className="text-[#0F2144] font-medium hover:underline underline-offset-2"
+                            className="inline-flex items-center min-h-[36px] py-1.5 text-[#0F2144] font-medium hover:underline underline-offset-2"
                           >
                             {bio.phoneFormatted || bio.phone}
                           </a>
                         </div>
 
-                        <div className="flex items-center gap-2 flex-wrap">
+                        <div className="flex items-center gap-3 flex-wrap">
                           <a
                             href={`mailto:${bio.email}`}
-                            className="text-[#0F2144] font-medium hover:underline underline-offset-2 break-all"
+                            className="inline-flex items-center min-h-[36px] py-1.5 text-[#0F2144] font-medium hover:underline underline-offset-2 break-all"
                           >
                             {bio.email}
                           </a>
@@ -154,11 +154,11 @@ export default function LawyerBioPage({ onBack }) {
                             href="https://zalo.me/0988886447"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center w-5 h-5 rounded bg-[#0F2144] hover:bg-[#18356d] text-white transition-colors shrink-0 ml-1 cursor-pointer"
+                            className="inline-flex items-center justify-center w-8 h-8 min-w-[32px] min-h-[32px] rounded bg-[#0F2144] hover:bg-[#18356d] text-white transition-colors shrink-0 cursor-pointer"
                             title={lang === 'en' ? 'Contact via Zalo: +84 98.888.6447' : 'Liên hệ Zalo: 098.888.6447'}
                             aria-label={lang === 'en' ? 'Contact via Zalo' : 'Liên hệ Zalo'}
                           >
-                            <VCardIcon className="w-3.5 h-3.5 text-white" />
+                            <VCardIcon className="w-4 h-4 text-white" />
                           </a>
                         </div>
                       </div>
@@ -223,8 +223,10 @@ export default function LawyerBioPage({ onBack }) {
                         >
                           <div className="aspect-[4/3] w-full bg-[#FAF9F6] dark:bg-[#101B30] border border-slate-200/90 dark:border-white/10 group-hover:border-[#0F2144] dark:group-hover:border-[#7EB0E6] p-2 flex items-center justify-center overflow-hidden transition-colors">
                             <img
-                              src={cred.src}
+                              src={cred.thumbSrc || cred.src}
                               alt={cred.alt}
+                              width={cred.thumbWidth}
+                              height={cred.thumbHeight}
                               loading="lazy"
                               decoding="async"
                               className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
@@ -337,6 +339,8 @@ export default function LawyerBioPage({ onBack }) {
               <img
                 src={activeCred.src}
                 alt={activeCred.alt}
+                width={activeCred.width}
+                height={activeCred.height}
                 loading="lazy"
                 decoding="async"
                 className="w-full max-h-[72vh] object-contain mx-auto border border-slate-200/80 dark:border-white/10 bg-white"
