@@ -8,6 +8,7 @@ import Navbar from './Navbar';
 import Footer from './Footer';
 import FloatingContact from './FloatingContact';
 import { useLanguage } from '../context/LanguageContext';
+import { handleSpaLink } from '../utils/router';
 import {
   purgeLegacySensitiveStorage,
   sanitizeInput,
@@ -325,51 +326,22 @@ export default function ContactPage({ onBack }) {
                 <h2 className="text-xl sm:text-2xl font-bold text-[#0F2144] tracking-tight">
                   {formT.successTitle}
                 </h2>
-                <p className="mt-2.5 text-sm text-slate-600 leading-relaxed max-w-md mx-auto">
-                  {formT.successSubtitle}
-                </p>
-                {submittedConsentNumber && (
-                  <p className="mt-3 inline-block px-3.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-mono font-semibold text-[#0F2144]">
-                    {lang === 'en' ? 'Consent Letter Ref. No.: ' : 'Số Thư chấp thuận: '}
-                    {submittedConsentNumber}
-                  </p>
-                )}
 
-                {/* Thanh liên hệ khẩn cấp & chuyển nhanh Zalo kèm tóm tắt */}
-                <div className="mt-7 pt-6 border-t border-slate-100 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
-                  <button
-                    type="button"
-                    onClick={handleOpenZalo}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#0068FF] text-white text-xs sm:text-sm font-semibold hover:bg-blue-600 transition-all shadow-sm cursor-pointer"
-                  >
-                    <ZaloIcon className="w-4 h-4 text-white" />
-                    <span>
-                      {zaloCopied
-                        ? lang === 'en'
-                          ? 'Summary Copied • Open Zalo'
-                          : 'Đã chép tóm tắt • Mở Zalo'
-                        : lang === 'en'
-                          ? 'Copy Summary & Open Zalo'
-                          : 'Sao chép tóm tắt & Mở Zalo'}
-                    </span>
-                  </button>
-
+                <div className="mt-7 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-center gap-3">
                   <a
-                    href="tel:0988886447"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#0F2144] text-white text-xs sm:text-sm font-semibold hover:bg-[#162A56] transition-all shadow-sm"
+                    href="/"
+                    onClick={(e) => handleSpaLink(e, '/')}
+                    className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-2.5 rounded-xl bg-[#0F2144] text-white text-xs sm:text-sm font-semibold hover:bg-[#162A56] transition-all shadow-sm"
                   >
-                    <PhoneIcon className="w-4 h-4 text-amber-400" />
-                    <span>
-                      {formT.successHotlineNote} {lang === 'en' ? '+84 98.888.6447' : '098.888.6447'}
-                    </span>
+                    {lang === 'en' ? 'Home' : 'Trang chủ'}
                   </a>
 
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="w-full sm:w-auto inline-flex items-center justify-center px-5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 hover:text-[#0F2144] transition-all cursor-pointer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 hover:text-[#0F2144] transition-all cursor-pointer"
                   >
-                    {formT.resetBtn}
+                    {lang === 'en' ? 'Submit another request' : 'Gửi yêu cầu khác'}
                   </button>
                 </div>
               </div>
