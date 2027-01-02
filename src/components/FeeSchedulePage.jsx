@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import FloatingContact from './FloatingContact';
@@ -20,6 +20,9 @@ export default function FeeSchedulePage() {
 
   const [activeCategory, setActiveCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const shelfRef = useRef(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -34,6 +37,32 @@ export default function FeeSchedulePage() {
       }),
     [activeCategory, searchQuery, locale]
   );
+
+  const updateScrollControls = useCallback(() => {
+    const el = shelfRef.current;
+    if (!el) {
+      setCanScrollLeft(false);
+      setCanScrollRight(false);
+      return;
+    }
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  }, []);
+
+  useEffect(() => {
+    const el = shelfRef.current;
+    if (el) el.scrollLeft = 0;
+    updateScrollControls();
+    window.addEventListener('resize', updateScrollControls);
+    return () => window.removeEventListener('resize', updateScrollControls);
+  }, [filteredItems, updateScrollControls]);
+
+  const scrollShelf = (direction) => {
+    const el = shelfRef.current;
+    if (!el) return;
+    const step = Math.min(380, Math.round(el.clientWidth * 0.85));
+    el.scrollBy({ left: direction * step, behavior: 'smooth' });
+  };
 
   const handleRequestQuote = (item) => {
     try {
@@ -149,55 +178,85 @@ export default function FeeSchedulePage() {
                   }}
                   className="min-h-[44px] px-6 py-2.5 rounded-full bg-[#0F2144] text-white text-xs font-semibold hover:bg-[#162A56] active:scale-[0.98] transition-all cursor-pointer"
                 >
-                  {locale === 'vi' ? 'Hiển thị toàn bộ 20 dịch vụ' : 'Show All 20 Services'}
+                  {locale === 'vi'
+                    ? `Hiển thị toàn bộ ${FEE_SCHEDULE_ITEMS.length} dịch vụ`
+                    : `Show All ${FEE_SCHEDULE_ITEMS.length} Services`}
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-                {filteredItems.map((item) => {
-                  const categoryLabel = CATEGORY_BADGES[item.category]?.[locale] || '';
-                  return (
-                    <article
-                      key={item.stt}
-                      className="rounded-[22px] bg-white p-6 sm:p-8 border border-slate-200/70 shadow-[0_2px_16px_rgba(15,33,68,0.04)] hover:shadow-[0_14px_36px_rgba(15,33,68,0.09)] hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between"
-                    >
-                      <div>
-                        <span className="block text-xs font-bold uppercase tracking-wider text-amber-700">
-                          {categoryLabel}
-                        </span>
-
-                        <h2 className="mt-3 text-base sm:text-lg font-bold text-[#0F2144] leading-snug tracking-tight">
-                          {item.service[locale]}
-                        </h2>
-
-                        {item.note[locale] && (
-                          <p className="mt-3 text-sm text-slate-600 leading-relaxed">
-                            {item.note[locale]}
-                          </p>
-                        )}
-                      </div>
-
-                      <div className="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <div
+                  ref={shelfRef}
+                  onScroll={updateScrollControls}
+                  className="flex gap-5 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-4 pt-1 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8"
+                >
+                  {filteredItems.map((item) => {
+                    const categoryLabel = CATEGORY_BADGES[item.category]?.[locale] || '';
+                    return (
+                      <article
+                        key={item.stt}
+                        className="w-[82vw] max-w-[340px] sm:w-[340px] lg:w-[360px] shrink-0 snap-start min-h-[340px] sm:min-h-[360px] rounded-[24px] bg-white dark:bg-[#101B30] p-7 sm:p-8 border border-slate-200/60 dark:border-white/10 shadow-[0_4px_24px_rgba(15,33,68,0.06)] hover:shadow-[0_14px_36px_rgba(15,33,68,0.11)] hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between"
+                      >
                         <div>
-                          <span className="block text-xs font-semibold uppercase tracking-wider text-slate-600">
-                            {locale === 'vi' ? 'Mức phí tham khảo' : 'Reference Fee'}
+                          <span className="block text-[11px] font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+                            {categoryLabel}
                           </span>
-                          <span className="mt-0.5 block text-lg sm:text-xl font-extrabold text-[#0F2144] tracking-tight tabular-nums">
-                            {formatDisplayFee(item.fee[locale], locale, item.unit?.[locale])}
-                          </span>
+
+                          <h2 className="mt-1.5 text-xl sm:text-[1.3rem] font-bold text-[#0F2144] dark:text-white leading-snug tracking-tight">
+                            {item.service[locale]}
+                          </h2>
+
+                          {item.note[locale] && (
+                            <p className="mt-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                              {item.note[locale]}
+                            </p>
+                          )}
                         </div>
 
-                        <button
-                          type="button"
-                          onClick={() => handleRequestQuote(item)}
-                          className="min-h-[44px] px-5 py-2.5 rounded-full bg-[#0F2144] hover:bg-[#183161] text-white text-xs font-semibold tracking-wide active:scale-[0.98] transition-all shrink-0 cursor-pointer"
-                        >
-                          {locale === 'vi' ? 'Đăng ký' : 'Inquire'}
-                        </button>
-                      </div>
-                    </article>
-                  );
-                })}
+                        <div className="mt-8 flex items-center justify-between gap-3">
+                          <span className="text-sm sm:text-[15px] font-semibold text-[#0F2144] dark:text-slate-100 tabular-nums leading-snug">
+                            {formatDisplayFee(item.fee[locale], locale, item.unit?.[locale])}
+                          </span>
+
+                          <button
+                            type="button"
+                            onClick={() => handleRequestQuote(item)}
+                            className="min-h-[40px] px-5 py-2 rounded-full bg-[#0F2144] hover:bg-[#183161] text-white text-xs sm:text-sm font-semibold active:scale-[0.98] transition-all shrink-0 cursor-pointer"
+                          >
+                            {locale === 'vi' ? 'Đăng ký' : 'Inquire'}
+                          </button>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+
+                {filteredItems.length > 1 && (
+                  <div className="mt-3 flex items-center justify-end gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => scrollShelf(-1)}
+                      disabled={!canScrollLeft}
+                      aria-label={locale === 'vi' ? 'Cuộn sang trái' : 'Scroll left'}
+                      className="w-11 h-11 rounded-full bg-slate-200/80 dark:bg-white/10 text-[#0F2144] dark:text-white hover:bg-slate-300/80 dark:hover:bg-white/20 disabled:opacity-35 disabled:cursor-not-allowed active:scale-95 transition-all inline-flex items-center justify-center cursor-pointer"
+                    >
+                      <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M15 18l-6-6 6-6" />
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => scrollShelf(1)}
+                      disabled={!canScrollRight}
+                      aria-label={locale === 'vi' ? 'Cuộn sang phải' : 'Scroll right'}
+                      className="w-11 h-11 rounded-full bg-slate-200/80 dark:bg-white/10 text-[#0F2144] dark:text-white hover:bg-slate-300/80 dark:hover:bg-white/20 disabled:opacity-35 disabled:cursor-not-allowed active:scale-95 transition-all inline-flex items-center justify-center cursor-pointer"
+                    >
+                      <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M9 18l6-6-6-6" />
+                      </svg>
+                    </button>
+                  </div>
+                )}
               </div>
             )}
           </div>
