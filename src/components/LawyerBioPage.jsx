@@ -155,7 +155,7 @@ export default function LawyerBioPage({ onBack }) {
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
 
-              {/* Cột trái (~68% width): 4 Đoạn văn bản tiểu sử trang trọng chuẩn YKVN + Thư viện văn bằng */}
+              {/* Cột trái (~68% width): 4 Đoạn văn bản tiểu sử trang trọng chuẩn YKVN */}
               <div className="lg:col-span-8">
                 <div className="space-y-5 text-sm sm:text-base text-slate-700 leading-relaxed">
                   {(bio.paragraphs || []).map((paragraph, idx) => (
@@ -164,39 +164,6 @@ export default function LawyerBioPage({ onBack }) {
                     </p>
                   ))}
                 </div>
-
-                {bio.credentials?.length > 0 && (
-                  <div className="pt-8 mt-8 border-t border-slate-200/80 dark:border-white/10">
-                    <h3 className="text-sm sm:text-base font-bold text-[#0F2144] dark:text-white tracking-tight">
-                      {lang === 'en' ? 'Credentials & Certifications' : 'Văn Bằng & Chứng Chỉ'}
-                    </h3>
-                    <div className="mt-4 flex gap-3.5 overflow-x-auto snap-x snap-mandatory pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible">
-                      {bio.credentials.map((cred) => (
-                        <button
-                          key={cred.id}
-                          type="button"
-                          onClick={() => setActiveCred(cred)}
-                          className="group w-[74%] max-w-[280px] shrink-0 snap-start sm:w-auto sm:max-w-none sm:shrink flex flex-col items-stretch justify-start text-left cursor-pointer active:scale-[0.985] transition-transform focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2144] dark:focus-visible:outline-[#7EB0E6]"
-                        >
-                          <div className="aspect-[4/3] w-full bg-[#FAF9F6] dark:bg-[#101B30] border border-slate-200/90 dark:border-white/10 group-hover:border-[#0F2144] dark:group-hover:border-[#7EB0E6] p-2 flex items-center justify-center overflow-hidden transition-colors">
-                            <img
-                              src={cred.thumbSrc || cred.src}
-                              alt={cred.alt}
-                              width={cred.thumbWidth}
-                              height={cred.thumbHeight}
-                              loading="lazy"
-                              decoding="async"
-                              className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
-                            />
-                          </div>
-                          <p className="mt-2 text-xs font-semibold text-[#0F2144] dark:text-slate-100 leading-snug group-hover:underline underline-offset-2">
-                            {cred.title}
-                          </p>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )}
               </div>
 
               {/* Cột phải (~32% width): Học Vấn, Đoàn Luật Sư & CTA tư vấn */}
@@ -246,6 +213,73 @@ export default function LawyerBioPage({ onBack }) {
           </section>
 
         </div>
+
+        {/* Full-width YKVN-style Credentials Showcase Band */}
+        {bio.credentials?.length > 0 && (
+          <section className="w-full bg-[#F3F6FA] dark:bg-[#101B30] border-t border-slate-200/70 dark:border-white/10 py-14 sm:py-16 lg:py-20">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="relative flex items-center justify-center">
+                <span aria-hidden="true" className="hidden sm:block absolute left-0 w-2.5 h-2.5 bg-[#D32F2F]" />
+                <h2 className="text-lg sm:text-xl font-semibold text-[#0F2144] dark:text-white tracking-tight text-center">
+                  {lang === 'en' ? 'Credentials & Certifications' : 'Văn Bằng & Chứng Chỉ'}
+                </h2>
+              </div>
+
+              <div className="mt-10 sm:mt-12 grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
+                <div className="lg:col-span-4 lg:border-r lg:border-slate-300/80 dark:lg:border-white/15 lg:pr-10 text-left lg:text-right space-y-6">
+                  <div>
+                    <p className="text-sm italic text-slate-700 dark:text-slate-200 leading-relaxed">
+                      {lang === 'en'
+                        ? '“Formally trained in Economic Law and legal practice in Ho Chi Minh City.”'
+                        : '“Đào tạo bài bản về Luật Kinh tế và hành nghề luật sư tại TP. Hồ Chí Minh.”'}
+                    </p>
+                    <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
+                      {lang === 'en' ? '(Education & Training)' : '(Học vấn & Đào tạo)'}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-sm italic text-slate-700 dark:text-slate-200 leading-relaxed">
+                      {lang === 'en'
+                        ? '“Combining bank credit underwriting experience with document authentication and civil dossier analysis.”'
+                        : '“Kết hợp nền tảng thẩm định tín dụng ngân hàng với phân tích chứng từ và hồ sơ pháp lý dân sự.”'}
+                    </p>
+                    <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
+                      {lang === 'en' ? '(Practical Foundation)' : '(Kinh nghiệm thực tiễn)'}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-8">
+                  <div className="flex gap-6 overflow-x-auto snap-x snap-mandatory pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-3 sm:gap-8 sm:overflow-visible items-start">
+                    {bio.credentials.map((cred) => (
+                      <button
+                        key={cred.id}
+                        type="button"
+                        onClick={() => setActiveCred(cred)}
+                        className="group w-[68%] max-w-[240px] shrink-0 snap-start sm:w-auto sm:max-w-none sm:shrink flex flex-col items-center justify-start text-center cursor-pointer active:scale-[0.985] transition-transform focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2144] dark:focus-visible:outline-[#7EB0E6]"
+                      >
+                        <div className="h-32 sm:h-36 w-full flex items-center justify-center">
+                          <img
+                            src={cred.thumbSrc || cred.src}
+                            alt={cred.alt}
+                            width={cred.thumbWidth}
+                            height={cred.thumbHeight}
+                            loading="lazy"
+                            decoding="async"
+                            className="max-h-full max-w-full object-contain drop-shadow-[0_4px_12px_rgba(15,33,68,0.14)] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-[1.03]"
+                          />
+                        </div>
+                        <p className="mt-4 text-center text-[11px] sm:text-xs font-bold uppercase tracking-wide text-[#0F2144] dark:text-slate-100 leading-snug max-w-[210px] mx-auto group-hover:underline underline-offset-2">
+                          {cred.title}
+                        </p>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
       </main>
 
       {/* Native dialog viewer for redacted credentials */}
