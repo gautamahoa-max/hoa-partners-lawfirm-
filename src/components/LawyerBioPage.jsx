@@ -40,9 +40,8 @@ export default function LawyerBioPage({ onBack }) {
   useEffect(() => {
     if (credCount <= 1 || activeCred || isCarouselPaused) return;
     if (typeof window === 'undefined' || !window.matchMedia) return;
-    const isMobile = window.matchMedia('(max-width: 639px)').matches;
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!isMobile || prefersReduced) return;
+    if (prefersReduced) return;
 
     const timer = window.setTimeout(() => {
       const nextIndex = (activeSlide + 1) % credCount;
@@ -279,7 +278,6 @@ export default function LawyerBioPage({ onBack }) {
                   <div
                     ref={credTrackRef}
                     onScroll={(e) => {
-                      if (typeof window !== 'undefined' && window.innerWidth >= 640) return;
                       const el = e.currentTarget;
                       if (!el.clientWidth) return;
                       const idx = Math.round(el.scrollLeft / el.clientWidth);
@@ -290,16 +288,18 @@ export default function LawyerBioPage({ onBack }) {
                     onTouchStart={() => setIsCarouselPaused(true)}
                     onTouchEnd={() => setIsCarouselPaused(false)}
                     onTouchCancel={() => setIsCarouselPaused(false)}
-                    className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar sm:grid sm:grid-cols-3 sm:gap-8 sm:overflow-visible items-start"
+                    onMouseEnter={() => setIsCarouselPaused(true)}
+                    onMouseLeave={() => setIsCarouselPaused(false)}
+                    className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar items-start"
                   >
                     {bio.credentials.map((cred) => (
                       <button
                         key={cred.id}
                         type="button"
                         onClick={() => setActiveCred(cred)}
-                        className="group w-full shrink-0 snap-center px-2 sm:w-auto sm:shrink sm:px-0 flex flex-col items-center justify-start text-center cursor-pointer active:scale-[0.985] transition-transform focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2144] dark:focus-visible:outline-[#7EB0E6]"
+                        className="group w-full shrink-0 snap-center px-2 flex flex-col items-center justify-start text-center cursor-pointer active:scale-[0.985] transition-transform focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2144] dark:focus-visible:outline-[#7EB0E6]"
                       >
-                        <div className="h-32 sm:h-36 w-full flex items-center justify-center">
+                        <div className="h-40 sm:h-52 lg:h-56 w-full flex items-center justify-center">
                           <img
                             src={cred.thumbSrc || cred.src}
                             alt={cred.alt}
@@ -310,16 +310,16 @@ export default function LawyerBioPage({ onBack }) {
                             className="max-h-full max-w-full object-contain drop-shadow-[0_4px_12px_rgba(15,33,68,0.14)] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-[1.03]"
                           />
                         </div>
-                        <p className="mt-4 text-center text-[11px] sm:text-xs font-bold uppercase tracking-wide text-[#0F2144] dark:text-slate-100 leading-snug max-w-[210px] mx-auto group-hover:underline underline-offset-2">
+                        <p className="mt-4 text-center text-[11px] sm:text-xs font-bold uppercase tracking-wide text-[#0F2144] dark:text-slate-100 leading-snug max-w-xs sm:max-w-sm mx-auto group-hover:underline underline-offset-2">
                           {cred.title}
                         </p>
                       </button>
                     ))}
                   </div>
 
-                  {/* Mobile-only Apple-style pagination pill indicators */}
+                  {/* Apple-style pagination pill indicators */}
                   {credCount > 1 && (
-                    <div className="flex sm:hidden items-center justify-center gap-1 mt-4">
+                    <div className="flex items-center justify-center gap-1 mt-5">
                       {bio.credentials.map((cred, idx) => {
                         const isActive = idx === activeSlide;
                         return (
