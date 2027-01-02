@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { VCardIcon } from './Icons';
 import Navbar from './Navbar';
 import Footer from './Footer';
@@ -10,10 +10,22 @@ export default function LawyerBioPage({ onBack }) {
   const { lang, t } = useLanguage();
   const bio = t.lawyerBio;
   const [imgError, setImgError] = useState(false);
+  const [activeCred, setActiveCred] = useState(null);
+  const dialogRef = useRef(null);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (activeCred && !dialog.open) {
+      dialog.showModal();
+    } else if (!activeCred && dialog.open) {
+      dialog.close();
+    }
+  }, [activeCred]);
 
   const handleBookConsultation = () => {
     const label =
@@ -198,15 +210,29 @@ export default function LawyerBioPage({ onBack }) {
               {/* Cột phải (~32% width): Học Vấn, Đoàn Luật Sư & CTA tư vấn */}
               <div className="lg:col-span-4 space-y-8 text-xs sm:text-sm">
 
-                {/* Học vấn */}
+                {/* Học vấn & Chứng chỉ */}
                 <div>
                   <h3 className="text-sm sm:text-base font-bold text-[#0F2144] mb-2.5 tracking-tight">
-                    {bio.educationTitle || (lang === 'vi' ? 'Học Vấn' : 'Education')}
+                    {bio.educationTitle || (lang === 'vi' ? 'Học Vấn & Chứng Chỉ' : 'Education & Certifications')}
                   </h3>
-                  <div className="space-y-1.5 text-slate-600 leading-relaxed">
-                    {(bio.educationItems || []).map((edu, idx) => (
-                      <p key={idx}>{edu}</p>
-                    ))}
+                  <div className="space-y-3 text-slate-600 leading-relaxed">
+                    {(bio.educationItems || []).map((edu, idx) => {
+                      const cred = bio.credentials?.[idx];
+                      return (
+                        <div key={idx}>
+                          <p>{edu}</p>
+                          {cred && (
+                            <button
+                              type="button"
+                              onClick={() => setActiveCred(cred)}
+                              className="mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-[#0F2144] dark:text-[#7EB0E6] underline underline-offset-2 decoration-[#0F2144]/40 dark:decoration-[#7EB0E6]/40 hover:decoration-current transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2144] dark:focus-visible:outline-[#7EB0E6]"
+                            >
+                              {lang === 'en' ? 'View redacted copy' : 'Xem bản sao đã che thông tin'}
+                            </button>
+                          )}
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
 
@@ -260,6 +286,54 @@ export default function LawyerBioPage({ onBack }) {
 
         </div>
       </main>
+
+      {/* Native dialog viewer for redacted credentials */}
+      <dialog
+        ref={dialogRef}
+        onClose={() => setActiveCred(null)}
+        onClick={(e) => {
+          if (e.target === dialogRef.current) setActiveCred(null);
+        }}
+        aria-label={activeCred?.title || (lang === 'en' ? 'Credential viewer' : 'Xem văn bằng')}
+        className="bg-white dark:bg-[#0F1A2E] text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-white/15 shadow-2xl p-0 max-w-4xl w-[94vw] backdrop:bg-[#0F2144]/75"
+      >
+        {activeCred && (
+          <div>
+            <div className="flex items-start justify-between gap-4 px-5 py-4 border-b border-slate-200 dark:border-white/10">
+              <div>
+                <h4 className="text-sm sm:text-base font-bold font-serif text-[#0F2144] dark:text-white leading-snug">
+                  {activeCred.title}
+                </h4>
+                <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
+                  {activeCred.issuer}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveCred(null)}
+                aria-label={lang === 'en' ? 'Close' : 'Đóng'}
+                className="shrink-0 w-9 h-9 inline-flex items-center justify-center text-slate-500 hover:text-[#0F2144] dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2144] dark:focus-visible:outline-[#7EB0E6]"
+              >
+                <span aria-hidden="true" className="text-xl leading-none">×</span>
+              </button>
+            </div>
+            <div className="p-4 sm:p-5 bg-[#FAF9F6] dark:bg-[#0B1324]">
+              <img
+                src={activeCred.src}
+                alt={activeCred.alt}
+                loading="lazy"
+                decoding="async"
+                className="w-full max-h-[72vh] object-contain mx-auto border border-slate-200/80 dark:border-white/10 bg-white"
+              />
+              <p className="mt-3 text-[11px] text-center text-slate-500 dark:text-slate-400">
+                {lang === 'en'
+                  ? 'Selected personal identifiers have been permanently redacted for privacy.'
+                  : 'Một số thông tin định danh cá nhân đã được che kín để bảo mật.'}
+              </p>
+            </div>
+          </div>
+        )}
+      </dialog>
 
       {/* Footer & Floating Contact */}
       <Footer />

@@ -258,9 +258,34 @@ export const TRANSLATIONS = {
         'Với nền tảng Cử nhân Luật Kinh tế (Trường Đại học Mở TP.HCM) cùng kinh nghiệm thực tiễn tích lũy trong thời gian công tác tại các ngân hàng thương mại lớn (OCB, VIB, Eximbank), anh chú trọng tính cẩn trọng, đối chiếu chứng cứ xác thực và chuẩn hóa cấu trúc tài liệu để tiết kiệm thời gian, chi phí cho khách hàng.',
         'Bên cạnh công việc nghiên cứu hồ sơ tố tụng và giao dịch bất động sản - tín dụng, Võ Văn Hoà còn biên soạn bộ tài liệu phân tích pháp lý thực tiễn nhằm giúp cá nhân, hộ gia đình hạn chế rủi ro và sai sót ngay từ khâu chuẩn bị hồ sơ ban đầu.',
       ],
-      educationTitle: 'Học Vấn',
+      educationTitle: 'Học Vấn & Chứng Chỉ',
       educationItems: [
-        'Cử nhân Luật Kinh tế, Trường Đại học Mở TP.HCM',
+        'Chứng nhận tốt nghiệp Đào tạo nghề Luật sư, Học viện Tư pháp (2026)',
+        'Cử nhân Luật Kinh tế, Trường Đại học Mở TP.HCM (2021)',
+        'Chứng nhận Nhận biết chứng từ thật giả, VCCI - Viện ITB (2026)',
+      ],
+      credentials: [
+        {
+          id: 'hvtp',
+          title: 'Giấy chứng nhận tốt nghiệp Đào tạo nghề Luật sư',
+          issuer: 'Học viện Tư pháp (Bộ Tư pháp) • 2026',
+          src: '/credentials/chung-nhan-hvtp.webp',
+          alt: 'Giấy chứng nhận tốt nghiệp Đào tạo nghề Luật sư của Võ Văn Hoà (đã che thông tin cá nhân)',
+        },
+        {
+          id: 'llb',
+          title: 'Bằng Cử nhân Luật Kinh tế',
+          issuer: 'Trường Đại học Mở TP.HCM • 2021',
+          src: '/credentials/bang-cu-nhan-luat-kinh-te.webp',
+          alt: 'Bằng Cử nhân Luật Kinh tế của Võ Văn Hoà (đã che thông tin cá nhân)',
+        },
+        {
+          id: 'vcci',
+          title: 'Chứng nhận Nhận biết chứng từ thật giả',
+          issuer: 'VCCI - Viện Công nghệ và Đổi mới sáng tạo Doanh nghiệp (ITB) • 2026',
+          src: '/credentials/chung-nhan-vcci-itb.webp',
+          alt: 'Chứng nhận Nhận biết chứng từ thật giả của Võ Văn Hoà (đã che thông tin cá nhân)',
+        },
       ],
       barTitle: 'Tập Sự Hành Nghề & Đạo Đức Nghề Nghiệp',
       barItems: [
@@ -724,9 +749,34 @@ export const TRANSLATIONS = {
         'Combining a Bachelor of Economic Law from Ho Chi Minh City Open University with hands-on practical experience gained during his tenure at major Vietnamese commercial banks (OCB, VIB, Eximbank), he emphasizes careful documentation, verifiable evidence, and structured preparation.',
         'Alongside case research and banking-contract review, Vo Van Hoa compiles practical legal guides to help individuals and families avoid procedural pitfalls from the very first step.',
       ],
-      educationTitle: 'Education',
+      educationTitle: 'Education & Certifications',
       educationItems: [
-        'Bachelor of Economic Law (LL.B), Ho Chi Minh City Open University',
+        'Certificate of Lawyer Training Completion, Judicial Academy of Vietnam (2026)',
+        'Bachelor of Economic Law (LL.B), Ho Chi Minh City Open University (2021)',
+        'Certificate in Document Authentication, VCCI - ITB Institute (2026)',
+      ],
+      credentials: [
+        {
+          id: 'hvtp',
+          title: 'Certificate of Lawyer Training Completion',
+          issuer: 'Judicial Academy of Vietnam (Ministry of Justice) • 2026',
+          src: '/credentials/chung-nhan-hvtp.webp',
+          alt: 'Redacted Certificate of Lawyer Training Completion for Vo Van Hoa',
+        },
+        {
+          id: 'llb',
+          title: 'Bachelor of Economic Law (LL.B)',
+          issuer: 'Ho Chi Minh City Open University • 2021',
+          src: '/credentials/bang-cu-nhan-luat-kinh-te.webp',
+          alt: 'Redacted Bachelor of Economic Law diploma for Vo Van Hoa',
+        },
+        {
+          id: 'vcci',
+          title: 'Certificate in Document Authentication',
+          issuer: 'VCCI - Institute of Technology and Business Innovation (ITB) • 2026',
+          src: '/credentials/chung-nhan-vcci-itb.webp',
+          alt: 'Redacted Certificate in Document Authentication for Vo Van Hoa',
+        },
       ],
       barTitle: 'Legal Apprenticeship & Professional Ethics',
       barItems: [
