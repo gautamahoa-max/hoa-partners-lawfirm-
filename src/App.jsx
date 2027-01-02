@@ -163,7 +163,7 @@ function MainContent() {
   }
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#0B1324] text-slate-900 dark:text-slate-100 flex flex-col font-sans selection:bg-slate-200 selection:text-slate-900 dark:selection:bg-sky-900/60 dark:selection:text-sky-100 overflow-x-hidden">
+    <div className="min-h-screen bg-white dark:bg-[#0B1324] text-slate-900 dark:text-slate-100 flex flex-col font-sans selection:bg-slate-200 selection:text-slate-900 dark:selection:bg-sky-900/60 dark:selection:text-sky-100 overflow-x-clip">
       <Navbar />
 
       <main id="main-content" className="flex-grow">

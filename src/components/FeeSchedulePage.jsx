@@ -52,7 +52,7 @@ export default function FeeSchedulePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F5F7] text-slate-900 flex flex-col font-sans selection:bg-amber-100 selection:text-amber-900 overflow-x-hidden">
+    <div className="min-h-screen bg-[#F5F5F7] text-slate-900 flex flex-col font-sans selection:bg-amber-100 selection:text-amber-900 overflow-x-clip">
       <Navbar />
 
       <main id="main-content" className="flex-grow">
